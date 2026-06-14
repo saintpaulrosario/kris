@@ -5,7 +5,10 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "text")
@@ -22,28 +25,19 @@ public class Text extends BaseIdentity {
     @Enumerated(EnumType.STRING)
     private List<Types> types;
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false, unique = true)
+    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Content> contents = new ArrayList<>();
+
+    @ManyToOne
+    @JoinColumn(name = "word_id")
     private Word word;
 
-    @OneToOne(cascade = CascadeType.ALL, optional = false, orphanRemoval = true)
-    @JoinColumn(name = "content_id", nullable = false, unique = true)
-    private Content content;
-
-    @ToString.Exclude
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "script_id")
-    private Text script;
-
-    @ToString.Exclude
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "language_id")
-    private Text language;
 
     // list image
     // list audio
     // translations
     // transliteration
+    // ߟߊ
 }
 
 // gist

@@ -17,7 +17,7 @@ import java.util.List;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class LoadRequest {
-    @NotBlank(message = "type cannot be blank")
+    @NotNull(message = "type cannot be blank")
     private Types type;
 
     @NotBlank(message = "sheetName cannot be blank")
@@ -38,6 +38,6 @@ public class LoadRequest {
     @NotNull(message = "bodyColumn cannot be blank")
     private Integer bodyColumn;
 
-    @NotBlank(message = "reference cannot be blank")
+    @NotNull(message = "reference cannot be blank")
     private ReferenceRequest reference;
 }

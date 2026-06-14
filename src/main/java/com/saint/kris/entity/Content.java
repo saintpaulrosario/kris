@@ -21,8 +21,10 @@ public class Content extends BaseIdentity {
     @Column(name = "body", nullable = false)
     private String body;
 
-    @OneToOne(mappedBy = "content", orphanRemoval = true)
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "text", nullable = false)
     private Text text;
+
 
     // what content type?
 }

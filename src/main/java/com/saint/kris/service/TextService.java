@@ -14,7 +14,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TextService {
-   private TextRepository textRepository;
+   private  final TextRepository textRepository;
 
     public List<Text> save(List<TextRequest> texts) {
         List<Text> textList = new ArrayList<>();
@@ -33,7 +33,7 @@ public class TextService {
     }
 
     public Text update(Text text, Content content) {
-        text.setContent(content);
+        text.getContents().add(content);
         return textRepository.save(text);
     }
 }

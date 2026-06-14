@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static org.springframework.http.codec.ServerSentEvent.builder;
@@ -40,7 +41,7 @@ public class WordController implements WordApi {
            var text  =  textService.save(textRequest);
            var content = contentService.save(textRequest.getContent());
 
-           text.setContent(content);
+           text.setContents(Collections.singletonList(content));
            text = textService.update(text, content);
            texts.add(text);
         }

@@ -10,9 +10,11 @@ import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 
 @EntityListeners(AuditingEntityListener.class)
@@ -24,13 +26,16 @@ import java.time.ZonedDateTime;
 public class BaseAudit {
 
     @CreatedDate
-    private ZonedDateTime createdDate;
+    private LocalDateTime createdDate;
 
     @LastModifiedDate
-    private ZonedDateTime lastModifiedDate;
+    private LocalDateTime  lastModifiedDate;
 
     @CreatedBy
-    private ZonedDateTime createdBy;
+    private LocalDateTime  createdBy;
+
+    @LastModifiedBy
+    private String lastModifiedBy;
 
     @Version
     private Long version;

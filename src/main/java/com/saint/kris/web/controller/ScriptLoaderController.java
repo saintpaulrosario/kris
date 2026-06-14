@@ -1,8 +1,11 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.loader.BaseLoader;
 import com.saint.kris.web.request.*;
+import com.saint.kris.web.response.ApiResult;
+import jakarta.validation.Payload;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
@@ -30,7 +33,7 @@ public class ScriptLoaderController extends BaseLoader {
 
         List<Integer> rowReferences = references.getFirst();
 
-        List<WordRequest> wordRequests = new ArrayList<>();
+        List<Word> responses = new ArrayList<>();
 
         for(Row row : sheet) {
             if(row.getRowNum() > 0){
@@ -59,20 +62,17 @@ public class ScriptLoaderController extends BaseLoader {
                                 .texts(Collections.singletonList(textRequest))
                                 .build();
 
-                        wordRequests.add(wordRequest);
-                    }
+                        ResponseEntity<ApiResult<Word>> apiResponse =  wordController.add(wordRequest);
+                        Word payload = apiResponse.getBody().getPayload();
+                        responses.add(payload);
 
-                    for(WordRequest wordRequest : wordRequests) {
-                        ResponseEntity apiResponse =  wordController.add(wordRequest);
                     }
-
-                   return  ResponseEntity.ok().build();
 
                 }
 
             }
         }
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok().body(responses);
     }
 
     // TODO validate both row and ordinal refereences
