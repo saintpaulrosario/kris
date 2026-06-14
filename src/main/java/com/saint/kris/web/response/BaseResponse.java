@@ -1,12 +1,18 @@
 package com.saint.kris.web.response;
 
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.persistence.Version;
+import lombok.Data;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 
-@Getter
-@Setter
-public class BaseResponse <T> {
-    public String message;
-    private boolean success;
-    private T data;
+import java.time.ZonedDateTime;
+
+@Data
+public class BaseResponse {
+    private String id;
+    private ZonedDateTime createdDate;
+    private ZonedDateTime lastModifiedDate;
+    private ZonedDateTime createdBy;
+    private Long version;
 }

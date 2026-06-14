@@ -1,0 +1,12 @@
+package com.saint.kris.web.request;
+
+
+import lombok.Getter;
+import lombok.experimental.SuperBuilder;
+
+@Getter
+@SuperBuilder
+public class ContentRequest extends BaseIdentifierRequest {
+    private String body;
+    private TextRequest text;
+}

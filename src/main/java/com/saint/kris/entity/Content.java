@@ -1,7 +1,28 @@
 package com.saint.kris.entity;
 
-public class Content {
-    private String header;
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
+
+@Table(name = "content")
+@Entity
+@Getter
+@Setter
+@SuperBuilder
+@RequiredArgsConstructor
+public class Content extends BaseIdentity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(nullable = false)
+    private Long id;
+
+    //private String header;
+    @Column(name = "body", nullable = false)
     private String body;
-    // gist
+
+    @OneToOne(mappedBy = "content", orphanRemoval = true)
+    private Text text;
+
+    // what content type?
 }

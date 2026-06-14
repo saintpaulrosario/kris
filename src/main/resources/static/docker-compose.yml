@@ -1,0 +1,21 @@
+services:
+  mariadb-node1:
+    image: mariadb:11.8.2
+    container_name: mariadb
+
+    environment:
+      MARIADB_ROOT_USER: mari
+      MARIADB_ROOT_PASSWORD: SaintPaul&RosarioChurch
+      MARIADB_DATABASE: kris
+      MARIADB_USER: mari
+      MARIADB_PASSWORD: SaintPaul&RosarioChurch
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  mariadb_data:

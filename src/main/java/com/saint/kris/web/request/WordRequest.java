@@ -1,5 +1,13 @@
 package com.saint.kris.web.request;
 
-public class WordRequest {
-    private String word;;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
+
+import java.util.List;
+
+@Data
+@NoArgsConstructor
+@SuperBuilder
+public class WordRequest extends BaseIdentifierRequest {
+    private List<TextRequest> texts;
 }

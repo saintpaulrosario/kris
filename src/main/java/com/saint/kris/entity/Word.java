@@ -1,21 +1,28 @@
 package com.saint.kris.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "word")
-@Data
-public class Word extends BaseIdentifier {
-    @Id
-    private Long id;
-    private String sku;
-    private List<Text> texts;
-}
+@Getter
+@Setter
+@SuperBuilder
+@RequiredArgsConstructor
+public class Word extends BaseIdentity {
 
-// word
-// texts
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Text> texts = new ArrayList<>();
+
+
+//private List<Text> texts;
+}
