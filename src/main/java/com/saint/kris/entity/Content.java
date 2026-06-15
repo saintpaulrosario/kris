@@ -33,7 +33,7 @@ public class Content extends BaseIdentity {
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "text", nullable = false)
-    //@JsonBackReference
+    @JsonBackReference
     private Text text;
     // what content type?
 }

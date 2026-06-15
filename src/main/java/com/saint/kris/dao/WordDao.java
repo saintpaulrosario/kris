@@ -3,5 +3,5 @@ package com.saint.kris.dao;
 import java.util.List;
 
 public interface WordDao extends BaseIdentityDao {
-    List<TextDao> getTexts();
+    List<BaseIdentityDao> getTexts();
 }

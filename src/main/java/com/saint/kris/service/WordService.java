@@ -27,7 +27,6 @@ public class WordService {
 
         Word word = Word.builder()
                 .sku(UUID.randomUUID().toString())
-                .ordinal(request.getOrdinal())
                 .build();
 
         return wordRepository.save(word);
