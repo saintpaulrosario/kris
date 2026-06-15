@@ -23,9 +23,11 @@ public class Text extends BaseIdentity {
     private Long id;
 
     @Enumerated(EnumType.STRING)
-    private List<Types> types;
+    @Builder.Default
+    private List<Types> types = new ArrayList<>();
 
-    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL)
+    @Builder.Default
     private List<Content> contents = new ArrayList<>();
 
     @ManyToOne

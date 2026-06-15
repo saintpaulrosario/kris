@@ -22,6 +22,7 @@ import java.time.ZonedDateTime;
 @ToString
 @RequiredArgsConstructor
 @SuperBuilder
+@MappedSuperclass
 @Getter
 public class BaseAudit {
 

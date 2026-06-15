@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +11,7 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @Setter
 @SuperBuilder
+@MappedSuperclass
 @RequiredArgsConstructor
 public class BaseIdentity extends BaseAudit{
 

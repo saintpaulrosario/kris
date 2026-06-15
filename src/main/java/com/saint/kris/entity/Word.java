@@ -21,6 +21,7 @@ public class Word extends BaseIdentity {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL)
+    @Builder.Default
     private List<Text> texts = new ArrayList<>();
 }

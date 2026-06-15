@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.entity.Content;
+import com.saint.kris.entity.Text;
 import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.web.request.ContentRequest;
 import lombok.RequiredArgsConstructor;
@@ -33,8 +34,14 @@ public class ContentService {
        return contentRepository.saveAll(contents);
     }
 
-    public Content save(ContentRequest request) {
-        Content content = Content.builder().build();
+    public Content save(ContentRequest request, Text text) {
+        Content content = Content.builder()
+                .sku(UUID.randomUUID().toString())
+                .row(request.getRow())
+                .ordinal(request.getOrdinal())
+                .body(request.getBody())
+                .text(text)
+                .build();
         return contentRepository.save(content);
     }
 }

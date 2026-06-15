@@ -10,6 +10,7 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
+// TODO make body generic
 public class Content extends BaseIdentity {
 
     @Id
@@ -24,7 +25,5 @@ public class Content extends BaseIdentity {
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "text", nullable = false)
     private Text text;
-
-
     // what content type?
 }
