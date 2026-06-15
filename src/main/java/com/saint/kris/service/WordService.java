@@ -6,10 +6,10 @@ import com.saint.kris.entity.Word;
 import com.saint.kris.repository.WordRepository;
 import com.saint.kris.repository.view.WordViewRepository;
 import com.saint.kris.web.request.WordRequest;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -33,6 +33,7 @@ public class WordService {
         return wordRepository.save(word);
     }
 
+    //@Transactional(Tra)
     @Transactional
     public Word update(Word word, List<Text> texts) {
         word.getTexts().addAll(texts);
@@ -56,6 +57,10 @@ public class WordService {
     public Optional<WordDao> retrieveBySkuOrOrdinal(String sku, Integer ordinal) {
         Optional<WordDao> result = wordViewRepository.findBySkuOrOrdinal(sku, ordinal);
         return result;
+    }
+
+    public List<Word> fondAll() {
+        return wordRepository.findAll();
     }
 
     public List<WordDao> retrieveAll() {

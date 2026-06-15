@@ -26,7 +26,7 @@ public class Text extends BaseIdentity {
     @Builder.Default
     private List<Types> types = new ArrayList<>();
 
-    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL,fetch = FetchType.EAGER)
     @Builder.Default
     //@JsonManagedReference
     private List<Content> contents = new ArrayList<>();

@@ -42,7 +42,7 @@ public class WordController implements WordApi {
         for(TextRequest textRequest : request.getTexts()) {
            var text  =  textService.save(textRequest);
            var content = contentService.save(textRequest.getContent(),text);
-           text = textService.update(text, content);
+           text = textService.update(text, content,word);
            texts.add(text);
         }
 

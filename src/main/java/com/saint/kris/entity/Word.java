@@ -22,7 +22,7 @@ public class Word extends BaseIdentity {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL,fetch = FetchType.EAGER)
     @Builder.Default
     //@JsonManagedReference
     private List<Text> texts = new ArrayList<>();

@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.WordRepository;
 import com.saint.kris.web.request.TextRequest;
@@ -48,6 +49,13 @@ public class TextService {
     @Transactional
     public Text update(Text text, Content content) {
         text.getContents().add(content);
+        return textRepository.save(text);
+    }
+
+    @Transactional
+    public Text update(Text text, Content content,Word word) {
+        text.getContents().add(content);
+        text.setWord(word);
         return textRepository.save(text);
     }
 }
