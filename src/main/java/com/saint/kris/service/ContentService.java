@@ -41,6 +41,7 @@ public class ContentService {
                 .ordinal(request.getOrdinal())
                 .body(request.getBody())
                 .text(text)
+                .type(request.getType())
                 .build();
         return contentRepository.save(content);
     }

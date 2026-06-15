@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface WordViewRepository extends JpaRepository<Word, Long> {
-    Optional<WordDao>  findBySkuOrOrdinal(String sku, Integer ordinal);
-    Optional<WordDao> findByRowAndOrdinal(Integer row, Integer ordinal);
+    Optional<WordDao> findBySku(String sku);
     List<WordDao> findAllProjectedBy();
 }

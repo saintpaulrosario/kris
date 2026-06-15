@@ -36,6 +36,10 @@ public class Text extends BaseIdentity {
     @JsonBackReference
     private Word word;
 
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "language_id")
+    private Text text;
+
 // list image
     // list audio
     // translations

@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,6 +35,7 @@ public class WordController implements WordApi {
 
     @PostMapping
     @Override
+    @Transactional
     public ResponseEntity<ApiResult<WordDto>> add(WordRequest request) {
         Word word = wordService.save(request);
 
@@ -65,16 +67,13 @@ public class WordController implements WordApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @GetMapping("identifier")
-    public ResponseEntity<ApiResult<WordDto>> retrieveBySkuOrOrdinal(@RequestParam(name = "sku",required = false)  String sku,
-                                                                 @RequestParam(name = "ordinal",required = false) Integer ordinal) {
-        if(!StringUtils.hasText(sku) && null == ordinal){
-            throw new RuntimeException("sku or ordinal is required");
-        }
+    @GetMapping("{sku}/identifier")
+    public ResponseEntity<ApiResult<WordDto>> retrieveBySkuOrOrdinal(@PathVariable String sku) {
 
-        var result = wordService.retrieveBySkuOrOrdinal(sku,ordinal);
-        if(result.isEmpty()){
-            return ResponseEntity.notFound().build();
+        var result = wordService.retrieveBySku(sku);
+
+        if(result.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
 
         var payload = modelMapper.map(result, WordDto.class);

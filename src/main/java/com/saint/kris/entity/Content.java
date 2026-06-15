@@ -35,5 +35,9 @@ public class Content extends BaseIdentity {
     @JoinColumn(name = "text", nullable = false)
     @JsonBackReference
     private Text text;
-    // what content type?
+
+    @OneToOne(optional = false, orphanRemoval = true)
+    @JoinColumn(name = "language_id", nullable = false)
+    private Text language;
+// what content type?
 }

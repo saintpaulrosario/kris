@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -49,14 +50,15 @@ public class ScriptLoaderController extends BaseLoader {
                                 .row(rowNum)
                                 .ordinal(ordinalNum)
                                 .body(body)
+                                .type(request.getType())
                                 .build();
 
                         TextRequest textRequest = TextRequest.builder()
                                 .row(rowNum)
                                 .ordinal(ordinalNum)
                                 .content(contentRequest)
+                                .types(Collections.singletonList(request.getType()))
                                 .build();
-
 
                         WordRequest wordRequest =  WordRequest.builder()
                                 .ordinal(ordinalNum)

@@ -47,22 +47,12 @@ public class WordService {
         return null;
     }
 
-    public Optional<WordDao> findByRowAndOrdinal(Integer sku, Integer ordinal) {
-        Optional<WordDao> result = wordViewRepository.findByRowAndOrdinal(sku, ordinal);
-        return result;
-    }
-
-
-    public Optional<WordDao> retrieveBySkuOrOrdinal(String sku, Integer ordinal) {
-        Optional<WordDao> result = wordViewRepository.findBySkuOrOrdinal(sku, ordinal);
-        return result;
-    }
-
-    public List<Word> fondAll() {
-        return wordRepository.findAll();
-    }
 
     public List<WordDao> retrieveAll() {
         return wordViewRepository.findAllProjectedBy();
+    }
+
+    public Optional<WordDao> retrieveBySku(String sku) {
+        return wordViewRepository.findBySku(sku);
     }
 }
