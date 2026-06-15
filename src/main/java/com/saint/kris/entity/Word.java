@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -23,5 +24,6 @@ public class Word extends BaseIdentity {
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL)
     @Builder.Default
+    //@JsonManagedReference
     private List<Text> texts = new ArrayList<>();
 }

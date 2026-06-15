@@ -1,5 +1,7 @@
 package com.saint.kris.dto;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.saint.kris.entity.Content;
 import com.saint.kris.model.Types;
 import lombok.Data;

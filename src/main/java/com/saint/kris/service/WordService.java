@@ -1,18 +1,18 @@
 package com.saint.kris.service;
 
-import com.saint.kris.entity.Content;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.WordRepository;
 import com.saint.kris.repository.view.WordViewRepository;
-import com.saint.kris.web.request.TextRequest;
 import com.saint.kris.web.request.WordRequest;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -33,7 +33,32 @@ public class WordService {
         return wordRepository.save(word);
     }
 
-    public Word update(Word word) {
+    @Transactional
+    public Word update(Word word, List<Text> texts) {
+        word.getTexts().addAll(texts);
         return wordRepository.save(word);
+    }
+
+    public Optional<WordDao> findByOrdinal(Integer ordinal) {
+        return null;
+    }
+
+    public Optional<WordDao> findByRow(Integer ordinal) {
+        return null;
+    }
+
+    public Optional<WordDao> findByRowAndOrdinal(Integer sku, Integer ordinal) {
+        Optional<WordDao> result = wordViewRepository.findByRowAndOrdinal(sku, ordinal);
+        return result;
+    }
+
+
+    public Optional<WordDao> retrieveBySkuOrOrdinal(String sku, Integer ordinal) {
+        Optional<WordDao> result = wordViewRepository.findBySkuOrOrdinal(sku, ordinal);
+        return result;
+    }
+
+    public List<WordDao> retrieveAll() {
+        return wordViewRepository.findAllProjectedBy();
     }
 }

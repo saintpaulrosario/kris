@@ -1,8 +1,13 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.saint.kris.model.Types;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Table(name = "content")
 @Entity
@@ -22,8 +27,13 @@ public class Content extends BaseIdentity {
     @Column(name = "body", nullable = false)
     private String body;
 
+    @Enumerated(EnumType.STRING)
+    //@Builder.Default
+    private Types type;
+
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "text", nullable = false)
+    //@JsonBackReference
     private Text text;
     // what content type?
 }

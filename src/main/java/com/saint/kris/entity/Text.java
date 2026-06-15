@@ -1,14 +1,14 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.saint.kris.model.Types;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 @Entity
 @Table(name = "text")
@@ -28,10 +28,12 @@ public class Text extends BaseIdentity {
 
     @OneToMany(mappedBy = "text", cascade = CascadeType.ALL)
     @Builder.Default
+    //@JsonManagedReference
     private List<Content> contents = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "word_id")
+    //@JsonBackReference
     private Word word;
 
 

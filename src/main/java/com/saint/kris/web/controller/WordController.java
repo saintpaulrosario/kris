@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.dto.WordDto;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
@@ -14,13 +15,10 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static org.springframework.http.codec.ServerSentEvent.builder;
@@ -48,12 +46,9 @@ public class WordController implements WordApi {
            texts.add(text);
         }
 
-        word.setTexts(texts);
-
-        var result = wordService.update(word);
+        var result = wordService.update(word, texts);
 
         WordDto payload = modelMapper.map(result, WordDto.class);
-
 
         ApiResult<WordDto> apiResult = ApiResult.<WordDto>builder()
                 .success(true)
@@ -61,5 +56,29 @@ public class WordController implements WordApi {
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResult<List<WordDao>>> retrieveAll() {
+        List<WordDao> payload = wordService.retrieveAll();
+        var apiResult = ApiResult.<List<WordDao>>builder().payload(payload).build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @GetMapping("identifier")
+    public ResponseEntity<ApiResult<WordDto>> retrieveBySkuOrOrdinal(@RequestParam(name = "sku",required = false)  String sku,
+                                                                 @RequestParam(name = "ordinal",required = false) Integer ordinal) {
+        if(!StringUtils.hasText(sku) && null == ordinal){
+            throw new RuntimeException("sku or ordinal is required");
+        }
+
+        var result = wordService.retrieveBySkuOrOrdinal(sku,ordinal);
+        if(result.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+
+        var payload = modelMapper.map(result, WordDto.class);
+        var apiResult = ApiResult.<WordDto>builder();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult.payload(payload).build());
     }
 }
