@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dto.WordDto;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.loader.BaseLoader;
@@ -33,7 +34,7 @@ public class ScriptLoaderController extends BaseLoader {
 
         List<Integer> rowReferences = references.getFirst();
 
-        List<Word> responses = new ArrayList<>();
+        List<WordDto> responses = new ArrayList<>();
 
         for(Row row : sheet) {
             if(row.getRowNum() > 0){
@@ -62,8 +63,8 @@ public class ScriptLoaderController extends BaseLoader {
                                 .texts(Collections.singletonList(textRequest))
                                 .build();
 
-                        ResponseEntity<ApiResult<Word>> apiResponse =  wordController.add(wordRequest);
-                        Word payload = apiResponse.getBody().getPayload();
+                        ResponseEntity<ApiResult<WordDto>> apiResponse =  wordController.add(wordRequest);
+                        WordDto payload = apiResponse.getBody().getPayload();
                         responses.add(payload);
 
                     }

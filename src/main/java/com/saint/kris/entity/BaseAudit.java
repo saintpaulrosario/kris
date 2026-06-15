@@ -39,5 +39,5 @@ public class BaseAudit {
     private String lastModifiedBy;
 
     @Version
-    private Long version;
+    private Integer version;
 }

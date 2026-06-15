@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dto.WordDto;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.service.ContentService;
@@ -10,6 +11,7 @@ import com.saint.kris.web.request.TextRequest;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,13 +29,14 @@ import static org.springframework.http.codec.ServerSentEvent.builder;
 @RequestMapping("word")
 @RequiredArgsConstructor
 public class WordController implements WordApi {
+    private final ModelMapper modelMapper;
     private final WordService wordService;
     private final TextService textService;
     private final ContentService contentService;
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Word>> add(WordRequest request) {
+    public ResponseEntity<ApiResult<WordDto>> add(WordRequest request) {
         Word word = wordService.save(request);
 
         List<Text> texts = new ArrayList<>();
@@ -47,14 +50,16 @@ public class WordController implements WordApi {
 
         word.setTexts(texts);
 
-        var payload = wordService.update(word);
+        var result = wordService.update(word);
+
+        WordDto payload = modelMapper.map(result, WordDto.class);
 
 
-        ApiResult<Word> result = ApiResult.<Word>builder()
+        ApiResult<WordDto> apiResult = ApiResult.<WordDto>builder()
                 .success(true)
                 .payload(payload)
                 .build();
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(result);
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 }
