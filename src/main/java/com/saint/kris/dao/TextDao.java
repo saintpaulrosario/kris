@@ -4,7 +4,7 @@ import java.sql.Types;
 import java.util.List;
 
 public interface TextDao extends BaseIdentityDao{
-    WordDao getWord();
+    BaseIdentityDao getWord();
     List<BaseIdentityDao> getContents();
     List<Types> getTypes();
 }

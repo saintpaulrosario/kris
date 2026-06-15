@@ -4,6 +4,6 @@ import com.saint.kris.model.Types;
 
 public interface ContentDao extends BaseIdentityDao{
     String getBody();
-    TextDao getText();
+    BaseIdentityDao getText();
     Types getType();
 }
