@@ -33,6 +33,7 @@ public class ScriptController extends BaseController {
     @PostMapping
     public ResponseEntity<ApiResult<Script>> add (@RequestBody @Valid WordRequest request){
         Word word = persist(request);
+        //use row and ordinal for script
 
         Script script = scriptService.add(word);
 

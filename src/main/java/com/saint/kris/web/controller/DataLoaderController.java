@@ -72,6 +72,7 @@ public class DataLoaderController extends BaseLoader {
 
                             WordRequest wordRequest = WordRequest.builder()
                                     .ordinal(ordinalNum)
+                                    .row(rowNum)
                                     .texts(Collections.singletonList(textRequest))
                                     .build();
 

@@ -23,8 +23,12 @@ public class LoadRequest {
     @NotBlank(message = "sheetName cannot be blank")
     private String sheetName;
 
+    // for processing excel file purpose
     @NotBlank(message = "language cannot be blank")
     private String language;
+
+//    @NotBlank(message = "script cannot be blank")
+//    private Integer scriptOrdinal;
 
     @NotNull(message = "version cannot be blank")
     private Integer version;

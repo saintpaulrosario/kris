@@ -5,6 +5,7 @@ import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.repository.view.ScriptViewRepository;
+import com.saint.kris.web.request.WordRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +26,8 @@ public class ScriptService {
 
         Script script = scriptRepository.findByOrdinal(ordinal).orElse(Script.builder()
                 .sku(UUID.randomUUID().toString())
-                .ordinal(ordinal).word(word)
+                .ordinal(word.getOrdinal())
+                .word(word)
                 .build());
                 scriptRepository.save(script);
 

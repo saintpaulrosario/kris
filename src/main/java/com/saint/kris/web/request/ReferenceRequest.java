@@ -17,6 +17,8 @@ public class ReferenceRequest {
     private Integer rowColNum;
     private Integer ordinalColNum;
     private Integer refColNum;
+    private Integer refLangNum;
+    private Integer refScriptNum;
     private String sheetName;
     private Integer sheetIndex;
     // rows and ordinals with same index
