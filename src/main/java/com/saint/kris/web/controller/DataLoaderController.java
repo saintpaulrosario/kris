@@ -1,12 +1,10 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dto.WordDto;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Word;
-import com.saint.kris.loader.BaseLoader;
+import com.saint.kris.entity.Script;
+import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.*;
 import com.saint.kris.web.response.ApiResult;
-import jakarta.validation.Payload;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
@@ -25,8 +23,10 @@ import java.util.List;
 @RestController
 @RequestMapping("load")
 @RequiredArgsConstructor
-public class ScriptLoaderController extends BaseLoader {
+public class DataLoaderController extends BaseLoader {
     private final WordController wordController;
+    private final ScriptController scriptController;
+
 
     @PostMapping
     public ResponseEntity load(@RequestBody @Valid LoadRequest request){
@@ -35,7 +35,7 @@ public class ScriptLoaderController extends BaseLoader {
 
         List<Integer> rowReferences = references.getFirst();
 
-        List<WordDto> responses = new ArrayList<>();
+        List<Object> responses = new ArrayList<>();
 
         for(Row row : sheet) {
             if(row.getRowNum() > 0){
@@ -56,7 +56,7 @@ public class ScriptLoaderController extends BaseLoader {
                         TextRequest textRequest = TextRequest.builder()
                                 .row(rowNum)
                                 .ordinal(ordinalNum)
-                                .content(contentRequest)
+                                .contents(Arrays.asList(contentRequest))
                                 .types(Collections.singletonList(request.getType()))
                                 .build();
 
@@ -65,9 +65,20 @@ public class ScriptLoaderController extends BaseLoader {
                                 .texts(Collections.singletonList(textRequest))
                                 .build();
 
-                        ResponseEntity<ApiResult<WordDto>> apiResponse =  wordController.add(wordRequest);
-                        WordDto payload = apiResponse.getBody().getPayload();
-                        responses.add(payload);
+                        switch (request.getType()){
+                            case SCRIPT:
+                                ResponseEntity<ApiResult<Script>> scriptApiResponse = scriptController.add(wordRequest);
+                                responses.add(scriptApiResponse.getBody().getPayload());
+                                break;
+                            case LANGUAGE:
+                                //ResponseEntity<ApiResult<WordDto>> langApiResponse = scriptController.add(wordRequest);
+                                break;
+                            case WORD:
+                                ResponseEntity<ApiResult<WordDto>> wordApiResponse = wordController.add(wordRequest);
+                                responses.add(wordApiResponse.getBody().getPayload());
+                            default:
+                                break;
+                        }
 
                     }
 

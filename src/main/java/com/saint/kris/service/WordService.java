@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.WordRepository;
@@ -23,24 +24,31 @@ public class WordService {
     private final WordViewRepository wordViewRepository;
 
     // create a new word
-    public Word save(WordRequest request) {
+    public Word getOrSave(WordRequest request, Integer textOrdinal) {
+        // check if the ordinal of text already exists for this word. if it does, return the existing word
+        Optional<Word> dataBaseWord =  wordRepository.findByTexts_OrdinalIs(textOrdinal);
 
+        return dataBaseWord.orElseGet(() -> save(request));
+
+    }
+
+    private Word save(WordRequest request) {
         Word word = Word.builder()
                 .sku(UUID.randomUUID().toString())
                 .build();
-
         return wordRepository.save(word);
     }
 
     //@Transactional(Tra)
     @Transactional
-    public Word update(Word word, List<Text> texts) {
+    public Word update(Word word, List<Text> texts, List<Content> contents) {
         word.getTexts().addAll(texts);
+        word.getContents().addAll(contents);
         return wordRepository.save(word);
     }
 
-    public Optional<WordDao> findByOrdinal(Integer ordinal) {
-        return null;
+    public Optional<Word> findEntityByTextOrdinal(Integer ordinal) {
+        return wordRepository.findByTexts_OrdinalIs(ordinal);
     }
 
     public Optional<WordDao> findByRow(Integer ordinal) {

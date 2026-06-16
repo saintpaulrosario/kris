@@ -11,6 +11,6 @@ import java.util.List;
 @SuperBuilder
 public class TextRequest extends BaseIdentifierRequest{
     private List<Types> types;
-    private ContentRequest content;
+    private List<ContentRequest> contents;
     private WordRequest word;
 }

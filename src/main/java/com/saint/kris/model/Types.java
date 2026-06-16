@@ -13,6 +13,7 @@ import java.util.Arrays;
 public enum Types {
     SCRIPT("script"),
     IMAGE("image"),
+    WORD("word"),
     LANGUAGE("language"),
     TRANSLATION("translation"),
     TRANSLITERATION("transliteration"),

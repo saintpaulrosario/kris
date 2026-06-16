@@ -2,21 +2,23 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.dto.WordDto;
+import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.service.ContentService;
 import com.saint.kris.service.TextService;
 import com.saint.kris.service.WordService;
 import com.saint.kris.web.api.WordApi;
+import com.saint.kris.web.request.ContentRequest;
 import com.saint.kris.web.request.TextRequest;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -36,19 +38,22 @@ public class WordController implements WordApi {
     @PostMapping
     @Override
     @Transactional
-    public ResponseEntity<ApiResult<WordDto>> add(WordRequest request) {
-        Word word = wordService.save(request);
+    public ResponseEntity<ApiResult<WordDto>> add(@RequestBody @Valid WordRequest request) {
+        List<TextRequest> textRequests = request.getTexts();
+        List<ContentRequest> contentRequests = textRequests.getFirst().getContents();
 
-        List<Text> texts = new ArrayList<>();
+        Integer textOrdinal = request.getTexts().getFirst().getOrdinal();
 
-        for(TextRequest textRequest : request.getTexts()) {
-           var text  =  textService.save(textRequest);
-           var content = contentService.save(textRequest.getContent(),text);
-           text = textService.update(text, content,word);
-           texts.add(text);
+        Word word = wordService.getOrSave(request,textOrdinal);
+        List<Text> texts  =  textService.save(textRequests,word);
+
+        List<Content> contents = new ArrayList<>();
+        for(Text text : texts) {
+            var content = contentService.save(contentRequests,text,word);
+            contents.addAll(content);
         }
 
-        var result = wordService.update(word, texts);
+        var result = wordService.update(word, texts,contents);
 
         WordDto payload = modelMapper.map(result, WordDto.class);
 

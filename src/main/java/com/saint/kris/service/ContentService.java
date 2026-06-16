@@ -3,11 +3,13 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.view.ContentViewRepository;
 import com.saint.kris.web.request.ContentRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +22,8 @@ public class ContentService {
     private final ContentRepository contentRepository;
     private final ContentViewRepository contentViewRepository;
 
-    public List<Content> save(List<ContentRequest> requests) {
+    @Transactional
+    public List<Content> save(List<ContentRequest> requests, Text text, Word word) {
         List<Content> contents = new ArrayList<>();
 
         for(ContentRequest request : requests) {
@@ -30,6 +33,8 @@ public class ContentService {
                     .row(request.getRow())
                     .ordinal(request.getOrdinal())
                     .body(request.getBody())
+                    .text(text)
+                    .word(word)
                     .build();
 
             contents.add(content);

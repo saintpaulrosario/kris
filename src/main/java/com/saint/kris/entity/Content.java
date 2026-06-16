@@ -36,8 +36,13 @@ public class Content extends BaseIdentity {
     @JsonBackReference
     private Text text;
 
-    @OneToOne(optional = false, orphanRemoval = true)
-    @JoinColumn(name = "language_id", nullable = false)
+    @OneToOne(orphanRemoval = true)
+    @JoinColumn(name = "language_id")
     private Text language;
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "word_id", nullable = false, unique = true)
+    private Word word;
+
 // what content type?
 }

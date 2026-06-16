@@ -34,51 +34,6 @@ server:
   compression.mime-types: application/json,application/xml,text/html,text/xml,text/plain,application/javascript,application/octet-stream
   compression.min-response-size: 3024 # Only compress responses larger than 1KB
 
-data:
-  loader:
-    init: true
-    script:
-      init: false
-      ord: 1
-    lang:
-      init: false
-      ord: 2
-    dialect:
-      init: false
-      ord: 3
-    word:
-      init: false
-      ord: 4
-      root:
-        init: false
-        ord: 5
-      transliteration:
-        init: false
-        ord: 11
-      example:
-        ord: 7
-        init: false
-        transliteration:
-          init: false
-      definition:
-        ord: 10
-        init: false
-      prefix:
-        ordinal: 12
-        init: false
-    type:
-      init: false
-      ord: 6
-    sound:
-      ord: 9
-      init: false
-    image:
-      ord: 8
-      init: false
-
-
-wulu:
-  url: localhost:8074
 logging:
   level:
     root: info

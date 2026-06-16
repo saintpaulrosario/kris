@@ -15,7 +15,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
-@RequiredArgsConstructor
+@NoArgsConstructor
 public class Text extends BaseIdentity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -36,9 +36,13 @@ public class Text extends BaseIdentity {
     @JsonBackReference
     private Word word;
 
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "language_id")
-    private Text text;
+//    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+//    @JoinColumn(name = "language_id")
+//    private Text language;
+//
+//    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+//    @JoinColumn(name = "script_id")
+//    private Text script;
 
 // list image
     // list audio

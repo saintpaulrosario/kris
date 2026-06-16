@@ -8,7 +8,7 @@ import java.util.UUID;
 @UtilityClass
 public class SkuGenerator {
 
-    private String get(Types type){
+    public String get(Types type){
         return type.getValue() + UUID.randomUUID().toString();
     }
 }
