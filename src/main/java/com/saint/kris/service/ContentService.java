@@ -31,6 +31,7 @@ public class ContentService {
             Content content = Content.builder()
                     .sku(UUID.randomUUID().toString())
                     .row(request.getRow())
+                    .type(request.getType())
                     .ordinal(request.getOrdinal())
                     .body(request.getBody())
                     .text(text)
@@ -41,18 +42,6 @@ public class ContentService {
         }
 
        return contentRepository.saveAll(contents);
-    }
-
-    public Content save(ContentRequest request, Text text) {
-        Content content = Content.builder()
-                .sku(UUID.randomUUID().toString())
-                .row(request.getRow())
-                .ordinal(request.getOrdinal())
-                .body(request.getBody())
-                .text(text)
-                .type(request.getType())
-                .build();
-        return contentRepository.save(content);
     }
 
     public List<ContentDao> retrieveAll() {

@@ -1,6 +1,5 @@
 package com.saint.kris.dao;
 
-import com.saint.kris.model.Types;
 import org.springframework.beans.factory.annotation.Value;
 
 public interface ContentDao extends BaseIdentityDao{
@@ -14,5 +13,5 @@ public interface ContentDao extends BaseIdentityDao{
     @Value("#{target.text.sku}")
      String getTextSku();
      @Value("#{target.text.ordinal}")
-     String getTextOrdinal();
+     Integer getTextOrdinal();
 }
