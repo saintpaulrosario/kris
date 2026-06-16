@@ -4,8 +4,10 @@ import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.WordRepository;
 import com.saint.kris.repository.view.WordViewRepository;
+import com.saint.kris.utility.SkuGenerator;
 import com.saint.kris.web.request.WordRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,13 +30,14 @@ public class WordService {
         // check if the ordinal of text already exists for this word. if it does, return the existing word
         Optional<Word> dataBaseWord =  wordRepository.findByTexts_OrdinalIs(textOrdinal);
 
-        return dataBaseWord.orElseGet(() -> save(request));
+        return dataBaseWord.orElseGet(() -> save(request,textOrdinal));
 
     }
 
-    private Word save(WordRequest request) {
+    private Word save(WordRequest request, int ordinal) {
         Word word = Word.builder()
-                .sku(UUID.randomUUID().toString())
+                .sku(SkuGenerator.get(Types.WORD))
+                .ordinal(ordinal)
                 .build();
         return wordRepository.save(word);
     }

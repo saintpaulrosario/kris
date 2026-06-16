@@ -9,6 +9,6 @@ import java.util.UUID;
 public class SkuGenerator {
 
     public String get(Types type){
-        return type.getValue() + UUID.randomUUID().toString();
+        return type.getValue()+ "_" + UUID.randomUUID();
     }
 }

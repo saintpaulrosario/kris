@@ -14,6 +14,8 @@ import com.saint.kris.web.request.TextRequest;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -28,32 +30,19 @@ import static org.springframework.http.codec.ServerSentEvent.builder;
 
 @RestController
 @RequestMapping("word")
-@RequiredArgsConstructor
-public class WordController implements WordApi {
+public class WordController extends BaseController implements WordApi {
     private final ModelMapper modelMapper;
-    private final WordService wordService;
-    private final TextService textService;
-    private final ContentService contentService;
+
+    public WordController(WordService wordService, TextService textService, ContentService contentService, ModelMapper modelMapper) {
+        super(wordService, textService, contentService);
+        this.modelMapper = modelMapper;
+    }
 
     @PostMapping
     @Override
     @Transactional
     public ResponseEntity<ApiResult<WordDto>> add(@RequestBody @Valid WordRequest request) {
-        List<TextRequest> textRequests = request.getTexts();
-        List<ContentRequest> contentRequests = textRequests.getFirst().getContents();
-
-        Integer textOrdinal = request.getTexts().getFirst().getOrdinal();
-
-        Word word = wordService.getOrSave(request,textOrdinal);
-        List<Text> texts  =  textService.save(textRequests,word);
-
-        List<Content> contents = new ArrayList<>();
-        for(Text text : texts) {
-            var content = contentService.save(contentRequests,text,word);
-            contents.addAll(content);
-        }
-
-        var result = wordService.update(word, texts,contents);
+        var result = persist(request);
 
         WordDto payload = modelMapper.map(result, WordDto.class);
 
@@ -67,7 +56,7 @@ public class WordController implements WordApi {
 
     @GetMapping
     public ResponseEntity<ApiResult<List<WordDao>>> retrieveAll() {
-        List<WordDao> payload = wordService.retrieveAll();
+        List<WordDao> payload = getWordService().retrieveAll();
         var apiResult = ApiResult.<List<WordDao>>builder().payload(payload).build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
@@ -75,7 +64,7 @@ public class WordController implements WordApi {
     @GetMapping("{sku}/identifier")
     public ResponseEntity<ApiResult<WordDto>> retrieveBySkuOrOrdinal(@PathVariable String sku) {
 
-        var result = wordService.retrieveBySku(sku);
+        var result = getWordService().retrieveBySku(sku);
 
         if(result.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();

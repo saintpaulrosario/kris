@@ -9,7 +9,9 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.List;
 
-@Table(name = "content")
+@Table(name = "content", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_content_ordinal_row", columnNames = {"ordinal", "row"})
+})
 @Entity
 @Getter
 @Setter
@@ -41,7 +43,7 @@ public class Content extends BaseIdentity {
     private Text language;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false, unique = true)
+    @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
 // what content type?

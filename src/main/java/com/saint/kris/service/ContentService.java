@@ -19,6 +19,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class ContentService {
+
     private final ContentRepository contentRepository;
     private final ContentViewRepository contentViewRepository;
 
@@ -43,6 +44,22 @@ public class ContentService {
 
        return contentRepository.saveAll(contents);
     }
+
+    @Transactional
+    public Content save(ContentRequest request, Text text, Word word){
+        Content content = Content.builder()
+                .sku(UUID.randomUUID().toString())
+                .row(request.getRow())
+                .type(request.getType())
+                .ordinal(request.getOrdinal())
+                .body(request.getBody())
+                .text(text)
+                .word(word)
+                .build();
+
+        return contentRepository.save(content);
+    }
+
 
     public List<ContentDao> retrieveAll() {
         return contentViewRepository.findAllProjectedBy();

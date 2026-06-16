@@ -35,6 +35,18 @@ public class TextService {
         return textRepository.saveAll(textList);
     }
 
+    @Transactional
+    public Text save(TextRequest request,Word word) {
+        Text text = textRepository.findByOrdinalEquals(request.getOrdinal()).orElse(Text.builder()
+                .sku(UUID.randomUUID().toString())
+                .row(request.getRow())
+                .ordinal(request.getOrdinal())
+                .types(request.getTypes())
+                .build());
+
+        text.setWord(word);
+        return textRepository.save(text);
+    }
 
     @Transactional
     public Text update(Text text, Content content) {

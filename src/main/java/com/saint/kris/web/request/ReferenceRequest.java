@@ -15,9 +15,11 @@ public class ReferenceRequest {
     private boolean searchByRow;
     private boolean searchByOrdinal;
     private Integer rowColNum;
-    private Integer OrdinalColNum;
+    private Integer ordinalColNum;
+    private Integer refColNum;
     private String sheetName;
     private Integer sheetIndex;
+    // rows and ordinals with same index
     private List<Integer> rows;
     private List<Integer> ordinals;
 }

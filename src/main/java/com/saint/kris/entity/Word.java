@@ -16,10 +16,7 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
-public class Word extends BaseAudit {
-
-    @Column(name = "sku",nullable = false,unique = true)
-    private String sku;
+public class Word extends BaseIdentity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

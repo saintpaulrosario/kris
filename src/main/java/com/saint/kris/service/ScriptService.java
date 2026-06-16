@@ -2,7 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.repository.view.ScriptViewRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,15 +19,17 @@ public class ScriptService {
     private final ScriptViewRepository scriptViewRepository;
 
     @Transactional
-    public Script add(List<Text> texts, int ordinal) {
+    public Script add(Word word) {
         // check if script already exists
+        int ordinal = word.getOrdinal();
 
-        Script script = Script.builder().texts(texts)
+        Script script = scriptRepository.findByOrdinal(ordinal).orElse(Script.builder()
                 .sku(UUID.randomUUID().toString())
-                .ordinal(ordinal)
-                .texts(texts)
-                .build();
-        return scriptRepository.save(script);
+                .ordinal(ordinal).word(word)
+                .build());
+                scriptRepository.save(script);
+
+        return script;
     }
 
     public List<ScriptDao> retrieveAll() {
