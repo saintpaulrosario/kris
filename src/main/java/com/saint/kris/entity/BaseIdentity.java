@@ -21,6 +21,6 @@ public class BaseIdentity extends BaseAudit{
     @Column(name = "ordinal",nullable = false)
     private Integer ordinal;
 
-    @Column(name = "row",unique = true)
+    @Column(name = "row")
     private  Integer row;
 }

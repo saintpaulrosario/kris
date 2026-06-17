@@ -53,6 +53,7 @@ public class ScriptService {
     }
 
     public Optional<Script> retrieveEntityByOrdinal(Integer script) {
-        return scriptRepository.findByOrdinal(script);
+        var result = scriptRepository.findByOrdinal(script);
+        return result;
     }
 }

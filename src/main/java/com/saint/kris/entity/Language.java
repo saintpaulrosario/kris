@@ -17,8 +17,9 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 public class Language extends Word{
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "language_id")
+
     @Builder.Default
+    @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private List<Script> scripts = new ArrayList<>();
+
 }

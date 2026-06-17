@@ -9,8 +9,8 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.List;
 
-@Table(name = "content", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_ordinal_row", columnNames = {"ordinal", "row"})
+@Table(name = "Content", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
 })
 @Entity
 @Getter
