@@ -82,6 +82,21 @@ public abstract class BaseLoader {
         }
     }
 
+    public List<Integer> getLanguage(Row row, int column) {
+        row.getCell(column).setCellType(CellType.STRING);
+        String types = getText(row, column).trim();
+
+        if (StringUtils.hasText(types)) {
+            return Arrays.stream(types.split("\\|"))
+                    .map(String::trim)
+                    .filter(s -> !s.isEmpty())
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toList());
+        }
+
+        return new ArrayList<>();
+    }
+
     public Set<Integer> getTypes(Row row, int column) {
         row.getCell(column).setCellType(CellType.STRING);
         String types = getText(row, column).trim();
