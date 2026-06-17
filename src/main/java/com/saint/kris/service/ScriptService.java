@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -49,5 +50,9 @@ public class ScriptService {
 
                     return scriptRepository.save(script);
                 });
+    }
+
+    public Optional<Script> retrieveEntityByOrdinal(Integer script) {
+        return scriptRepository.findByOrdinal(script);
     }
 }

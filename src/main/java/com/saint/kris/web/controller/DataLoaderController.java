@@ -72,8 +72,8 @@ public class DataLoaderController extends BaseLoader {
                             TextRequest textRequest = TextRequest.builder()
                                     .row(rowNum)
                                     .ordinal(ordinalNum)
-                                    .languageOrdinal(langOrdinal)
-                                    .scriptOrdinal(scriptOrdinal)
+                                    .language(langOrdinal)
+                                    .script(scriptOrdinal)
                                     .contents(Arrays.asList(contentRequest))
                                     .types(Collections.singletonList(request.getType()))
                                     .build();

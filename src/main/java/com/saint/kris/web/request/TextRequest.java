@@ -13,7 +13,7 @@ public class TextRequest extends BaseIdentifierRequest{
     private List<Types> types;
     // all contents have the same ordinal
     private List<ContentRequest> contents;
-    private Integer scriptOrdinal;
-    private Integer languageOrdinal;
+    private Integer script;
+    private Integer language;
     private WordRequest word;
 }

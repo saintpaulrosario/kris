@@ -3,10 +3,7 @@ package com.saint.kris.web.controller;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.Types;
-import com.saint.kris.service.ContentService;
-import com.saint.kris.service.ScriptService;
-import com.saint.kris.service.TextService;
-import com.saint.kris.service.WordService;
+import com.saint.kris.service.*;
 import com.saint.kris.web.request.ContentRequest;
 import com.saint.kris.web.request.TextRequest;
 import com.saint.kris.web.request.WordRequest;
@@ -21,6 +18,7 @@ public abstract class BaseController {
     private final TextService textService;
     private final ContentService contentService;
     private final ScriptService scriptService;
+    private final LanguageService languageService;
 
     @Transactional
     public Word persist(WordRequest request){
@@ -45,6 +43,11 @@ public abstract class BaseController {
                 word = scriptService.getOrSave(request);
                 break;
             case LANGUAGE:
+                var script = scriptService
+                        .retrieveEntityByOrdinal(request.getScript())
+                        .orElseThrow(() -> new RuntimeException("Script not found"));
+
+                word = languageService.getOrSave(request,script);
                 break;
             default:
                 break;
