@@ -23,23 +23,21 @@ import java.util.List;
 public class ScriptController extends BaseController {
     private final ScriptService scriptService;
 
-    public ScriptController(ScriptService scriptService, WordService wordService, TextService textService,
-                            ContentService contentService) {
-
-        super(wordService, textService, contentService);
-        this.scriptService = scriptService;
+    public ScriptController(WordService wordService, TextService textService, ContentService contentService, ScriptService scriptService, ScriptService scriptService1) {
+        super(wordService, textService, contentService, scriptService);
+        this.scriptService = scriptService1;
     }
 
-    @PostMapping
-    public ResponseEntity<ApiResult<Script>> add (@RequestBody @Valid WordRequest request){
-        Word word = persist(request);
-        //use row and ordinal for script
-
-        Script script = scriptService.add(word);
-
-        ApiResult<Script> apiResult = ApiResult.<Script>builder().payload(script).build();
-        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
-    }
+//    @PostMapping
+//    public ResponseEntity<ApiResult<Script>> add (@RequestBody @Valid WordRequest request){
+//        Word word = persist(request);
+//        //use row and ordinal for script
+//
+//        Script script = scriptService.add(word);
+//
+//        ApiResult<Script> apiResult = ApiResult.<Script>builder().payload(script).build();
+//        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+//    }
 
     @GetMapping
     public ResponseEntity<ApiResult<List<ScriptDao>>> retrieveAll(){

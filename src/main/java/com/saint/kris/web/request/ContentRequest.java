@@ -11,4 +11,7 @@ public class ContentRequest extends BaseIdentifierRequest {
     private String body;
     private TextRequest text;
     private Types type;
+    private Integer scriptOrdinal;
+    private Integer languageOrdinal;
+    private Integer dialectOrdinal;
 }

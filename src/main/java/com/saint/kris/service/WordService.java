@@ -35,6 +35,7 @@ public class WordService {
     }
 
     private Word save(WordRequest request, int ordinal) {
+
         Word word = Word.builder()
                 .sku(SkuGenerator.get(Types.WORD))
                 .ordinal(ordinal)
@@ -42,13 +43,13 @@ public class WordService {
         return wordRepository.save(word);
     }
 
-    //@Transactional(Tra)
-    @Transactional
-    public Word update(Word word, List<Text> texts, List<Content> contents) {
-        word.getTexts().addAll(texts);
-        word.getContents().addAll(contents);
-        return wordRepository.save(word);
-    }
+//    //@Transactional(Tra)
+//    @Transactional
+//    public Word update(Word word, List<Text> texts, List<Content> contents) {
+//        word.getTexts().addAll(texts);
+//        word.getContents().addAll(contents);
+//        return wordRepository.save(word);
+//    }
 
     public Optional<Word> findEntityByTextOrdinal(Integer ordinal) {
         return wordRepository.findByTexts_OrdinalIs(ordinal);

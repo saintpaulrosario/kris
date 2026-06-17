@@ -16,6 +16,7 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
+
 public class Text extends BaseIdentity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

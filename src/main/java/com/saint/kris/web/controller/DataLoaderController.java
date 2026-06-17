@@ -1,6 +1,7 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dto.WordDto;
+import com.saint.kris.entity.Language;
 import com.saint.kris.entity.Script;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.*;
@@ -25,8 +26,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DataLoaderController extends BaseLoader {
     private final WordController wordController;
-    private final ScriptController scriptController;
-
 
     @PostMapping
     public ResponseEntity load(@RequestBody @Valid LoadRequest request){
@@ -41,8 +40,13 @@ public class DataLoaderController extends BaseLoader {
         for(Row row : sheet) {
             if(row.getRowNum() > 0){
                 if(!isRowEmpty(row)){
-                    int rowNum = getNumeric(row, request.getRowColNum());
-                    int ordinalNum = getNumeric(row, request.getOrdinalColNum());
+                    // TODO set default values
+                    int rowNum = getNumeric(row, request.getRowCol());
+                    int ordinalNum = getNumeric(row, request.getOrdinalCol());
+                    int scriptOrdinal = getNumeric(row,request.getScriptCol());
+                    int langOrdinal = getNumeric(row,request.getLangCol());
+                    int dialectOrdinal = getNumeric(row,request.getDialectCol());
+                    String text = getText(row, request.getTextCol());
 
                     if(request.getReference().isSearchByRow() && request.getReference().isSearchByOrdinal()){
                         // todo check that rows and cols match
@@ -54,18 +58,22 @@ public class DataLoaderController extends BaseLoader {
                     }else {
 
                         if (ordinalReferences.contains(ordinalNum)) {
-                            String body = getText(row, request.getBodyColumn());
 
                             ContentRequest contentRequest = ContentRequest.builder()
                                     .row(rowNum)
                                     .ordinal(ordinalNum)
-                                    .body(body)
+                                    .body(text)
+                                    .scriptOrdinal(scriptOrdinal)
+                                    .languageOrdinal(langOrdinal)
+                                    .dialectOrdinal(dialectOrdinal)
                                     .type(request.getType())
                                     .build();
 
                             TextRequest textRequest = TextRequest.builder()
                                     .row(rowNum)
                                     .ordinal(ordinalNum)
+                                    .languageOrdinal(langOrdinal)
+                                    .scriptOrdinal(scriptOrdinal)
                                     .contents(Arrays.asList(contentRequest))
                                     .types(Collections.singletonList(request.getType()))
                                     .build();
@@ -76,20 +84,8 @@ public class DataLoaderController extends BaseLoader {
                                     .texts(Collections.singletonList(textRequest))
                                     .build();
 
-                            switch (request.getType()) {
-                                case SCRIPT:
-                                    ResponseEntity<ApiResult<Script>> scriptApiResponse = scriptController.add(wordRequest);
-                                    responses.add(scriptApiResponse.getBody().getPayload());
-                                    break;
-                                case LANGUAGE:
-                                    //ResponseEntity<ApiResult<WordDto>> langApiResponse = scriptController.add(wordRequest);
-                                    break;
-                                case WORD:
-                                    ResponseEntity<ApiResult<WordDto>> wordApiResponse = wordController.add(wordRequest);
-                                    responses.add(wordApiResponse.getBody().getPayload());
-                                default:
-                                    break;
-                            }
+                            ResponseEntity<ApiResult<WordDto>> wordApiResponse = wordController.add(wordRequest);
+                            responses.add(wordApiResponse.getBody().getPayload());
 
                         }
                     }
@@ -123,12 +119,12 @@ public class DataLoaderController extends BaseLoader {
                 // todo check if specified rows or orindlas need to be loaded
                 if(request.isSearchByRow()){
                     // find all rows Refences
-                    int rowRefNum = getNumeric(row, request.getRefColNum());
+                    int rowRefNum = getNumeric(row, request.getRefCol());
                     rowReferences.add(rowRefNum);
 
                 }if (request.isSearchByOrdinal()){
 
-                    int rowRefNum = getNumeric(row, request.getRefColNum());
+                    int rowRefNum = getNumeric(row, request.getRefCol());
                     ordinalReferences.add(rowRefNum);
                 }
             }

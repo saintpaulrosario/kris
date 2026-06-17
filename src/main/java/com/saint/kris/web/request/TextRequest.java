@@ -11,8 +11,9 @@ import java.util.List;
 @SuperBuilder
 public class TextRequest extends BaseIdentifierRequest{
     private List<Types> types;
-
     // all contents have the same ordinal
     private List<ContentRequest> contents;
+    private Integer scriptOrdinal;
+    private Integer languageOrdinal;
     private WordRequest word;
 }

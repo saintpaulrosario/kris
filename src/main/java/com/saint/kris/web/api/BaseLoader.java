@@ -73,9 +73,13 @@ public abstract class BaseLoader {
 
     public int getNumeric(Row row, int column) {
 
-        double ordinalVal = isCellEmpty(row.getCell(column))? -1: row.getCell(column).getNumericCellValue();
-        int ordinal = (int) ordinalVal;
-        return ordinal;
+        try {
+            double ordinalVal = isCellEmpty(row.getCell(column))? -1: row.getCell(column).getNumericCellValue();
+            int ordinal = (int) ordinalVal;
+            return ordinal;
+        } catch (Exception e) {
+            return -1;
+        }
     }
 
     public Set<Integer> getTypes(Row row, int column) {

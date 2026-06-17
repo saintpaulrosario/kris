@@ -6,6 +6,7 @@ import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.service.ContentService;
+import com.saint.kris.service.ScriptService;
 import com.saint.kris.service.TextService;
 import com.saint.kris.service.WordService;
 import com.saint.kris.web.api.WordApi;
@@ -33,10 +34,11 @@ import static org.springframework.http.codec.ServerSentEvent.builder;
 public class WordController extends BaseController implements WordApi {
     private final ModelMapper modelMapper;
 
-    public WordController(WordService wordService, TextService textService, ContentService contentService, ModelMapper modelMapper) {
-        super(wordService, textService, contentService);
+    public WordController(WordService wordService, TextService textService, ContentService contentService, ScriptService scriptService, ModelMapper modelMapper) {
+        super(wordService, textService, contentService, scriptService);
         this.modelMapper = modelMapper;
     }
+
 
     @PostMapping
     @Override
