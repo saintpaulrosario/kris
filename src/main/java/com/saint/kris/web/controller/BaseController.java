@@ -19,6 +19,7 @@ public abstract class BaseController {
     private final ContentService contentService;
     private final ScriptService scriptService;
     private final LanguageService languageService;
+    private final TypeService typeService;
 
     @Transactional
     public Word persist(WordRequest request){
@@ -48,7 +49,10 @@ public abstract class BaseController {
                         .orElseThrow(() -> new RuntimeException("Script not found"));
 
                 word = languageService.getOrSave(request,script);
+            case TYPE:
+                word = typeService.getOrSave(request);
                 break;
+
             default:
                 break;
         }

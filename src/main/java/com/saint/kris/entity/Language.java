@@ -8,7 +8,9 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Table(name = "language")
 @Entity
@@ -22,4 +24,6 @@ public class Language extends Word{
     @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private List<Script> scripts = new ArrayList<>();
 
+    @OneToMany(mappedBy = "language", orphanRemoval = true)
+    private Set<Dialect> dialects = new LinkedHashSet<>();
 }

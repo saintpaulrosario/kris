@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.LanguageDao;
 import com.saint.kris.entity.Language;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -23,6 +25,7 @@ public class LanguageService {
     private final LanguageViewRepository languageViewRepository;
 
     public Language getOrSave(TextRequest request, Script script) {
+        request.getTypes();
         Language language = languageRepository.findByOrdinal(request.getOrdinal())
                 .orElse(Language.builder()
                         .ordinal(request.getOrdinal())
@@ -32,5 +35,9 @@ public class LanguageService {
         language.getScripts().add(script);
         return languageRepository.save(language);
 
+    }
+
+    public List<LanguageDao> retrieveAll() {
+        return languageViewRepository.findAllProjectedBy();
     }
 }

@@ -22,15 +22,4 @@ public class Word extends BaseIdentity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-
-    // maybe use a join table?
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL)
-    @Builder.Default
-    @JsonManagedReference
-    private List<Text> texts = new ArrayList<>();
-
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
-
 }

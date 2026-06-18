@@ -4,6 +4,7 @@ import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.view.ContentViewRepository;
 import com.saint.kris.web.request.ContentRequest;
@@ -11,10 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -32,9 +30,9 @@ public class ContentService {
             Content content = Content.builder()
                     .sku(UUID.randomUUID().toString())
                     .row(request.getRow())
-                    .type(request.getType())
+                    //.type(request.getType())
                     .ordinal(request.getOrdinal())
-                    .body(request.getBody())
+                    .payload(request.getPayload())
                     .text(text)
                     .word(word)
                     .build();
@@ -47,12 +45,19 @@ public class ContentService {
 
     @Transactional
     public Content save(ContentRequest request, Text text, Word word){
+//        var content = contentRepository.findByRowAndOrdinal(request.getRow(),request.getOrdinal())
+//                .orElse(Content.builder()
+//                        .sku(UUID.randomUUID().toString())
+//                        .row(request.getRow())
+//                        .ordinal(request.getOrdinal())
+//                        .build());
+        List<String> types = request.getTypes().stream().map(Types::getValue).toList();
         Content content = Content.builder()
                 .sku(UUID.randomUUID().toString())
                 .row(request.getRow())
-                .type(request.getType())
+                //.types(types)
                 .ordinal(request.getOrdinal())
-                .body(request.getBody())
+                .payload(request.getPayload())
                 .text(text)
                 .word(word)
                 .build();

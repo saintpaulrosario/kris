@@ -12,6 +12,7 @@ import java.util.Arrays;
 @RequiredArgsConstructor
 public enum Types {
     SCRIPT("script"),
+    TYPE("type"),
     IMAGE("image"),
     WORD("word"),
     LANGUAGE("language"),

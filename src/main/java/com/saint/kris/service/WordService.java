@@ -28,7 +28,7 @@ public class WordService {
     // create a new word
     public Word getOrSave(WordRequest request, Integer textOrdinal) {
         // check if the ordinal of text already exists for this word. if it does, return the existing word
-        Optional<Word> dataBaseWord =  wordRepository.findByTexts_OrdinalIs(textOrdinal);
+        Optional<Word> dataBaseWord =  wordRepository.findByOrdinal(textOrdinal);
 
         return dataBaseWord.orElseGet(() -> save(request,textOrdinal));
 
@@ -52,7 +52,7 @@ public class WordService {
 //    }
 
     public Optional<Word> findEntityByTextOrdinal(Integer ordinal) {
-        return wordRepository.findByTexts_OrdinalIs(ordinal);
+        return wordRepository.findByOrdinal(ordinal);
     }
 
     public Optional<WordDao> findByRow(Integer ordinal) {

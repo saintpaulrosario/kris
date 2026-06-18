@@ -23,10 +23,6 @@ public class Text extends BaseIdentity {
     @Column(nullable = false)
     private Long id;
 
-    @Enumerated(EnumType.STRING)
-    @Builder.Default
-    private List<Types> types = new ArrayList<>();
-
     @OneToMany(mappedBy = "text", cascade = CascadeType.ALL)
     @Builder.Default
     @JsonManagedReference
@@ -36,6 +32,12 @@ public class Text extends BaseIdentity {
     @JoinColumn(name = "word_id")
     @JsonBackReference
     private Word word;
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "text_types",
+            joinColumns = @JoinColumn(name = "text_id"),
+            inverseJoinColumns = @JoinColumn(name = "types_id"))
+    private List<Type> types = new ArrayList<>();
 
 //    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
 //    @JoinColumn(name = "language_id")

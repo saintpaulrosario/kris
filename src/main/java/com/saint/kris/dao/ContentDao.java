@@ -1,17 +1,15 @@
 package com.saint.kris.dao;
 
+import com.saint.kris.model.Types;
 import org.springframework.beans.factory.annotation.Value;
 
+import java.util.List;
+
 public interface ContentDao extends BaseIdentityDao{
-    String getBody();
-    ///BaseIdentityDao getText();
-    TypesDto getType();
-
-    @Value("#{target.word.sku}")
-    String getWordSku();
-
-    @Value("#{target.text.sku}")
-     String getTextSku();
-     @Value("#{target.text.ordinal}")
-     Integer getTextOrdinal();
+    String getPayload();
+    //@Value("#{target.types}")
+    List<String> getTypes();
+    BaseIdentityDao getWord();
+    //@Value("#{target.text}")
+    BaseIdentityDao getText();
 }

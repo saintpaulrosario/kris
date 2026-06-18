@@ -5,10 +5,6 @@ import com.saint.kris.model.Types;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
-import org.modelmapper.internal.bytebuddy.build.ToStringPlugin;
-
-
-import java.util.List;
 
 @Builder
 @Getter
@@ -30,11 +26,12 @@ public class LoadRequest  {
     @NotNull(message = "rowColNum cannot be blank")
     private Integer rowCol;
     private Integer ordinalCol;
-    private Integer textCol;
+    private Integer payloadCol;
     private Integer typeCol;
     private Integer langCol;
     private Integer scriptCol;
     private Integer dialectCol;
+    private Integer limitRow;
 
     @NotBlank(message = "sheetName cannot be blank")
     private String sheetName;

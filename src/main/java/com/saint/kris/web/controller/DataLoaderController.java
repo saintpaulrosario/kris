@@ -1,8 +1,6 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dto.WordDto;
-import com.saint.kris.entity.Language;
-import com.saint.kris.entity.Script;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.*;
 import com.saint.kris.web.response.ApiResult;
@@ -39,14 +37,14 @@ public class DataLoaderController extends BaseLoader {
 
         for(Row row : sheet) {
             if(row.getRowNum() > 0){
-                if(!isRowEmpty(row)){
+                if(!isRowEmpty(row) && row.getRowNum() < request.getLimitRow()){
                     // TODO set default values
                     int rowNum = getNumeric(row, request.getRowCol());
                     int ordinalNum = getNumeric(row, request.getOrdinalCol());
                     int scriptOrdinal = getNumeric(row,request.getScriptCol());
-                    List<Integer> langOrdinal = getLanguage(row,request.getLangCol());
+                    List<Integer> langOrdinal = getNumbericList(row,request.getLangCol());
                     int dialectOrdinal = getNumeric(row,request.getDialectCol());
-                    String text = getText(row, request.getTextCol());
+                    String text = getText(row, request.getPayloadCol());
 
                     if(request.getReference().isSearchByRow() && request.getReference().isSearchByOrdinal()){
                         // todo check that rows and cols match
@@ -62,11 +60,11 @@ public class DataLoaderController extends BaseLoader {
                             ContentRequest contentRequest = ContentRequest.builder()
                                     .row(rowNum)
                                     .ordinal(ordinalNum)
-                                    .body(text)
+                                    .payload(text)
                                     .script(scriptOrdinal)
                                     .languages(langOrdinal)
                                     .dialect(dialectOrdinal)
-                                    .type(request.getType())
+                                    .types(Arrays.asList(request.getType()))
                                     .build();
 
                             TextRequest textRequest = TextRequest.builder()

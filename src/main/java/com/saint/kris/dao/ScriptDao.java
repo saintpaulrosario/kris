@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface ScriptDao extends BaseIdentityDao {
 
-    @Value("#{target.texts}")
-    List<TextWithContentDao> getTexts();
+    //@Value("#{target.texts}")
+    List<ContentDao> getContents();
 }

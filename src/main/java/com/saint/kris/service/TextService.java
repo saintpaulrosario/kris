@@ -4,6 +4,7 @@ import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.view.TextViewRepository;
 import com.saint.kris.web.request.TextRequest;
@@ -41,7 +42,7 @@ public class TextService {
                 .sku(UUID.randomUUID().toString())
                 .row(request.getRow())
                 .ordinal(request.getOrdinal())
-                .types(request.getTypes())
+                //.types(request.getTypes().stream().map(Types::getValue).toList())
                 .build());
 
         text.setWord(word);

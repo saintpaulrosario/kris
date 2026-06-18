@@ -18,8 +18,11 @@ import java.util.List;
 @RequestMapping("script")
 @Slf4j
 public class ScriptController extends BaseController {
-    public ScriptController(WordService wordService, TextService textService, ContentService contentService, ScriptService scriptService, LanguageService languageService) {
-        super(wordService, textService, contentService, scriptService, languageService);
+    public ScriptController(WordService wordService, TextService textService,
+                            TypeService typeService,
+                            ContentService contentService, ScriptService scriptService,
+                            LanguageService languageService) {
+        super(wordService, textService, contentService, scriptService, languageService,typeService);
     }
 
 

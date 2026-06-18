@@ -26,12 +26,10 @@ public class Content extends BaseIdentity {
     private Long id;
 
     //private String header;
-    @Column(name = "body", nullable = false)
-    private String body;
+    @Column(name = "payload", nullable = false)
+    private String payload;
 
-    @Enumerated(EnumType.STRING)
-    //@Builder.Default
-    private Types type;
+
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "text", nullable = false)
@@ -45,6 +43,12 @@ public class Content extends BaseIdentity {
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "content_types",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
+    private List<Type> types = new ArrayList<>();
 
 // what content type?
 }

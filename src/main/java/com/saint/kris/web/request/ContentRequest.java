@@ -10,9 +10,9 @@ import java.util.List;
 @Getter
 @SuperBuilder
 public class ContentRequest extends BaseIdentifierRequest {
-    private String body;
+    private String payload;
     private TextRequest text;
-    private Types type;
+    private List<Types> types;
     private Integer script;
     private List<Integer> languages;
     private Integer dialect;
