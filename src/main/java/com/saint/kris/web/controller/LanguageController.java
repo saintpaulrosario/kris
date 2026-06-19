@@ -1,14 +1,11 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dao.ContentDao;
 import com.saint.kris.dao.LanguageDao;
-import com.saint.kris.entity.Language;
 import com.saint.kris.service.*;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 

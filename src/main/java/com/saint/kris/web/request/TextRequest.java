@@ -6,11 +6,12 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.List;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
 @SuperBuilder
 public class TextRequest extends BaseIdentifierRequest{
-    private List<Types> types;
+    private List<Integer> types;
     // all contents have the same ordinal
     private List<ContentRequest> contents;
     private Integer script;

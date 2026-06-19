@@ -1,6 +1,7 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Type;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.Types;
 import com.saint.kris.service.*;

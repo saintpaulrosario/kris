@@ -26,19 +26,19 @@ public class WordService {
     private final WordViewRepository wordViewRepository;
 
     // create a new word
-    public Word getOrSave(WordRequest request, Integer textOrdinal) {
+    public Word getOrSave(WordRequest request) {
         // check if the ordinal of text already exists for this word. if it does, return the existing word
-        Optional<Word> dataBaseWord =  wordRepository.findByOrdinal(textOrdinal);
+        Optional<Word> dataBaseWord =  wordRepository.findByOrdinal(request.getOrdinal());
 
-        return dataBaseWord.orElseGet(() -> save(request,textOrdinal));
+        return dataBaseWord.orElseGet(() -> save(request));
 
     }
 
-    private Word save(WordRequest request, int ordinal) {
+    private Word save(WordRequest request) {
 
         Word word = Word.builder()
                 .sku(SkuGenerator.get(Types.WORD))
-                .ordinal(ordinal)
+                .ordinal(request.getOrdinal())
                 .build();
         return wordRepository.save(word);
     }

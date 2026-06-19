@@ -44,7 +44,9 @@ public class DataLoaderController extends BaseLoader {
                     int scriptOrdinal = getNumeric(row,request.getScriptCol());
                     List<Integer> langOrdinal = getNumbericList(row,request.getLangCol());
                     int dialectOrdinal = getNumeric(row,request.getDialectCol());
+                    List<Integer> types = getNumbericList(row,5);
                     String text = getText(row, request.getPayloadCol());
+
 
                     if(request.getReference().isSearchByRow() && request.getReference().isSearchByOrdinal()){
                         // todo check that rows and cols match
@@ -73,7 +75,7 @@ public class DataLoaderController extends BaseLoader {
                                     .languages(langOrdinal)
                                     .script(scriptOrdinal)
                                     .contents(Arrays.asList(contentRequest))
-                                    .types(Collections.singletonList(request.getType()))
+                                    .types(types)
                                     .build();
 
                             WordRequest wordRequest = WordRequest.builder()

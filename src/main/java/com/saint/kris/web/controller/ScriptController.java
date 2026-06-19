@@ -1,12 +1,8 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Word;
 import com.saint.kris.service.*;
-import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
-import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

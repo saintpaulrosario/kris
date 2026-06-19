@@ -8,7 +8,9 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "text")
@@ -23,35 +25,35 @@ public class Text extends BaseIdentity {
     @Column(nullable = false)
     private Long id;
 
-    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL)
-    @Builder.Default
-    @JsonManagedReference
-    private List<Content> contents = new ArrayList<>();
-
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "word_id")
-    @JsonBackReference
     private Word word;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "text_types",
             joinColumns = @JoinColumn(name = "text_id"),
-            inverseJoinColumns = @JoinColumn(name = "types_id"))
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
     private List<Type> types = new ArrayList<>();
 
-//    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-//    @JoinColumn(name = "language_id")
-//    private Text language;
-//
-//    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-//    @JoinColumn(name = "script_id")
-//    private Text script;
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "text_script",
+            joinColumns = @JoinColumn(name = "text_id"),
+            inverseJoinColumns = @JoinColumn(name = "script_id"))
+    private List<Text> scripts = new ArrayList<>();
 
-// list image
-    // list audio
-    // translations
-    // transliteration
-    // ߟߊ
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "text_language",
+            joinColumns = @JoinColumn(name = "text_id"),
+            inverseJoinColumns = @JoinColumn(name = "language_id"))
+    private List<Text> languages = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "text_dialect",
+            joinColumns = @JoinColumn(name = "text_id"),
+            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+    private List<Text> dialect = new ArrayList<>();
+
+    @OneToMany(mappedBy = "text", orphanRemoval = true)
+    private List<Content> contents = new ArrayList<>();
+
 }
-
-// gist
