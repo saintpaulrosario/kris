@@ -37,6 +37,13 @@ public class Content extends BaseIdentity {
     @ManyToOne(cascade = {CascadeType.ALL})
     private Text dialect;
 
-// what content type?
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "script_id")
+    private Text script;
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "language_id")
+    private Text language;
+
+// what content type?
 }
