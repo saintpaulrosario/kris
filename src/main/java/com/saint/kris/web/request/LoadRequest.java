@@ -13,9 +13,6 @@ import lombok.*;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class LoadRequest  {
-    @NotNull(message = "type cannot be blank")
-    private Types type;
-
     // for processing excel file purpose
     @NotBlank(message = "language cannot be blank")
     private String language;
@@ -24,13 +21,13 @@ public class LoadRequest  {
     private Integer version;
 
     @NotNull(message = "rowColNum cannot be blank")
-    private Integer rowCol;
-    private Integer ordinalCol;
-    private Integer payloadCol;
-    private Integer typeCol;
-    private Integer langCol;
-    private Integer scriptCol;
-    private Integer dialectCol;
+    private Integer row;
+    private Integer ordinal;
+    private Integer payload;
+    private Integer type;
+    private Integer lang;
+    private Integer script;
+    private Integer dialect;
     private Integer limitRow;
 
     @NotBlank(message = "sheetName cannot be blank")

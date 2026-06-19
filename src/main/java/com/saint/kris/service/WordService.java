@@ -24,32 +24,29 @@ import java.util.UUID;
 public class WordService {
     private final WordRepository wordRepository;
     private final WordViewRepository wordViewRepository;
+    private final TextService textService;
+    private final ContentService contentService;
 
     // create a new word
-    public Word getOrSave(WordRequest request) {
-        // check if the ordinal of text already exists for this word. if it does, return the existing word
-        Optional<Word> dataBaseWord =  wordRepository.findByOrdinal(request.getOrdinal());
 
-        return dataBaseWord.orElseGet(() -> save(request));
+    @Transactional
+    public Word save(WordRequest request){
+        try {
+            Word word =  wordRepository.findByOrdinal(request.getOrdinal())
+                    .orElse(Word.builder()
+                            .sku(UUID.randomUUID().toString())
+                            .ordinal(request.getOrdinal())
+                            .build());
 
+            Text text  =  textService.getOrSave(word,request.getText());
+            Content content = contentService.save(word,text,request.getText().getContent());
+
+            return wordRepository.save(word);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    private Word save(WordRequest request) {
-
-        Word word = Word.builder()
-                .sku(SkuGenerator.get(Types.WORD))
-                .ordinal(request.getOrdinal())
-                .build();
-        return wordRepository.save(word);
-    }
-
-//    //@Transactional(Tra)
-//    @Transactional
-//    public Word update(Word word, List<Text> texts, List<Content> contents) {
-//        word.getTexts().addAll(texts);
-//        word.getContents().addAll(contents);
-//        return wordRepository.save(word);
-//    }
 
     public Optional<Word> findEntityByTextOrdinal(Integer ordinal) {
         return wordRepository.findByOrdinal(ordinal);

@@ -28,29 +28,22 @@ import static org.springframework.http.codec.ServerSentEvent.builder;
 
 @RestController
 @RequestMapping("word")
-public class WordController extends BaseController implements WordApi {
+@RequiredArgsConstructor
+public class WordController implements WordApi {
     private final ModelMapper modelMapper;
-
-    public WordController(WordService wordService, TextService textService,
-                          ContentService contentService,
-                          TypeService typeService,
-                          ModelMapper modelMapper) {
-        super(wordService, textService, contentService,typeService);
-        this.modelMapper = modelMapper;
-    }
-
+    private final WordService wordService;
 
     @PostMapping
     @Override
     @Transactional
-    public ResponseEntity<ApiResult<WordDto>> add(@RequestBody @Valid WordRequest request) {
-        var result = persist(request);
+    public ResponseEntity<ApiResult<Word>> add(@RequestBody @Valid WordRequest request) {
+        Word result = wordService.save(request);
 
-        WordDto payload = modelMapper.map(result, WordDto.class);
+       // WordDto payload = modelMapper.map(result, WordDto.class);
 
-        ApiResult<WordDto> apiResult = ApiResult.<WordDto>builder()
+        ApiResult<Word> apiResult = ApiResult.<Word>builder()
                 .success(true)
-                .payload(payload)
+                .payload(result)
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
@@ -58,7 +51,7 @@ public class WordController extends BaseController implements WordApi {
 
     @GetMapping
     public ResponseEntity<ApiResult<List<WordDao>>> retrieveAll() {
-        List<WordDao> payload = getWordService().retrieveAll();
+        List<WordDao> payload = wordService.retrieveAll();
         var apiResult = ApiResult.<List<WordDao>>builder().payload(payload).build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
@@ -66,7 +59,7 @@ public class WordController extends BaseController implements WordApi {
     @GetMapping("{sku}/identifier")
     public ResponseEntity<ApiResult<WordDto>> retrieveBySkuOrOrdinal(@PathVariable String sku) {
 
-        var result = getWordService().retrieveBySku(sku);
+        var result = wordService.retrieveBySku(sku);
 
         if(result.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();

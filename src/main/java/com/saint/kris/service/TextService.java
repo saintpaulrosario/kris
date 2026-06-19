@@ -24,36 +24,33 @@ public class TextService {
    private final TextViewRepository textViewRepository;
 
 
-    @Transactional
-    public List<Text> save(List<TextRequest> texts, Word word) {
-        List<Text> textList = texts.stream().map(x-> Text.builder()
-                .sku(UUID.randomUUID().toString())
-                .row(x.getRow())
-                .ordinal(x.getOrdinal())
-                .word(word)
-                .build()).collect(Collectors.toList());
-
-        return textRepository.saveAll(textList);
-    }
 
     @Transactional
-    public Text save(TextRequest request,Word word) {
+    public Text getOrSave(Word word,TextRequest request) {
         Text text = textRepository.findByOrdinalEquals(request.getOrdinal()).orElse(Text.builder()
                 .sku(UUID.randomUUID().toString())
                 .row(request.getRow())
                 .ordinal(request.getOrdinal())
-                //.types(request.getTypes().stream().map(Types::getValue).toList())
                 .build());
 
+        List<Text> types = findEntitiesByOrdinal(request.getTypes());
+
         text.setWord(word);
+        text.setTypes(types);
+        // todo same for dialects
+
         return textRepository.save(text);
     }
 
-    @Transactional
-    public Text update(Text text, Content content) {
-        text.getContents().add(content);
-        return textRepository.save(text);
+    public List<Text> findEntitiesByOrdinal(List<Integer> ordinals){
+        return textRepository.findAllByOrdinalIn(ordinals);
     }
+
+//    @Transactional
+//    public Text update(Text text, Content content, int typeOrdinal) {
+//        text.getContents().add(content);
+//        return textRepository.save(text);
+//    }
 
 //    @Transactional
 //    public Text update(Text text, Content content,Word word) {
@@ -66,4 +63,5 @@ public class TextService {
         var results = textViewRepository.findAllProjectedBy();
         return results;
     }
+
 }

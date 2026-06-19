@@ -11,5 +11,5 @@ import java.util.List;
 @SuperBuilder
 public class WordRequest extends BaseIdentifierRequest {
     // all text requests have the same ordinal
-    private List<TextRequest> texts;
+    private TextRequest text;
 }

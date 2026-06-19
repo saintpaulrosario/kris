@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -9,9 +10,10 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.List;
 
-@Table(name = "Content", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
-})
+//@Table(name = "Content", uniqueConstraints = {
+//        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
+//})
+@Table(name = "content")
 @Entity
 @Getter
 @Setter
@@ -48,10 +50,10 @@ public class Content extends BaseIdentity {
     private Text text;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "Content_types",
+    @JoinTable(name = "content_type",
             joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    private List<Type> types = new ArrayList<>();
-
+            inverseJoinColumns = @JoinColumn(name = "types_id"))
+    @Builder.Default
+    private List<Text> types = new ArrayList<>();
 // what content type?
 }

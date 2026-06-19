@@ -12,7 +12,7 @@ import java.util.List;
 public class ContentRequest extends BaseIdentifierRequest {
     private String payload;
     private TextRequest text;
-    private List<Types> types;
+    private List<Integer> types;
     private Integer script;
     private List<Integer> languages;
     private Integer dialect;

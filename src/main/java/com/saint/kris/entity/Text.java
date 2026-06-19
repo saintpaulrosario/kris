@@ -13,12 +13,16 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(name = "text")
+@Table(name = "text", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_text_ordinal", columnNames = {"ordinal"}),
+        @UniqueConstraint(name = "uc_text_word_id", columnNames = {"word_id"})
+})
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
 
+//TODO should only have script and langauage
 public class Text extends BaseIdentity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -30,31 +34,25 @@ public class Text extends BaseIdentity {
     private Word word;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "text_types",
-            joinColumns = @JoinColumn(name = "text_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    private List<Type> types = new ArrayList<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "text_script",
             joinColumns = @JoinColumn(name = "text_id"),
             inverseJoinColumns = @JoinColumn(name = "script_id"))
+    @Builder.Default
     private List<Text> scripts = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "text_language",
             joinColumns = @JoinColumn(name = "text_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
+    @Builder.Default
     private List<Text> languages = new ArrayList<>();
 
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "text_dialect",
+    @JoinTable(name = "text_types",
             joinColumns = @JoinColumn(name = "text_id"),
-            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
-    private List<Text> dialect = new ArrayList<>();
-
-
-    @OneToMany(mappedBy = "text", orphanRemoval = true)
-    private List<Content> contents = new ArrayList<>();
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
+    @Builder.Default
+    private List<Text> types = new ArrayList<>();
 
 }

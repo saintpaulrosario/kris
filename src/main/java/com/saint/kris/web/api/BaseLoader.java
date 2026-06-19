@@ -83,21 +83,25 @@ public abstract class BaseLoader {
     }
 
     public List<Integer> getNumbericList(Row row, int column) {
-        if(CellType.NUMERIC == row.getCell(column).getCellType()){
-            int value = getNumeric(row,column);
-            return  Arrays.asList(value);
-        }
-        if(CellType.STRING == row.getCell(column).getCellType()){
-            String items = getText(row, column).trim();
 
-            if (StringUtils.hasText(items)) {
-                return Arrays.stream(items.split("\\|"))
-                        .map(String::trim)
-                        .filter(s -> !s.isEmpty())
-                        .map(Integer::parseInt)
-                        .collect(Collectors.toList());
+        if(isRowEmpty(row)){
+            if(CellType.NUMERIC == row.getCell(column).getCellType()){
+                int value = getNumeric(row,column);
+                return  Arrays.asList(value);
+            }
+            if(CellType.STRING == row.getCell(column).getCellType()){
+                String items = getText(row, column).trim();
+
+                if (StringUtils.hasText(items)) {
+                    return Arrays.stream(items.split("\\|"))
+                            .map(String::trim)
+                            .filter(s -> !s.isEmpty())
+                            .map(Integer::parseInt)
+                            .collect(Collectors.toList());
+                }
             }
         }
+
 
         return new ArrayList<>();
     }

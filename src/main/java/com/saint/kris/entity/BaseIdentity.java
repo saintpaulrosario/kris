@@ -15,7 +15,7 @@ import lombok.experimental.SuperBuilder;
 @RequiredArgsConstructor
 public class BaseIdentity extends BaseAudit{
 
-    @Column(name = "sku",nullable = false,unique = true)
+    @Column(name = "sku",nullable = false)
     private String sku;
 
     @Column(name = "ordinal",nullable = false)

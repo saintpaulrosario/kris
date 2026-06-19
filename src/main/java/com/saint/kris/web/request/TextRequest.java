@@ -13,7 +13,7 @@ import java.util.List;
 public class TextRequest extends BaseIdentifierRequest{
     private List<Integer> types;
     // all contents have the same ordinal
-    private List<ContentRequest> contents;
+    private ContentRequest content;
     private Integer script;
     private List<Integer> languages;
     private WordRequest word;

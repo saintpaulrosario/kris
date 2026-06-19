@@ -1,6 +1,6 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dto.WordDto;
+import com.saint.kris.entity.Word;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.*;
 import com.saint.kris.web.response.ApiResult;
@@ -15,10 +15,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-
+// load script
+// load language
+// load dialect
+//load type
 @RestController
 @RequestMapping("load")
 @RequiredArgsConstructor
@@ -39,54 +40,55 @@ public class DataLoaderController extends BaseLoader {
             if(row.getRowNum() > 0){
                 if(!isRowEmpty(row) && row.getRowNum() < request.getLimitRow()){
                     // TODO set default values
-                    int rowNum = getNumeric(row, request.getRowCol());
-                    int ordinalNum = getNumeric(row, request.getOrdinalCol());
-                    int scriptOrdinal = getNumeric(row,request.getScriptCol());
-                    List<Integer> langOrdinal = getNumbericList(row,request.getLangCol());
-                    int dialectOrdinal = getNumeric(row,request.getDialectCol());
+                    int rowNum = getNumeric(row, request.getRow());
+                    List<Integer> ordinals = getNumbericList(row, request.getOrdinal());
+                    int script = getNumeric(row,request.getScript());
+                    List<Integer> lang = getNumbericList(row,request.getLang());
+                    int dialect = getNumeric(row,request.getDialect());
                     List<Integer> types = getNumbericList(row,5);
-                    String text = getText(row, request.getPayloadCol());
+                    String text = getText(row, request.getPayload());
 
 
                     if(request.getReference().isSearchByRow() && request.getReference().isSearchByOrdinal()){
                         // todo check that rows and cols match
-                        if(correlate(rowNum, ordinalNum,references)){
+                        if(correlate(rowNum, ordinals,references)){
                             // do something
                         }
                     } else if(request.getReference().isSearchByRow()){
                         // todo something
                     }else {
 
-                        if (ordinalReferences.contains(ordinalNum)) {
+                        for(Integer ordinal : ordinals){
+                            if(ordinalReferences.contains(ordinal)){
 
-                            ContentRequest contentRequest = ContentRequest.builder()
-                                    .row(rowNum)
-                                    .ordinal(ordinalNum)
-                                    .payload(text)
-                                    .script(scriptOrdinal)
-                                    .languages(langOrdinal)
-                                    .dialect(dialectOrdinal)
-                                    .types(Arrays.asList(request.getType()))
-                                    .build();
+                                ContentRequest contentRequest = ContentRequest.builder()
+                                        .row(rowNum)
+                                        .ordinal(ordinal)
+                                        .payload(text)
+                                        .script(script)
+                                        .languages(lang)
+                                        .dialect(dialect)
+                                        .types(types)
+                                        .build();
 
-                            TextRequest textRequest = TextRequest.builder()
-                                    .row(rowNum)
-                                    .ordinal(ordinalNum)
-                                    .languages(langOrdinal)
-                                    .script(scriptOrdinal)
-                                    .contents(Arrays.asList(contentRequest))
-                                    .types(types)
-                                    .build();
+                                TextRequest textRequest = TextRequest.builder()
+                                        .row(rowNum)
+                                        .ordinal(ordinal)
+                                        .languages(lang)
+                                        .script(script)
+                                        .content(contentRequest)
+                                        .types(types)
+                                        .build();
 
-                            WordRequest wordRequest = WordRequest.builder()
-                                    .ordinal(ordinalNum)
-                                    .row(rowNum)
-                                    .texts(Collections.singletonList(textRequest))
-                                    .build();
+                                WordRequest wordRequest = WordRequest.builder()
+                                        .ordinal(ordinal)
+                                        .row(rowNum)
+                                        .text(textRequest)
+                                        .build();
 
-                            ResponseEntity<ApiResult<WordDto>> wordApiResponse = wordController.add(wordRequest);
-                            responses.add(wordApiResponse.getBody().getPayload());
-
+                                ResponseEntity<ApiResult<List<Word>>> wordApiResponse = wordController.add(wordRequest);
+                                responses.add(wordApiResponse.getBody().getPayload());
+                            }
                         }
                     }
 
@@ -97,7 +99,16 @@ public class DataLoaderController extends BaseLoader {
         return ResponseEntity.ok().body(responses);
     }
 
-    private boolean correlate(int rowNum, int ordinalNum, List<List<Integer>> references) {
+    private boolean refHasOrdinals(List<Integer> references,List<Integer> ordinals){
+        for(Integer ordinal : ordinals) {
+            if(references.contains(ordinal)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean correlate(int rowNum, List<Integer> ordinalNum, List<List<Integer>> references) {
         for(List<Integer> reference : references) {
             if(reference.contains(rowNum) && reference.contains(ordinalNum)){
             }

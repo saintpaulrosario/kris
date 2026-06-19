@@ -20,43 +20,20 @@ public class ContentService {
 
     private final ContentRepository contentRepository;
     private final ContentViewRepository contentViewRepository;
+    private final TextService textService;
+
 
     @Transactional
-    public List<Content> save(List<ContentRequest> requests, Text text, Word word) {
-        List<Content> contents = new ArrayList<>();
+    public Content save(Word word,Text text,ContentRequest request){
+        List<Text> types = textService.findEntitiesByOrdinal(request.getTypes());
 
-        for(ContentRequest request : requests) {
-
-            Content content = Content.builder()
-                    .sku(UUID.randomUUID().toString())
-                    .row(request.getRow())
-                    //.type(request.getType())
-                    .ordinal(request.getOrdinal())
-                    .payload(request.getPayload())
-                    .word(word)
-                    .build();
-
-            contents.add(content);
-        }
-
-       return contentRepository.saveAll(contents);
-    }
-
-    @Transactional
-    public Content save(ContentRequest request, Text text, Word word){
-//        var content = contentRepository.findByRowAndOrdinal(request.getRow(),request.getOrdinal())
-//                .orElse(Content.builder()
-//                        .sku(UUID.randomUUID().toString())
-//                        .row(request.getRow())
-//                        .ordinal(request.getOrdinal())
-//                        .build());
-        List<String> types = request.getTypes().stream().map(Types::getValue).toList();
         Content content = Content.builder()
                 .sku(UUID.randomUUID().toString())
                 .row(request.getRow())
-                //.types(types)
+                .types(types)
                 .ordinal(request.getOrdinal())
                 .payload(request.getPayload())
+                .text(text)
                 .word(word)
                 .build();
 
