@@ -1,10 +1,8 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
-import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
-import com.saint.kris.model.Types;
 import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.view.TextViewRepository;
 import com.saint.kris.web.request.TextRequest;
@@ -12,10 +10,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -30,15 +26,13 @@ public class TextService {
         Text text = textRepository.findByOrdinalEquals(request.getOrdinal()).orElse(Text.builder()
                 .sku(UUID.randomUUID().toString())
                 .row(request.getRow())
+                        .word(word)
                 .ordinal(request.getOrdinal())
                 .build());
 
         List<Text> types = findEntitiesByOrdinal(request.getTypes());
-
-        text.setWord(word);
         text.setTypes(types);
         // todo same for dialects
-
         return textRepository.save(text);
     }
 

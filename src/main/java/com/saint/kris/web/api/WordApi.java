@@ -11,5 +11,5 @@ import java.util.List;
 public interface  WordApi {
     //wk   home
 
-    ResponseEntity<ApiResult<List<Word>>> add(WordRequest request);
+    ResponseEntity<ApiResult<Word>> add(WordRequest request);
 }

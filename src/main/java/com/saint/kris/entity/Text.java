@@ -15,7 +15,6 @@ import java.util.Set;
 @Entity
 @Table(name = "text", uniqueConstraints = {
         @UniqueConstraint(name = "uc_text_ordinal", columnNames = {"ordinal"}),
-        @UniqueConstraint(name = "uc_text_word_id", columnNames = {"word_id"})
 })
 @Getter
 @Setter

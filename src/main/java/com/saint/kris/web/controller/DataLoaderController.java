@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
 import java.util.List;
+
 // load script
 // load language
 // load dialect
@@ -27,7 +28,7 @@ public class DataLoaderController extends BaseLoader {
     private final WordController wordController;
 
     @PostMapping
-    public ResponseEntity load(@RequestBody @Valid LoadRequest request){
+    public ResponseEntity load(@RequestBody @Valid LoadRequest request) {
         List<List<Integer>> references = getReferences(request.getLanguage(), request.getVersion(), request.getReference());
         Sheet sheet = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
 
@@ -36,72 +37,60 @@ public class DataLoaderController extends BaseLoader {
 
         List<Object> responses = new ArrayList<>();
 
-        for(Row row : sheet) {
-            if(row.getRowNum() > 0){
-                if(!isRowEmpty(row) && row.getRowNum() < request.getLimitRow()){
-                    // TODO set default values
-                    int rowNum = getNumeric(row, request.getRow());
-                    List<Integer> ordinals = getNumbericList(row, request.getOrdinal());
-                    int script = getNumeric(row,request.getScript());
-                    List<Integer> lang = getNumbericList(row,request.getLang());
-                    int dialect = getNumeric(row,request.getDialect());
-                    List<Integer> types = getNumbericList(row,5);
-                    String text = getText(row, request.getPayload());
+        for (Row row : sheet) {
+            if (!isRowEmpty(row) && row.getRowNum() < request.getLimitRow()) {
+                // TODO set default values
+                int rowNum = getNumeric(row, request.getRow());
+                List<Integer> ordinals = getNumericList(row, request.getOrdinal());
+                int script = getNumeric(row, request.getScript());
+                List<Integer> lang = getNumericList(row, request.getLang());
+                int dialect = getNumeric(row, request.getDialect());
+                List<Integer> types = getNumericList(row, 5);
+                String payload = getText(row, request.getPayload());
 
+                for (Integer ordinal : ordinals) {
+                    if (ordinalReferences.contains(ordinal)) {
 
-                    if(request.getReference().isSearchByRow() && request.getReference().isSearchByOrdinal()){
-                        // todo check that rows and cols match
-                        if(correlate(rowNum, ordinals,references)){
-                            // do something
-                        }
-                    } else if(request.getReference().isSearchByRow()){
-                        // todo something
-                    }else {
+                        ContentRequest contentRequest = ContentRequest.builder()
+                                .row(rowNum)
+                                .ordinal(ordinal)
+                                .payload(payload)
+                                .script(script)
+                                .languages(lang)
+                                .dialect(dialect)
+                                .types(types)
+                                .build();
 
-                        for(Integer ordinal : ordinals){
-                            if(ordinalReferences.contains(ordinal)){
+                        TextRequest textRequest = TextRequest.builder()
+                                .row(rowNum)
+                                .ordinal(ordinal)
+                                .languages(lang)
+                                .script(script)
+                                .content(contentRequest)
+                                .types(types)
+                                .build();
 
-                                ContentRequest contentRequest = ContentRequest.builder()
-                                        .row(rowNum)
-                                        .ordinal(ordinal)
-                                        .payload(text)
-                                        .script(script)
-                                        .languages(lang)
-                                        .dialect(dialect)
-                                        .types(types)
-                                        .build();
+                        WordRequest wordRequest = WordRequest.builder()
+                                .ordinal(ordinal)
+                                .row(rowNum)
+                                .text(textRequest)
+                                .build();
 
-                                TextRequest textRequest = TextRequest.builder()
-                                        .row(rowNum)
-                                        .ordinal(ordinal)
-                                        .languages(lang)
-                                        .script(script)
-                                        .content(contentRequest)
-                                        .types(types)
-                                        .build();
-
-                                WordRequest wordRequest = WordRequest.builder()
-                                        .ordinal(ordinal)
-                                        .row(rowNum)
-                                        .text(textRequest)
-                                        .build();
-
-                                ResponseEntity<ApiResult<List<Word>>> wordApiResponse = wordController.add(wordRequest);
-                                responses.add(wordApiResponse.getBody().getPayload());
-                            }
-                        }
+                        ResponseEntity<ApiResult<Word>> wordApiResponse = wordController.add(wordRequest);
+                        responses.add(wordApiResponse.getBody().getPayload());
                     }
-
                 }
 
+
             }
+
         }
         return ResponseEntity.ok().body(responses);
     }
 
-    private boolean refHasOrdinals(List<Integer> references,List<Integer> ordinals){
-        for(Integer ordinal : ordinals) {
-            if(references.contains(ordinal)){
+    private boolean refHasOrdinals(List<Integer> references, List<Integer> ordinals) {
+        for (Integer ordinal : ordinals) {
+            if (references.contains(ordinal)) {
                 return true;
             }
         }
@@ -109,8 +98,8 @@ public class DataLoaderController extends BaseLoader {
     }
 
     private boolean correlate(int rowNum, List<Integer> ordinalNum, List<List<Integer>> references) {
-        for(List<Integer> reference : references) {
-            if(reference.contains(rowNum) && reference.contains(ordinalNum)){
+        for (List<Integer> reference : references) {
+            if (reference.contains(rowNum) && reference.contains(ordinalNum)) {
             }
         }
         return false;
@@ -118,22 +107,23 @@ public class DataLoaderController extends BaseLoader {
 
     // TODO validate both row and ordinal refereences
     // maybe use map to store references
-    private List<List<Integer>> getReferences(String language, int version,ReferenceRequest request){
+    private List<List<Integer>> getReferences(String language, int version, ReferenceRequest request) {
         var scripts = getByName(request.getSheetName(), language, version);
 
         List<List<Integer>> references = new ArrayList<>();
         List<Integer> rowReferences = new ArrayList<>();
         List<Integer> ordinalReferences = new ArrayList<>();
 
-        for(Row row : scripts) {
-            if(row.getRowNum() > 0 && !isRowEmpty(row)) {
+        for (Row row : scripts) {
+            if (row.getRowNum() > 0 && !isRowEmpty(row)) {
                 // todo check if specified rows or orindlas need to be loaded
-                if(request.isSearchByRow()){
+                if (request.isSearchByRow()) {
                     // find all rows Refences
                     int rowRefNum = getNumeric(row, request.getRefCol());
                     rowReferences.add(rowRefNum);
 
-                }if (request.isSearchByOrdinal()){
+                }
+                if (request.isSearchByOrdinal()) {
 
                     int rowRefNum = getNumeric(row, request.getRefCol());
                     ordinalReferences.add(rowRefNum);

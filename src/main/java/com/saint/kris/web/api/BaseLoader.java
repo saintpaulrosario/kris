@@ -51,8 +51,7 @@ public abstract class BaseLoader {
     }
 
     public static boolean isCellEmpty(Cell cell) {
-        return cell == null || cell.getCellType() == CellType.BLANK
-                || (cell.getCellType() == CellType.STRING && cell.getStringCellValue().trim().isEmpty());
+        return cell == null || cell.getCellType() == CellType.BLANK;
     }
 
     public Sheet getByName(String name,String lang,int version ) {
@@ -82,28 +81,36 @@ public abstract class BaseLoader {
         }
     }
 
-    public List<Integer> getNumbericList(Row row, int column) {
+    public List<Integer> getNumericList(Row row, int column) {
 
-        if(isRowEmpty(row)){
-            if(CellType.NUMERIC == row.getCell(column).getCellType()){
-                int value = getNumeric(row,column);
-                return  Arrays.asList(value);
-            }
-            if(CellType.STRING == row.getCell(column).getCellType()){
-                String items = getText(row, column).trim();
-
-                if (StringUtils.hasText(items)) {
-                    return Arrays.stream(items.split("\\|"))
-                            .map(String::trim)
-                            .filter(s -> !s.isEmpty())
-                            .map(Integer::parseInt)
-                            .collect(Collectors.toList());
-                }
-            }
+        if (isRowEmpty(row) || isCellEmpty(row.getCell(column))) {
+            return Collections.emptyList();
         }
 
+        Cell cell = row.getCell(column);
 
-        return new ArrayList<>();
+        if (cell.getCellType() == CellType.NUMERIC || cell.getCellType() == CellType.FORMULA) {
+            return Collections.singletonList((int) cell.getNumericCellValue());
+        }
+
+        if (cell.getCellType() == CellType.STRING) {
+            String items = cell.getStringCellValue().trim();
+
+            if (!StringUtils.hasText(items)) {
+                return Collections.emptyList();
+            }
+            if (!items.matches("\\d+(\\s*\\|\\s*\\d+)*")) {
+                throw new IllegalArgumentException(
+                        "Invalid numeric list format: " + items);
+            }
+
+            return Arrays.stream(items.split("\\|"))
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toList());
+        }
+
+        return Collections.emptyList();
     }
 
     public String getText(Row row,int column) {
