@@ -33,7 +33,6 @@ public class ContentService {
                     //.type(request.getType())
                     .ordinal(request.getOrdinal())
                     .payload(request.getPayload())
-                    .text(text)
                     .word(word)
                     .build();
 
@@ -58,7 +57,6 @@ public class ContentService {
                 //.types(types)
                 .ordinal(request.getOrdinal())
                 .payload(request.getPayload())
-                .text(text)
                 .word(word)
                 .build();
 

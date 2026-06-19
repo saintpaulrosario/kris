@@ -53,6 +53,7 @@ public class Text extends BaseIdentity {
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
     private List<Text> dialect = new ArrayList<>();
 
+
     @OneToMany(mappedBy = "text", orphanRemoval = true)
     private List<Content> contents = new ArrayList<>();
 

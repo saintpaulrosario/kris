@@ -33,11 +33,9 @@ public class WordController extends BaseController implements WordApi {
 
     public WordController(WordService wordService, TextService textService,
                           ContentService contentService,
-                          ScriptService scriptService,
-                          LanguageService languageService,
                           TypeService typeService,
                           ModelMapper modelMapper) {
-        super(wordService, textService, contentService, scriptService,languageService,typeService);
+        super(wordService, textService, contentService,typeService);
         this.modelMapper = modelMapper;
     }
 

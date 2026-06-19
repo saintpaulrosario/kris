@@ -29,6 +29,7 @@ public class TypeService {
                         .row(request.getRow())
                         .build());
         //type.getTexts().add(re)
-        return typeRepository.save(type);
+        //return typeRepository.save(type);
+        return null;
     }
 }

@@ -6,6 +6,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Table(name = "Content", uniqueConstraints = {
         @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
 })
@@ -26,11 +29,6 @@ public class Content extends BaseIdentity {
     @Column(name = "payload", nullable = false)
     private String payload;
 
-//    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-//    @JoinColumn(name = "text", nullable = false)
-//    @JsonBackReference
-//    private Text text;
-
     @ManyToOne(cascade = {CascadeType.ALL})
     private Word word;
 
@@ -44,6 +42,16 @@ public class Content extends BaseIdentity {
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "language_id")
     private Text language;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "text_id")
+    private Text text;
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "Content_types",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
+    private List<Type> types = new ArrayList<>();
 
 // what content type?
 }

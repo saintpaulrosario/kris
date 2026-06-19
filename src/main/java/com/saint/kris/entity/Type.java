@@ -24,4 +24,7 @@ public class Type extends BaseIdentity{
     @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private List<Text> texts = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private List<Content> contents = new ArrayList<>();
+
 }

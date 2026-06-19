@@ -18,8 +18,6 @@ public abstract class BaseController {
     private final WordService wordService;
     private final TextService textService;
     private final ContentService contentService;
-    private final ScriptService scriptService;
-    private final LanguageService languageService;
     private final TypeService typeService;
 
     @Transactional
@@ -27,8 +25,8 @@ public abstract class BaseController {
         Word word = null;
         for(TextRequest textRequest : request.getTexts()) {
             for(ContentRequest contentRequest : textRequest.getContents()){
-                for(Types type: textRequest.getTypes()){
-                     word = getOrSave(textRequest,type);
+                for(Integer type: textRequest.getTypes()){
+                     //word = getOrSave(textRequest,type);
                     Text text  =  textService.save(textRequest,word);
                      contentService.save(contentRequest,text,word);
                 }
@@ -37,27 +35,27 @@ public abstract class BaseController {
         return word;
     }
 
-    @Transactional
-    public Word getOrSave(TextRequest request,Types type){
-        Word word = null;
-        switch (type){
-            case SCRIPT:
-                word = scriptService.getOrSave(request);
-                break;
-            case LANGUAGE:
-                var script = scriptService
-                        .retrieveEntityByOrdinal(request.getScript())
-                        .orElseThrow(() -> new RuntimeException("Script not found"));
-
-                word = languageService.getOrSave(request,script);
-            case TYPE:
-                word = typeService.getOrSave(request);
-                break;
-
-            default:
-                break;
-        }
-
-        return word;
-    }
+//    @Transactional
+//    public Word getOrSave(TextRequest request,Types type){
+//        Word word = null;
+//        switch (type){
+//            case SCRIPT:
+//                word = scriptService.getOrSave(request);
+//                break;
+//            case LANGUAGE:
+//                var script = scriptService
+//                        .retrieveEntityByOrdinal(request.getScript())
+//                        .orElseThrow(() -> new RuntimeException("Script not found"));
+//
+//                word = languageService.getOrSave(request,script);
+//            case TYPE:
+//                word = typeService.getOrSave(request);
+//                break;
+//
+//            default:
+//                break;
+//        }
+//
+//        return word;
+//    }
 }
