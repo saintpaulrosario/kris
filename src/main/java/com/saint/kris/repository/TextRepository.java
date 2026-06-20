@@ -10,4 +10,6 @@ public interface TextRepository extends JpaRepository<Text, Long> {
     Optional<Text> findByOrdinalEquals(Integer ordinal);
 
     List<Text> findAllByOrdinalIn(List<Integer> types);
+
+    Optional<Text> findByOrdinal(Integer ordinal);
 }

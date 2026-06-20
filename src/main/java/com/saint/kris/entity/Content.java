@@ -13,8 +13,12 @@ import java.util.List;
 //@Table(name = "Content", uniqueConstraints = {
 //        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
 //})
-@Table(name = "content", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_ordinal_payload", columnNames = {"ordinal", "payload"})
+@Table(name = "content", indexes = {
+        @Index(name = "idx_content_ordinal", columnList = "ordinal"),
+        @Index(name = "idx_content_payload", columnList = "payload")
+}, uniqueConstraints = {
+        @UniqueConstraint(name = "uc_content_ordinal_payload", columnNames = {"ordinal", "payload"}),
+        @UniqueConstraint(name = "uc_content_payload", columnNames = {"payload"})
 })
 @Entity
 @Getter

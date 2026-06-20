@@ -43,7 +43,7 @@ public class DataLoaderController extends BaseLoader {
                 int rowNum = getNumeric(row, request.getRow());
                 List<Integer> ordinals = getNumericList(row, request.getOrdinal());
                 int script = getNumeric(row, request.getScript());
-                List<Integer> lang = getNumericList(row, request.getLang());
+                Integer lang = getNumeric(row, request.getLang());
                 int dialect = getNumeric(row, request.getDialect());
                 List<Integer> types = getNumericList(row, 5);
                 String payload = getText(row, request.getPayload());
@@ -56,7 +56,7 @@ public class DataLoaderController extends BaseLoader {
                                 .ordinal(ordinal)
                                 .payload(payload)
                                 .script(script)
-                                .languages(lang)
+                                .language(lang)
                                 .dialect(dialect)
                                 .types(types)
                                 .build();
@@ -64,7 +64,7 @@ public class DataLoaderController extends BaseLoader {
                         TextRequest textRequest = TextRequest.builder()
                                 .row(rowNum)
                                 .ordinal(ordinal)
-                                .languages(lang)
+                                .language(lang)
                                 .script(script)
                                 .content(contentRequest)
                                 .types(types)

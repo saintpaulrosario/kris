@@ -23,20 +23,29 @@ public class ContentService {
     private final TextService textService;
 
 
+    // update language, dialect list
     @Transactional
     public Content save(Word word,Text text,ContentRequest request){
         List<Text> types = textService.findEntitiesByOrdinal(request.getTypes());
+        Text script = textService.findByOrdinal(request.getScript()).orElse(null);
+        Text language = textService.findByOrdinal(request.getLanguage()).orElse(null);
+        Text dialect = textService.findByOrdinal(request.getDialect()).orElse(null);
 
-        Content content = Content.builder()
-                .sku(UUID.randomUUID().toString())
-                .row(request.getRow())
-                .types(types)
-                .ordinal(request.getOrdinal())
-                .payload(request.getPayload())
-                .text(text)
-                .word(word)
-                .build();
+        Content content = contentRepository.findByOrdinalAndPayload(request.getOrdinal(),request.getPayload()).
+                orElse(Content.builder()
+                        .sku(UUID.randomUUID().toString())
+                        .row(request.getRow())
+                        .types(types)
+                        .ordinal(request.getOrdinal())
+                        .payload(request.getPayload())
+                        .dialect(dialect)
+                        .text(text)
+                        .word(word)
+                        .build());
 
+        content.setDialect(dialect);
+        content.setLanguage(language);
+        content.getTypes().addAll(types);
         return contentRepository.save(content);
     }
 

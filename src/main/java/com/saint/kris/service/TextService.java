@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -23,6 +24,9 @@ public class TextService {
 
     @Transactional
     public Text getOrSave(Word word,TextRequest request) {
+        Text script = textRepository.findByOrdinal(request.getScript()).orElse(null);
+        Text language = textRepository.findByOrdinal(request.getLanguage()).orElse(null);
+
         Text text = textRepository.findByOrdinalEquals(request.getOrdinal()).orElse(Text.builder()
                 .sku(UUID.randomUUID().toString())
                 .row(request.getRow())
@@ -32,12 +36,18 @@ public class TextService {
 
         List<Text> types = findEntitiesByOrdinal(request.getTypes());
         text.setTypes(types);
+        text.getScripts().add(script);
+        text.getLanguages().add(language);
         // todo same for dialects
         return textRepository.save(text);
     }
 
     public List<Text> findEntitiesByOrdinal(List<Integer> ordinals){
         return textRepository.findAllByOrdinalIn(ordinals);
+    }
+
+    public Optional<Text> findByOrdinal(Integer ordinal){
+        return textRepository.findByOrdinal(ordinal);
     }
 
 //    @Transactional
