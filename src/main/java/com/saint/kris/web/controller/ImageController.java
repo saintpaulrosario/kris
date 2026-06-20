@@ -1,6 +1,8 @@
 package com.saint.kris.web.controller;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.TextDao;
+import com.saint.kris.exception.AppException;
+import com.saint.kris.exception.ImageNotFoundException;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.ImageService;
 import com.saint.kris.web.response.ApiResult;
@@ -9,11 +11,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartRequest;
 
 import java.util.ArrayList;
 import java.util.Base64;
@@ -27,13 +32,19 @@ public class ImageController{
     private final ModelMapper modelMapper;
     private final ImageService imageService;
 
-    @PostMapping
-    public ResponseEntity<ApiResult<ImageResponse>> add(@RequestPart("file") MultipartFile file,
-                                                        @RequestParam("image") Integer image,
-                                                        @RequestParam("wordOrdinals") List<Integer> words,
-                                                        @RequestParam("soundOrdinals") List<Integer> sounds
+    @PostMapping(consumes = {
+        MediaType.IMAGE_PNG_VALUE,
+                MediaType.IMAGE_JPEG_VALUE,
+                MediaType.APPLICATION_OCTET_STREAM_VALUE,
+            MediaType.MULTIPART_FORM_DATA_VALUE
+    })
+    public ResponseEntity<ApiResult<ImageResponse>> add(@RequestBody List<MultipartFile> files,
+                                                        @RequestParam(value = "image",required = false) Integer image,
+                                                        @RequestParam(value = "words",required = false) List<Integer> words,
+                                                        @RequestParam(value = "sounds",required = false) List<Integer> sounds
     ) {
         try {
+            var file = files.getFirst();
             var data = file.getBytes();
 
             var request = MediaRequest.builder()
@@ -60,6 +71,7 @@ public class ImageController{
         }catch (Exception ex){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
+
     }
 
     @GetMapping("{sku}/sku")
@@ -91,7 +103,11 @@ public class ImageController{
                                                                              @RequestParam boolean sku) {
         List<ImageDao> results;
         if (!(ordinal || sku)){
-            throw new RuntimeException("identifier must be set as ordinal or sku");
+            Exception ex = new ImageNotFoundException("identifier type must be set");
+
+            ErrorResponse errorResponse = ErrorResponse
+                    .builder(ex,HttpStatus.BAD_REQUEST, ex.getMessage()).build();
+            throw new AppException("specify an identifier",122,errorResponse);
         }
         if (ordinal){
             int wordOrdinal = (Integer) identifier;
