@@ -64,4 +64,8 @@ public class WordService {
     public Optional<WordDao> retrieveBySku(String sku) {
         return wordViewRepository.findBySku(sku);
     }
+
+    public List<Word> findEntitiesByOrdinals(List<Integer> ordinals) {
+        return wordRepository.findByOrdinalIn(ordinals);
+    }
 }

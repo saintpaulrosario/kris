@@ -25,4 +25,7 @@ public class Word extends BaseIdentity {
     @Builder.Default
     private List<Content> contents = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private List<Image> images = new ArrayList<>();
+
 }

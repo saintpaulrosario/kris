@@ -66,6 +66,9 @@ public class Content extends BaseIdentity {
     @Builder.Default
     private List<Text> dialects = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "contents", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private List<Sound> sounds = new ArrayList<>();
+
 
 // what content type?
 }

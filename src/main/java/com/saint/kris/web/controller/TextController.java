@@ -21,8 +21,11 @@ public class TextController {
     @GetMapping
     public ResponseEntity<ApiResult<List<TextDao>>> retrieveAll() {
         var payload = textService.retrieveAll();
-        var apiResult = ApiResult.<List<TextDao>>builder();
 
-        return ResponseEntity.status(HttpStatus.OK).body(apiResult.payload(payload).build());
+        ApiResult<List<TextDao>> apiResult = ApiResult.<List<TextDao>>builder()
+                .payload(payload)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 }
