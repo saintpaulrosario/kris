@@ -17,11 +17,6 @@ import java.util.List;
 @RequiredArgsConstructor
 //@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Word extends BaseIdentity {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
-
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Text> texts = new ArrayList<>();

@@ -1,12 +1,13 @@
 package com.saint.kris.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -14,6 +15,11 @@ import lombok.experimental.SuperBuilder;
 @MappedSuperclass
 @RequiredArgsConstructor
 public class BaseIdentity extends BaseAudit{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(nullable = false)
+    private UUID id;
 
     @Column(name = "sku",nullable = false)
     private String sku;

@@ -7,9 +7,10 @@ import java.util.List;
 
 public interface ContentDao extends BaseIdentityDao{
     String getPayload();
-    //@Value("#{target.types}")
-    List<String> getTypes();
     BaseIdentityDao getWord();
-    //@Value("#{target.text}")
     BaseIdentityDao getText();
+    List<BaseIdentityDao> getTypes();
+    BaseIdentityDao getScript();
+    List<BaseIdentityDao> getLanguages();
+    List<BaseIdentityDao> getDialects();
 }

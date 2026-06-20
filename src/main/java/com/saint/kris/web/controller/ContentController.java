@@ -8,10 +8,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -44,6 +42,33 @@ public class ContentController {
         ContentDao payload = result.get();
 
         var apiResult = ApiResult.<ContentDao>builder()
+                .payload(payload)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    // maybe add lang, script, and dialect
+    @GetMapping("identifier")
+    public ResponseEntity<ApiResult<List<ContentDao>>> retrieveIdentifier(@RequestParam(required = false) Integer ordinal,
+                                                                    @RequestParam(required = false) Integer row,
+                                                                          @RequestParam(required = false)  Integer lang,
+                                                                          @RequestParam(required = false)  Integer script,
+                                                                          @RequestParam(required = false)  Integer dialect) {
+        List<ContentDao> payload = null;
+        if(!ObjectUtils.isEmpty(row) && !ObjectUtils.isEmpty(ordinal)){
+            payload = contentService.retrieveByOrdinalAndRow(ordinal, row);
+        }
+        else if(!ObjectUtils.isEmpty(ordinal)){
+            payload = contentService.retrieveOrdinal(ordinal);
+        }else{
+            payload = contentService.retrieveByRow(row);
+        }
+
+        if(payload.isEmpty()){
+            return ResponseEntity.noContent().build();
+        }
+
+        var apiResult = ApiResult.<List<ContentDao>>builder()
                 .payload(payload)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);

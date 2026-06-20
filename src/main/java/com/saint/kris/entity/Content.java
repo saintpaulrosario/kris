@@ -28,11 +28,6 @@ import java.util.List;
 // TODO make body generic
 public class Content extends BaseIdentity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(nullable = false)
-    private Long id;
-
     //private String header;
     @Column(name = "payload", nullable = false)
     private String payload;
@@ -40,41 +35,37 @@ public class Content extends BaseIdentity {
     @ManyToOne(cascade = {CascadeType.ALL})
     private Word word;
 
-//    @ManyToOne(cascade = {CascadeType.ALL})
-//    private Text dialect;
-
-
-
-//    @ManyToOne(cascade = CascadeType.ALL)
-//    @JoinColumn(name = "script_id")
-//    private Text script;
-//
-//    @ManyToOne(cascade = CascadeType.ALL)
-//    @JoinColumn(name = "language_id")
-//    private Text language;
-
-
-
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "text_id")
     private Text text;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_type",
+    @JoinTable(name = "content_types",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "types_id"))
     @Builder.Default
     private List<Text> types = new ArrayList<>();
 
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "script_id")
     private Text script;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "content_languages",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "language_id"))
+    @Builder.Default
     private List<Text> languages = new ArrayList<>();
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Text> dialect = new ArrayList<>();
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "content_dialects",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "text_id"))
+
+    @Builder.Default
+    private List<Text> dialects = new ArrayList<>();
+
 
 // what content type?
 }

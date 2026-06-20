@@ -23,14 +23,12 @@ import java.util.Set;
 
 //TODO should only have script and langauage
 public class Text extends BaseIdentity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(nullable = false)
-    private Long id;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "word_id")
     private Word word;
+
+
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "text_script",
@@ -46,6 +44,14 @@ public class Text extends BaseIdentity {
     @Builder.Default
     private List<Text> languages = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "text_dialects",
+            joinColumns = @JoinColumn(name = "text_id"),
+            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+
+    @Builder.Default
+    private List<Text> dialects = new ArrayList<>();
+
 
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
@@ -55,12 +61,8 @@ public class Text extends BaseIdentity {
     @Builder.Default
     private List<Text> types = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "text_dialects",
-            joinColumns = @JoinColumn(name = "text_id"),
-            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
-
+    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<Text> dialects = new ArrayList<>();
+    private List<Content> contents = new ArrayList<>();
 
 }

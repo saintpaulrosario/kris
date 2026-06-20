@@ -6,8 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-public interface WordViewRepository extends JpaRepository<Word, Long> {
+public interface WordViewRepository extends JpaRepository<Word, UUID> {
     Optional<WordDao> findBySku(String sku);
     List<WordDao> findAllProjectedBy();
 }

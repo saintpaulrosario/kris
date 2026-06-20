@@ -44,7 +44,7 @@ public class ContentService {
                         .build());
 
         content.getLanguages().add(language);
-        content.getDialect().add(dialect);
+        content.getDialects().add(dialect);
         content.getTypes().addAll(types);
         return contentRepository.save(content);
     }
@@ -56,5 +56,21 @@ public class ContentService {
 
     public Optional<ContentDao> retrieveBySku(String sku) {
         return contentViewRepository.findBySku(sku);
+    }
+
+    public List<ContentDao> retrieveByOrdinalAndRow(Integer ordinal, Integer row) {
+        return null;
+    }
+
+    public List<ContentDao> retrieveOrdinalOrRow(Integer ordinal, Integer row) {
+        return contentViewRepository.findAllProjectedByOrdinalOrRow(ordinal, row);
+    }
+
+    public List<ContentDao> retrieveOrdinal(Integer ordinal) {
+        return contentViewRepository.findAllProjectedByOrdinal(ordinal);
+    }
+
+    public List<ContentDao> retrieveByRow(Integer row) {
+        return contentViewRepository.findAllProjectedByRow(row);
     }
 }
