@@ -40,16 +40,20 @@ public class Content extends BaseIdentity {
     @ManyToOne(cascade = {CascadeType.ALL})
     private Word word;
 
-    @ManyToOne(cascade = {CascadeType.ALL})
-    private Text dialect;
+//    @ManyToOne(cascade = {CascadeType.ALL})
+//    private Text dialect;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "script_id")
-    private Text script;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "language_id")
-    private Text language;
+
+//    @ManyToOne(cascade = CascadeType.ALL)
+//    @JoinColumn(name = "script_id")
+//    private Text script;
+//
+//    @ManyToOne(cascade = CascadeType.ALL)
+//    @JoinColumn(name = "language_id")
+//    private Text language;
+
+
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "text_id")
@@ -61,5 +65,16 @@ public class Content extends BaseIdentity {
             inverseJoinColumns = @JoinColumn(name = "types_id"))
     @Builder.Default
     private List<Text> types = new ArrayList<>();
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "script_id")
+    private Text script;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Text> languages = new ArrayList<>();
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Text> dialect = new ArrayList<>();
+
 // what content type?
 }

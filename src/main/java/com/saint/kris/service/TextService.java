@@ -26,17 +26,18 @@ public class TextService {
     public Text getOrSave(Word word,TextRequest request) {
         Text script = textRepository.findByOrdinal(request.getScript()).orElse(null);
         Text language = textRepository.findByOrdinal(request.getLanguage()).orElse(null);
-
+        Text dialect = textRepository.findByOrdinal(request.getDialect()).orElse(null);
         Text text = textRepository.findByOrdinalEquals(request.getOrdinal()).orElse(Text.builder()
                 .sku(UUID.randomUUID().toString())
                 .row(request.getRow())
-                        .word(word)
+                .word(word)
                 .ordinal(request.getOrdinal())
                 .build());
 
         List<Text> types = findEntitiesByOrdinal(request.getTypes());
         text.setTypes(types);
         text.getScripts().add(script);
+        text.getDialects().add(dialect);
         text.getLanguages().add(language);
         // todo same for dialects
         return textRepository.save(text);

@@ -27,9 +27,9 @@ public class ContentService {
     @Transactional
     public Content save(Word word,Text text,ContentRequest request){
         List<Text> types = textService.findEntitiesByOrdinal(request.getTypes());
-        Text script = textService.findByOrdinal(request.getScript()).orElse(null);
         Text language = textService.findByOrdinal(request.getLanguage()).orElse(null);
         Text dialect = textService.findByOrdinal(request.getDialect()).orElse(null);
+        Text script = textService.findByOrdinal(request.getScript()).orElse(null);
 
         Content content = contentRepository.findByOrdinalAndPayload(request.getOrdinal(),request.getPayload()).
                 orElse(Content.builder()
@@ -38,13 +38,13 @@ public class ContentService {
                         .types(types)
                         .ordinal(request.getOrdinal())
                         .payload(request.getPayload())
-                        .dialect(dialect)
+                        .script(script)
                         .text(text)
                         .word(word)
                         .build());
 
-        content.setDialect(dialect);
-        content.setLanguage(language);
+        content.getLanguages().add(language);
+        content.getDialect().add(dialect);
         content.getTypes().addAll(types);
         return contentRepository.save(content);
     }

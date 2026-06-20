@@ -66,6 +66,7 @@ public class DataLoaderController extends BaseLoader {
                                 .ordinal(ordinal)
                                 .language(lang)
                                 .script(script)
+                                .dialect(dialect)
                                 .content(contentRequest)
                                 .types(types)
                                 .build();

@@ -47,11 +47,20 @@ public class Text extends BaseIdentity {
     private List<Text> languages = new ArrayList<>();
 
 
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "text_types",
             joinColumns = @JoinColumn(name = "text_id"),
             inverseJoinColumns = @JoinColumn(name = "type_id"))
     @Builder.Default
     private List<Text> types = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "text_dialects",
+            joinColumns = @JoinColumn(name = "text_id"),
+            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+
+    @Builder.Default
+    private List<Text> dialects = new ArrayList<>();
 
 }
