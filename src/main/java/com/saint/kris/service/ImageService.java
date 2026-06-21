@@ -8,7 +8,11 @@ import com.saint.kris.repository.ImageRepository;
 import com.saint.kris.repository.view.ImageViewRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -78,4 +82,40 @@ public class ImageService {
     public List<ImageDao> findByWordSku(String wordSku) {
         return  imageViewRepository.findProjectedByWords_Sku(wordSku);
     }
+
+    @Transactional
+    public List<Image> addByOrdinalIdentifier(List<Integer> imageOrdinal, List<Integer> wordOrdinals, List<Integer> soundOrdinal, List<MultipartFile> files) throws IOException {
+        List<Word> words = wordService.findEntitiesByOrdinals(wordOrdinals);
+        // todo same for sounds
+
+        if(words.isEmpty()){
+            throw new RuntimeException("no word found");
+        }
+
+        List<Image> images = new ArrayList<>();
+
+        for(int idx = 0 ; idx < files.size(); idx++){
+            int ordinal = imageOrdinal.get(idx);
+            MultipartFile file = files.get(idx);
+
+            var image = Image.builder()
+                    .sku(UUID.randomUUID().toString())
+                    .ordinal(ordinal)
+                    .contentType(file.getContentType())
+                    .fileName(file.getOriginalFilename())
+                    .size(file.getSize())
+                    .payload(file.getBytes())
+                    .words(words)
+                    .build();
+
+            images.add(image);
+        }
+
+        return imageRepository.saveAll(images);
+    }
+
+//    @Transactional
+//    public List<ImageDao> addBySkuIdentifier(List<Integer> imageOrdinal, List<String> wordsSku, List<String> soundSku, List<MultipartFile> files) {
+//        return null;
+//    }
 }

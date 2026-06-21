@@ -1,6 +1,7 @@
 package com.saint.kris.web.controller;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.TextDao;
+import com.saint.kris.entity.Image;
 import com.saint.kris.exception.AppException;
 import com.saint.kris.exception.ImageNotFoundException;
 import com.saint.kris.model.MediaRequest;
@@ -13,6 +14,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.MultiValueMap;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 import org.springframework.web.ErrorResponse;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartRequest;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
@@ -32,39 +35,48 @@ public class ImageController{
     private final ModelMapper modelMapper;
     private final ImageService imageService;
 
+    //todo imageOrds and files are mapped index wise hence they must have same size
     @PostMapping(consumes = {
-        MediaType.IMAGE_PNG_VALUE,
-                MediaType.IMAGE_JPEG_VALUE,
-                MediaType.APPLICATION_OCTET_STREAM_VALUE,
-            MediaType.MULTIPART_FORM_DATA_VALUE
+            MediaType.IMAGE_PNG_VALUE,
+            MediaType.IMAGE_JPEG_VALUE,
+           // MediaType.APPLICATION_OCTET_STREAM_VALUE,
+            MediaType.MULTIPART_FORM_DATA_VALUE,
+            "image/png;charset=UTF-8"
     })
-    public ResponseEntity<ApiResult<ImageResponse>> add(@RequestBody List<MultipartFile> files,
-                                                        @RequestParam(value = "image",required = false) Integer image,
-                                                        @RequestParam(value = "words",required = false) List<Integer> words,
-                                                        @RequestParam(value = "sounds",required = false) List<Integer> sounds
-    ) {
+    public ResponseEntity<ApiResult<List<ImageResponse>>> add(@RequestPart(name = "file") List<MultipartFile> files,
+                                                        @RequestParam(value = "images_ord") List<Integer> imagesOrds,
+                                                        @RequestParam(value = "words_ord") List<Integer> wordsOrd,
+                                                        @RequestParam(value = "words_sku",required = false) List<String> wordsSku,
+                                                        @RequestParam(value = "sound_ord",required = false) List<Integer> soundsOrd,
+                                                        @RequestParam(value = "sounds_sku",required = false) List<String> soundsSku,
+                                                        @RequestParam(value = "searchBySku",required = false) boolean searchBySku) {
         try {
-            var file = files.getFirst();
-            var data = file.getBytes();
 
-            var request = MediaRequest.builder()
-                    .size(file.getSize())
-                    .fileName(file.getOriginalFilename())
-                    .ordinal(image)
-                    .words(words)
-                    .sounds(sounds)
-                    .payload(data)
-                    .build();
+            if(files.size() != imagesOrds.size()){
+                //todo message: same number of files and imageOrd must be provided
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            }
 
-            var result = imageService.add(request);
+            List<Image> results = imageService.addByOrdinalIdentifier(imagesOrds,wordsOrd,soundsOrd,files);
 
-            var payload = modelMapper.map(result , ImageResponse.class);
-            String encoding = Base64.getEncoder().encodeToString(result.getPayload());
-            payload.setPayload(encoding);
+           if(results.isEmpty()){
+               throw new AppException("",1,null);
+           }
 
-            ApiResult<ImageResponse> apiResult = ApiResult.<ImageResponse>builder()
+           List<ImageResponse> payloads = new ArrayList<>();
+
+           for(Image image: results){
+               var payload = modelMapper.map(image , ImageResponse.class);
+              // String encoding = Base64.getEncoder().encodeToString(image.getPayload());
+               //payload.setPayload(encoding);
+
+               payloads.add(payload);
+           }
+
+
+            ApiResult<List<ImageResponse>> apiResult = ApiResult.<List<ImageResponse>>builder()
                     .success(true)
-                    .payload(payload)
+                    .payload(payloads)
                     .build();
 
             return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
@@ -88,7 +100,7 @@ public class ImageController{
 
         var payload = modelMapper.map(result, ImageResponse.class);
         String encoding = Base64.getEncoder().encodeToString(result.getPayload());
-        payload.setPayload(encoding);
+       // payload.setPayload(encoding);
 
         ApiResult<ImageResponse> apiResult = ApiResult.<ImageResponse>builder()
                 .payload(payload)
@@ -127,7 +139,7 @@ public class ImageController{
         for(ImageDao image : results) {
             var response = modelMapper.map(image, ImageResponse.class);
             String encodedImage =  Base64.getEncoder().encodeToString(image.getPayload());
-            response.setPayload(encodedImage);
+            //response.setPayload(encodedImage);
 
             payload.add(response);
         }
