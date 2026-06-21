@@ -18,23 +18,7 @@ import java.util.List;
 @SuperBuilder
 //@MappedSuperclass
 @RequiredArgsConstructor
-public class Image extends BaseIdentity{
-
-    @Lob
-    @Column(name = "payload", columnDefinition = "LONGBLOB")
-    private byte[] payload;
-
-    private String contentType;
-
-    private String fileName;
-
-    private String description;
-
-    @Builder.Default
-    private List<String> tags = new ArrayList<>();
-
-    private long size;
-
+public class Image extends Instrument{
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "image_words",
             joinColumns = @JoinColumn(name = "image_id"),
@@ -46,9 +30,4 @@ public class Image extends BaseIdentity{
             joinColumns = @JoinColumn(name = "image_id"),
             inverseJoinColumns = @JoinColumn(name = "sound_id"))
     private List<Sound> sounds = new ArrayList<>();
-
-    public String getPayloadAsString() {
-        String encoding = Base64.getEncoder().encodeToString(this.payload);
-        return encoding;
-    }
 }

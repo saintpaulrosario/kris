@@ -8,6 +8,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
 @Getter
@@ -30,4 +31,10 @@ public class Instrument extends BaseIdentity {
     private List<String> tags = new ArrayList<>();
 
     private long size;
+
+
+    public String getPayloadAsString() {
+        String encoding = Base64.getEncoder().encodeToString(this.payload);
+        return encoding;
+    }
 }
