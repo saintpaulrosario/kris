@@ -9,6 +9,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface WordViewRepository extends JpaRepository<Word, UUID> {
-    Optional<WordDao> findBySku(String sku);
+    Optional<WordDao> findProjectedBySku(String sku);
     List<WordDao> findAllProjectedBy();
+
+    Optional<WordDao> findProjectedByOrdinal(Integer sku);
+
+    Optional<WordDao> findProjectedBySkuAndOrdinal(String sku, Integer ordinal);
 }

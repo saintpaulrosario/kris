@@ -4,10 +4,8 @@ import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
-import com.saint.kris.model.Types;
 import com.saint.kris.repository.WordRepository;
 import com.saint.kris.repository.view.WordViewRepository;
-import com.saint.kris.utility.SkuGenerator;
 import com.saint.kris.web.request.WordRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -62,10 +60,20 @@ public class WordService {
     }
 
     public Optional<WordDao> retrieveBySku(String sku) {
-        return wordViewRepository.findBySku(sku);
+        return wordViewRepository.findProjectedBySku(sku);
     }
 
     public List<Word> findEntitiesByOrdinals(List<Integer> ordinals) {
         return wordRepository.findByOrdinalIn(ordinals);
+    }
+
+    public Optional<WordDao> retrieveByOrdinal(Integer ordinal) {
+        var result = wordViewRepository.findProjectedByOrdinal(ordinal);
+        return result;
+    }
+
+    public Optional<WordDao> findBySkuAndOrdinal(String sku, Integer ordinal) {
+        var result =  wordViewRepository.findProjectedBySkuAndOrdinal(sku, ordinal);
+        return result;
     }
 }

@@ -19,6 +19,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -56,17 +58,25 @@ public class WordController implements WordApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @GetMapping("{sku}/identifier")
-    public ResponseEntity<ApiResult<WordDto>> retrieveBySkuOrOrdinal(@PathVariable String sku) {
+    @GetMapping("identifier")
+    public ResponseEntity<ApiResult<WordDao>> retrieveBySkuOrOrdinal(@RequestParam(name = "sku",required = false) String sku,
+                                                                     @RequestParam(name = "ordinal",required = false) Integer ordinal) {
+        WordDao payload = null;
+        if(StringUtils.hasText(sku) && !ObjectUtils.isEmpty(ordinal)){
+            payload = wordService.findBySkuAndOrdinal(sku, ordinal).orElse(null);
+        }
+        else if(StringUtils.hasText(sku)){
+            payload = wordService.retrieveBySku(sku).orElse(null);
+        }else {
+            payload = wordService.retrieveByOrdinal(ordinal).orElse(null);
+        }
 
-        var result = wordService.retrieveBySku(sku);
-
-        if(result.isEmpty()) {
+        if(ObjectUtils.isEmpty(payload)) {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
 
-        var payload = modelMapper.map(result, WordDto.class);
-        var apiResult = ApiResult.<WordDto>builder();
+        var apiResult = ApiResult.<WordDao>builder();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult.payload(payload).build());
     }
+
 }

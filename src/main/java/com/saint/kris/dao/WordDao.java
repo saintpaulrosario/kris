@@ -8,4 +8,5 @@ import java.util.List;
 public interface WordDao extends BaseIdentityDao {
     List<BaseIdentityDao> getTexts();
     List<BaseIdentityDao> getContents();
+    List<BaseIdentityDao> getImages();
 }
