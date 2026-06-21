@@ -1,12 +1,14 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
 @Table(name = "image")
@@ -14,6 +16,7 @@ import java.util.List;
 @Getter
 @Setter
 @SuperBuilder
+//@MappedSuperclass
 @RequiredArgsConstructor
 public class Image extends BaseIdentity{
 
@@ -27,7 +30,8 @@ public class Image extends BaseIdentity{
 
     private String description;
 
-    private List<String> tags;
+    @Builder.Default
+    private List<String> tags = new ArrayList<>();
 
     private long size;
 
@@ -43,4 +47,8 @@ public class Image extends BaseIdentity{
             inverseJoinColumns = @JoinColumn(name = "sound_id"))
     private List<Sound> sounds = new ArrayList<>();
 
+    public String getPayloadAsString() {
+        String encoding = Base64.getEncoder().encodeToString(this.payload);
+        return encoding;
+    }
 }

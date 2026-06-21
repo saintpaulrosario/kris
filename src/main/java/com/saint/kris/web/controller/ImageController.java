@@ -67,8 +67,8 @@ public class ImageController{
 
            for(Image image: results){
                var payload = modelMapper.map(image , ImageResponse.class);
-              // String encoding = Base64.getEncoder().encodeToString(image.getPayload());
-               //payload.setPayload(encoding);
+              String encoding = Base64.getEncoder().encodeToString(image.getPayload());
+               payload.setPayload(encoding);
 
                payloads.add(payload);
            }
@@ -86,29 +86,41 @@ public class ImageController{
 
     }
 
-    @GetMapping("{sku}/sku")
-    public ResponseEntity<ApiResult<ImageResponse>> fetchBySku(
-            @PathVariable String sku) {
-
-
+    @GetMapping("{identifier}/identifier")
+    public ResponseEntity<ApiResult<ImageDao>> fetchBySku(
+            @PathVariable String identifier,
+            @RequestParam(name = "sku",required = false) boolean sku,
+            @RequestParam(name="ordinal",required = false) boolean ordinal) {
         //  todo not throw exception using handler.. create custom exceptions class
-        var result = imageService.findBySku(sku).orElse(null);
+
+        ImageDao result;
+        if((ordinal && sku) || !(ordinal || sku)){
+            throw new AppException("only one of ordinal or  sku must be set tot true",122,null);
+        }
+
+        if(ordinal){
+            Integer parseOrdinal = Integer.parseInt(identifier);
+            result = imageService.findByOrdinal(parseOrdinal).orElse(null);
+        }else{
+            result = imageService.findBySku(identifier).orElse(null);
+        }
 
         if(ObjectUtils.isEmpty(result)){
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
 
-        var payload = modelMapper.map(result, ImageResponse.class);
-        String encoding = Base64.getEncoder().encodeToString(result.getPayload());
+       // var payload = modelMapper.map(result, ImageResponse.class);
+       // String encoding = Base64.getEncoder().encodeToString(result.getPayload());
        // payload.setPayload(encoding);
 
-        ApiResult<ImageResponse> apiResult = ApiResult.<ImageResponse>builder()
-                .payload(payload)
+        ApiResult<ImageDao> apiResult = ApiResult.<ImageDao>builder()
+                .payload(result)
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    // get image given the word's identifier
     @GetMapping("{identifier}/word")
     public ResponseEntity<ApiResult<List<ImageResponse>>> fetchByWordOrdinal(@PathVariable Object identifier,
                                                                                  @RequestParam boolean ordinal,
@@ -136,13 +148,13 @@ public class ImageController{
 
         List<ImageResponse> payload = new ArrayList<>();
 
-        for(ImageDao image : results) {
-            var response = modelMapper.map(image, ImageResponse.class);
-            String encodedImage =  Base64.getEncoder().encodeToString(image.getPayload());
-            //response.setPayload(encodedImage);
-
-            payload.add(response);
-        }
+//        for(ImageDao image : results) {
+//            var response = modelMapper.map(image, ImageResponse.class);
+//            String encodedImage =  Base64.getEncoder().encodeToString(image.getPayload());
+//            response.setPayload(encodedImage);
+//
+//            payload.add(response);
+//        }
 
         ApiResult<List<ImageResponse>> apiResult = ApiResult.<List<ImageResponse>>builder()
                 .payload(payload)

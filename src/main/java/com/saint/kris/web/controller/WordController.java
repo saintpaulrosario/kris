@@ -61,7 +61,7 @@ public class WordController implements WordApi {
     @GetMapping("identifier")
     public ResponseEntity<ApiResult<WordDao>> retrieveBySkuOrOrdinal(@RequestParam(name = "sku",required = false) String sku,
                                                                      @RequestParam(name = "ordinal",required = false) Integer ordinal) {
-        WordDao payload = null;
+        WordDao payload;
         if(StringUtils.hasText(sku) && !ObjectUtils.isEmpty(ordinal)){
             payload = wordService.findBySkuAndOrdinal(sku, ordinal).orElse(null);
         }

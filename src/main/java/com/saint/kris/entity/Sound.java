@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -16,6 +17,22 @@ import java.util.List;
 @SuperBuilder
 @RequiredArgsConstructor
 public class Sound extends BaseIdentity{
+
+    @Lob
+    @Column(name = "payload", columnDefinition = "LONGBLOB")
+    private byte[] payload;
+
+    private String contentType;
+
+    private String fileName;
+
+    private String description;
+
+    @Builder.Default
+    private List<String> tags = new ArrayList<>();
+
+    private long size;
+
     @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "sound_contents",
             joinColumns = @JoinColumn(name = "sound_id"),

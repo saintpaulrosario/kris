@@ -1,0 +1,33 @@
+package com.saint.kris.entity;
+
+import jakarta.persistence.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter
+@Setter
+@SuperBuilder
+@MappedSuperclass
+@RequiredArgsConstructor
+public class Instrument extends BaseIdentity {
+    @Lob
+    @Column(name = "payload", columnDefinition = "LONGBLOB")
+    private byte[] payload;
+
+    private String contentType;
+
+    private String fileName;
+
+    private String description;
+
+    @Builder.Default
+    private List<String> tags = new ArrayList<>();
+
+    private long size;
+}

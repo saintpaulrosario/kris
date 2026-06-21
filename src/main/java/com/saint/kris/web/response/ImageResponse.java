@@ -3,12 +3,14 @@ package com.saint.kris.web.response;
 import com.saint.kris.dto.BaseIdentityDto;
 import com.saint.kris.dto.WordDto;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+@NoArgsConstructor
 @Data
 public class ImageResponse extends BaseIdentityDto {
-    private byte[] payload;
+    private String payload;
     private String contentType;
 
     private String fileName;
