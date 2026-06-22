@@ -73,4 +73,8 @@ public class ContentService {
     public List<ContentDao> retrieveByRow(Integer row) {
         return contentViewRepository.findAllProjectedByRow(row);
     }
+
+    public List<ContentDao> retrieveByTextSku(String textIdentifier) {
+        return contentViewRepository.findProjectedByText_sku(textIdentifier);
+    }
 }

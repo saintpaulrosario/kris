@@ -18,4 +18,8 @@ public interface ImageViewRepository extends JpaRepository<Image, UUID> {
     List<ImageDao> findProjectedByWords_Ordinal(Integer wordOrdinal);
 
     List<ImageDao> findProjectedByWords_Sku(String wordSku);
+
+    List<ImageDao> findProjectedByOrdinalIn(List<Integer> ordinals);
+
+    List<ImageDao> findProjectedBySkuIn(List<String> skus);
 }

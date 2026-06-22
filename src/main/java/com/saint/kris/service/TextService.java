@@ -69,4 +69,11 @@ public class TextService {
         return results;
     }
 
+    public Optional<TextDao> retrieveBySku(String sku) {
+        return textViewRepository.findProjectedBySku(sku);
+    }
+
+    public Optional<TextDao> retrieveByOrdinal(Integer ordinal) {
+        return textViewRepository.findProjectedByOrdinal(ordinal);
+    }
 }

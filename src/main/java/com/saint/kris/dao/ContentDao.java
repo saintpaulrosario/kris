@@ -13,4 +13,5 @@ public interface ContentDao extends BaseIdentityDao{
     BaseIdentityDao getScript();
     List<BaseIdentityDao> getLanguages();
     List<BaseIdentityDao> getDialects();
+    List<BaseIdentityDao> getSounds();
 }

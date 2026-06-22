@@ -114,6 +114,14 @@ public class ImageService {
         return imageRepository.saveAll(images);
     }
 
+    public List<ImageDao> findByOrdinals(List<Integer> ordinals) {
+        return imageViewRepository.findProjectedByOrdinalIn(ordinals);
+    }
+
+    public List<ImageDao> findBySkus(List<String> identifiers) {
+        return imageViewRepository.findProjectedBySkuIn(identifiers);
+    }
+
 //    @Transactional
 //    public List<ImageDao> addBySkuIdentifier(List<Integer> imageOrdinal, List<String> wordsSku, List<String> soundSku, List<MultipartFile> files) {
 //        return null;

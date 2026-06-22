@@ -32,6 +32,7 @@ public class ContentController {
         return ResponseEntity.ok(apiResult);
     }
 
+    // retrive a single content
     @GetMapping("{sku}")
     public ResponseEntity<ApiResult<ContentDao>> retrieveBySku(@PathVariable String sku) {
         Optional<ContentDao> result = contentService.retrieveBySku(sku);
@@ -47,30 +48,50 @@ public class ContentController {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    // maybe add lang, script, and dialect
-    @GetMapping("identifier")
-    public ResponseEntity<ApiResult<List<ContentDao>>> retrieveIdentifier(@RequestParam(required = false) Integer ordinal,
-                                                                    @RequestParam(required = false) Integer row,
-                                                                          @RequestParam(required = false)  Integer lang,
-                                                                          @RequestParam(required = false)  Integer script,
-                                                                          @RequestParam(required = false)  Integer dialect) {
-        List<ContentDao> payload = null;
-        if(!ObjectUtils.isEmpty(row) && !ObjectUtils.isEmpty(ordinal)){
-            payload = contentService.retrieveByOrdinalAndRow(ordinal, row);
-        }
-        else if(!ObjectUtils.isEmpty(ordinal)){
-            payload = contentService.retrieveOrdinal(ordinal);
-        }else{
-            payload = contentService.retrieveByRow(row);
-        }
+    // retrive contents based on text identifier
+    //@GetMapping("{textIdentifier}/text/{script}/script/{lang}/lang/{dialect}/dialect")
+    @GetMapping("{textIdentifier}/text")
+    public ResponseEntity<ApiResult<List<ContentDao>>> retrieveByText(@PathVariable String textIdentifier,
+                                                                @RequestParam(required = false) boolean sku,
+                                                               @RequestParam(required = false) boolean ordinal) {
+        List<ContentDao> payload = contentService.retrieveByTextSku(textIdentifier);
 
         if(payload.isEmpty()){
             return ResponseEntity.noContent().build();
         }
-
         var apiResult = ApiResult.<List<ContentDao>>builder()
                 .payload(payload)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    // retrieve contents based on ordinal,row identifier
+    @GetMapping("{identifier}")
+    //@GetMapping("{textIdentifier}/text/{script}/script/{lang}/lang/{dialect}/dialect")
+    public ResponseEntity<ApiResult<List<ContentDao>>> retrieveIdentifier(@PathVariable Integer identifier,
+                                                                    @RequestParam(required = false) Integer row,
+                                                                          @RequestParam(required = false)  Integer lang,
+                                                                          @RequestParam(required = false)  Integer script,
+                                                                          @RequestParam(required = false)  Integer dialect) {
+//        List<ContentDao> payload = null;
+//        if(!ObjectUtils.isEmpty(row) && !ObjectUtils.isEmpty(ordinal)){
+//            payload = contentService.retrieveByOrdinalAndRow(ordinal, row);
+//        }
+//        else if(!ObjectUtils.isEmpty(ordinal)){
+//            payload = contentService.retrieveOrdinal(ordinal);
+//        }else{
+//            payload = contentService.retrieveByRow(row);
+//        }
+//
+//        if(payload.isEmpty()){
+//            return ResponseEntity.noContent().build();
+//        }
+//
+//        var apiResult = ApiResult.<List<ContentDao>>builder()
+//                .payload(payload)
+//                .build();
+//        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+//
+        return null;
     }
 }

@@ -10,6 +10,8 @@ import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.ImageResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
+import org.apache.commons.compress.compressors.gzip.GzipUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -88,7 +90,7 @@ public class ImageController{
 
     @GetMapping("{identifier}/identifier")
     public ResponseEntity<ApiResult<ImageDao>> fetchBySku(
-            @PathVariable String identifier,
+            @PathVariable  String identifier,
             @RequestParam(name = "sku",required = false) boolean sku,
             @RequestParam(name="ordinal",required = false) boolean ordinal) {
         //  todo not throw exception using handler.. create custom exceptions class
@@ -99,8 +101,8 @@ public class ImageController{
         }
 
         if(ordinal){
-            Integer parseOrdinal = Integer.parseInt(identifier);
-            result = imageService.findByOrdinal(parseOrdinal).orElse(null);
+            Integer parseInt = Integer.parseInt(identifier);
+            result = imageService.findByOrdinal(parseInt).orElse(null);
         }else{
             result = imageService.findBySku(identifier).orElse(null);
         }
@@ -108,7 +110,8 @@ public class ImageController{
         if(ObjectUtils.isEmpty(result)){
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
-
+       // maybe use gzip to compress the payload
+       // GzipCompressorInputStream
        // var payload = modelMapper.map(result, ImageResponse.class);
        // String encoding = Base64.getEncoder().encodeToString(result.getPayload());
        // payload.setPayload(encoding);
