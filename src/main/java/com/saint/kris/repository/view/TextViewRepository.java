@@ -14,4 +14,7 @@ public interface TextViewRepository extends JpaRepository<Text, UUID> {
     Optional<TextDao> findProjectedBySku(String sku);
 
     Optional<TextDao> findProjectedByOrdinal(Integer ordinal);
+
+    List<TextDao> findAllProjectedByWordSku(String sku);
+
 }

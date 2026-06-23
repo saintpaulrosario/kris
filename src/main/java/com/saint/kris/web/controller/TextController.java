@@ -43,10 +43,12 @@ public class TextController {
     }
 
     // retriev texts based on word's identifier'
-    @GetMapping("identifier/word")
-    public ResponseEntity<ApiResult<List<TextDao>>> retrieve(@RequestParam(name = "sku",required = false) String sku,
-                                                             @RequestParam(name = "ordinal",required = false) Integer ordinal) {
-        var payload = textService.retrieveAll();
+    @GetMapping("{identifier}/word")
+    public ResponseEntity<ApiResult<List<TextDao>>> retrieve(
+            @PathVariable String identifier,
+            @RequestParam(name = "sku",required = false) boolean sku,
+            @RequestParam(name = "ordinal",required = false) boolean ordinal) {
+        var payload = textService.retrieveAllByWordSku(identifier);
 
         ApiResult<List<TextDao>> apiResult = ApiResult.<List<TextDao>>builder()
                 .payload(payload)

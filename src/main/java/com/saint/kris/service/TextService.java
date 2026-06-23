@@ -76,4 +76,8 @@ public class TextService {
     public Optional<TextDao> retrieveByOrdinal(Integer ordinal) {
         return textViewRepository.findProjectedByOrdinal(ordinal);
     }
+
+    public List<TextDao> retrieveAllByWordSku(String identifier) {
+        return textViewRepository.findAllProjectedByWordSku(identifier);
+    }
 }
