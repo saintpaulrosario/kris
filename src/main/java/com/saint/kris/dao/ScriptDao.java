@@ -1,10 +1,8 @@
 package com.saint.kris.dao;
 
-import org.springframework.beans.factory.annotation.Value;
-
 import java.util.List;
 
-public interface ScriptDao extends BaseIdentityDao {
+public interface ScriptDao extends BaseIdentifierDao {
 
     //@Value("#{target.texts}")
     List<ContentDao> getContents();

@@ -2,7 +2,6 @@ package com.saint.kris.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
@@ -14,7 +13,7 @@ import java.util.UUID;
 @SuperBuilder
 @MappedSuperclass
 @RequiredArgsConstructor
-public class BaseIdentity extends BaseAudit{
+public class BaseIdentifier extends BaseAudit{
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -22,7 +21,7 @@ public class BaseIdentity extends BaseAudit{
     private UUID id;
 
     @Column(name = "sku",nullable = false)
-    private String sku;
+    private UUID sku;
 
     @Column(name = "ordinal",nullable = false)
     private Integer ordinal;

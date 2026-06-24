@@ -11,9 +11,11 @@ import java.util.List;
 @SuperBuilder
 public class ContentRequest extends BaseIdentifierRequest {
     private String payload;
+    private Integer rank;
     private TextRequest text;
     private List<Integer> types;
     private Integer script;
     private Integer language;
     private Integer dialect;
+    private List<Integer> sounds;
 }

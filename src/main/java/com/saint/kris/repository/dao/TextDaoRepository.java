@@ -1,4 +1,4 @@
-package com.saint.kris.repository.view;
+package com.saint.kris.repository.dao;
 
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.Text;
@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface TextViewRepository extends JpaRepository<Text, UUID> {
+public interface TextDaoRepository extends JpaRepository<Text, UUID> {
     List<TextDao> findAllProjectedBy();
 
     Optional<TextDao> findProjectedBySku(String sku);

@@ -26,49 +26,44 @@ import java.util.List;
 @SuperBuilder
 @RequiredArgsConstructor
 // TODO make body generic
-public class Content extends BaseIdentity {
+public class Content extends BaseIdentifier {
 
-    //private String header;
-    @Column(name = "payload", nullable = false)
-    private String payload;
 
-    @ManyToOne(cascade = {CascadeType.ALL})
-    private Word word;
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "text_id")
-    private Text text;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_types",
+    @JoinTable(name = "content_dialects",
             joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "types_id"))
+            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
     @Builder.Default
-    private List<Text> types = new ArrayList<>();
-
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "script_id")
-    private Text script;
+    private List<Dialect> dialects = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_languages",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
     @Builder.Default
-    private List<Text> languages = new ArrayList<>();
+    private List<Language> languages = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_dialects",
+    @JoinTable(name = "content_types",
             joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "text_id"))
-
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
     @Builder.Default
-    private List<Text> dialects = new ArrayList<>();
+    private List<Type> types = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "contents", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    private List<Sound> sounds = new ArrayList<>();
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "text_id")
+    private Text text;
 
 
-// what content type?
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "word_id", nullable = false)
+    private Word word;
+
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<Payload> payloads = new ArrayList<>();
+
+
+
 }

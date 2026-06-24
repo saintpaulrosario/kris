@@ -16,7 +16,7 @@ import java.util.List;
 @SuperBuilder
 @MappedSuperclass
 @RequiredArgsConstructor
-public class Instrument extends BaseIdentity {
+public class Instrument extends BaseIdentifier {
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
     private byte[] payload;

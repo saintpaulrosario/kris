@@ -1,6 +1,6 @@
 package com.saint.kris.dao;
 
-public interface BaseIdentityDao extends AuditBaseDao {
+public interface BaseIdentifierDao extends AuditBaseDao {
     String getSku();
     Integer getOrdinal();
     Integer getRow();

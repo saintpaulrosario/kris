@@ -5,7 +5,7 @@ import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.ImageRepository;
-import com.saint.kris.repository.view.ImageViewRepository;
+import com.saint.kris.repository.dao.ImageDaoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,7 +21,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ImageService {
     private final ImageRepository imageRepository;
-    private final ImageViewRepository imageViewRepository;
+    private final ImageDaoRepository imageDaoRepository;
     private final WordService wordService;
 
     public Optional<Image> findEntityByOrdinal(Integer ordinal) {
@@ -33,15 +33,15 @@ public class ImageService {
     }
 
     public Optional<ImageDao> findByOrdinal(Integer ordinal) {
-        return imageViewRepository.findProjectedByOrdinal(ordinal);
+        return imageDaoRepository.findProjectedByOrdinal(ordinal);
     }
 
     public Optional<ImageDao> findBySku(String sku) {
-        return imageViewRepository.findProjectedBySku(sku);
+        return imageDaoRepository.findProjectedBySku(sku);
     }
 
     public List<ImageDao> findByWordOrdinal(Integer wordOrdinal){
-       return imageViewRepository.findProjectedByWords_Ordinal(wordOrdinal);
+       return imageDaoRepository.findProjectedByWords_Ordinal(wordOrdinal);
     }
 
 
@@ -65,7 +65,7 @@ public class ImageService {
         }
 
         Image image = Image.builder()
-                .sku(UUID.randomUUID().toString())
+                .sku(UUID.randomUUID())
                 .row(request.getRow())
                 .ordinal(request.getOrdinal())
                 .size(request.getSize())
@@ -80,7 +80,7 @@ public class ImageService {
     }
 
     public List<ImageDao> findByWordSku(String wordSku) {
-        return  imageViewRepository.findProjectedByWords_Sku(wordSku);
+        return  imageDaoRepository.findProjectedByWords_Sku(wordSku);
     }
 
     @Transactional
@@ -99,7 +99,7 @@ public class ImageService {
             MultipartFile file = files.get(idx);
 
             var image = Image.builder()
-                    .sku(UUID.randomUUID().toString())
+                    .sku(UUID.randomUUID())
                     .ordinal(ordinal)
                     .contentType(file.getContentType())
                     .fileName(file.getOriginalFilename())
@@ -115,11 +115,11 @@ public class ImageService {
     }
 
     public List<ImageDao> findByOrdinals(List<Integer> ordinals) {
-        return imageViewRepository.findProjectedByOrdinalIn(ordinals);
+        return imageDaoRepository.findProjectedByOrdinalIn(ordinals);
     }
 
     public List<ImageDao> findBySkus(List<String> identifiers) {
-        return imageViewRepository.findProjectedBySkuIn(identifiers);
+        return imageDaoRepository.findProjectedBySkuIn(identifiers);
     }
 
 //    @Transactional

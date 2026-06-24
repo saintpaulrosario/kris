@@ -1,4 +1,4 @@
-package com.saint.kris.repository.view;
+package com.saint.kris.repository.dao;
 
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface WordViewRepository extends JpaRepository<Word, UUID> {
+public interface WordDaoRepository extends JpaRepository<Word, UUID> {
     Optional<WordDao> findProjectedBySku(String sku);
     List<WordDao> findAllProjectedBy();
 

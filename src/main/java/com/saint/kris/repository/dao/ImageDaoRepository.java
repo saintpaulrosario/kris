@@ -1,15 +1,14 @@
-package com.saint.kris.repository.view;
+package com.saint.kris.repository.dao;
 
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.entity.Image;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface ImageViewRepository extends JpaRepository<Image, UUID> {
+public interface ImageDaoRepository extends JpaRepository<Image, UUID> {
 
     Optional<ImageDao> findProjectedByOrdinal(Integer ordinal);
 

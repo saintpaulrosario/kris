@@ -16,7 +16,7 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
-public class Sound extends BaseIdentity{
+public class Sound extends BaseIdentifier {
 
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
@@ -33,13 +33,20 @@ public class Sound extends BaseIdentity{
 
     private long size;
 
-    @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "sound_contents",
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "sound_payloads",
             joinColumns = @JoinColumn(name = "sound_id"),
-            inverseJoinColumns = @JoinColumn(name = "content_id"))
-    private List<Content> contents = new ArrayList<>();
+            inverseJoinColumns = @JoinColumn(name = "payload_id"))
+    @Builder.Default
+    private List<Payload> payloads = new ArrayList<>();
 
     @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
     private List<Image> images = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "sound_dialects",
+            joinColumns = @JoinColumn(name = "sound_id"),
+            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+    private List<Dialect> dialects = new ArrayList<>();
 }

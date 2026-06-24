@@ -1,11 +1,9 @@
 package com.saint.kris.dao;
 
-import org.springframework.beans.factory.annotation.Value;
-
 import java.util.List;
 
-public interface LanguageDao extends BaseIdentityDao {
+public interface LanguageDao extends BaseIdentifierDao {
     //@Value("#{target.language.sku}")
-    List<BaseIdentityDao> getScripts();
+    List<BaseIdentifierDao> getScripts();
     List<ContentDao> getContents();
 }

@@ -1,14 +1,17 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
+import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Type;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.TextRepository;
-import com.saint.kris.repository.view.TextViewRepository;
+import com.saint.kris.repository.dao.TextDaoRepository;
 import com.saint.kris.web.request.TextRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,28 +21,33 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class TextService {
    private final TextRepository textRepository;
-   private final TextViewRepository textViewRepository;
+   private final TextDaoRepository textDaoRepository;
+   private final TypeService typeService;
+   private final ScriptService scriptService;
+
 
 
 
     @Transactional
     public Text getOrSave(Word word,TextRequest request) {
-        Text script = textRepository.findByOrdinal(request.getScript()).orElse(null);
-        Text language = textRepository.findByOrdinal(request.getLanguage()).orElse(null);
-        Text dialect = textRepository.findByOrdinal(request.getDialect()).orElse(null);
-        Text text = textRepository.findByOrdinalEquals(request.getOrdinal()).orElse(Text.builder()
-                .sku(UUID.randomUUID().toString())
-                .row(request.getRow())
-                .word(word)
-                .ordinal(request.getOrdinal())
-                .build());
+        Script script = scriptService.findByOrdinal(request.getScript()).orElse(null);
+        List<Type> types = typeService.findEntitiesByOrdinal(request.getTypes());
 
-        List<Text> types = findEntitiesByOrdinal(request.getTypes());
+        Text text = textRepository.findByOrdinal(request.getOrdinal()).orElse(null);
+
+        if(ObjectUtils.isEmpty(text)){
+            text = Text.builder()
+                    .sku(UUID.randomUUID())
+                    .row(request.getRow())
+                    .word(word)
+                    .ordinal(request.getOrdinal())
+                    .build();
+
+            text = textRepository.save(text);
+        }
+
         text.setTypes(types);
         text.getScripts().add(script);
-        text.getDialects().add(dialect);
-        text.getLanguages().add(language);
-        // todo same for dialects
         return textRepository.save(text);
     }
 
@@ -65,19 +73,19 @@ public class TextService {
 //    }
 
     public List<TextDao> retrieveAll() {
-        var results = textViewRepository.findAllProjectedBy();
+        var results = textDaoRepository.findAllProjectedBy();
         return results;
     }
 
     public Optional<TextDao> retrieveBySku(String sku) {
-        return textViewRepository.findProjectedBySku(sku);
+        return textDaoRepository.findProjectedBySku(sku);
     }
 
     public Optional<TextDao> retrieveByOrdinal(Integer ordinal) {
-        return textViewRepository.findProjectedByOrdinal(ordinal);
+        return textDaoRepository.findProjectedByOrdinal(ordinal);
     }
 
     public List<TextDao> retrieveAllByWordSku(String identifier) {
-        return textViewRepository.findAllProjectedByWordSku(identifier);
+        return textDaoRepository.findAllProjectedByWordSku(identifier);
     }
 }

@@ -9,6 +9,4 @@ import java.util.UUID;
 public interface ContentRepository extends JpaRepository<Content, UUID> {
     Optional<Content> findByOrdinal(Integer ordinal);
     Optional<Content> findByRowAndOrdinal(Integer row,Integer ordinal);
-
-    Optional<Content>  findByOrdinalAndPayload(Integer ordinal,String payload);
 }

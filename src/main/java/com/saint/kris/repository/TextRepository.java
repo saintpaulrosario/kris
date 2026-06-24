@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface TextRepository extends JpaRepository<Text, UUID> {
-    Optional<Text> findByOrdinalEquals(Integer ordinal);
 
     List<Text> findAllByOrdinalIn(List<Integer> types);
 

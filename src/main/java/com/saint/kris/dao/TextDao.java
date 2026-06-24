@@ -2,12 +2,12 @@ package com.saint.kris.dao;
 
 import java.util.List;
 
-public interface TextDao extends BaseIdentityDao {
-    BaseIdentityDao getWord();
-    List<BaseIdentityDao> getContents();
+public interface TextDao extends BaseIdentifierDao {
+    BaseIdentifierDao getWord();
+    List<BaseIdentifierDao> getContents();
     List<TypesDao> getTypes();
-    List<BaseIdentityDao> getScripts();
-    List<BaseIdentityDao> getLanguages();
-    List<BaseIdentityDao> getDialects();
+    List<BaseIdentifierDao> getScripts();
+    List<BaseIdentifierDao> getLanguages();
+    List<BaseIdentifierDao> getDialects();
     //LanguageDao getLanguage();
 }

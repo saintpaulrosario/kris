@@ -16,16 +16,13 @@ import java.util.List;
 @SuperBuilder
 @RequiredArgsConstructor
 //@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-public class Word extends BaseIdentity {
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+public class Word extends BaseIdentifier {
+
+    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
-    private List<Text> texts = new ArrayList<>();
+    private List<Image> images = new ArrayList<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Content> contents = new ArrayList<>();
-
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    private List<Image> images = new ArrayList<>();
-
 }
