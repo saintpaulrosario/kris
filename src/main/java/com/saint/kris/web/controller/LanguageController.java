@@ -27,7 +27,9 @@ public class LanguageController extends BaseLoader {
     public ResponseEntity<ApiResult<Dialect>> add(@RequestBody @Valid DialectRequest request){
         Sheet sheet = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
-        List<Row> referredRows = getReferredRows(sheet, references,1);
+
+        Sheet refSheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
+        List<Row> referredRows = getReferredRows(refSheet, references,1);
 
         List<Language> results = new ArrayList<>();
 
@@ -35,12 +37,9 @@ public class LanguageController extends BaseLoader {
             int rowNum = getNumeric(row, 0);
             int ordinal = getNumeric(row, 1);
             int script = getNumeric(row, 2);
-            int language = getNumeric(row, 3);
+           // int language = getNumeric(row, 3);
             String text = getText(row, 8);
 
-            if(ordinal != language){
-                throw new RuntimeException("ordinal and language should be equal");
-            }
 
             Language result = languageService.add(rowNum, ordinal,script,text);
 

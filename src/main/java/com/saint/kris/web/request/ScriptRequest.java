@@ -8,6 +8,9 @@ import lombok.Data;
 public class ScriptRequest {
     @NotBlank(message = "Sheet name is required")
     private String sheetName;
+    @NotBlank(message = "Sheet name is required")
+    private String refSheetName;
+
     private Integer sheetIndex;
 
     @NotBlank(message = "Language is required")
