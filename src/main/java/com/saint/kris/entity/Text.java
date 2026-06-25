@@ -37,4 +37,8 @@ public class Text extends BaseIdentifier {
     @Builder.Default
     private List<Content> contents = new ArrayList<>();
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "script_id")
+    private Script script;
+
 }

@@ -71,12 +71,13 @@ public class TextService {
      * @param payload content of the text
      * @return a new instance or updated of Text object
      */
-    public Text save(int row, Script script, String payload) {
+    public Text save(int row, Word script, String payload) {
         Text text = textRepository
                 .findByOrdinalAndWord_Ordinal(row, script.getOrdinal())
                 .orElseGet(() -> Text.builder()
+                        .sku(UUID.randomUUID())
                         .ordinal(row)
-                        //.script(script)
+                        .word(script)
                         .build());
         text = textRepository.save(text);
         contentService.save(script,text,payload,row);
