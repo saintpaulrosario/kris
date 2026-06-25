@@ -1,7 +1,6 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -28,46 +27,55 @@ import java.util.List;
 // TODO make body generic
 public class Content extends BaseIdentifier {
 
-
+    @Column(name = "payload")
+    private String payload;
+    private Integer rank;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_dialects",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
-    @Builder.Default
     private List<Dialect> dialects = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_languages",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
-    @Builder.Default
     private List<Language> languages = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_types",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
     private List<Type> types = new ArrayList<>();
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "text_id")
+    @ManyToOne(cascade = {CascadeType.ALL})
     private Text text;
 
 
-
-
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
-    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Payload> payloads = new ArrayList<>();
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "root_id")
+    @ManyToOne(cascade = {CascadeType.ALL})
     private Word root;
+
+    @ManyToOne(cascade = {CascadeType.ALL})
+    @JoinColumn
+    private Script script;
+
+    @ManyToOne(cascade = {CascadeType.ALL})
+    private Dialect dialect;
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "content_sounds",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "sound_id"))
+    private List<Sound> sounds = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "content_examples",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "example_id"))
+    private List<Example> examples = new ArrayList<>();
 
 }

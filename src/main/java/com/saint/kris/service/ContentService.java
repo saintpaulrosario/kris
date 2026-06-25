@@ -18,44 +18,22 @@ public class ContentService {
 
     private final ContentRepository contentRepository;
     private final ContentDaoRepository contentDaoRepository;
-    private final TextService textService;
-    private final TypeService typeService;
-    private final ScriptService scriptService;
-    private final DialectService dialectService;
-    private final LanguageService languageService;
-    //private final PayloadService payloadService;
-
-
 
     // update language, dialect list
     @Transactional
-    public Content save(Word word,Text text,ContentRequest request){
-        try {
-            Language language = languageService.findByOrdinal(request.getLanguage()).orElse(null);
-            Dialect dialect = dialectService.findByOrdinal(request.getDialect()).orElse(null);
-            List<Type> types = typeService.findEntitiesByOrdinal(request.getTypes());
-
-            Content content = contentRepository.findByOrdinal(request.getOrdinal()).orElse(null);
-
-            if(ObjectUtils.isEmpty(content)){
-                content =  Content.builder()
+    public Content save(Word word,Text text,String payload, int row){
+            Content content = contentRepository.findByOrdinalAndPayload(word.getOrdinal(),payload)
+                    .orElseGet(() -> Content.builder()
                         .sku(UUID.randomUUID())
-                        .row(request.getRow())
-                        .ordinal(request.getOrdinal())
+                        .row(row)
+                        .ordinal(word.getOrdinal())
                         .text(text)
+                        .payload(payload)
                         .word(word)
-                        .build();
+                        .build());
 
-                content = contentRepository.save(content);
-            }
-            //content.ge
-            content.getLanguages().add(language);
-            content.getDialects().add(dialect);
-            content.getTypes().addAll(types);
             return contentRepository.save(content);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+
     }
 
 
@@ -85,5 +63,40 @@ public class ContentService {
 
     public List<ContentDao> retrieveByTextSku(String textIdentifier) {
         return contentDaoRepository.findProjectedByText_sku(textIdentifier);
+    }
+
+    @Transactional
+    public Content save(Word word, Language language, Text text, int row, String payload) {
+        Content content = contentRepository.findByOrdinalAndPayloadAndLanguages_OrdinalIs(word.getOrdinal(),payload, language.getOrdinal())
+                .orElseGet(() -> Content.builder()
+                        .sku(UUID.randomUUID())
+                        .row(row)
+                        .ordinal(word.getOrdinal())
+                        .text(text)
+                        .payload(payload)
+                        .word(word)
+                        .build());
+
+        content.getLanguages().add(language);
+        return contentRepository.save(content);
+    }
+
+    @Transactional
+    public Content save(Script script, Language language, Dialect dialect, Text text, int rowNum, String payload) {
+        Content content = contentRepository
+                .findByOrdinalAndScript_OrdinalAndDialects_OrdinalAndLanguages_Ordinal(dialect.getOrdinal(),
+                        script.getOrdinal(),dialect.getOrdinal(),
+                        language.getOrdinal()).orElse(Content.builder()
+                        .sku(UUID.randomUUID())
+                        .row(rowNum)
+                        .ordinal(dialect.getOrdinal())
+                        .text(text)
+                        .dialect(dialect)
+                        .payload(payload)
+                        .build());
+
+        content.getLanguages().add(language);
+        content = contentRepository.save(content);
+        return content;
     }
 }

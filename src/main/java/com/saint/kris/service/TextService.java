@@ -1,10 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
-import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Type;
-import com.saint.kris.entity.Word;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.dao.TextDaoRepository;
 import com.saint.kris.web.request.TextRequest;
@@ -24,34 +21,10 @@ public class TextService {
    private final TextRepository textRepository;
    private final TextDaoRepository textDaoRepository;
    private final TypeService typeService;
+    private final ContentService contentService;
 
 
 
-    @Transactional
-    public Text getOrSave(Word word,TextRequest request,Script script) {
-       // Script script = scriptService.findByOrdinal(request.getScript()).orElseThrow(()->new RuntimeException("script not found"));
-        try {
-           List<Type> types = typeService.findEntitiesByOrdinal(request.getTypes());
-
-           //var text2 = textRepository.findByOrdinalAndScript_Ordinal(request.getOrdinal(),script.getOrdinal());
-            Text text = textRepository.findByOrdinalAndScript_Ordinal(request.getOrdinal(),script.getOrdinal()).orElse(null);
-
-            if(ObjectUtils.isEmpty(text)){
-                text = Text.builder()
-                        .sku(UUID.randomUUID())
-                        .row(request.getRow())
-                        .word(word)
-                        .ordinal(request.getOrdinal())
-                        .script(script)
-                        .build();
-            }
-
-            text.getTypes().addAll(types);
-            return textRepository.save(text);
-        } catch (NonUniqueResultException  e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     public List<Text> findEntitiesByOrdinal(List<Integer> ordinals){
         return textRepository.findAllByOrdinalIn(ordinals);
@@ -89,5 +62,59 @@ public class TextService {
 
     public List<TextDao> retrieveAllByWordSku(String identifier) {
         return textDaoRepository.findAllProjectedByWordSku(identifier);
+    }
+
+    /***
+     * save a script
+     * @param row of the text
+     * @param script persisted object
+     * @param payload content of the text
+     * @return a new instance or updated of Text object
+     */
+    public Text save(int row, Script script, String payload) {
+        Text text = textRepository
+                .findByOrdinalAndWord_Ordinal(row, script.getOrdinal())
+                .orElseGet(() -> Text.builder()
+                        .ordinal(row)
+                        //.script(script)
+                        .build());
+        text = textRepository.save(text);
+        contentService.save(script,text,payload,row);
+        return text;
+    }
+
+    /***
+     * save or update a {@link Text}. To be used for {@link Language} persistence
+     * @param row associated with the text
+     * @param script the {@link Script} associated with the text
+     * @param language the {@link Language} associated with the text
+     * @param ordinal of the text
+     * @return  {@link Text}
+     */
+    public Text save(int row, Word script,Language language, Integer ordinal,String payload) {
+        Text text = textRepository
+                .findByOrdinalAndWord_Ordinal(row, script.getOrdinal())
+                .orElseGet(() -> Text.builder()
+                        .sku(UUID.randomUUID())
+                        .ordinal(ordinal)
+                        .word(script)
+                        .build());
+
+        contentService.save(script,language,text,row,payload);
+        text = textRepository.save(text);
+        return text;
+    }
+
+    public Text save(Script script, Language language, Dialect dialect, int ordinal, int rowNum, String payload) {
+        Text text = textRepository.findByOrdinal(ordinal)
+                .orElseGet(() -> Text.builder()
+                        .sku(UUID.randomUUID())
+                        .ordinal(ordinal)
+                        .word(script)
+                        .build());
+
+        contentService.save(script,language,dialect,text,rowNum,payload);
+        text = textRepository.save(text);
+        return text;
     }
 }

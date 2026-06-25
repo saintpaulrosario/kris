@@ -8,4 +8,6 @@ import java.util.UUID;
 
 public interface LanguageRepository extends JpaRepository<Language, UUID> {
     Optional<Language> findByOrdinal(Integer ordinal);
+
+    Optional<Language> findByOrdinalAndScripts_ordinal(int ordinal, int scriptOrdinal);
 }

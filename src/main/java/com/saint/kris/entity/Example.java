@@ -17,11 +17,5 @@ import java.util.List;
 @SuperBuilder
 @NoArgsConstructor
 public class Example extends Text {
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "example_payloads",
-            joinColumns = @JoinColumn(name = "example_id"),
-            inverseJoinColumns = @JoinColumn(name = "payload_id"))
-    @Builder.Default
-    private List<Payload> payloads = new ArrayList<>();
 
 }

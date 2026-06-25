@@ -1,6 +1,5 @@
 package com.saint.kris.service;
 
-import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.SoundRepository;
@@ -27,30 +26,4 @@ public class SoundService {
         return soundRepository.findAllByOrdinalInAndDialects_OrdinalIn(soundsOrdinals, Set.of(dialectOrdinal));
     }
 
-    @Transactional
-    public List<Sound> save(Payload payload, ContentRequest request) {
-        try {
-            List<Sound> sounds = new ArrayList<>();
-
-            for(MediaRequest req: request.getSounds()){
-                Sound sound = soundRepository.findByOrdinal(req.getOrdinal()).orElse(null);
-                if (ObjectUtils.isEmpty(sound)) {
-                    sound = Sound.builder()
-                            .sku(UUID.randomUUID())
-                            .payload(req.getPayload())
-                            .size(req.getSize())
-                            .ordinal(req.getOrdinal())
-                            .contentType(req.getContentType())
-                            .build();
-                }
-                sound.getDialects().add(payload.getDialect());
-                sound.getPayloads().add(payload);
-                sound = soundRepository.save(sound);
-                sounds.add(sound);
-            }
-            return sounds;
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

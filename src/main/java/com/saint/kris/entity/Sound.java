@@ -31,18 +31,7 @@ public class Sound extends BaseIdentifier {
     @Builder.Default
     private List<String> tags = new ArrayList<>();
 
-    private long size;
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "sound_payloads",
-            joinColumns = @JoinColumn(name = "sound_id"),
-            inverseJoinColumns = @JoinColumn(name = "payload_id"))
-    @Builder.Default
-    private List<Payload> payloads = new ArrayList<>();
-
-    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private List<Image> images = new ArrayList<>();
+    private Long size;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "sound_dialects",
@@ -50,6 +39,9 @@ public class Sound extends BaseIdentifier {
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
     @Builder.Default
     private List<Dialect> dialects = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private List<Content> contents = new ArrayList<>();
 
     // todo maybe add language?
 

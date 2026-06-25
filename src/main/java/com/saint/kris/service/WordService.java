@@ -23,7 +23,6 @@ public class WordService {
     private final WordDaoRepository wordDaoRepository;
     private final TextService textService;
     private final ContentService contentService;
-    private final PayloadService payloadService;
     private final SoundService soundService;
     private final ImageService imageService;
     private final ScriptService scriptService;
@@ -47,18 +46,16 @@ public class WordService {
             // language
             // dialect
 
-           List<Image> images = imageService.save(word,request.getImages());
+            List<Image> images = imageService.save(word,request.getImages());
 
-            Script script = scriptService.getOrSave(word,request.getText());
-            Text text  =  textService.getOrSave(word,request.getText(),script);
-
+            //Script script = scriptService.getOrSave(word,request.getText());
+            //Text text  =  textService.getOrSave(word,request.getText(),script);
 
             //Language language = languageService.getOrSave()
-            Content content = contentService.save(word,text,request.getText().getContent());
+            //Content content = contentService.save(word,text,request.getText().getContent());
 
-            Payload payload = payloadService.save(content,request.getText().getContent());
 
-            List<Sound> sounds = soundService.save(payload,request.getText().getContent());
+            //List<Sound> sounds = soundService.save(payload,request.getText().getContent());
             return word;
             //return wordRepository.save(word);
         } catch (Exception e) {

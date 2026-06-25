@@ -2,6 +2,7 @@ package com.saint.kris.web.api;
 
 import com.saint.kris.model.FileMultipartFile;
 import com.saint.kris.model.MediaRequest;
+import com.saint.kris.web.request.ReferenceRequest;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -159,5 +160,37 @@ public abstract class BaseLoader {
         row.getCell(column).setCellType(CellType.STRING);
 
         return  row.getCell(column).getStringCellValue();
+    }
+
+    public List<Integer> getReferences(Sheet sheet, int referenceCol) {
+        List<Integer> references = new ArrayList<>();
+        int rowIndex = 1;
+        Row row = sheet.getRow(rowIndex);
+
+        do {
+            Integer ordinal = getNumeric(row, referenceCol);
+            references.add(ordinal);
+            rowIndex++;
+            row = sheet.getRow(rowIndex);
+        }while(!isRowEmpty(row));
+
+        return references;
+    }
+
+    public List<Row> getReferredRows(Sheet sheet, List<Integer> references,Integer referredCol) {
+        int rowIndex = 1;
+        Row row = sheet.getRow(rowIndex);
+        List<Row> rows = new ArrayList<>();
+
+        while(!isRowEmpty(row)){
+            int ordinal = getNumeric(row, referredCol);
+
+            if(references.contains(ordinal)){
+                rows.add(row);
+            }
+            rowIndex++;
+            row = sheet.getRow(rowIndex);
+        }
+        return rows;
     }
 }

@@ -12,9 +12,6 @@ import java.util.Date;
 @Setter
 @RequiredArgsConstructor
 public class AppException extends RuntimeException{
-    //private String error;
-    //private String message;
     private final String remedy;
-    private final Integer code;
     private final ErrorResponse errorResponse;
 }

@@ -1,32 +1,21 @@
 package com.saint.kris.web.controller;
 import com.saint.kris.dao.ImageDao;
-import com.saint.kris.dao.TextDao;
-import com.saint.kris.entity.Image;
 import com.saint.kris.exception.AppException;
 import com.saint.kris.exception.ImageNotFoundException;
-import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.ImageService;
 import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.ImageResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
-import org.apache.commons.compress.compressors.gzip.GzipUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.MultiValueMap;
 import org.springframework.util.ObjectUtils;
-import org.springframework.util.StringUtils;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.MultipartRequest;
 
-import java.io.File;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
 
 @RestController
@@ -97,7 +86,8 @@ public class ImageController{
 
         ImageDao result;
         if((ordinal && sku) || !(ordinal || sku)){
-            throw new AppException("only one of ordinal or  sku must be set tot true",122,null);
+            //throw new AppException("only one of ordinal or  sku must be set tot true",null,null);
+            throw new RuntimeException("only one of ordinal or  sku must be set tot true");
         }
 
         if(ordinal){
@@ -134,7 +124,7 @@ public class ImageController{
 
             ErrorResponse errorResponse = ErrorResponse
                     .builder(ex,HttpStatus.BAD_REQUEST, ex.getMessage()).build();
-            throw new AppException("specify an identifier",122,errorResponse);
+            throw new AppException("specify an identifier",errorResponse);
         }
         if (ordinal){
             int wordOrdinal = (Integer) identifier;

@@ -1,4 +1,4 @@
 package com.saint.kris.dto;
 
-public class ScriptDtao {
+public class ScriptDto {
 }

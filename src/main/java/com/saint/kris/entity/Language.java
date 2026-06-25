@@ -1,9 +1,6 @@
 package com.saint.kris.entity;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,9 +16,14 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-public class Language extends Text{
+public class Language extends Word{
     @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private List<Content> contents = new ArrayList<>();
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "language_id")
+    @Builder.Default
+    private List<Script> scripts = new ArrayList<>();
 
 }
