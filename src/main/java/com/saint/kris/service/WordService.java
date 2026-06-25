@@ -1,10 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Content;
-import com.saint.kris.entity.Payload;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Word;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.WordRepository;
 import com.saint.kris.repository.dao.WordDaoRepository;
 import com.saint.kris.web.request.WordRequest;
@@ -28,6 +25,9 @@ public class WordService {
     private final ContentService contentService;
     private final PayloadService payloadService;
     private final SoundService soundService;
+    private final ImageService imageService;
+    private final ScriptService scriptService;
+    private final LanguageService languageService;
 
     // create a new word
 
@@ -44,10 +44,23 @@ public class WordService {
                 word = wordRepository.save(word);
             }
 
-            Text text  =  textService.getOrSave(word,request.getText());
+            // language
+            // dialect
+
+           List<Image> images = imageService.save(word,request.getImages());
+
+            Script script = scriptService.getOrSave(word,request.getText());
+            Text text  =  textService.getOrSave(word,request.getText(),script);
+
+
+            //Language language = languageService.getOrSave()
             Content content = contentService.save(word,text,request.getText().getContent());
+
             Payload payload = payloadService.save(content,request.getText().getContent());
-            return wordRepository.save(word);
+
+            List<Sound> sounds = soundService.save(payload,request.getText().getContent());
+            return word;
+            //return wordRepository.save(word);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

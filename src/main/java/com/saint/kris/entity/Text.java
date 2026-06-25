@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "text", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_text_ordinal", columnNames = {"ordinal"}),
+@Table(name = "Text", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_text_ordinal_script_id", columnNames = {"ordinal", "script_id"})
 })
 @Getter
 @Setter
@@ -20,12 +20,10 @@ import java.util.List;
 public class Text extends BaseIdentifier {
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false, unique = true)
+    @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
-    @ManyToMany(mappedBy = "texts", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private List<Script> scripts = new ArrayList<>();
+
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "text_types",
@@ -39,4 +37,7 @@ public class Text extends BaseIdentifier {
     @Builder.Default
     private List<Content> contents = new ArrayList<>();
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "script_id")
+    private Script script;
 }

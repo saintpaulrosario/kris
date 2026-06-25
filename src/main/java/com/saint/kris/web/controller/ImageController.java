@@ -45,48 +45,48 @@ public class ImageController{
             MediaType.MULTIPART_FORM_DATA_VALUE,
             "image/png;charset=UTF-8"
     })
-    public ResponseEntity<ApiResult<List<ImageResponse>>> add(@RequestPart(name = "file") List<MultipartFile> files,
-                                                        @RequestParam(value = "images_ord") List<Integer> imagesOrds,
-                                                        @RequestParam(value = "words_ord") List<Integer> wordsOrd,
-                                                        @RequestParam(value = "words_sku",required = false) List<String> wordsSku,
-                                                        @RequestParam(value = "sound_ord",required = false) List<Integer> soundsOrd,
-                                                        @RequestParam(value = "sounds_sku",required = false) List<String> soundsSku,
-                                                        @RequestParam(value = "searchBySku",required = false) boolean searchBySku) {
-        try {
-
-            if(files.size() != imagesOrds.size()){
-                //todo message: same number of files and imageOrd must be provided
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-            }
-
-            List<Image> results = imageService.addByOrdinalIdentifier(imagesOrds,wordsOrd,soundsOrd,files);
-
-           if(results.isEmpty()){
-               throw new AppException("",1,null);
-           }
-
-           List<ImageResponse> payloads = new ArrayList<>();
-
-           for(Image image: results){
-               var payload = modelMapper.map(image , ImageResponse.class);
-              String encoding = Base64.getEncoder().encodeToString(image.getPayload());
-               payload.setPayload(encoding);
-
-               payloads.add(payload);
-           }
-
-
-            ApiResult<List<ImageResponse>> apiResult = ApiResult.<List<ImageResponse>>builder()
-                    .success(true)
-                    .payload(payloads)
-                    .build();
-
-            return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
-        }catch (Exception ex){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
-
-    }
+//    public ResponseEntity<ApiResult<List<ImageResponse>>> add(@RequestPart(name = "file") List<MultipartFile> files,
+//                                                        @RequestParam(value = "images_ord") List<Integer> imagesOrds,
+//                                                        @RequestParam(value = "words_ord") List<Integer> wordsOrd,
+//                                                        @RequestParam(value = "words_sku",required = false) List<String> wordsSku,
+//                                                        @RequestParam(value = "sound_ord",required = false) List<Integer> soundsOrd,
+//                                                        @RequestParam(value = "sounds_sku",required = false) List<String> soundsSku,
+//                                                        @RequestParam(value = "searchBySku",required = false) boolean searchBySku) {
+//        try {
+//
+//            if(files.size() != imagesOrds.size()){
+//                //todo message: same number of files and imageOrd must be provided
+//                return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+//            }
+//
+//            List<Image> results = imageService.addByOrdinalIdentifier(imagesOrds,wordsOrd,soundsOrd,files);
+//
+//           if(results.isEmpty()){
+//               throw new AppException("",1,null);
+//           }
+//
+//           List<ImageResponse> payloads = new ArrayList<>();
+//
+//           for(Image image: results){
+//               var payload = modelMapper.map(image , ImageResponse.class);
+//              String encoding = Base64.getEncoder().encodeToString(image.getPayload());
+//               payload.setPayload(encoding);
+//
+//               payloads.add(payload);
+//           }
+//
+//
+//            ApiResult<List<ImageResponse>> apiResult = ApiResult.<List<ImageResponse>>builder()
+//                    .success(true)
+//                    .payload(payloads)
+//                    .build();
+//
+//            return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+//        }catch (Exception ex){
+//            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+//        }
+//
+//    }
 
     @GetMapping("{identifier}/identifier")
     public ResponseEntity<ApiResult<ImageDao>> fetchBySku(

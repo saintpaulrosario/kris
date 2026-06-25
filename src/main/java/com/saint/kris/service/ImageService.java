@@ -9,6 +9,7 @@ import com.saint.kris.repository.dao.ImageDaoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -22,7 +23,7 @@ import java.util.UUID;
 public class ImageService {
     private final ImageRepository imageRepository;
     private final ImageDaoRepository imageDaoRepository;
-    private final WordService wordService;
+
 
     public Optional<Image> findEntityByOrdinal(Integer ordinal) {
         return imageRepository.findByOrdinal(ordinal);
@@ -49,70 +50,11 @@ public class ImageService {
         return imageRepository.save(image);
     }
 
-    // fetch by image ordinal
-    public Image add(MediaRequest request) {
-
-        var exist = imageRepository.existsByOrdinal(request.getImage());
-
-        if (exist){
-            throw  new RuntimeException("image already exist");
-        }
-
-        List<Word> words = wordService.findEntitiesByOrdinals(request.getWords());
-
-        if(words.isEmpty()){
-            throw new RuntimeException("word not found for image");
-        }
-
-        Image image = Image.builder()
-                .sku(UUID.randomUUID())
-                .row(request.getRow())
-                .ordinal(request.getOrdinal())
-                .size(request.getSize())
-                .tags(request.getTags())
-                .contentType(request.getContentType())
-                .fileName(request.getFileName())
-                .words(words)
-                .payload(request.getPayload())
-                .build();
-
-        return  imageRepository.save(image);
-    }
 
     public List<ImageDao> findByWordSku(String wordSku) {
         return  imageDaoRepository.findProjectedByWords_Sku(wordSku);
     }
 
-    @Transactional
-    public List<Image> addByOrdinalIdentifier(List<Integer> imageOrdinal, List<Integer> wordOrdinals, List<Integer> soundOrdinal, List<MultipartFile> files) throws IOException {
-        List<Word> words = wordService.findEntitiesByOrdinals(wordOrdinals);
-        // todo same for sounds
-
-        if(words.isEmpty()){
-            throw new RuntimeException("no word found");
-        }
-
-        List<Image> images = new ArrayList<>();
-
-        for(int idx = 0 ; idx < files.size(); idx++){
-            int ordinal = imageOrdinal.get(idx);
-            MultipartFile file = files.get(idx);
-
-            var image = Image.builder()
-                    .sku(UUID.randomUUID())
-                    .ordinal(ordinal)
-                    .contentType(file.getContentType())
-                    .fileName(file.getOriginalFilename())
-                    .size(file.getSize())
-                    .payload(file.getBytes())
-                    .words(words)
-                    .build();
-
-            images.add(image);
-        }
-
-        return imageRepository.saveAll(images);
-    }
 
     public List<ImageDao> findByOrdinals(List<Integer> ordinals) {
         return imageDaoRepository.findProjectedByOrdinalIn(ordinals);
@@ -122,8 +64,30 @@ public class ImageService {
         return imageDaoRepository.findProjectedBySkuIn(identifiers);
     }
 
-//    @Transactional
-//    public List<ImageDao> addBySkuIdentifier(List<Integer> imageOrdinal, List<String> wordsSku, List<String> soundSku, List<MultipartFile> files) {
-//        return null;
-//    }
+    @Transactional
+    public List<Image> save(Word word, List<MediaRequest> requests) {
+        try {
+            List<Image> images = new ArrayList<>();
+            for(MediaRequest request : requests){
+                Image image = imageRepository.findByOrdinal(request.getOrdinal()).orElse(null);
+                if(ObjectUtils.isEmpty(image)){
+                    image = Image.builder()
+                            .sku(UUID.randomUUID())
+                            .ordinal(request.getOrdinal())
+                            .size(request.getSize())
+                            .tags(request.getTags())
+                            .contentType(request.getContentType())
+                            .fileName(request.getFileName())
+                            .payload(request.getPayload())
+                            .build();
+                }
+                image.getWords().add(word);
+                image = imageRepository.save(image);
+                images.add(image);
+            }
+            return images;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

@@ -56,6 +56,8 @@ public class Content extends BaseIdentifier {
     private Text text;
 
 
+
+
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
@@ -64,6 +66,8 @@ public class Content extends BaseIdentifier {
     @Builder.Default
     private List<Payload> payloads = new ArrayList<>();
 
-
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "root_id")
+    private Word root;
 
 }

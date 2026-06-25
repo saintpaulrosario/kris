@@ -8,19 +8,17 @@ import java.util.List;
 @Data
 @Builder
 public class MediaRequest {
-    private Integer row;
+    private Integer rank;
     private Integer ordinal;
     private byte[] payload;
     private String fileName;
     private String contentType;
     private Long size;
-    // langause and so on
     private String description;
-    //private Integer translation;
-    //private Integer language;
-    private List<Integer> sounds;
+    private Integer dialect;
     private Integer image;
-    private List<Integer> words;
+    private Integer word;
+    private Integer content;
     private List<String> tags;
     // needed for redquest descripton
     //private final TextRequest textRequest;

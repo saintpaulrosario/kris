@@ -11,17 +11,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "script")
+@Table(name = "script", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_script_ordinal", columnNames = {"ordinal"})
+})
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
 public class Script extends Text{
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "script_texts",
-            joinColumns = @JoinColumn(name = "script_id"),
-            inverseJoinColumns = @JoinColumn(name = "text_id"))
+
+    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Text> texts = new ArrayList<>();
-
 }

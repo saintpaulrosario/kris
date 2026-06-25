@@ -1,9 +1,6 @@
 package com.saint.kris.entity;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,5 +24,8 @@ public class Dialect extends Text {
 
     @ManyToMany(mappedBy = "dialects", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private List<Sound> sounds = new ArrayList<>();
+
+    @OneToMany(mappedBy = "dialect", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Payload> payloads = new ArrayList<>();
 
 }

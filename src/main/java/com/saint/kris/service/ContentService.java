@@ -30,28 +30,32 @@ public class ContentService {
     // update language, dialect list
     @Transactional
     public Content save(Word word,Text text,ContentRequest request){
-        Language language = languageService.findByOrdinal(request.getLanguage()).orElse(null);
-        Dialect dialect = dialectService.findByOrdinal(request.getDialect()).orElse(null);
-        List<Type> types = typeService.findEntitiesByOrdinal(request.getTypes());
+        try {
+            Language language = languageService.findByOrdinal(request.getLanguage()).orElse(null);
+            Dialect dialect = dialectService.findByOrdinal(request.getDialect()).orElse(null);
+            List<Type> types = typeService.findEntitiesByOrdinal(request.getTypes());
 
-        Content content = contentRepository.findByOrdinal(request.getOrdinal()).orElse(null);
+            Content content = contentRepository.findByOrdinal(request.getOrdinal()).orElse(null);
 
-        if(ObjectUtils.isEmpty(content)){
-            content =  Content.builder()
-                    .sku(UUID.randomUUID())
-                    .row(request.getRow())
-                    .ordinal(request.getOrdinal())
-                    .text(text)
-                    .word(word)
-                    .build();
+            if(ObjectUtils.isEmpty(content)){
+                content =  Content.builder()
+                        .sku(UUID.randomUUID())
+                        .row(request.getRow())
+                        .ordinal(request.getOrdinal())
+                        .text(text)
+                        .word(word)
+                        .build();
 
-            content = contentRepository.save(content);
+                content = contentRepository.save(content);
+            }
+            //content.ge
+            content.getLanguages().add(language);
+            content.getDialects().add(dialect);
+            content.getTypes().addAll(types);
+            return contentRepository.save(content);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
-        //content.ge
-        content.getLanguages().add(language);
-        content.getDialects().add(dialect);
-        content.getTypes().addAll(types);
-        return contentRepository.save(content);
     }
 
 

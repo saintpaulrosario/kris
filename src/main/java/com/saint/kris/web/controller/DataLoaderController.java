@@ -1,6 +1,8 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Word;
+import com.saint.kris.model.MediaRequest;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.*;
 import com.saint.kris.web.response.ApiResult;
@@ -41,15 +43,20 @@ public class DataLoaderController extends BaseLoader {
             if (!isRowEmpty(row) && row.getRowNum() < request.getLimitRow()) {
                 // TODO set default values
                 int rowNum = getNumeric(row, request.getRow());
-                List<Integer> ordinals = getNumericList(row, request.getOrdinal());
+                Integer ordinal = getNumeric(row, request.getOrdinal());
                 int script = getNumeric(row, request.getScript());
                 Integer lang = getNumeric(row, request.getLang());
                 int dialect = getNumeric(row, request.getDialect());
                 List<Integer> types = getNumericList(row, 5);
+                Integer root = getNumeric(row, 7);
                 String payload = getText(row, request.getPayload());
+                Integer rank = getNumeric(row, 9);
+                List<Integer> sounds = getNumericList(row, 10);
+                List<Integer> images = getNumericList(row, 11);
 
-                for (Integer ordinal : ordinals) {
                     if (ordinalReferences.contains(ordinal)) {
+
+                        List<MediaRequest> soundRequests = getMediaRequest(sounds, dialect, ordinal, rank, "sound");
 
                         ContentRequest contentRequest = ContentRequest.builder()
                                 .row(rowNum)
@@ -58,6 +65,8 @@ public class DataLoaderController extends BaseLoader {
                                 .script(script)
                                 .language(lang)
                                 .dialect(dialect)
+                                .root(root)
+                                .sounds(soundRequests)
                                 .types(types)
                                 .build();
 
@@ -71,23 +80,29 @@ public class DataLoaderController extends BaseLoader {
                                 .types(types)
                                 .build();
 
+
+                    List<MediaRequest> imageRequests = getMediaRequest(images, dialect, ordinal, rank, "image");
+
+
                         WordRequest wordRequest = WordRequest.builder()
                                 .ordinal(ordinal)
                                 .row(rowNum)
                                 .text(textRequest)
+                                .images(imageRequests)
                                 .build();
+
+
 
                         ResponseEntity<ApiResult<Word>> wordApiResponse = wordController.add(wordRequest);
                         responses.add(wordApiResponse.getBody().getPayload());
                     }
-                }
-
 
             }
 
         }
         return ResponseEntity.ok().body(responses);
     }
+
 
     private boolean refHasOrdinals(List<Integer> references, List<Integer> ordinals) {
         for (Integer ordinal : ordinals) {

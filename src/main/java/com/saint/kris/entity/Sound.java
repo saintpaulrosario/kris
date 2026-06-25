@@ -48,5 +48,9 @@ public class Sound extends BaseIdentifier {
     @JoinTable(name = "sound_dialects",
             joinColumns = @JoinColumn(name = "sound_id"),
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+    @Builder.Default
     private List<Dialect> dialects = new ArrayList<>();
+
+    // todo maybe add language?
+
 }

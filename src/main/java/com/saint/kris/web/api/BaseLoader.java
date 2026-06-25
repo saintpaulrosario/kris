@@ -1,6 +1,7 @@
 package com.saint.kris.web.api;
 
 import com.saint.kris.model.FileMultipartFile;
+import com.saint.kris.model.MediaRequest;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -33,18 +34,57 @@ public abstract class BaseLoader {
         return true;
     }
 
-    public MultipartFile getFile(int ordinal, int type) {
+    private MultipartFile getFile(int ordinal, String folder) {
         try {
-            String path = "/Users/moridjarakeita/Desktop/Moria/books/MARIEL/git/kodofola_media/";
-            if (type == 14) {
-                path += "sound/"+ ordinal +".mp3";
-            } else if (type == 9) {
-                path += "image/"+ ordinal +".jpg";
+            String path = "/Users/saintmari/saint/asset";
+            //String path = "/Users/moridjarakeita/Desktop/Moria/books/MARIEL/git/kodofola_media/";
+            if (folder.equals("sound")) {
+                path += "/sound/"+ ordinal +".mp3";
+            } else if ("image".equals(folder)) {
+                path += "/image/"+ ordinal +".png";
             }
 
             File file = new File(path);
             MultipartFile multipartFile = new FileMultipartFile(file, Files.probeContentType(file.toPath()));
             return multipartFile;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<MediaRequest> getMediaRequest(List<Integer> ordinals, Integer dialectOrdinal,
+                                        Integer refOrdinal, Integer rank, String folder
+    ){
+        try {
+            List<MediaRequest> requests = new ArrayList<>();
+            for(Integer ordinal : ordinals){
+                MultipartFile file = getFile(ordinal,folder);
+
+                if("image".equals(folder)) {
+                    var request =  MediaRequest.builder()
+                            .payload(file.getBytes())
+                            .contentType(file.getContentType())
+                            .size(file.getSize())
+                            .ordinal(ordinal)
+                            .word(refOrdinal)
+                            .rank(rank)
+                            .build();
+                     requests.add(request);
+                }else{
+                    var request =  MediaRequest.builder()
+                            .payload(file.getBytes())
+                            .contentType(file.getContentType())
+                            .size(file.getSize())
+                            .ordinal(ordinal)
+                            .dialect(dialectOrdinal)
+                            .content(refOrdinal)
+                            .rank(rank)
+                            .build();
+
+                    requests.add(request);
+                }
+            }
+            return requests;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

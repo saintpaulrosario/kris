@@ -28,15 +28,25 @@ public class Payload extends BaseIdentifier {
     private Integer rank;
 
     @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
     private List<Sound> sounds = new ArrayList<>();
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(nullable = false)
     private Content content;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "script_id")
+    @ManyToOne(cascade = {CascadeType.ALL})
     private Script script;
 
+
+
+
+
+    @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private List<Example> examples = new ArrayList<>();
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "dialect_id")
+    private Dialect dialect;
 
 }

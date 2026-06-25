@@ -9,6 +9,7 @@ import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.dao.TextDaoRepository;
 import com.saint.kris.web.request.TextRequest;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.NonUniqueResultException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
@@ -23,32 +24,33 @@ public class TextService {
    private final TextRepository textRepository;
    private final TextDaoRepository textDaoRepository;
    private final TypeService typeService;
-   private final ScriptService scriptService;
-
 
 
 
     @Transactional
-    public Text getOrSave(Word word,TextRequest request) {
-        Script script = scriptService.findByOrdinal(request.getScript()).orElse(null);
-        List<Type> types = typeService.findEntitiesByOrdinal(request.getTypes());
+    public Text getOrSave(Word word,TextRequest request,Script script) {
+       // Script script = scriptService.findByOrdinal(request.getScript()).orElseThrow(()->new RuntimeException("script not found"));
+        try {
+           List<Type> types = typeService.findEntitiesByOrdinal(request.getTypes());
 
-        Text text = textRepository.findByOrdinal(request.getOrdinal()).orElse(null);
+           //var text2 = textRepository.findByOrdinalAndScript_Ordinal(request.getOrdinal(),script.getOrdinal());
+            Text text = textRepository.findByOrdinalAndScript_Ordinal(request.getOrdinal(),script.getOrdinal()).orElse(null);
 
-        if(ObjectUtils.isEmpty(text)){
-            text = Text.builder()
-                    .sku(UUID.randomUUID())
-                    .row(request.getRow())
-                    .word(word)
-                    .ordinal(request.getOrdinal())
-                    .build();
+            if(ObjectUtils.isEmpty(text)){
+                text = Text.builder()
+                        .sku(UUID.randomUUID())
+                        .row(request.getRow())
+                        .word(word)
+                        .ordinal(request.getOrdinal())
+                        .script(script)
+                        .build();
+            }
 
-            text = textRepository.save(text);
+            text.getTypes().addAll(types);
+            return textRepository.save(text);
+        } catch (NonUniqueResultException  e) {
+            throw new RuntimeException(e);
         }
-
-        text.setTypes(types);
-        text.getScripts().add(script);
-        return textRepository.save(text);
     }
 
     public List<Text> findEntitiesByOrdinal(List<Integer> ordinals){

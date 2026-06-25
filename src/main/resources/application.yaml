@@ -7,7 +7,7 @@ spring:
       max-file-size: 15MB
       max-request-size: 15MB
   datasource:
-    url: jdbc:mariadb://localhost:3307/mark5
+    url: jdbc:mariadb://localhost:3307/kuku
     username: root
     password: SaintPaul&RosarioChurch
     driver-class-name: org.mariadb.jdbc.Driver
@@ -38,6 +38,6 @@ server:
 logging:
   level:
     root: info
-    org.hibernate.SQL: DEBUG
-    org.hibernate.type.descriptor.sql: DEBUG
+    org.hibernate.SQL: info
+    #org.hibernate.type.descriptor.sql: DEBUG
     # org.hibernate.type.descriptor.sql.BasicBinder: TRACE
