@@ -20,9 +20,8 @@ import java.util.List;
 public class Text extends BaseIdentifier {
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false)
+    @JoinColumn(name = "word_id", nullable = false,unique = true)
     private Word word;
-
 
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})

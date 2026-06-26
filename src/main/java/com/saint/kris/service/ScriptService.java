@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -46,5 +48,9 @@ public class ScriptService {
          script = scriptRepository.save(script);
         Text text = textService.save(row,script, payload);
         return script;
+    }
+
+    public List<ScriptDao> fetchAll() {
+        return scriptDaoRepository.findAllProjectedBy();
     }
 }

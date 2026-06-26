@@ -8,6 +8,7 @@ import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.ScriptRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
@@ -15,10 +16,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,6 +58,17 @@ public class ScriptController extends BaseLoader {
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResult<List<ScriptDao>>> fetchAll(){
+        List<ScriptDao> payload = scriptService.fetchAll();
+
+        ApiResult<List<ScriptDao>> apiResult = ApiResult.<List<ScriptDao>>builder()
+                .payload(payload)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
 
