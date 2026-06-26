@@ -65,9 +65,14 @@ public class ContentService {
         return contentDaoRepository.findProjectedByText_sku(textIdentifier);
     }
 
+
+
+    /***
+     *
+     * to be used when persisting a language ***/
     @Transactional
     public Content save(Word word, Language language, Text text, int row, String payload) {
-        Content content = contentRepository.findByOrdinalAndPayloadAndLanguages_OrdinalIs(word.getOrdinal(),payload, language.getOrdinal())
+        Content content = contentRepository.findByOrdinalAndPayload(language.getOrdinal(),payload)
                 .orElseGet(() -> Content.builder()
                         .sku(UUID.randomUUID())
                         .row(row)

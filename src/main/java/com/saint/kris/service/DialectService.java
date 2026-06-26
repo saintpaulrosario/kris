@@ -62,7 +62,7 @@ public class DialectService {
                         .build());
 
         //dialect.getScripts().add(script);
-        dialect.getLanguages().add(language);
+       // dialect.getLanguages().add(language);
 
         dialect = dialectRepository.save(dialect);
 

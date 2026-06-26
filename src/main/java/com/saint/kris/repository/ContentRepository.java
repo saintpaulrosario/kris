@@ -17,7 +17,9 @@ public interface ContentRepository extends JpaRepository<Content, UUID> {
 
     Optional<Content> findByOrdinalAndScript_OrdinalAndDialects_OrdinalAndLanguages_Ordinal(Integer ordinal, Integer ordinal1, Integer ordinal2, Integer ordinal3);
 
-    //Content findByOrdinalAndScript_ordinalAndLanguage_ordinalAndDialectOrdinal(Integer ordinal, Integer ordinal1, Integer ordinal2);
+    Optional<Content> findByOrdinalAndText_OrdinalAndScript_Ordinal(Integer ordinal, Integer ordinal1,Integer ordinal2);
+
+    Optional<Content> findByOrdinalAndText_Ordinal(Integer ordinal, Integer ordinal1);
 
 
 }

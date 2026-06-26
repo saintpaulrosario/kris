@@ -27,9 +27,9 @@ public class Dialect extends Word {
     private List<Sound> sounds = new ArrayList<>();
 
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "language_id", nullable = false)
-    @Builder.Default
-    private List<Language> languages = new ArrayList<>();
+//    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+//    @JoinColumn(name = "language_id", nullable = false)
+//    @Builder.Default
+//    private List<Language> languages = new ArrayList<>();
 
 }

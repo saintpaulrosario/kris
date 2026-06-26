@@ -22,4 +22,5 @@ public class Script extends Word{
     @Builder.Default
     private List<Text> texts = new ArrayList<>();
 
+
 }

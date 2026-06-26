@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -41,6 +42,7 @@ public class Content extends BaseIdentifier {
     @JoinTable(name = "content_languages",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
+    @Builder.Default
     private List<Language> languages = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
@@ -50,13 +52,16 @@ public class Content extends BaseIdentifier {
     private List<Type> types = new ArrayList<>();
 
     @ManyToOne(cascade = {CascadeType.ALL})
+    @JoinColumn(name = "text_id")
     private Text text;
 
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "word_id", nullable = false, updatable = false)
     private Word word;
 
     @ManyToOne(cascade = {CascadeType.ALL})
+    @JoinColumn(name = "root_id")
     private Word root;
 
     @ManyToOne(cascade = {CascadeType.ALL})

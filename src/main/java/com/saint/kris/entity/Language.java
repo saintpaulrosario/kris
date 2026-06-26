@@ -7,8 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Entity
 @Table(name = "language")
@@ -22,7 +21,7 @@ public class Language extends Word{
     private List<Content> contents = new ArrayList<>();
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "language_id")
+    @JoinColumn(name = "script_id")
     @Builder.Default
     private List<Script> scripts = new ArrayList<>();
 
