@@ -5,9 +5,7 @@ import java.util.List;
 public interface TextDao extends BaseIdentifierDao {
     BaseIdentifierDao getWord();
     List<BaseIdentifierDao> getContents();
-    List<TypesDao> getTypes();
-    List<BaseIdentifierDao> getScripts();
-    List<BaseIdentifierDao> getLanguages();
-    List<BaseIdentifierDao> getDialects();
+    List<BaseIdentifierDao> getTypes();
+    BaseIdentifierDao getScript();
     //LanguageDao getLanguage();
 }
