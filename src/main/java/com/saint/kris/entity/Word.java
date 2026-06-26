@@ -17,7 +17,7 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
-@Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(
         name = "type",
         discriminatorType = DiscriminatorType.STRING
