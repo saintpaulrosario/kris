@@ -34,10 +34,10 @@ public class ScriptController extends BaseLoader {
     @PostMapping
     public ResponseEntity<ApiResult<List<ScriptDto>>> add(@RequestBody @Valid ScriptRequest request){
         // get the script sheet
-        Sheet sheet = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
 
-        Sheet words = getByName("word", request.getLanguage(), request.getVersion());
+        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
         List<Row> referredRows = getReferredRows(words, references,1);
 
         List<Script> results = new ArrayList<>();
