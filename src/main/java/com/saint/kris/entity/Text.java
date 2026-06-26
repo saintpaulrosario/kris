@@ -19,11 +19,6 @@ import java.util.List;
 //TODO should only have script and langauage
 public class Text extends BaseIdentifier {
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false,unique = true)
-    private Word word;
-
-
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "text_types",
             joinColumns = @JoinColumn(name = "text_id"),
@@ -39,5 +34,10 @@ public class Text extends BaseIdentifier {
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "script_id")
     private Script script;
+
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "word_id", nullable = false, unique = true)
+    private Word word;
 
 }

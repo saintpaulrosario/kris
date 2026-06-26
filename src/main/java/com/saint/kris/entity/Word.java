@@ -35,6 +35,7 @@ public class Word extends BaseIdentifier {
     @OneToMany(mappedBy = "root", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Content> roots = new ArrayList<>();
 
-//    @Enumerated(EnumType.STRING)
-//    private Types discriminant;
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Text> texts = new ArrayList<>();
+
 }
