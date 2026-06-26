@@ -18,9 +18,4 @@ import java.util.List;
 @NoArgsConstructor
 public class Script extends Word{
 
-    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Text> texts = new ArrayList<>();
-
-
 }

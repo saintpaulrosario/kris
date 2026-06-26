@@ -73,10 +73,10 @@ public class TextService {
      */
     public Text save(int row, Word script, String payload) {
         Text text = textRepository
-                .findByOrdinalAndWord_Ordinal(row, script.getOrdinal())
+                .findByOrdinalAndWord_Ordinal(script.getOrdinal(), script.getOrdinal())
                 .orElseGet(() -> Text.builder()
                         .sku(UUID.randomUUID())
-                        .ordinal(row)
+                        .ordinal(script.getOrdinal())
                         .word(script)
                         .build());
         text = textRepository.save(text);
@@ -86,6 +86,7 @@ public class TextService {
 
     /***
      * save or update a {@link Text}. To be used for {@link Language} persistence
+     * this is to be used for saving a language
      * @param row associated with the text
      * @param script the {@link Script} associated with the text
      * @param language the {@link Language} associated with the text
@@ -94,7 +95,7 @@ public class TextService {
      */
     public Text save(int row, Word script,Language language, Integer ordinal,String payload) {
         Text text = textRepository
-                .findByOrdinalAndWord_Ordinal(row, script.getOrdinal())
+                .findByOrdinalAndWord_Ordinal(language.getOrdinal(), script.getOrdinal())
                 .orElseGet(() -> Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(ordinal)

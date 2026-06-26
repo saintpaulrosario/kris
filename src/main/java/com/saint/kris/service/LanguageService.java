@@ -42,13 +42,12 @@ public class LanguageService {
                 }
         );
 
-        Language language = languageRepository.findByOrdinalAndScripts_ordinal(ordinal, scriptOrdinal)
+        Language language = languageRepository.findByOrdinal(ordinal)
                 .orElse(Language.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(ordinal)
                         .build());
 
-        language.getScripts().add(script);
         language = languageRepository.save(language);
 
         textService.save(row,script,language,ordinal,payload);

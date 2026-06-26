@@ -16,13 +16,5 @@ import java.util.*;
 @SuperBuilder
 @NoArgsConstructor
 public class Language extends Word{
-    @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "script_id")
-    @Builder.Default
-    private List<Script> scripts = new ArrayList<>();
 
 }

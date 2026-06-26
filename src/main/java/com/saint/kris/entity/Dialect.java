@@ -17,11 +17,6 @@ import java.util.List;
 @SuperBuilder
 @NoArgsConstructor
 public class Dialect extends Word {
-
-    @ManyToMany(mappedBy = "dialects", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
-
     @ManyToMany(mappedBy = "dialects", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private List<Sound> sounds = new ArrayList<>();
