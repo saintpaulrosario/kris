@@ -4,6 +4,7 @@ import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.repository.dao.ScriptDaoRepository;
 import com.saint.kris.web.request.TextRequest;
@@ -41,6 +42,7 @@ public class ScriptService {
                         Script.builder()
                                 .sku(UUID.randomUUID())
                                 .ordinal(ordinal)
+                                //.discriminant(Types.SCRIPT)
                                 .build()
 
                 );

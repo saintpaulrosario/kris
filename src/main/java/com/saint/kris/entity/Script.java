@@ -11,11 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "script")
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
+@DiscriminatorValue("SCRIPT")
 public class Script extends Word{
 
 }

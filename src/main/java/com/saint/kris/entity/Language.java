@@ -10,11 +10,11 @@ import lombok.experimental.SuperBuilder;
 import java.util.*;
 
 @Entity
-@Table(name = "language")
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
+@DiscriminatorValue("LANGUAGE")
 public class Language extends Word{
 
 }

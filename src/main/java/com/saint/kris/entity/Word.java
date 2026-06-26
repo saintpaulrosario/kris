@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.saint.kris.model.Types;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -16,7 +17,11 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
 public class Word extends BaseIdentifier {
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
@@ -30,4 +35,6 @@ public class Word extends BaseIdentifier {
     @OneToMany(mappedBy = "root", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Content> roots = new ArrayList<>();
 
+//    @Enumerated(EnumType.STRING)
+//    private Types discriminant;
 }
