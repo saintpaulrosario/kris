@@ -95,17 +95,18 @@ public class TextService {
      * @param ordinal of the text
      * @return  {@link Text}
      */
-    public Text save(int row, Word script,Language language, Integer ordinal,String payload) {
+    public Text save(int row, Script script,Language language, Integer ordinal,String payload) {
         Text text = textRepository
-                .findByOrdinalAndWord_Ordinal(language.getOrdinal(), script.getOrdinal())
-                .orElseGet(() -> Text.builder()
+                .findByOrdinalAndScript_ordinal(language.getOrdinal(), script.getOrdinal())
+                .orElseGet(() -> { Text newText = Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(ordinal)
-                        .word(script)
-                        .build());
+                        .script(script)
+                        .build();
+                   return textRepository.save(newText);
+                });
 
         contentService.save(script,language,text,row,payload);
-        text = textRepository.save(text);
         return text;
     }
 

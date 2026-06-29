@@ -75,16 +75,16 @@ public class ContentService {
      *
      * to be used when persisting a language ***/
     @Transactional
-    public Content save(Word word, Language language, Text text, int row, String payload) {
+    public Content save(Script script, Language language, Text text, int row, String payload) {
         Content content = contentRepository.findByOrdinalAndPayloadAndPlaceHolder(language.getOrdinal(),payload,true)
                 .orElseGet(() -> Content.builder()
                         .sku(UUID.randomUUID())
                         .row(row)
-                        .ordinal(word.getOrdinal())
+                        .ordinal(script.getOrdinal())
                         .text(text)
                         .payload(payload)
                         .placeHolder(true)
-                        .word(word)
+                        .word(script)
                         .build());
 
         content.getLanguages().add(language);
