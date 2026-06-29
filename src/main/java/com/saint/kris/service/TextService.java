@@ -1,11 +1,13 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.dao.TextDaoRepository;
 import com.saint.kris.web.request.TextRequest;
 import lombok.RequiredArgsConstructor;
+import org.apache.poi.ss.formula.functions.T;
 import org.hibernate.NonUniqueResultException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -52,7 +54,7 @@ public class TextService {
         return results;
     }
 
-    public Optional<TextDao> retrieveBySku(String sku) {
+    public Optional<TextDao> retrieveBySku(UUID sku) {
         return textDaoRepository.findProjectedBySku(sku);
     }
 
@@ -60,7 +62,7 @@ public class TextService {
         return textDaoRepository.findProjectedByOrdinal(ordinal);
     }
 
-    public List<TextDao> retrieveAllByWordSku(String identifier) {
+    public List<TextDao> retrieveAllByWordSku(UUID identifier) {
         return textDaoRepository.findAllProjectedByWordSku(identifier);
     }
 
@@ -118,5 +120,17 @@ public class TextService {
         contentService.save(script,language,dialect,text,rowNum,payload);
         text = textRepository.save(text);
         return text;
+    }
+
+    public Optional<TextDao> retrieveByTextAndWordSku(UUID text, UUID word) {
+        return textDaoRepository.findBySkuAndWord_Sku(text,word);
+    }
+
+    public List<TextDao> retrieveByWordSku(UUID skuUuid) {
+        return textDaoRepository.findByWord_Sku(skuUuid);
+    }
+
+    public List<TextDao> retrieveByWordOrdinal(Integer ordinal) {
+        return textDaoRepository.findByWord_ordinal(ordinal);
     }
 }

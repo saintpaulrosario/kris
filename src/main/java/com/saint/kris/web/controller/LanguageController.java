@@ -24,12 +24,12 @@ public class LanguageController extends BaseLoader {
     private final LanguageService languageService;
 
     @PostMapping
-    public ResponseEntity<ApiResult<Dialect>> add(@RequestBody @Valid DialectRequest request){
-        Sheet sheet = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
+    public ResponseEntity<ApiResult<List<Language>>> add(@RequestBody @Valid DialectRequest request){
+        Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
 
-        Sheet refSheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        List<Row> referredRows = getReferredRows(refSheet, references,1);
+        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
+        List<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());
 
         List<Language> results = new ArrayList<>();
 
@@ -45,6 +45,9 @@ public class LanguageController extends BaseLoader {
 
             results.add(result);
         }
-        return null;
+        ApiResult<List<Language>> apiResult = ApiResult.<List<Language>>builder()
+                .payload(results)
+                .build();
+        return ResponseEntity.status(201).body(apiResult);
     }
 }

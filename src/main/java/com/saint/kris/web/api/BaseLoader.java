@@ -4,6 +4,7 @@ import com.saint.kris.model.FileMultipartFile;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.web.request.ReferenceRequest;
 import org.apache.poi.ss.usermodel.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -16,6 +17,9 @@ import java.util.stream.Collectors;
 
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
 public abstract class BaseLoader {
+
+    @Value("${data.loader.base-folder-path}")
+    private String baseFolderPath;
 
     public boolean isRowEmpty(Row row) {
         if (row == null || row.getRowNum() < 1) {
@@ -37,7 +41,7 @@ public abstract class BaseLoader {
 
     private MultipartFile getFile(int ordinal, String folder) {
         try {
-            String path = "/Users/saintmari/saint/asset";
+            String path = baseFolderPath;
             //String path = "/Users/moridjarakeita/Desktop/Moria/books/MARIEL/git/kodofola_media/";
             if (folder.equals("sound")) {
                 path += "/sound/"+ ordinal +".mp3";
@@ -97,9 +101,10 @@ public abstract class BaseLoader {
 
     public Sheet getByName(String name,String lang,int version ) {
         try {
-            String resource = "templates/dictionary_" + lang + "_" + "v" + version + ".xlsx";
-            ClassLoader classLoader = getClass().getClassLoader();
-            File file = new File(Objects.requireNonNull(classLoader.getResource(resource)).getFile());
+            String resource = baseFolderPath +"/dictionary_" + lang + "_" + "v" + version + ".xlsx";
+            //ClassLoader classLoader = getClass().getClassLoader();
+           // File file = new File(Objects.requireNonNull(classLoader.getResource(resource)).getFile());
+            File file = new File(resource);
 
             FileInputStream inputStream = new FileInputStream(file);
             Workbook workbook = WorkbookFactory.create(inputStream);

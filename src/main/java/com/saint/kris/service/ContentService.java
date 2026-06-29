@@ -41,8 +41,9 @@ public class ContentService {
         return contentDaoRepository.findAllProjectedBy();
     }
 
-    public Optional<ContentDao> retrieveBySku(String sku) {
-        return contentDaoRepository.findBySku(sku);
+    public Optional<ContentDao> retrieveBySku(UUID sku) {
+        var result = contentDaoRepository.findBySku(sku);
+        return result;
     }
 
     public List<ContentDao> retrieveByOrdinalAndRow(Integer ordinal, Integer row) {
@@ -61,7 +62,7 @@ public class ContentService {
         return contentDaoRepository.findAllProjectedByRow(row);
     }
 
-    public List<ContentDao> retrieveByTextSku(String textIdentifier) {
+    public List<ContentDao> retrieveByTextSku(UUID textIdentifier) {
         return contentDaoRepository.findProjectedByText_sku(textIdentifier);
     }
 

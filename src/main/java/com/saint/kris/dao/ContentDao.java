@@ -11,4 +11,6 @@ public interface ContentDao extends BaseIdentifierDao {
     List<BaseIdentifierDao> getLanguages();
     List<BaseIdentifierDao> getDialects();
     List<BaseIdentifierDao> getSounds();
+    List<BaseIdentifierDao> getExamples();
+    BaseIdentifierDao getRoot();
 }

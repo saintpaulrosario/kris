@@ -11,7 +11,7 @@ import java.util.UUID;
 public interface ContentDaoRepository extends JpaRepository<Content, UUID> {
     List<ContentDao> findAllProjectedBy();
 
-    Optional<ContentDao> findBySku(String sku);
+    Optional<ContentDao> findBySku(UUID sku);
 
     List<ContentDao> findAllProjectedByOrdinalOrRow(Integer ordinal, Integer row);
 
@@ -19,7 +19,7 @@ public interface ContentDaoRepository extends JpaRepository<Content, UUID> {
 
     List<ContentDao> findAllProjectedByRow(Integer row);
 
-    List<ContentDao> findProjectedByText_sku(String textIdentifier);
+    List<ContentDao> findProjectedByText_sku(UUID textIdentifier);
 
 //    @Query("select c from Content c where c.word.sku = ?1")
 //    Optional<Content> findByWord_Sku(String sku);

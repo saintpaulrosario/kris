@@ -1,9 +1,11 @@
 package com.saint.kris.exception;
 
+import com.saint.kris.web.response.ApiResult;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -32,16 +34,27 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
-    public ResponseEntity<ErrorResponse> on(SQLIntegrityConstraintViolationException e){
-        //var response = getErrorResponse(ErrorCodes.account_disabled,e.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+    public ResponseEntity<ApiResult<ErrorResponse>> on(SQLIntegrityConstraintViolationException e){
+        ApiResult<ErrorResponse> apiResult = ApiResult.<ErrorResponse>builder()
+                .success(false)
+                .message("request failed")
+                //.payload(e.getErrorResponse())
+                .build();
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(apiResult);
     }
 
 
     @ExceptionHandler(AppException.class)
-    public ResponseEntity<ErrorResponse> on(AppException e){
-        //var response = getErrorResponse(ErrorCodes.account_disabled,e.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
+    public ResponseEntity<ApiResult<ErrorResponse>> on(AppException e){
+        HttpStatusCode code = e.getErrorResponse().getStatusCode();
+
+        ApiResult<ErrorResponse> apiResult = ApiResult.<ErrorResponse>builder()
+                .success(false)
+                .message("request failed")
+                .payload(e.getErrorResponse())
+                .build();
+
+        return ResponseEntity.status(code).body(apiResult);
     }
 
 

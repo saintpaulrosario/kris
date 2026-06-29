@@ -9,10 +9,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface WordDaoRepository extends JpaRepository<Word, UUID> {
-    Optional<WordDao> findProjectedBySku(String sku);
+    Optional<WordDao> findProjectedBySku(UUID sku);
     List<WordDao> findAllProjectedBy();
 
-    Optional<WordDao> findProjectedByOrdinal(Integer sku);
+    Optional<WordDao> findProjectedByOrdinal(Integer ordinal);
 
-    Optional<WordDao> findProjectedBySkuAndOrdinal(String sku, Integer ordinal);
+    Optional<WordDao> findProjectedBySkuAndOrdinal(UUID sku, Integer ordinal);
 }

@@ -42,13 +42,15 @@ public class LanguageService {
                 }
         );
 
-        Language language = languageRepository.findByOrdinal(ordinal)
-                .orElse(Language.builder()
-                        .sku(UUID.randomUUID())
-                        .ordinal(ordinal)
-                        .build());
+        Language language = languageRepository.findByOrdinal(ordinal).orElse(null);
 
-        language = languageRepository.save(language);
+        if(language == null) {
+            language = Language.builder()
+                    .sku(UUID.randomUUID())
+                    .ordinal(ordinal)
+                    .build();
+            language = languageRepository.save(language);
+        }
 
         textService.save(row,script,language,ordinal,payload);
 

@@ -1,32 +1,22 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.WordDao;
-import com.saint.kris.dto.WordDto;
-import com.saint.kris.entity.Content;
-import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
-import com.saint.kris.web.request.ContentRequest;
-import com.saint.kris.web.request.TextRequest;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
-
-import static org.springframework.http.codec.ServerSentEvent.builder;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("word")
@@ -58,17 +48,21 @@ public class WordController implements WordApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @GetMapping("identifier")
-    public ResponseEntity<ApiResult<WordDao>> retrieveBySkuOrOrdinal(@RequestParam(name = "sku",required = false) String sku,
-                                                                     @RequestParam(name = "ordinal",required = false) Integer ordinal) {
+    @GetMapping("{identifier}")
+    public ResponseEntity<ApiResult<WordDao>> retrieveBySkuOrOrdinal(
+            @PathVariable String identifier,
+            @RequestParam(name = "sku",required = false) boolean sku,
+            @RequestParam(name = "ordinal",required = false) boolean ordinal) {
         WordDao payload;
-        if(StringUtils.hasText(sku) && !ObjectUtils.isEmpty(ordinal)){
-            payload = wordService.findBySkuAndOrdinal(sku, ordinal).orElse(null);
+        if((ordinal && sku) || (!ordinal && !sku)){
+            throw new RuntimeException("only one of ordinal or sku must be set");
         }
-        else if(StringUtils.hasText(sku)){
-            payload = wordService.retrieveBySku(sku).orElse(null);
+        else if(!ObjectUtils.isEmpty(sku)){
+            UUID skuUuid = UUID.fromString(identifier);
+            payload = wordService.retrieveBySku(skuUuid).orElse(null);
         }else {
-            payload = wordService.retrieveByOrdinal(ordinal).orElse(null);
+            Integer ordinalInt = Integer.parseInt(identifier);
+            payload = wordService.retrieveByOrdinal(ordinalInt).orElse(null);
         }
 
         if(ObjectUtils.isEmpty(payload)) {

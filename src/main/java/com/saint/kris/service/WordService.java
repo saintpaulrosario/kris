@@ -77,7 +77,7 @@ public class WordService {
         return wordDaoRepository.findAllProjectedBy();
     }
 
-    public Optional<WordDao> retrieveBySku(String sku) {
+    public Optional<WordDao> retrieveBySku(UUID sku) {
         return wordDaoRepository.findProjectedBySku(sku);
     }
 
@@ -90,7 +90,7 @@ public class WordService {
         return result;
     }
 
-    public Optional<WordDao> findBySkuAndOrdinal(String sku, Integer ordinal) {
+    public Optional<WordDao> findBySkuAndOrdinal(UUID sku, Integer ordinal) {
         var result =  wordDaoRepository.findProjectedBySkuAndOrdinal(sku, ordinal);
         return result;
     }

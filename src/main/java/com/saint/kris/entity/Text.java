@@ -35,9 +35,8 @@ public class Text extends BaseIdentifier {
     @JoinColumn(name = "script_id")
     private Script script;
 
-
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false, unique = true)
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "word_id",nullable = false)
     private Word word;
 
 }
