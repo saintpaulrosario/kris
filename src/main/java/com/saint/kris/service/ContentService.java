@@ -22,8 +22,8 @@ public class ContentService {
     // update language, dialect list
     @Transactional
     public Content save(Word word, Text text, String payload, int row) {
-        return contentRepository.findByOrdinalAndPayloadAndPlaceHolder(
-                        word.getOrdinal(), payload, true)
+        return contentRepository.findByOrdinalAndPayload(
+                        word.getOrdinal(), payload)
                 .orElseGet(() -> {
                     Content content = Content.builder()
                             .sku(UUID.randomUUID())
@@ -31,7 +31,6 @@ public class ContentService {
                             .ordinal(word.getOrdinal())
                             .text(text)
                             .payload(payload)
-                            .placeHolder(true)
                             .word(word)
                             .build();
 
@@ -76,15 +75,14 @@ public class ContentService {
      * to be used when persisting a language ***/
     @Transactional
     public Content save(Script script, Language language, Text text, int row, String payload) {
-        Content content = contentRepository.findByOrdinalAndPayloadAndPlaceHolder(language.getOrdinal(),payload,true)
+        Content content = contentRepository.findByOrdinalAndPayload(language.getOrdinal(),payload)
                 .orElseGet(() -> Content.builder()
                         .sku(UUID.randomUUID())
                         .row(row)
-                        .ordinal(script.getOrdinal())
+                        .ordinal(language.getOrdinal())
                         .text(text)
                         .payload(payload)
-                        .placeHolder(true)
-                        .word(script)
+                        .word(language)
                         .build());
 
         content.getLanguages().add(language);
@@ -101,9 +99,9 @@ public class ContentService {
             String payload) {
 
         Content content = contentRepository
-                .findByOrdinalAndPayloadAndPlaceHolder(
+                .findByOrdinalAndPayload(
                         dialect.getOrdinal(),
-                        payload,true
+                        payload
                         ).orElse(null);
 
         if (ObjectUtils.isEmpty(content)) {
@@ -113,7 +111,6 @@ public class ContentService {
                     .ordinal(dialect.getOrdinal())
                     .text(text)
                     .word(dialect)
-                    .placeHolder(true)
                     .dialect(dialect)
                     .script(script)
                     .payload(payload)

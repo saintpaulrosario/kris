@@ -102,6 +102,7 @@ public class TextService {
                         .sku(UUID.randomUUID())
                         .ordinal(ordinal)
                         .script(script)
+                        .word(language)
                         .build();
                    return textRepository.save(newText);
                 });

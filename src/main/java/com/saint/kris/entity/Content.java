@@ -32,9 +32,6 @@ public class Content extends BaseIdentifier {
     private String payload;
     private Integer rank;
 
-    @Column(name = "place_holder")
-    private boolean placeHolder;
-
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_dialects",
             joinColumns = @JoinColumn(name = "content_id"),
