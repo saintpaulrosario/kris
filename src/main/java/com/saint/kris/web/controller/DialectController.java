@@ -10,6 +10,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,30 +23,31 @@ import java.util.List;
 public class DialectController extends BaseLoader {
     private final DialectService dialectService;
 
-    @GetMapping
-    public ResponseEntity<ApiResult<Dialect>> add(@RequestBody @Valid DialectRequest request){
-        Sheet sheet = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
+    @PostMapping
+    public ResponseEntity<ApiResult<List<Dialect>>> add(@RequestBody @Valid DialectRequest request){
+        Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
-        List<Row> referredRows = getReferredRows(sheet, references,1);
 
-        List<Script> results = new ArrayList<>();
+        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
+        List<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());
+
+        List<Dialect> results = new ArrayList<>();
 
         for(Row row : referredRows){
-            int rowNum = getNumeric(row, 0);
-            int ordinal = getNumeric(row, 1);
-            int script = getNumeric(row, 2);
-            int language = getNumeric(row, 3);
-            int dialect = getNumeric(row, 4);
-            String text = getText(row, 8);
-
-            if(dialect != ordinal){
-                throw new RuntimeException("ordinal and dialect should be equal");
-            }
+            int rowNum = getNumeric(row, request.getRow());
+            int ordinal = getNumeric(row, request.getOrdinal());
+            int script = getNumeric(row, request.getScript());
+            int language = getNumeric(row, request.getLang());
+            String text = getText(row, request.getPayload());
 
             Dialect result = dialectService.add(script,language,rowNum,ordinal,text);
-            results.add(null);
+            results.add(result);
         }
-        return null;
+        ApiResult<List<Dialect>> apiResult =  ApiResult.<List<Dialect>>builder()
+                .payload(results)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
 }

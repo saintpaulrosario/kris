@@ -8,16 +8,19 @@ import com.saint.kris.exception.AppException;
 import com.saint.kris.repository.DialectRepository;
 import com.saint.kris.repository.dao.DialectDaoRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.ErrorResponse;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class DialectService {
     private final DialectRepository dialectRepository;
     private final DialectDaoRepository dialectDaoRepository;
@@ -30,14 +33,21 @@ public class DialectService {
     }
 
     public Dialect add(int scriptOrdinal, int languageOrdinal, int rowNum, int ordinal, String payload) {
-
+        log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, rowNum={}, ordinal={}, payload={}", scriptOrdinal, languageOrdinal, rowNum, ordinal, payload);
         Script script = scriptService.findByOrdinal(scriptOrdinal)
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("Script not found");
 
+                    Map<String,Object> detailMessageArguments = new HashMap<>();
+                    detailMessageArguments.put("script",scriptOrdinal);
+                    detailMessageArguments.put("language",languageOrdinal);
+                    detailMessageArguments.put("ordinal",ordinal);
+                    detailMessageArguments.put("rowNum",rowNum);
+                    detailMessageArguments.put("payload",payload);
+
             ErrorResponse errorResponse = ErrorResponse
                     .builder(e, HttpStatus.NOT_FOUND, "Script.ordinal")
-                    .detailMessageArguments(Map.of("script",Map.of("ordinal",scriptOrdinal)))
+                    .detailMessageArguments(detailMessageArguments)
                     .build();
 
                     return new AppException("please provided an existing script", errorResponse);
@@ -61,8 +71,6 @@ public class DialectService {
                         .ordinal(ordinal)
                         .build());
 
-        //dialect.getScripts().add(script);
-       // dialect.getLanguages().add(language);
 
         dialect = dialectRepository.save(dialect);
 

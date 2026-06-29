@@ -117,8 +117,8 @@ public class TextService {
                         .word(script)
                         .build());
 
-        contentService.save(script,language,dialect,text,rowNum,payload);
         text = textRepository.save(text);
+        contentService.save(script,language,dialect,text,rowNum,payload);
         return text;
     }
 

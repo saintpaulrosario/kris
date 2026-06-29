@@ -17,8 +17,8 @@ import java.util.List;
         @Index(name = "idx_content_ordinal", columnList = "ordinal"),
         @Index(name = "idx_content_payload", columnList = "payload")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_ordinal_payload", columnNames = {"ordinal", "payload"}),
-        @UniqueConstraint(name = "uc_content_payload", columnNames = {"payload"})
+        @UniqueConstraint(name = "uc_content_ordinal_payload_place_holder", columnNames = {"ordinal", "payload","place_holder"}),
+        @UniqueConstraint(name = "uc_content_payload_place_holder", columnNames = {"payload","place_holder"})
 })
 @Entity
 @Getter
@@ -31,6 +31,9 @@ public class Content extends BaseIdentifier {
     @Column(name = "payload")
     private String payload;
     private Integer rank;
+
+    @Column(name = "place_holder")
+    private boolean placeHolder;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_dialects",

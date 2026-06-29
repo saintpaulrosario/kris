@@ -1,6 +1,5 @@
 package com.saint.kris.entity;
 
-import com.saint.kris.model.Types;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;

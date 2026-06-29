@@ -21,19 +21,22 @@ public class ContentService {
 
     // update language, dialect list
     @Transactional
-    public Content save(Word word,Text text,String payload, int row){
-            Content content = contentRepository.findByOrdinalAndPayload(word.getOrdinal(),payload)
-                    .orElseGet(() -> Content.builder()
-                        .sku(UUID.randomUUID())
-                        .row(row)
-                        .ordinal(word.getOrdinal())
-                        .text(text)
-                        .payload(payload)
-                        .word(word)
-                        .build());
+    public Content save(Word word, Text text, String payload, int row) {
+        return contentRepository.findByOrdinalAndPayloadAndPlaceHolder(
+                        word.getOrdinal(), payload, true)
+                .orElseGet(() -> {
+                    Content content = Content.builder()
+                            .sku(UUID.randomUUID())
+                            .row(row)
+                            .ordinal(word.getOrdinal())
+                            .text(text)
+                            .payload(payload)
+                            .placeHolder(true)
+                            .word(word)
+                            .build();
 
-            return contentRepository.save(content);
-
+                    return contentRepository.save(content);
+                });
     }
 
 
@@ -73,13 +76,14 @@ public class ContentService {
      * to be used when persisting a language ***/
     @Transactional
     public Content save(Word word, Language language, Text text, int row, String payload) {
-        Content content = contentRepository.findByOrdinalAndPayload(language.getOrdinal(),payload)
+        Content content = contentRepository.findByOrdinalAndPayloadAndPlaceHolder(language.getOrdinal(),payload,true)
                 .orElseGet(() -> Content.builder()
                         .sku(UUID.randomUUID())
                         .row(row)
                         .ordinal(word.getOrdinal())
                         .text(text)
                         .payload(payload)
+                        .placeHolder(true)
                         .word(word)
                         .build());
 
@@ -88,21 +92,39 @@ public class ContentService {
     }
 
     @Transactional
-    public Content save(Script script, Language language, Dialect dialect, Text text, int rowNum, String payload) {
-        Content content = contentRepository
-                .findByOrdinalAndScript_OrdinalAndDialects_OrdinalAndLanguages_Ordinal(dialect.getOrdinal(),
-                        script.getOrdinal(),dialect.getOrdinal(),
-                        language.getOrdinal()).orElse(Content.builder()
-                        .sku(UUID.randomUUID())
-                        .row(rowNum)
-                        .ordinal(dialect.getOrdinal())
-                        .text(text)
-                        .dialect(dialect)
-                        .payload(payload)
-                        .build());
+    public Content save(
+            Script script,
+            Language language,
+            Dialect dialect,
+            Text text,
+            int rowNum,
+            String payload) {
 
-        content.getLanguages().add(language);
-        content = contentRepository.save(content);
-        return content;
+        Content content = contentRepository
+                .findByOrdinalAndPayloadAndPlaceHolder(
+                        dialect.getOrdinal(),
+                        payload,true
+                        ).orElse(null);
+
+        if (ObjectUtils.isEmpty(content)) {
+            Content newContent = Content.builder()
+                    .sku(UUID.randomUUID())
+                    .row(rowNum)
+                    .ordinal(dialect.getOrdinal())
+                    .text(text)
+                    .word(dialect)
+                    .placeHolder(true)
+                    .dialect(dialect)
+                    .script(script)
+                    .payload(payload)
+                    .languages(List.of(language))
+                    .build();
+
+           return contentRepository.save(newContent);
+        }else{
+            content.getLanguages().add(language);
+            return contentRepository.save(content);
+        }
+
     }
 }

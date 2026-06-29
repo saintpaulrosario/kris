@@ -10,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.*;
@@ -99,18 +100,21 @@ public abstract class BaseLoader {
         return cell == null || cell.getCellType() == CellType.BLANK;
     }
 
-    public Sheet getByName(String name,String lang,int version ) {
+    public Sheet getByName(String name, String lang, int version) {
         try {
-            String resource = baseFolderPath +"/dictionary_" + lang + "_" + "v" + version + ".xlsx";
-            //ClassLoader classLoader = getClass().getClassLoader();
-           // File file = new File(Objects.requireNonNull(classLoader.getResource(resource)).getFile());
-            File file = new File(resource);
+            String path = baseFolderPath + "/dictionary_" + lang + "_v" + version + ".xlsx";
 
-            FileInputStream inputStream = new FileInputStream(file);
-            Workbook workbook = WorkbookFactory.create(inputStream);
+            File file = new File(path);
 
-            var sheet = workbook.getSheet(name);
-            return sheet;
+            if (!file.exists()) {
+                throw new FileNotFoundException("File not found: " + file.getAbsolutePath());
+            }
+
+            try (FileInputStream inputStream = new FileInputStream(file);
+                 Workbook workbook = WorkbookFactory.create(inputStream)) {
+
+                return workbook.getSheet(name);
+            }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

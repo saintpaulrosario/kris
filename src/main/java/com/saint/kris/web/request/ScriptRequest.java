@@ -21,4 +21,35 @@ public class ScriptRequest {
 
     @NotNull(message = "Reference column is required")
     private Integer referenceCol;
+
+    @NotNull(message = "row column is required")
+    private Integer row;
+
+    @NotNull(message = "ordinal column is required")
+    private Integer ordinal;
+
+    @NotNull(message = "script column is required")
+    private Integer script;
+
+    @NotNull(message = "lang column is required")
+    private Integer lang;
+
+    @NotNull(message = "dialect column is required")
+    private Integer dialect;
+
+    @NotNull(message = "type column is required")
+    private Integer type;
+
+    @NotNull(message = "subType column is required")
+    private Integer subType;
+
+    @NotNull(message = "root column is required")
+    private Integer root;
+
+    @NotNull(message = "payload column is required")
+    private Integer payload;
+
+    @NotNull(message = "rank column is required")
+    private Integer rank;
+
 }
