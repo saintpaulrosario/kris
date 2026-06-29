@@ -10,5 +10,5 @@ public interface ScriptRepository extends JpaRepository<Script, UUID> {
     Optional<Script> findByOrdinal(Integer ordinal);
 
     //Optional<Script> findByOrdinalAndLanguage_ordinal(int scriptOrdinal, int languageOrdinal);
-
+    //@Lock(LockModeType.PESSIMISTIC_READ)
 }

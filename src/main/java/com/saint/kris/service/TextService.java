@@ -111,15 +111,21 @@ public class TextService {
         return text;
     }
 
+    @Transactional
     public Text save(Script script, Language language, Dialect dialect, int ordinal, int rowNum, String payload) {
-        Text text = textRepository.findByOrdinal(ordinal)
-                .orElseGet(() -> Text.builder()
-                        .sku(UUID.randomUUID())
-                        .ordinal(ordinal)
-                        .word(script)
-                        .build());
+        Text text = textRepository
+                .findByOrdinalAndScript_ordinal(ordinal, script.getOrdinal())
+                .orElseGet(() -> {
+                    Text newText = Text.builder()
+                            .sku(UUID.randomUUID())
+                            .ordinal(ordinal)
+                            .word(dialect)
+                            .script(script)
+                            .build();
 
-        text = textRepository.save(text);
+                    return textRepository.save(newText);
+                });
+
         contentService.save(script,language,dialect,text,rowNum,payload);
         return text;
     }
