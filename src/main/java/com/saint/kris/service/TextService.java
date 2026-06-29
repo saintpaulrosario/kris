@@ -113,6 +113,7 @@ public class TextService {
 
     @Transactional
     public Text save(Script script, Language language, Dialect dialect, int ordinal, int rowNum, String payload) {
+       // maybe create a new text?
         Text text = textRepository
                 .findByOrdinalAndScript_ordinal(ordinal, script.getOrdinal())
                 .orElseGet(() -> {
