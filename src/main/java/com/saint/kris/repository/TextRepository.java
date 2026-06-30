@@ -16,6 +16,8 @@ public interface TextRepository extends JpaRepository<Text, UUID> {
 
     Optional<Text> findByOrdinal(Integer ordinal);
 
+    Optional<Text> findByScript_ordinal(Integer script);
+
 
     Optional<Text> findByOrdinalAndScript_ordinal(Integer ordinal, Integer script);
 }

@@ -27,6 +27,7 @@ import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
@@ -62,6 +63,10 @@ public class ImageController extends BaseLoader {
                     MediaRequest mediaRequest = getMediaRequest(file);
                     mediaRequest.setOrdinal(imageOrdinal);
                     mediaRequest.setTarget(wordOrdinal);
+
+
+
+
                     Image image = imageService.add(mediaRequest);
 
                     result.add(image);
