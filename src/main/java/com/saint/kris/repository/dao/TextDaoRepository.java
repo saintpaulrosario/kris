@@ -16,11 +16,10 @@ public interface TextDaoRepository extends JpaRepository<Text, UUID> {
 
     Optional<TextDao> findProjectedByOrdinal(Integer ordinal);
 
-    List<TextDao> findAllProjectedByWordSku(UUID sku);
 
-    Optional<TextDao> findBySkuAndWord_Sku(UUID text, UUID word);
-
-    List<TextDao> findByWord_Sku(UUID skuUuid);
-
-    List<TextDao> findByWord_ordinal(Integer ordinal);
+//    Optional<TextDao> findBySkuAndWord_Sku(UUID text, UUID word);
+//
+//    List<TextDao> findByWord_Sku(UUID skuUuid);
+//
+//    List<TextDao> findByWord_ordinal(Integer ordinal);
 }

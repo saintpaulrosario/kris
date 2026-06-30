@@ -34,8 +34,8 @@ public class Word extends BaseIdentifier {
     @OneToMany(mappedBy = "root", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Content> roots = new ArrayList<>();
 
-
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
     private List<Text> texts = new ArrayList<>();
 
 }

@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -62,9 +63,7 @@ public class TextService {
         return textDaoRepository.findProjectedByOrdinal(ordinal);
     }
 
-    public List<TextDao> retrieveAllByWordSku(UUID identifier) {
-        return textDaoRepository.findAllProjectedByWordSku(identifier);
-    }
+
 
     /***
      * save a script
@@ -73,14 +72,15 @@ public class TextService {
      * @param payload content of the text
      * @return a new instance or updated of Text object
      */
-    public Text save(int row, Word script, String payload) {
+    public Text save(int row, Script script, String payload) {
         Text text = textRepository
-                .findByOrdinalAndWord_Ordinal(script.getOrdinal(), script.getOrdinal())
+                .findByOrdinalAndScript_ordinal(script.getOrdinal(), script.getOrdinal())
                 .orElseGet(() -> Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(script.getOrdinal())
-                        .word(script)
                         .build());
+
+        text.getWords().add(script);
         text = textRepository.save(text);
         contentService.save(script,text,payload,row);
         return text;
@@ -98,15 +98,14 @@ public class TextService {
     public Text save(int row, Script script,Language language, Integer ordinal,String payload) {
         Text text = textRepository
                 .findByOrdinalAndScript_ordinal(language.getOrdinal(), script.getOrdinal())
-                .orElseGet(() -> { Text newText = Text.builder()
+                .orElse(Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(ordinal)
                         .script(script)
-                        .word(language)
-                        .build();
-                   return textRepository.save(newText);
-                });
+                        .build());
 
+        text.getWords().add(language);
+        text = textRepository.save(text);
         contentService.save(script,language,text,row,payload);
         return text;
     }
@@ -116,30 +115,16 @@ public class TextService {
        // maybe create a new text?
         Text text = textRepository
                 .findByOrdinalAndScript_ordinal(ordinal, script.getOrdinal())
-                .orElseGet(() -> {
-                    Text newText = Text.builder()
+                .orElse(
+                    Text.builder()
                             .sku(UUID.randomUUID())
                             .ordinal(ordinal)
-                            .word(dialect)
                             .script(script)
-                            .build();
+                            .build());
 
-                    return textRepository.save(newText);
-                });
-
+        text.getWords().add(dialect);
+        text = textRepository.save(text);
         contentService.save(script,language,dialect,text,rowNum,payload);
         return text;
-    }
-
-    public Optional<TextDao> retrieveByTextAndWordSku(UUID text, UUID word) {
-        return textDaoRepository.findBySkuAndWord_Sku(text,word);
-    }
-
-    public List<TextDao> retrieveByWordSku(UUID skuUuid) {
-        return textDaoRepository.findByWord_Sku(skuUuid);
-    }
-
-    public List<TextDao> retrieveByWordOrdinal(Integer ordinal) {
-        return textDaoRepository.findByWord_ordinal(ordinal);
     }
 }

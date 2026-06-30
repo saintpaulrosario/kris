@@ -14,4 +14,5 @@ public class WordDto extends BaseIdentifier {
     private List<BaseIdentifier> images;
     private List<BaseIdentifier> contents;
     private List<BaseIdentifier> roots;
+    private List<BaseIdentifier> texts;
 }

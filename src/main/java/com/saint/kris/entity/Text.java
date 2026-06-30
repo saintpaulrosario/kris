@@ -35,8 +35,11 @@ public class Text extends BaseIdentifier {
     @JoinColumn(name = "script_id")
     private Script script;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "word_id",nullable = false)
-    private Word word;
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "Text_words",
+            joinColumns = @JoinColumn(name = "text_id"),
+            inverseJoinColumns = @JoinColumn(name = "word_id"))
+    @Builder.Default
+    private List<Word> words = new ArrayList<>();
 
 }

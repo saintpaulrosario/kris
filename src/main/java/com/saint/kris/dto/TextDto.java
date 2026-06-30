@@ -12,6 +12,6 @@ import java.util.List;
 public class TextDto extends BaseIdentityDto{
     private List<Types> types;
     private List<Content> contents;
-    private WordDto word;
+    private List<BaseIdentityDto> words;
     //private String language;
 }
