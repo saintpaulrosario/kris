@@ -8,12 +8,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Files;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
@@ -39,61 +38,72 @@ public abstract class BaseLoader {
         }
         return true;
     }
+    // //MultipartFile multipartFile = new FileMultipartFile(file, Files.probeContentType(file.toPath()));
+    public Optional<File> getFile(int ordinal, String folderName) {
+        String path = baseFolderPath + ("sound".equals(folderName) ? "/sound" : "/image");
 
-    private MultipartFile getFile(int ordinal, String folder) {
-        try {
-            String path = baseFolderPath;
-            //String path = "/Users/moridjarakeita/Desktop/Moria/books/MARIEL/git/kodofola_media/";
-            if (folder.equals("sound")) {
-                path += "/sound/"+ ordinal +".mp3";
-            } else if ("image".equals(folder)) {
-                path += "/image/"+ ordinal +".png";
-            }
-
-            File file = new File(path);
-            MultipartFile multipartFile = new FileMultipartFile(file, Files.probeContentType(file.toPath()));
-            return multipartFile;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        File folder = new File(path);
+        if (!folder.isDirectory() || !folder.canRead()) {
+            return null;
         }
+
+        File[] files = folder.listFiles((dir, name) -> name.startsWith(ordinal + "."));
+
+        if (files == null || files.length == 0) {
+            return null;
+        }
+
+        File file = files[0];
+
+        if (!file.isFile() || !file.canRead()) {
+            return null;
+        }
+
+        return Optional.of(file);
     }
+
+    public MediaRequest getMediaRequest(File file) throws IOException {
+        MultipartFile multipartFile = new  FileMultipartFile(file, Files.probeContentType(file.toPath()));
+        return MediaRequest.builder()
+                .payload(multipartFile.getBytes())
+                .contentType(multipartFile.getContentType())
+                .size(multipartFile.getSize())
+                .build();
+    }
+
 
     public List<MediaRequest> getMediaRequest(List<Integer> ordinals, Integer dialectOrdinal,
                                         Integer refOrdinal, Integer rank, String folder
     ){
-        try {
-            List<MediaRequest> requests = new ArrayList<>();
-            for(Integer ordinal : ordinals){
-                MultipartFile file = getFile(ordinal,folder);
+        List<MediaRequest> requests = new ArrayList<>();
+        for(Integer ordinal : ordinals){
+            MultipartFile file;
 
-                if("image".equals(folder)) {
-                    var request =  MediaRequest.builder()
-                            .payload(file.getBytes())
-                            .contentType(file.getContentType())
-                            .size(file.getSize())
-                            .ordinal(ordinal)
-                            .word(refOrdinal)
-                            .rank(rank)
-                            .build();
-                     requests.add(request);
-                }else{
-                    var request =  MediaRequest.builder()
-                            .payload(file.getBytes())
-                            .contentType(file.getContentType())
-                            .size(file.getSize())
-                            .ordinal(ordinal)
-                            .dialect(dialectOrdinal)
-                            .content(refOrdinal)
-                            .rank(rank)
-                            .build();
+            if("image".equals(folder)) {
+                var request =  MediaRequest.builder()
+                        //.payload(file.getBytes())
+                        //.contentType(file.getContentType())
+                        //.size(file.getSize())
+                        .ordinal(ordinal)
+                        .target(refOrdinal)
+                        .rank(rank)
+                        .build();
+                 requests.add(request);
+            }else{
+                var request =  MediaRequest.builder()
+                        //.payload("")
+                        //.contentType(file.getContentType())
+                        //.size(file.getSize())
+                        .ordinal(ordinal)
+                        .dialect(dialectOrdinal)
+                        .content(refOrdinal)
+                        .rank(rank)
+                        .build();
 
-                    requests.add(request);
-                }
+                requests.add(request);
             }
-            return requests;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
+        return requests;
     }
 
     public static boolean isCellEmpty(Cell cell) {
@@ -102,7 +112,7 @@ public abstract class BaseLoader {
 
     public Sheet getByName(String name, String lang, int version) {
         try {
-            String path = baseFolderPath + "/dictionary_" + lang + "_v" + version + ".xlsx";
+            String path = baseFolderPath + "/dictionary/" + lang + "_v" + version + ".xlsx";
 
             File file = new File(path);
 
@@ -126,7 +136,7 @@ public abstract class BaseLoader {
             int ordinal = (int) ordinalVal;
             return ordinal;
         } catch (Exception e) {
-            return -1;
+            return 0;
         }
     }
 
@@ -186,10 +196,26 @@ public abstract class BaseLoader {
         return references;
     }
 
-    public List<Row> getReferredRows(Sheet sheet, List<Integer> references,Integer referredCol) {
+    public Map<Integer,Set<Integer>> getReferenceMapping(Sheet sheet, int referenceCol) {
+        Map<Integer,Set<Integer>> references = new HashMap<>();
         int rowIndex = 1;
         Row row = sheet.getRow(rowIndex);
-        List<Row> rows = new ArrayList<>();
+
+        do {
+            Integer ordinal = getNumeric(row, 1);
+            Integer wordOrdinal = getNumeric(row, 3);
+            references.computeIfAbsent(ordinal, k -> new HashSet<>()).add(wordOrdinal);
+            rowIndex++;
+            row = sheet.getRow(rowIndex);
+        }while(!isRowEmpty(row));
+
+        return references;
+    }
+
+    public Collection<Row> getReferredRows(Sheet sheet, Collection<Integer> references,Integer referredCol) {
+        int rowIndex = 1;
+        Row row = sheet.getRow(rowIndex);
+        Collection<Row> rows = new ArrayList<>();
 
         while(!isRowEmpty(row)){
             int ordinal = getNumeric(row, referredCol);

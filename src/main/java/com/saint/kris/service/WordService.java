@@ -24,7 +24,6 @@ public class WordService {
     private final TextService textService;
     private final ContentService contentService;
     private final SoundService soundService;
-    private final ImageService imageService;
     private final ScriptService scriptService;
     private final LanguageService languageService;
     private final DialectService dialectService;
@@ -97,18 +96,24 @@ public class WordService {
     }
 
     public Word add(int rowNum, int ordinal, int script, int language, int dialect, int type, int root, int rank, String payload) {
-        log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}", rowNum, ordinal, script, language, dialect, type, root, rank, text);
+        log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
+                rowNum, ordinal, script, language, dialect, type, root, rank, payload);
         Script wordScript = scriptService.findEntityByOrdinal(script).orElseThrow();
         Language wordLanguage = languageService.findEntityByOrdinal(language).orElseThrow();
         Dialect wordDialect = dialectService.findEntityByOrdinal(dialect).orElseThrow();
 
         Word word = wordRepository.findByOrdinal(ordinal).orElseGet(() -> {
             Word w = Word.builder()
+                    .sku(UUID.randomUUID())
                     .ordinal(ordinal)
                     .build();
             return wordRepository.save(w);
         });
         Text text = textService.add(wordScript,wordLanguage,wordDialect,word,rowNum,rank,payload);
         return word;
+    }
+
+    public Optional<Word> findByOrdinal(Integer ordinal) {
+        return wordRepository.findByOrdinal(ordinal);
     }
 }

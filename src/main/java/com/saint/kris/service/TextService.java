@@ -72,9 +72,9 @@ public class TextService {
      * @param payload content of the text
      * @return a new instance or updated of Text object
      */
-    public Text save(int row, Script script, String payload) {
+    public Text save(Script script, int ordinal, int row, String payload,int rank) {
         Text text = textRepository
-                .findByOrdinalAndScript_ordinal(script.getOrdinal(), script.getOrdinal())
+                .findByOrdinal(ordinal)
                 .orElseGet(() -> Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(script.getOrdinal())
@@ -82,7 +82,7 @@ public class TextService {
 
         text.getWords().add(script);
         text = textRepository.save(text);
-        contentService.save(script,text,payload,row);
+        contentService.save(script, text,ordinal,row,payload,rank);
         return text;
     }
 
@@ -95,7 +95,7 @@ public class TextService {
      * @param ordinal of the text
      * @return  {@link Text}
      */
-    public Text save(int row, Script script,Language language, Integer ordinal,String payload) {
+    public Text save(Script script,int row,Language language, Integer ordinal,String payload) {
         Text text = textRepository
                 .findByOrdinalAndScript_ordinal(language.getOrdinal(), script.getOrdinal())
                 .orElse(Text.builder()

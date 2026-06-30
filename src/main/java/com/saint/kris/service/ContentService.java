@@ -21,19 +21,19 @@ public class ContentService {
 
     // update language, dialect list
     @Transactional
-    public Content save(Word word, Text text, String payload, int row) {
+    public Content save(Script script, Text text, int ordinal, int row,String payload, int rank) {
         return contentRepository.findByOrdinalAndPayload(
-                        word.getOrdinal(), payload)
+                        ordinal, payload)
                 .orElseGet(() -> {
                     Content content = Content.builder()
                             .sku(UUID.randomUUID())
                             .row(row)
-                            .ordinal(word.getOrdinal())
+                            .ordinal(ordinal)
                             .text(text)
                             .payload(payload)
-                            .word(word)
+                            .rank(rank)
+                            .word(script)
                             .build();
-
                     return contentRepository.save(content);
                 });
     }
@@ -104,24 +104,21 @@ public class ContentService {
                 ).orElse(null);
 
         if (ObjectUtils.isEmpty(content)) {
-            Content newContent = Content.builder()
+             content = Content.builder()
                     .sku(UUID.randomUUID())
                     .row(rowNum)
                     .ordinal(dialect.getOrdinal())
                     .text(text)
                     .word(dialect)
-                    .dialect(dialect)
-                    .script(script)
                     .payload(payload)
-                    .languages(List.of(language))
                     .build();
-
-            return contentRepository.save(newContent);
-        } else {
-            content.getLanguages().add(language);
-            content.getDialects().add(dialect);
-            return contentRepository.save(content);
         }
 
+
+        content.setWord(script);
+        content.getLanguages().add(language);
+        content.getDialects().add(dialect);
+
+        return contentRepository.save(content);
     }
 }

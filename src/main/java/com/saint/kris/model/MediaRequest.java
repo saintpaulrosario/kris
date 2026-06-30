@@ -10,6 +10,7 @@ import java.util.List;
 public class MediaRequest {
     private Integer rank;
     private Integer ordinal;
+    private Integer target;
     private byte[] payload;
     private String fileName;
     private String contentType;
@@ -17,7 +18,6 @@ public class MediaRequest {
     private String description;
     private Integer dialect;
     private Integer image;
-    private Integer word;
     private Integer content;
     private List<String> tags;
     // needed for redquest descripton

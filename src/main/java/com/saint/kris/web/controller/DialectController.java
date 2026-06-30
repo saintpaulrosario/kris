@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @RestController
@@ -28,7 +29,7 @@ public class DialectController extends BaseLoader {
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
-        List<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());
+        Collection<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());
 
         List<Dialect> results = new ArrayList<>();
 
@@ -37,9 +38,10 @@ public class DialectController extends BaseLoader {
             int ordinal = getNumeric(row, request.getOrdinal());
             int script = getNumeric(row, request.getScript());
             int language = getNumeric(row, request.getLang());
+            int rank = getNumeric(row, request.getRank());
             String text = getText(row, request.getPayload());
 
-            Dialect result = dialectService.add(script,language,rowNum,ordinal,text);
+            Dialect result = dialectService.add(script,language,rowNum,ordinal,rank,text);
             results.add(result);
         }
         ApiResult<List<Dialect>> apiResult =  ApiResult.<List<Dialect>>builder()

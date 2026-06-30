@@ -17,8 +17,7 @@ import java.util.List;
         @Index(name = "idx_content_ordinal", columnList = "ordinal"),
         @Index(name = "idx_content_payload", columnList = "payload")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_ordinal_payload_place_holder", columnNames = {"ordinal", "payload","place_holder"}),
-        @UniqueConstraint(name = "uc_content_payload_place_holder", columnNames = {"payload","place_holder"})
+        @UniqueConstraint(name = "uc_content_ordinal_payload", columnNames = {"ordinal", "payload"}),
 })
 @Entity
 @Getter
@@ -36,6 +35,7 @@ public class Content extends BaseIdentifier {
     @JoinTable(name = "content_dialects",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+    @Builder.Default
     private List<Dialect> dialects = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
@@ -49,6 +49,7 @@ public class Content extends BaseIdentifier {
     @JoinTable(name = "content_types",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "type_id"))
+    @Builder.Default
     private List<Element> elements = new ArrayList<>();
 
     @ManyToOne(cascade = {CascadeType.ALL})
@@ -67,9 +68,6 @@ public class Content extends BaseIdentifier {
     @ManyToOne(cascade = {CascadeType.ALL})
     @JoinColumn
     private Script script;
-
-    @ManyToOne(cascade = {CascadeType.ALL})
-    private Dialect dialect;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_sounds",

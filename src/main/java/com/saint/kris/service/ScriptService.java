@@ -31,19 +31,18 @@ public class ScriptService {
      * @param payload the text value of the script
      * @return the script
      */
-    public Script add(int row, int ordinal, String payload) {
+    public Script add(int row, int ordinal, String payload,int rank) {
         Script script =  scriptRepository.findByOrdinal(ordinal)
                 .orElseGet(() ->
                         Script.builder()
                                 .sku(UUID.randomUUID())
                                 .ordinal(ordinal)
-                                //.discriminant(Types.SCRIPT)
                                 .build()
 
                 );
 
          script = scriptRepository.save(script);
-        Text text = textService.save(row,script, payload);
+        Text text = textService.save(script, row,ordinal, payload,rank);
         return script;
     }
 

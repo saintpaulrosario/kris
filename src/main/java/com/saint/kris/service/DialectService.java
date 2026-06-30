@@ -32,7 +32,7 @@ public class DialectService {
         return dialectRepository.findByOrdinal(ordinal);
     }
 
-    public Dialect add(int scriptOrdinal, int languageOrdinal, int rowNum, int ordinal, String payload) {
+    public Dialect add(int scriptOrdinal, int languageOrdinal, int rowNum, int ordinal,int rank, String payload) {
         log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, rowNum={}, ordinal={}, payload={}", scriptOrdinal, languageOrdinal, rowNum, ordinal, payload);
         Script script = scriptService.findEntityByOrdinal(scriptOrdinal)
                 .orElseThrow(()-> {

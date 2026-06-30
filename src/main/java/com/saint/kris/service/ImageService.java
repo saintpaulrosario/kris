@@ -10,9 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +21,7 @@ import java.util.UUID;
 public class ImageService {
     private final ImageRepository imageRepository;
     private final ImageDaoRepository imageDaoRepository;
+    private final WordService wordService;
 
 
     public Optional<Image> findEntityByOrdinal(Integer ordinal) {
@@ -37,7 +36,7 @@ public class ImageService {
         return imageDaoRepository.findProjectedByOrdinal(ordinal);
     }
 
-    public Optional<ImageDao> findBySku(String sku) {
+    public Optional<ImageDao> findBySku(UUID sku) {
         return imageDaoRepository.findProjectedBySku(sku);
     }
 
@@ -51,7 +50,7 @@ public class ImageService {
     }
 
 
-    public List<ImageDao> findByWordSku(String wordSku) {
+    public List<ImageDao> findByWordSku(UUID wordSku) {
         return  imageDaoRepository.findProjectedByWords_Sku(wordSku);
     }
 
@@ -66,28 +65,23 @@ public class ImageService {
 
     @Transactional
     public List<Image> save(Word word, List<MediaRequest> requests) {
-        try {
-            List<Image> images = new ArrayList<>();
-            for(MediaRequest request : requests){
-                Image image = imageRepository.findByOrdinal(request.getOrdinal()).orElse(null);
-                if(ObjectUtils.isEmpty(image)){
-                    image = Image.builder()
-                            .sku(UUID.randomUUID())
-                            .ordinal(request.getOrdinal())
-                            .size(request.getSize())
-                            .tags(request.getTags())
-                            .contentType(request.getContentType())
-                            .fileName(request.getFileName())
-                            .payload(request.getPayload())
-                            .build();
-                }
-                image.getWords().add(word);
-                image = imageRepository.save(image);
-                images.add(image);
-            }
-            return images;
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return null;
+    }
+
+    public Image add(MediaRequest request) {
+        Word word = wordService.findByOrdinal(request.getTarget())
+                .orElseThrow(() -> new RuntimeException("Word not found"));
+        Image image = imageRepository.findByOrdinal(request.getOrdinal())
+                .orElse(Image.builder()
+                        .sku(UUID.randomUUID())
+                        .ordinal(request.getOrdinal())
+                        .payload(request.getPayload())
+                        .fileName(request.getFileName())
+                        .contentType(request.getContentType())
+                        .build());
+
+        image.getWords().add(word);
+
+        return imageRepository.save(image);
     }
 }

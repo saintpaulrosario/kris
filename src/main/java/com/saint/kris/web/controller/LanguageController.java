@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @RestController
@@ -27,7 +28,7 @@ public class LanguageController extends BaseLoader {
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
-        List<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());
+        Collection<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());
 
         List<Language> results = new ArrayList<>();
 

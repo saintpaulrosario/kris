@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -36,18 +37,19 @@ public class ScriptController extends BaseLoader {
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
-        List<Row> referredRows = getReferredRows(words, references,1);
+        Collection<Row> referredRows = getReferredRows(words, references,1);
 
         List<Script> results = new ArrayList<>();
 
         for(Row row : referredRows){
-            int rowNum = getNumeric(row, 0);
-            int ordinal = getNumeric(row, 1);
+            int rowNum = getNumeric(row, request.getRow());
+            int ordinal = getNumeric(row, request.getOrdinal());
+            int rank = getNumeric(row, request.getRank());
 
-            String text = getText(row, 8);
+            String text = getText(row, request.getPayload());
 
 
-            Script result = scriptService.add(rowNum, ordinal,text);
+            Script result = scriptService.add(rowNum, ordinal,text,rank);
             results.add(result);
         }
 

@@ -52,7 +52,7 @@ public class LanguageService {
             language = languageRepository.save(language);
         }
 
-        textService.save(row,script,language,ordinal,payload);
+        textService.save(script,row,language,ordinal,payload);
 
         return language;
 

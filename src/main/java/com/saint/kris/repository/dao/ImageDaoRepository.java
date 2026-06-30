@@ -12,11 +12,11 @@ public interface ImageDaoRepository extends JpaRepository<Image, UUID> {
 
     Optional<ImageDao> findProjectedByOrdinal(Integer ordinal);
 
-    Optional<ImageDao> findProjectedBySku(String sku);
+    Optional<ImageDao> findProjectedBySku(UUID sku);
 
     List<ImageDao> findProjectedByWords_Ordinal(Integer wordOrdinal);
 
-    List<ImageDao> findProjectedByWords_Sku(String wordSku);
+    List<ImageDao> findProjectedByWords_Sku(UUID wordSku);
 
     List<ImageDao> findProjectedByOrdinalIn(List<Integer> ordinals);
 

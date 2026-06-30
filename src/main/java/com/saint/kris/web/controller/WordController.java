@@ -30,7 +30,7 @@ public class WordController extends BaseLoader implements WordApi {
     private final WordService wordService;
 
     @PostMapping
-    public ResponseEntity<ApiResult<Word>> add(@RequestBody @Valid WordRequest request) {
+    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @Valid WordRequest request) {
         // get the script sheet
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
@@ -38,7 +38,7 @@ public class WordController extends BaseLoader implements WordApi {
         List<Word> results = new ArrayList<>();
 
         for(Row row : words){
-            if(isRowEmpty(row)){
+            if(!isRowEmpty(row)){
                 int rowNum = getNumeric(row, request.getRow());
                 int ordinal = getNumeric(row, request.getOrdinal());
                 int script = getNumeric(row, request.getScript());
@@ -50,13 +50,15 @@ public class WordController extends BaseLoader implements WordApi {
                 String text = getText(row, request.getPayload());
 
                 Word word = wordService.add(rowNum, ordinal, script, language, dialect, type, root, rank, text);
+                results.add(word);
             }
-            //results.add(result);
         }
 
-        ApiResult<Word> apiResult = ApiResult.<Word>builder()
+        List<WordDao> payload = modelMapper.map(results, List.class);
+
+        ApiResult<List<WordDao>> apiResult = ApiResult.<List<WordDao>>builder()
                 .success(true)
-                //.payload(result)
+                .payload(payload)
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
