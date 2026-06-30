@@ -29,7 +29,7 @@ public class LanguageService {
 
     @Transactional
     public Language add(int row, int ordinal, int scriptOrdinal, String payload) {
-        Script script = scriptService.findByOrdinal(scriptOrdinal).orElseThrow(() -> {
+        Script script = scriptService.findEntityByOrdinal(scriptOrdinal).orElseThrow(() -> {
 
                     Exception e = new RuntimeException("Script not found");
                     Map<String,Object> detailMessageArguments = new HashMap<>();

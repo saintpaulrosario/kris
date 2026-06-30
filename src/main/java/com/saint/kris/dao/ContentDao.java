@@ -6,7 +6,7 @@ public interface ContentDao extends BaseIdentifierDao {
     String getPayload();
     BaseIdentifierDao getWord();
     BaseIdentifierDao getText();
-    List<BaseIdentifierDao> getTypes();
+    List<BaseIdentifierDao> getElements();
     BaseIdentifierDao getScript();
     List<BaseIdentifierDao> getLanguages();
     List<BaseIdentifierDao> getDialects();

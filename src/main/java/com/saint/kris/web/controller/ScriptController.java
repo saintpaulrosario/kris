@@ -5,10 +5,9 @@ import com.saint.kris.dto.ScriptDto;
 import com.saint.kris.entity.Script;
 import com.saint.kris.service.ScriptService;
 import com.saint.kris.web.api.BaseLoader;
-import com.saint.kris.web.request.ScriptRequest;
+import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
@@ -20,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/script")
@@ -30,7 +30,7 @@ public class ScriptController extends BaseLoader {
     final ModelMapper modelMapper;
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<ScriptDto>>> add(@RequestBody @Valid ScriptRequest request){
+    public ResponseEntity<ApiResult<List<ScriptDto>>> add(@RequestBody @Valid WordRequest request){
         // get the script sheet
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
@@ -60,11 +60,25 @@ public class ScriptController extends BaseLoader {
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
-    @GetMapping
-    public ResponseEntity<ApiResult<List<ScriptDao>>> fetchAll(){
-        List<ScriptDao> payload = scriptService.fetchAll();
 
-        ApiResult<List<ScriptDao>> apiResult = ApiResult.<List<ScriptDao>>builder()
+
+    @GetMapping("{identifier}")
+    public ResponseEntity<ApiResult<ScriptDao>> findByIdentifier(@PathVariable String identifier,
+                                                                       @RequestParam(name = "sku",required = false) boolean sku,
+                                                                       @RequestParam(name = "ordinal",required = false) boolean ordinal){
+        if((ordinal && sku) || (!ordinal && !sku)){
+            throw new RuntimeException("only one of ordinal or sku must be set");
+        }
+        ScriptDao payload;
+        if(ordinal){
+            Integer ordinalValue = Integer.parseInt(identifier);
+            payload = scriptService.findByOrdinal(ordinalValue).orElseThrow(()-> new RuntimeException("not found"));
+        }else{
+            UUID identifierUuid = UUID.fromString(identifier);
+            payload = scriptService.findBySku(identifierUuid).orElseThrow(()-> new RuntimeException("not found"));
+        }
+
+        ApiResult<ScriptDao> apiResult = ApiResult.<ScriptDao>builder()
                 .payload(payload)
                 .build();
 

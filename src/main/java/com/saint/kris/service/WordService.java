@@ -46,7 +46,7 @@ public class WordService {
             // language
             // dialect
 
-            List<Image> images = imageService.save(word,request.getImages());
+            //List<Image> images = imageService.save(word,request.getImages());
 
             //Script script = scriptService.getOrSave(word,request.getText());
             //Text text  =  textService.getOrSave(word,request.getText(),script);

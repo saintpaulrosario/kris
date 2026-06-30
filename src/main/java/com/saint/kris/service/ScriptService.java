@@ -3,16 +3,11 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Word;
-import com.saint.kris.model.Types;
 import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.repository.dao.ScriptDaoRepository;
-import com.saint.kris.web.request.TextRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ObjectUtils;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -24,8 +19,8 @@ public class ScriptService {
     private final ScriptDaoRepository scriptDaoRepository;
     private final TextService textService;
 
-    public Optional<Script> findByOrdinal(Integer ordinal) {
-        return scriptRepository.findByOrdinal(ordinal);
+    public Optional<ScriptDao> findByOrdinal(Integer ordinal) {
+        return scriptDaoRepository.findAllProjectedByOrdinal(ordinal);
     }
 
 
@@ -54,5 +49,13 @@ public class ScriptService {
 
     public List<ScriptDao> fetchAll() {
         return scriptDaoRepository.findAllProjectedBy();
+    }
+
+    public Optional<ScriptDao> findBySku(UUID identifierUuid) {
+        return scriptDaoRepository.findBySku(identifierUuid);
+    }
+
+    public Optional<Script> findEntityByOrdinal(Integer scriptOrdinal) {
+        return scriptRepository.findByOrdinal(scriptOrdinal);
     }
 }

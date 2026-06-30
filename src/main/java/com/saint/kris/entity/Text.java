@@ -24,7 +24,7 @@ public class Text extends BaseIdentifier {
             joinColumns = @JoinColumn(name = "text_id"),
             inverseJoinColumns = @JoinColumn(name = "type_id"))
     @Builder.Default
-    private List<Type> types = new ArrayList<>();
+    private List<Element> elements = new ArrayList<>();
 
 
     @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)

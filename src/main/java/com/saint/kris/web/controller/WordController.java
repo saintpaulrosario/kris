@@ -1,41 +1,62 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
 import com.saint.kris.service.*;
+import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("word")
 @RequiredArgsConstructor
-public class WordController implements WordApi {
+public class WordController extends BaseLoader implements WordApi {
     private final ModelMapper modelMapper;
     private final WordService wordService;
 
     @PostMapping
-    @Override
-    @Transactional
     public ResponseEntity<ApiResult<Word>> add(@RequestBody @Valid WordRequest request) {
-        Word result = wordService.save(request);
+        // get the script sheet
 
-       // WordDto payload = modelMapper.map(result, WordDto.class);
+        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
+
+        List<Word> results = new ArrayList<>();
+
+        for(Row row : words){
+            if(isRowEmpty(row)){
+                int rowNum = getNumeric(row, request.getRow());
+                int ordinal = getNumeric(row, request.getOrdinal());
+                int script = getNumeric(row, request.getScript());
+                int language = getNumeric(row, request.getLang());
+                int dialect = getNumeric(row, request.getDialect());
+                int type = getNumeric(row, request.getType());
+                int root = getNumeric(row, request.getRoot());
+                int rank = getNumeric(row, request.getRank());
+                String text = getText(row, 8);
+            }
+
+
+            //results.add(result);
+        }
 
         ApiResult<Word> apiResult = ApiResult.<Word>builder()
                 .success(true)
-                .payload(result)
+                //.payload(result)
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);

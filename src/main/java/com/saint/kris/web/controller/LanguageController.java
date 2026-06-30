@@ -1,11 +1,9 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.Language;
-import com.saint.kris.entity.Script;
 import com.saint.kris.service.LanguageService;
 import com.saint.kris.web.api.BaseLoader;
-import com.saint.kris.web.request.DialectRequest;
+import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +22,7 @@ public class LanguageController extends BaseLoader {
     private final LanguageService languageService;
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<Language>>> add(@RequestBody @Valid DialectRequest request){
+    public ResponseEntity<ApiResult<List<Language>>> add(@RequestBody @Valid WordRequest request){
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
 

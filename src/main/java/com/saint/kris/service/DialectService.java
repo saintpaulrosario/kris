@@ -34,7 +34,7 @@ public class DialectService {
 
     public Dialect add(int scriptOrdinal, int languageOrdinal, int rowNum, int ordinal, String payload) {
         log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, rowNum={}, ordinal={}, payload={}", scriptOrdinal, languageOrdinal, rowNum, ordinal, payload);
-        Script script = scriptService.findByOrdinal(scriptOrdinal)
+        Script script = scriptService.findEntityByOrdinal(scriptOrdinal)
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("Script not found");
 

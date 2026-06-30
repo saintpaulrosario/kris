@@ -49,7 +49,7 @@ public class Content extends BaseIdentifier {
     @JoinTable(name = "content_types",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "type_id"))
-    private List<Type> types = new ArrayList<>();
+    private List<Element> elements = new ArrayList<>();
 
     @ManyToOne(cascade = {CascadeType.ALL})
     @JoinColumn(name = "text_id")
