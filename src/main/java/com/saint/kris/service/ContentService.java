@@ -119,6 +119,7 @@ public class ContentService {
             return contentRepository.save(newContent);
         } else {
             content.getLanguages().add(language);
+            content.getDialects().add(dialect);
             return contentRepository.save(content);
         }
 

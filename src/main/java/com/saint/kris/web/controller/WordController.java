@@ -47,10 +47,10 @@ public class WordController extends BaseLoader implements WordApi {
                 int type = getNumeric(row, request.getType());
                 int root = getNumeric(row, request.getRoot());
                 int rank = getNumeric(row, request.getRank());
-                String text = getText(row, 8);
+                String text = getText(row, request.getPayload());
+
+                Word word = wordService.add(rowNum, ordinal, script, language, dialect, type, root, rank, text);
             }
-
-
             //results.add(result);
         }
 

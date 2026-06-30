@@ -57,4 +57,8 @@ public class LanguageService {
         return language;
 
     }
+
+    public Optional<Language> findEntityByOrdinal(int language) {
+        return languageRepository.findByOrdinal(language);
+    }
 }

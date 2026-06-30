@@ -78,4 +78,8 @@ public class DialectService {
 
         return dialect;
     }
+
+    public Optional<Dialect> findEntityByOrdinal(int dialect) {
+        return dialectRepository.findByOrdinal(dialect);
+    }
 }

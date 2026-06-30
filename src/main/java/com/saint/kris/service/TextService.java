@@ -127,4 +127,19 @@ public class TextService {
         contentService.save(script,language,dialect,text,rowNum,payload);
         return text;
     }
+
+    public Text add(Script wordScript, Language wordLanguage, Dialect wordDialect, Word word, int rowNum, int rank, String payload) {
+        Text text = textRepository
+                .findByOrdinalAndScript_ordinal(wordDialect.getOrdinal(), wordScript.getOrdinal())
+                .orElseGet(() -> Text.builder()
+                        .sku(UUID.randomUUID())
+                        .ordinal(word.getOrdinal())
+                        .script(wordScript)
+                        .build());
+
+        text.getWords().add(word);
+        text = textRepository.save(text);
+        contentService.save(wordScript,wordLanguage,wordDialect,text,rowNum,payload);
+        return text;
+    }
 }
