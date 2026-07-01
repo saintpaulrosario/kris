@@ -7,12 +7,11 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 @Entity
-@Table(name = "language")
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-//@DiscriminatorValue("LANGUAGE")
+@DiscriminatorValue("LANGUAGE")
 public class Language extends Word{
 
 }

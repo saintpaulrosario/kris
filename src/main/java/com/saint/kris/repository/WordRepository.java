@@ -17,7 +17,7 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
     Optional<Word> findFirstByOrdinal(Integer ordinal);
 
 
-
+    Optional<Word> findByOrdinalAndType(Integer ordinal, String type);
 
 
     List<Word> findAllByOrdinal(Integer ordinal);

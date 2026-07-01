@@ -11,12 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "dialect")
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-//@DiscriminatorValue("DIALECT")
+@DiscriminatorValue("DIALECT")
 public class Dialect extends Word {
     @ManyToMany(mappedBy = "dialects", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
