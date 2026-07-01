@@ -41,5 +41,4 @@ public class Text extends BaseIdentifier {
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private List<Word> words = new ArrayList<>();
-
 }

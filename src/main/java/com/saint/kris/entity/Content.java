@@ -17,7 +17,7 @@ import java.util.List;
         @Index(name = "idx_content_ordinal", columnList = "ordinal"),
         @Index(name = "idx_content_payload", columnList = "payload")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_ordinal_payload", columnNames = {"ordinal", "payload"}),
+        @UniqueConstraint(name = "uc_content_ordinal_payload_script", columnNames = {"ordinal", "payload", "script_id"}),
 })
 @Entity
 @Getter

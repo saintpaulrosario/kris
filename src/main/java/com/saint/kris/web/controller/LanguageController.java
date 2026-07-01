@@ -36,11 +36,13 @@ public class LanguageController extends BaseLoader {
             int rowNum = getNumeric(row, 0);
             int ordinal = getNumeric(row, 1);
             int script = getNumeric(row, 2);
+            int rank = getNumeric(row, request.getRank());
            // int language = getNumeric(row, 3);
+
             String text = getText(row, 8);
 
 
-            Language result = languageService.add(rowNum, ordinal,script,text);
+            Language result = languageService.add(rowNum, ordinal,script,text,rank);
 
             results.add(result);
         }

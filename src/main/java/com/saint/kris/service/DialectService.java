@@ -74,7 +74,7 @@ public class DialectService {
 
         dialect = dialectRepository.save(dialect);
 
-        Text text = textService.save(script,language,dialect,ordinal,rowNum,payload);
+       // Text text = textService.save(script,language,dialect,ordinal,rowNum,payload);
 
         return dialect;
     }

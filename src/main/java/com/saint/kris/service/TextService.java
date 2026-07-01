@@ -23,32 +23,38 @@ import java.util.UUID;
 public class TextService {
    private final TextRepository textRepository;
    private final TextDaoRepository textDaoRepository;
-   private final TypeService typeService;
     private final ContentService contentService;
 
+    /***
+     * save a script
+     * @param script persisted {@link Script}
+     * @param row of the text
+     * @param payload persisted object
+     * @param rank of the text
+     * @return a new instance or updated of @{@link Text}
+     */
+    @Transactional
+    public Text add(Word word,Script script, Language language, Dialect dialect, Integer row,String payload,Integer rank) {
+        Text text =  textRepository
+                .findByOrdinalAndScript_ordinal(word.getOrdinal(),script.getOrdinal())
+                .orElseGet(() -> Text.builder()
+                        .sku(UUID.randomUUID())
+                        .ordinal(word.getOrdinal())
+                        .script(script)
+                        .build());
 
+        text.getWords().add(word);
 
+        text = textRepository.save(text);
+        contentService.add(word,script,null,null,text,row,payload,rank);
 
-    public List<Text> findEntitiesByOrdinal(List<Integer> ordinals){
-        return textRepository.findAllByOrdinalIn(ordinals);
+        return text;
     }
 
-    public Optional<Text> findByOrdinal(Integer ordinal){
-        return textRepository.findByOrdinal(ordinal);
+    public Optional<TextDao> findByOrdinal(Integer ordinal){
+        return textDaoRepository.findProjectedByOrdinal(ordinal);
     }
 
-//    @Transactional
-//    public Text update(Text text, Content content, int typeOrdinal) {
-//        text.getContents().add(content);
-//        return textRepository.save(text);
-//    }
-
-//    @Transactional
-//    public Text update(Text text, Content content,Word word) {
-//        text.getContents().add(content);
-//        text.setWord(word);
-//        return textRepository.save(text);
-//    }
 
     public List<TextDao> retrieveAll() {
         var results = textDaoRepository.findAllProjectedBy();
@@ -57,89 +63,5 @@ public class TextService {
 
     public Optional<TextDao> retrieveBySku(UUID sku) {
         return textDaoRepository.findProjectedBySku(sku);
-    }
-
-    public Optional<TextDao> retrieveByOrdinal(Integer ordinal) {
-        return textDaoRepository.findProjectedByOrdinal(ordinal);
-    }
-
-
-
-    /***
-     * save a script
-     * @param row of the text
-     * @param script persisted object
-     * @param payload content of the text
-     * @return a new instance or updated of Text object
-     */
-    public Text save(Script script, int ordinal, int row, String payload,int rank) {
-        Text text = textRepository
-                .findByOrdinal(ordinal)
-                .orElseGet(() -> Text.builder()
-                        .sku(UUID.randomUUID())
-                        .ordinal(script.getOrdinal())
-                        .build());
-
-        text.getWords().add(script);
-        text = textRepository.save(text);
-        contentService.save(script, text,ordinal,row,payload,rank);
-        return text;
-    }
-
-    /***
-     * save or update a {@link Text}. To be used for {@link Language} persistence
-     * this is to be used for saving a language
-     * @param row associated with the text
-     * @param script the {@link Script} associated with the text
-     * @param language the {@link Language} associated with the text
-     * @param ordinal of the text
-     * @return  {@link Text}
-     */
-    public Text save(Script script,Language language, Integer row, Integer ordinal,String payload) {
-        Text text = textRepository
-                .findByOrdinalAndScript_ordinal(ordinal, script.getOrdinal())
-                .orElse(Text.builder()
-                        .sku(UUID.randomUUID())
-                        .ordinal(ordinal)
-                        .script(script)
-                        .build());
-
-        text.getWords().add(language);
-        text = textRepository.save(text);
-        contentService.save(script,language,text,row,ordinal,payload);
-        return text;
-    }
-
-    @Transactional
-    public Text save(Script script, Language language, Dialect dialect, int ordinal, int rowNum, String payload) {
-       // maybe create a new text?
-        Text text = textRepository
-                .findByOrdinalAndScript_ordinal(ordinal, script.getOrdinal())
-                .orElse(
-                    Text.builder()
-                            .sku(UUID.randomUUID())
-                            .ordinal(ordinal)
-                            .script(script)
-                            .build());
-
-        text.getWords().add(dialect);
-        text = textRepository.save(text);
-        contentService.save(script,language,dialect,text,rowNum,payload);
-        return text;
-    }
-
-    public Text add(Script wordScript, Language wordLanguage, Dialect wordDialect, Word word, int rowNum, int rank, String payload) {
-        Text text = textRepository
-                .findByOrdinalAndScript_ordinal(wordDialect.getOrdinal(), wordScript.getOrdinal())
-                .orElseGet(() -> Text.builder()
-                        .sku(UUID.randomUUID())
-                        .ordinal(word.getOrdinal())
-                        .script(wordScript)
-                        .build());
-
-        text.getWords().add(word);
-        text = textRepository.save(text);
-        contentService.save(wordScript,wordLanguage,wordDialect,text,rowNum,payload);
-        return text;
     }
 }

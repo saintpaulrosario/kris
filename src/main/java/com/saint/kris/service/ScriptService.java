@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.repository.dao.ScriptDaoRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,20 +30,18 @@ public class ScriptService {
      * @param row line number of the payload
      * @param ordinal ordinal identifier of the payload
      * @param payload the text value of the script
-     * @return the script
+     * @return {@link Script}
      */
-    public Script add(int row, int ordinal, String payload,int rank) {
+    public Script add(Integer row, Integer ordinal, String payload, Integer rank) {
         Script script =  scriptRepository.findByOrdinal(ordinal)
-                .orElseGet(() ->
-                        Script.builder()
+                .orElse(Script.builder()
                                 .sku(UUID.randomUUID())
                                 .ordinal(ordinal)
-                                .build()
-
-                );
+                                .build());
 
          script = scriptRepository.save(script);
-        Text text = textService.save(script, row,ordinal, payload,rank);
+        Text text = textService.add(script,script,null,null, row, payload,rank);
+        script.getTexts().add(text);
         return script;
     }
 

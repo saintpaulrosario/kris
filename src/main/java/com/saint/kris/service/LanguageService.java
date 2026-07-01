@@ -28,7 +28,7 @@ public class LanguageService {
     }
 
     @Transactional
-    public Language add(int row, int ordinal, int scriptOrdinal, String payload) {
+    public Language add(int row, int ordinal, int scriptOrdinal, String payload,int rank) {
         Script script = scriptService.findEntityByOrdinal(scriptOrdinal).orElseThrow(() -> {
 
                     Exception e = new RuntimeException("Script not found");
@@ -52,7 +52,7 @@ public class LanguageService {
             language = languageRepository.save(language);
         }
 
-        textService.save(script,language,row,ordinal,payload);
+        textService.add(language,script,language,null,row,payload,rank);
 
         return language;
 
