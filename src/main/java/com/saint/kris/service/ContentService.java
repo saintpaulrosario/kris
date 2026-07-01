@@ -4,7 +4,6 @@ import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.dao.ContentDaoRepository;
-import com.saint.kris.web.request.ContentRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

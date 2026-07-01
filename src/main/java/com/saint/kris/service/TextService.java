@@ -43,7 +43,15 @@ public class TextService {
                         .script(script)
                         .build());
 
-        text.getWords().add(word);
+        if(word instanceof Script){
+            text.getWords().add(script);
+        }else if(word instanceof Language){
+            text.getWords().add(language);
+        }else if(word instanceof Dialect){
+            text.getWords().add(dialect);
+        }else {
+            text.getWords().add(word);
+        }
 
         text = textRepository.save(text);
         contentService.add(word,script,null,null,text,row,payload,rank);
