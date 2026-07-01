@@ -16,11 +16,11 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "type",
-        discriminatorType = DiscriminatorType.STRING
-)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+//@DiscriminatorColumn(
+//        name = "type",
+//        discriminatorType = DiscriminatorType.STRING
+//)
 public class Word extends BaseIdentifier {
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})

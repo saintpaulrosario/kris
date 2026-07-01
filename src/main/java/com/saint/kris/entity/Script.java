@@ -7,11 +7,12 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 @Entity
+@Table(name = "script")
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-@DiscriminatorValue("SCRIPT")
+//@DiscriminatorValue("SCRIPT")
 public class Script extends Word{
 
 }
