@@ -30,7 +30,7 @@ public class WordService {
 
 
     public List<WordDao> retrieveAll() {
-        return wordDaoRepository.findAllProjectedBy();
+        return wordDaoRepository.findAllProjectedByType("WORD");
     }
 
     public Optional<WordDao> retrieveBySku(UUID sku) {

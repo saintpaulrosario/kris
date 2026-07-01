@@ -54,7 +54,7 @@ public class TextService {
         }
 
         text = textRepository.save(text);
-        contentService.add(word,script,null,null,text,row,payload,rank);
+        contentService.add(word,script,language,dialect,text,row,payload,rank);
         return textRepository.save(text);
     }
 
