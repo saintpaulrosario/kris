@@ -79,8 +79,10 @@ public class Content extends BaseIdentifier {
     @Builder.Default
     private List<Example> examples = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "contents",
-            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "content_words",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private List<Word> words = new ArrayList<>();
 
