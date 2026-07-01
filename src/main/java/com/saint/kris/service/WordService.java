@@ -68,4 +68,8 @@ public class WordService {
     public Optional<Word> findByOrdinal(Integer ordinal) {
         return wordRepository.findByOrdinal(ordinal);
     }
+
+    public Optional<Word> findByOrdinalAndType(Integer ordinal, String type) {
+        return wordRepository.findByOrdinalAndType(ordinal,type);
+    }
 }

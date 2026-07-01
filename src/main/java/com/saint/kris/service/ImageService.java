@@ -69,7 +69,7 @@ public class ImageService {
     }
 
     public Image add(MediaRequest request) {
-        Word word = wordService.findByOrdinal(request.getTarget())
+        Word word = wordService.findByOrdinalAndType(request.getTarget(),"WORD")
                 .orElseThrow(() -> new RuntimeException("Word not found"));
         Image image = imageRepository.findByOrdinal(request.getOrdinal())
                 .orElse(Image.builder()

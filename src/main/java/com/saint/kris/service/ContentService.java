@@ -59,4 +59,12 @@ public class ContentService {
     public List<ContentDao> retrieveByTextSku(UUID textIdentifier) {
         return contentDaoRepository.findProjectedByText_sku(textIdentifier);
     }
+
+    public Optional<Content> findByOrdinalAndRankAndScriptAndDialect(Integer target, Integer rank, Integer script,Integer dialect) {
+        return contentRepository.findByOrdinalAndRankAndScript_OrdinalAndDialects_Ordinal(target,rank,script,dialect);
+    }
+
+    public Optional<Content> findByOrdinalAndRankAndScriptAndDialect(Integer target, Integer rank, Integer script, Integer dialect, Integer language) {
+        return contentRepository.findByyOrdinalRankScriptLanguageDialect(target,rank,script,dialect,language);
+    }
 }

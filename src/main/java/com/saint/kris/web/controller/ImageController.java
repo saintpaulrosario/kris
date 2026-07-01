@@ -56,10 +56,6 @@ public class ImageController extends BaseLoader {
                     MediaRequest mediaRequest = getMediaRequest(file);
                     mediaRequest.setOrdinal(imageOrdinal);
                     mediaRequest.setTarget(wordOrdinal);
-
-
-
-
                     Image image = imageService.add(mediaRequest);
 
                     result.add(image);

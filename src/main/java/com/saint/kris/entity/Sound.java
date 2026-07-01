@@ -41,6 +41,7 @@ public class Sound extends BaseIdentifier {
     private List<Dialect> dialects = new ArrayList<>();
 
     @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
     private List<Content> contents = new ArrayList<>();
 
     // todo maybe add language?
