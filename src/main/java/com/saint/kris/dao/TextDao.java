@@ -7,5 +7,4 @@ public interface TextDao extends BaseIdentifierDao {
     List<BaseIdentifierDao> getContents();
     List<BaseIdentifierDao> getElements();
     BaseIdentifierDao getScript();
-    //LanguageDao getLanguage();
 }

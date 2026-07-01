@@ -1,21 +1,15 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ImageDao;
-import com.saint.kris.dto.ScriptDto;
 import com.saint.kris.entity.Image;
-import com.saint.kris.entity.Script;
-import com.saint.kris.exception.AppException;
-import com.saint.kris.exception.ImageNotFoundException;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.ImageService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.ImageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.poi.ss.formula.functions.Rows;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
@@ -23,7 +17,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
-import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -96,7 +89,7 @@ public class ImageController extends BaseLoader {
     })
 
 
-    public ResponseEntity<ApiResult<List<ImageResponse>>> add(@RequestPart(name = "file") List<MultipartFile> files,
+    public ResponseEntity<ApiResult<List<ImageDao>>> add(@RequestPart(name = "file") List<MultipartFile> files,
                                                               @RequestParam(value = "images_ord") List<Integer> imagesOrds,
                                                               @RequestParam(value = "words_ord") List<Integer> wordsOrd,
                                                               @RequestParam(value = "words_sku", required = false) List<String> wordsSku,
@@ -116,7 +109,7 @@ public class ImageController extends BaseLoader {
 //               throw new AppException("",1,null);
 //           }
 
-            List<ImageResponse> payloads = new ArrayList<>();
+            List<ImageDao> payloads = new ArrayList<>();
 
 //           for(Image image: results){
 //               var payload = modelMapper.map(image , ImageResponse.class);
@@ -127,7 +120,7 @@ public class ImageController extends BaseLoader {
 //           }
 
 
-            ApiResult<List<ImageResponse>> apiResult = ApiResult.<List<ImageResponse>>builder()
+            ApiResult<List<ImageDao>> apiResult = ApiResult.<List<ImageDao>>builder()
                     .success(true)
                     .payload(payloads)
                     .build();

@@ -1,7 +1,6 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ContentDao;
-import com.saint.kris.dto.WordDto;
 import com.saint.kris.exception.AppException;
 import com.saint.kris.service.ContentService;
 import com.saint.kris.web.response.ApiResult;
@@ -9,11 +8,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @RestController

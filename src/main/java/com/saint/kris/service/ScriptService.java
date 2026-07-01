@@ -8,6 +8,7 @@ import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.repository.dao.ScriptDaoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -32,6 +33,7 @@ public class ScriptService {
      * @param payload the text value of the script
      * @return {@link Script}
      */
+    @Transactional
     public Script add(Integer row, Integer ordinal, String payload, Integer rank) {
         Script script =  scriptRepository.findByOrdinal(ordinal)
                 .orElse(Script.builder()
@@ -40,8 +42,7 @@ public class ScriptService {
                                 .build());
 
          script = scriptRepository.save(script);
-        Text text = textService.add(script,script,null,null, row, payload,rank);
-        script.getTexts().add(text);
+        textService.add(script,script,null,null, row, payload,rank);
         return script;
     }
 

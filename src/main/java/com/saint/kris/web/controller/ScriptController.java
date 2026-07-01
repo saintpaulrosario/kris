@@ -1,7 +1,6 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.dto.ScriptDto;
 import com.saint.kris.entity.Script;
 import com.saint.kris.service.ScriptService;
 import com.saint.kris.web.api.BaseLoader;
@@ -31,7 +30,7 @@ public class ScriptController extends BaseLoader {
     final ModelMapper modelMapper;
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<ScriptDto>>> add(@RequestBody @Valid WordRequest request){
+    public ResponseEntity<ApiResult<List<ScriptDao>>> add(@RequestBody @Valid WordRequest request){
         // get the script sheet
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
         List<Integer> references = getReferences(sheet, request.getReferenceCol());
@@ -53,9 +52,9 @@ public class ScriptController extends BaseLoader {
             results.add(result);
         }
 
-        List<ScriptDto> payload = modelMapper.map(results, List.class);
+        List<ScriptDao> payload = modelMapper.map(results, List.class);
 
-        ApiResult<List<ScriptDto>> apiResult = ApiResult.<List<ScriptDto>>builder()
+        ApiResult<List<ScriptDao>> apiResult = ApiResult.<List<ScriptDao>>builder()
                 .payload(payload)
                 .build();
 

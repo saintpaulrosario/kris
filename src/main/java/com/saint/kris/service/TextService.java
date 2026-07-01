@@ -47,8 +47,7 @@ public class TextService {
 
         text = textRepository.save(text);
         contentService.add(word,script,null,null,text,row,payload,rank);
-
-        return text;
+        return textRepository.save(text);
     }
 
     public Optional<TextDao> findByOrdinal(Integer ordinal){

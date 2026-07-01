@@ -85,5 +85,4 @@ public class Content extends BaseIdentifier {
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "text_id", nullable = false)
     private Text text;
-
 }

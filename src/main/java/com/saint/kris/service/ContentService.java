@@ -23,18 +23,20 @@ public class ContentService {
     public Content add(Word word,Script script, Language language, Dialect dialect,
                         Text text, Integer row,String payload, Integer rank) {
 
+        Integer textOrdinal = text.getOrdinal();
+
         Content content = contentRepository
-                .findByOrdinalAndPayloadAndScript_ordinal(text.getOrdinal(), payload,script.getOrdinal())
+                .findByOrdinalAndPayloadAndScript_ordinal(textOrdinal, payload,script.getOrdinal())
                 .orElse(Content.builder()
                             .sku(UUID.randomUUID())
                             .row(row)
-                            .ordinal(text.getOrdinal())
-                            .text(text)
+                            .ordinal(textOrdinal)
                             .payload(payload)
                             .script(script)
                             .rank(rank)
                             .build());
 
+        content.setText(text);
         content.getWords().add(word);
         if(!ObjectUtils.isEmpty(language)){
             content.getLanguages().add(language);
