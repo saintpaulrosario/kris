@@ -52,10 +52,6 @@ public class Content extends BaseIdentifier {
     @Builder.Default
     private List<Element> elements = new ArrayList<>();
 
-    @ManyToOne(cascade = {CascadeType.ALL})
-    @JoinColumn(name = "text_id")
-    private Text text;
-
 
     @ManyToOne(cascade = {CascadeType.ALL})
     @JoinColumn(name = "root_id")
@@ -85,5 +81,9 @@ public class Content extends BaseIdentifier {
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private List<Word> words = new ArrayList<>();
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
+    private Text text;
 
 }

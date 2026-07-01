@@ -27,9 +27,11 @@ public class Text extends BaseIdentifier {
     private List<Element> elements = new ArrayList<>();
 
 
-    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
+
+
+//    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
+//    @Builder.Default
+//    private List<Content> contents = new ArrayList<>();
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "script_id")
@@ -41,4 +43,8 @@ public class Text extends BaseIdentifier {
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private List<Word> words = new ArrayList<>();
+
+    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Content> contents = new ArrayList<>();
+
 }
