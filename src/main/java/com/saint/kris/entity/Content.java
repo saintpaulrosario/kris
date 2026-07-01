@@ -57,10 +57,6 @@ public class Content extends BaseIdentifier {
     private Text text;
 
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false, updatable = false)
-    private Word word;
-
     @ManyToOne(cascade = {CascadeType.ALL})
     @JoinColumn(name = "root_id")
     private Word root;
@@ -73,12 +69,19 @@ public class Content extends BaseIdentifier {
     @JoinTable(name = "content_sounds",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "sound_id"))
+    @Builder.Default
     private List<Sound> sounds = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "content_examples",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "example_id"))
+    @Builder.Default
     private List<Example> examples = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "contents",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private List<Word> words = new ArrayList<>();
 
 }

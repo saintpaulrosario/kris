@@ -32,10 +32,10 @@ public class ContentService {
                             .text(text)
                             .payload(payload)
                             .script(script)
-                            .word(word)
                             .rank(rank)
                             .build());
 
+        content.getWords().add(word);
         if(!ObjectUtils.isEmpty(language)){
             content.getLanguages().add(language);
         }

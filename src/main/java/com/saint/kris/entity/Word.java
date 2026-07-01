@@ -27,15 +27,18 @@ public class Word extends BaseIdentifier {
     @Builder.Default
     private List<Image> images = new ArrayList<>();
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
-
     @OneToMany(mappedBy = "root", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Content> roots = new ArrayList<>();
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private List<Text> texts = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "word_contents",
+            joinColumns = @JoinColumn(name = "word_id"),
+            inverseJoinColumns = @JoinColumn(name = "content_id"))
+    @Builder.Default
+    private List<Content> contents = new ArrayList<>();
 
 }
