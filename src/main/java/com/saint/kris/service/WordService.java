@@ -52,19 +52,16 @@ public class WordService {
         Script script = scriptService.findEntityByOrdinal(scriptOrdinal).orElseThrow();
         Language language = languageService.findEntityByOrdinal(languageOrdinal).orElseThrow();
         Dialect dialect = dialectService.findEntityByOrdinal(dialectOrdinal).orElseThrow();
-        List<Word> words = wordRepository.findAllByOrdinal(ordinal);
 
-        if (words.isEmpty()) {
-            Word word = Word.builder()
+        Word word = wordRepository.findFirstByOrdinal(ordinal).orElseGet(() -> {
+            Word w = Word.builder()
+                    .sku(UUID.randomUUID())
                     .ordinal(ordinal)
                     .build();
-            word = wordRepository.save(word);
-            words.add(word);
-        }
-        for(Word item : words) {
-            Text text = textService.add(item,script,language,dialect,rowNum,payload,rank);
-        }
-        return words.getFirst();
+            return wordRepository.save(w);
+        });
+        Text text = textService.add(word,script,language,dialect,rowNum,payload,rank);
+        return word;
     }
 
     public Optional<Word> findByOrdinal(Integer ordinal) {
