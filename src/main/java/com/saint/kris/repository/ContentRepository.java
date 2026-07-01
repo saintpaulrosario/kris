@@ -34,5 +34,8 @@ public interface ContentRepository extends JpaRepository<Content, UUID> {
             select c from Content c inner join c.languages languages inner join c.dialects dialects
             where c.ordinal = ?1 and c.rank = ?2 and c.script.ordinal = ?3 and languages.ordinal = ?4 and dialects.ordinal = ?5""")
     @NonNull
-    Optional<Content> findByyOrdinalRankScriptLanguageDialect(@NonNull Integer ordinal, @NonNull Integer rank, @NonNull Integer ordinal1, @NonNull Integer ordinal2, @NonNull Integer ordinal3);
+    Optional<Content> findByyOrdinalRankScriptLanguageDialect(@NonNull Integer ordinal, @NonNull Integer rank,
+                                                              @NonNull Integer ordinal1, @NonNull Integer ordinal2, @NonNull Integer ordinal3);
+
+    Optional<Content> findEntityByIdentifier(Integer textOrdinal, Integer scriptOrdinal, Integer languageOrdinal);
 }

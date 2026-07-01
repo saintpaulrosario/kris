@@ -37,21 +37,12 @@ public class TextService {
     public Text add(Word word,Script script, Language language, Dialect dialect, Integer row,String payload,Integer rank) {
         Text text =  textRepository
                 .findByOrdinalAndScript_ordinal(word.getOrdinal(),script.getOrdinal())
-                .orElseGet(() -> Text.builder()
+                .orElseGet(() -> textRepository.save(Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(word.getOrdinal())
                         .script(script)
-                        .build());
-
-        if(word instanceof Script){
-            text.getWords().add(script);
-        }else if(word instanceof Language){
-            text.getWords().add(language);
-        }else if(word instanceof Dialect){
-            text.getWords().add(dialect);
-        }else {
-            text.getWords().add(word);
-        }
+                        .word(word)
+                        .build()));
 
         text = textRepository.save(text);
         contentService.add(word,script,language,dialect,text,row,payload,rank);

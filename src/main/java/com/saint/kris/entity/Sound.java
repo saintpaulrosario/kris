@@ -8,6 +8,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Table(name = "sound")
@@ -20,7 +21,7 @@ public class Sound extends BaseIdentifier {
 
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
-    private byte[] payload;
+    private byte[] content;
 
     private String contentType;
 
@@ -41,9 +42,9 @@ public class Sound extends BaseIdentifier {
     private List<Dialect> dialects = new ArrayList<>();
 
     @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
+    private Collection<Payload> payloads = new ArrayList<>();
 
-    // todo maybe add language?
+
+// todo maybe add language?
 
 }

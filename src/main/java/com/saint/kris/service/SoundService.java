@@ -47,13 +47,13 @@ public class SoundService {
                 .orElse(
                         Sound.builder()
                                 .sku(UUID.randomUUID())
-                                .payload(mediaRequest.getPayload())
+                               // .payload(mediaRequest.getPayload())
                                 .contentType(mediaRequest.getContentType())
                                 .size(mediaRequest.getSize())
                                 .ordinal(mediaRequest.getOrdinal())
                                 .build());
 
-        sound.getContents().add(content);
+       // sound.getContents().add(content);
 
         return soundRepository.save(sound);
     }

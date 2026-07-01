@@ -17,33 +17,26 @@ public class ContentService {
 
     private final ContentRepository contentRepository;
     private final ContentDaoRepository contentDaoRepository;
+    private final PayloadService payloadService;
     // not saving a script
     @Transactional
     public Content add(Word word,Script script, Language language, Dialect dialect,
-                        Text text, Integer row,String payload, Integer rank) {
+                        Text text, Integer row,String body, Integer rank) {
 
         Integer textOrdinal = text.getOrdinal();
+        Integer scriptOrdinal = script.getOrdinal();
+        Integer languageOrdinal = language.getOrdinal();
 
         Content content = contentRepository
-                .findByOrdinalAndPayloadAndScript_ordinal(textOrdinal, payload,script.getOrdinal())
+                .findEntityByIdentifier(textOrdinal, scriptOrdinal,languageOrdinal)
                 .orElse(Content.builder()
                             .sku(UUID.randomUUID())
-                            .row(row)
                             .ordinal(textOrdinal)
-                            .payload(payload)
                             .script(script)
-                            .rank(rank)
                             .build());
 
-        content.setText(text);
-        content.getWords().add(word);
-        if(!ObjectUtils.isEmpty(language)){
-            content.getLanguages().add(language);
-        }
-        if(!ObjectUtils.isEmpty(dialect)){
-            content.getDialects().add(dialect);
-        }
-        return contentRepository.save(content);
+        Payload payload = payloadService.add(word,script,language,dialect,text,content,row,body,rank);
+        return content;
     }
 
 

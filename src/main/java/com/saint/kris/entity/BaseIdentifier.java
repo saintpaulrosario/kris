@@ -25,7 +25,4 @@ public class BaseIdentifier extends BaseAudit{
 
     @Column(name = "ordinal",nullable = false)
     private Integer ordinal;
-
-    @Column(name = "row")
-    private  Integer row;
 }

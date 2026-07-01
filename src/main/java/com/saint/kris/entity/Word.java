@@ -5,6 +5,7 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Entity
@@ -28,19 +29,16 @@ public class Word extends BaseIdentifier {
     @Builder.Default
     private List<Image> images = new ArrayList<>();
 
-    @OneToMany(mappedBy = "root", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Content> roots = new ArrayList<>();
-
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private List<Text> texts = new ArrayList<>();
-
-
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
-
     @Column(name = "type", insertable = false, updatable = false)
     private String type;
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<Text> texts = new ArrayList<>();
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<Content> contents = new ArrayList<>();
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Payload> payloads = new ArrayList<>();
 
 }

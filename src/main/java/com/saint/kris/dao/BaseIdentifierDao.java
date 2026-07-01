@@ -1,7 +1,8 @@
 package com.saint.kris.dao;
 
+import java.util.UUID;
+
 public interface BaseIdentifierDao extends AuditBaseDao {
-    String getSku();
+    UUID getSku();
     Integer getOrdinal();
-    Integer getRow();
 }

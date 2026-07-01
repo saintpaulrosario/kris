@@ -5,6 +5,7 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Entity
@@ -19,26 +20,13 @@ import java.util.List;
 //TODO should only have script and langauage
 public class Text extends BaseIdentifier {
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "text_elements",
-            joinColumns = @JoinColumn(name = "text_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
-    private List<Element> elements = new ArrayList<>();
 
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "script_id")
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "script_id", nullable = false)
     private Script script;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "Text_words",
-            joinColumns = @JoinColumn(name = "text_id"),
-            inverseJoinColumns = @JoinColumn(name = "word_id"))
-    @Builder.Default
-    private List<Word> words = new ArrayList<>();
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "word_id", nullable = false)
+    private Word word;
 
-    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Content> contents = new ArrayList<>();
 }

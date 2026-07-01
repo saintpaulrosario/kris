@@ -8,6 +8,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 //@Table(name = "Content", uniqueConstraints = {
@@ -27,62 +28,23 @@ import java.util.List;
 // TODO make body generic
 public class Content extends BaseIdentifier {
 
-    @Column(name = "payload")
-    private String payload;
-    private Integer rank;
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_dialects",
-            joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
-    @Builder.Default
-    private List<Dialect> dialects = new ArrayList<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_languages",
-            joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "language_id"))
-    @Builder.Default
-    private List<Language> languages = new ArrayList<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_types",
-            joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
-    private List<Element> elements = new ArrayList<>();
-
-
-    @ManyToOne(cascade = {CascadeType.ALL})
-    @JoinColumn(name = "root_id")
-    private Word root;
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "text_id", nullable = false)
+    private Text text;
 
     @ManyToOne(cascade = {CascadeType.ALL})
     @JoinColumn
     private Script script;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_sounds",
-            joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "sound_id"))
-    @Builder.Default
-    private List<Sound> sounds = new ArrayList<>();
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "language_id", nullable = false)
+    private Language language;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_examples",
-            joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "example_id"))
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<Example> examples = new ArrayList<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "content_words",
-            joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "word_id"))
-    @Builder.Default
-    private List<Word> words = new ArrayList<>();
+    private Collection<Payload> payloads = new ArrayList<>();
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "text_id", nullable = false)
-    private Text text;
+    @JoinColumn(name = "word_id", nullable = false)
+    private Word word;
 }

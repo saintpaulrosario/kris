@@ -1,16 +1,11 @@
 package com.saint.kris.dao;
 
-import java.util.List;
+import java.util.Collection;
 
 public interface ContentDao extends BaseIdentifierDao {
-    String getPayload();
-    BaseIdentifierDao getText();
+    Collection<BaseIdentifierDao> getPayloads();
+    BaseIdentifierDao getWord();
     BaseIdentifierDao getScript();
-    List<BaseIdentifierDao> getElements();
-    List<BaseIdentifierDao> getLanguages();
-    List<BaseIdentifierDao> getDialects();
-    List<BaseIdentifierDao> getWords();
-    List<BaseIdentifierDao> getSounds();
-    List<BaseIdentifierDao> getExamples();
-    BaseIdentifierDao getRoot();
+    BaseIdentifierDao getLanguage();
+    BaseIdentifierDao getText();
 }
