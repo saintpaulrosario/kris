@@ -31,4 +31,6 @@ public interface ContentRepository extends JpaRepository<Content, UUID> {
     Optional<ContentDao> findProjectedBySku(UUID sku);
 
     List<ContentDao> findAllProjectedBy();
+
+    Optional<Content> findByText(Text text);
 }

@@ -9,10 +9,12 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class PayloadService {
     private final PayloadRepository payloadRepository;
-    public Payload add(Word word, Word root, Script script, Language language, Dialect dialect, Text text, Content content, Integer row, String body, Integer rank) {
+    public Payload add(Word word, Word root, Script script, Language language, Dialect dialect, Text text,
+                       Content content, Integer row, String value, Integer rank) {
 
+        // find by content.. if payload with aforementioned content exists-> we assert the value and rank
         Payload payload = payloadRepository
-                .findByScriptAndLanguageAndDialectAndTextAndContent(script,language,dialect,text,content)
+                .findByValueAndRankAndContent(value,rank,content)
                 .orElseGet(()->payloadRepository.save(Payload.builder()
                                 .ordinal(text.getOrdinal())
                                 .row(row)
@@ -23,7 +25,7 @@ public class PayloadService {
                                 .content(content)
                                 .word(word)
                                 .root(root)
-                                .value(body)
+                                .value(value)
                         .build()));
 
         return payload;

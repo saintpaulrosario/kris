@@ -20,4 +20,8 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
             select p from Payload p
             where p.script = ?1 and p.language = ?2 and p.dialect = ?3 and p.text = ?4 and p.content = ?5""")
     Optional<Payload> findByScriptAndLanguageAndDialectAndTextAndContent(Script script, Language language, Dialect dialect, Text text, Content content);     //findPayloadByScript_OrdinalAndLanguage_OrdinalAndDialect_OrdinalAndText_OrdinalAndContent_Ordinal
+
+    Optional<Payload> findByValueAndContent(String value, Content content);
+
+    Optional<Payload> findByValueAndRankAndContent(String value, Integer rank, Content content);
 }

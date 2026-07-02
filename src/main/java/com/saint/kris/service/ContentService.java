@@ -21,8 +21,9 @@ public class ContentService {
                         Text text, Integer row,String body, Integer rank) {
 
         Integer textOrdinal = text.getOrdinal();
+        // maybe only check for the text of the content
         Content content = contentRepository
-                .findByScriptAndLanguageAndText(script, language,text)
+                .findByText(text)
                 .orElseGet(() -> contentRepository.save( Content.builder()
                             .ordinal(textOrdinal)
                                 .word(word)

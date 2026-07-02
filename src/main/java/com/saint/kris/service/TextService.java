@@ -36,7 +36,7 @@ public class TextService {
     @Transactional
     public Text add(Word word,Script script, Language language, Dialect dialect, Integer row,String payload,Integer rank) {
         Text text =  textRepository
-                .findByOrdinalAndScript_ordinal(word.getOrdinal(),script.getOrdinal())
+                .findByOrdinalAndScript(word.getOrdinal(),script)
                 .orElseGet(() -> textRepository.save(Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(word.getOrdinal())
