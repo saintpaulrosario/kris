@@ -1,12 +1,14 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Entity
@@ -16,8 +18,5 @@ import java.util.List;
 @NoArgsConstructor
 @DiscriminatorValue("LANGUAGE")
 public class Language extends Word{
-
-    @OneToMany(mappedBy = "language", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Payload> payloads = new ArrayList<>();
 
 }

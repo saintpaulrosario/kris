@@ -2,8 +2,10 @@ package com.saint.kris.service;
 
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Image;
+import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.model.MediaRequest;
+import com.saint.kris.repository.PayloadRepository;
 import com.saint.kris.repository.SoundRepository;
 import com.saint.kris.repository.dao.SoundDaoService;
 import com.saint.kris.web.request.ContentRequest;
@@ -22,7 +24,7 @@ import java.util.UUID;
 public class SoundService {
     private final SoundRepository soundRepository;
     private final SoundDaoService soundDaoService;
-    private final ContentService contentService;
+    private final PayloadRepository payloadRepository;
 
     public List<Sound> findEntitiesByOrdinalAndDialectOrdinals(List<Integer> soundsOrdinals, Integer dialectOrdinal) {
 
@@ -30,18 +32,14 @@ public class SoundService {
     }
 
     public Sound add(MediaRequest mediaRequest) {
-        Content content = contentService
-                .findByOrdinalAndRankAndScriptAndDialect(
-                        mediaRequest.getTarget(),
-                        mediaRequest.getRank(),
+        Payload payload = payloadRepository.findByScriptAndLanguageAndDialectAndTextAndContent(
+                        mediaRequest.getOrdinal(),
                         mediaRequest.getScript(),
+                        mediaRequest.getLanguage(),
                         mediaRequest.getDialect(),
-                        mediaRequest.getLanguage()
-
+                mediaRequest.getTarget()
                 )
                 .orElseThrow();
-
-
 
         Sound sound = soundRepository.findByOrdinal(mediaRequest.getOrdinal())
                 .orElse(

@@ -25,4 +25,9 @@ public class BaseIdentifier extends BaseAudit{
 
     @Column(name = "ordinal",nullable = false)
     private Integer ordinal;
+
+    @PrePersist
+    public  void prePersist(){
+        this.sku = UUID.randomUUID();
+    }
 }

@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -17,11 +18,5 @@ import java.util.List;
 @NoArgsConstructor
 @DiscriminatorValue("SCRIPT")
 public class Script extends Word{
-
-    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Payload> payloads = new ArrayList<>();
-
-    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Collection<Text> texts = new ArrayList<>();
 
 }

@@ -3,11 +3,9 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ContentRepository;
-import com.saint.kris.repository.dao.ContentDaoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -16,7 +14,6 @@ import java.util.*;
 public class ContentService {
 
     private final ContentRepository contentRepository;
-    private final ContentDaoRepository contentDaoRepository;
     private final PayloadService payloadService;
     // not saving a script
     @Transactional
@@ -24,40 +21,34 @@ public class ContentService {
                         Text text, Integer row,String body, Integer rank) {
 
         Integer textOrdinal = text.getOrdinal();
-        Integer scriptOrdinal = script.getOrdinal();
-        Integer languageOrdinal = language.getOrdinal();
-
         Content content = contentRepository
-                .findEntityByIdentifier(textOrdinal, scriptOrdinal,languageOrdinal)
-                .orElse(Content.builder()
-                            .sku(UUID.randomUUID())
+                .findByScriptAndLanguageAndText(script, language,text)
+                .orElseGet(() -> contentRepository.save( Content.builder()
                             .ordinal(textOrdinal)
+                                .word(word)
                             .script(script)
-                            .build());
+                            .text(text)
+                            .build()));
 
-        Payload payload = payloadService.add(word,script,language,dialect,text,content,row,body,rank);
+        Payload payload = payloadService.add(word,null,script,language,dialect,text,content,row,body,rank);
         return content;
     }
 
 
     public List<ContentDao> retrieveAll() {
-        return contentDaoRepository.findAllProjectedBy();
+        return contentRepository.findAllProjectedBy();
     }
 
     public Optional<ContentDao> retrieveBySku(UUID sku) {
-        var result = contentDaoRepository.findBySku(sku);
+        var result = contentRepository.findProjectedBySku(sku);
         return result;
     }
 
     public List<ContentDao> retrieveByTextSku(UUID textIdentifier) {
-        return contentDaoRepository.findProjectedByText_sku(textIdentifier);
+        return contentRepository.findProjectedByText_sku(textIdentifier);
     }
 
-    public Optional<Content> findByOrdinalAndRankAndScriptAndDialect(Integer target, Integer rank, Integer script,Integer dialect) {
-        return contentRepository.findByOrdinalAndRankAndScript_OrdinalAndDialects_Ordinal(target,rank,script,dialect);
-    }
-
-    public Optional<Content> findByOrdinalAndRankAndScriptAndDialect(Integer target, Integer rank, Integer script, Integer dialect, Integer language) {
-        return contentRepository.findByyOrdinalRankScriptLanguageDialect(target,rank,script,dialect,language);
+    public Optional<Content> findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language) {
+        return contentRepository.findByOrdinalScriptLanguage(ordinal,script,language);
     }
 }

@@ -2,10 +2,22 @@ package com.saint.kris.repository;
 
 import com.saint.kris.entity.*;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
 
 import java.util.Optional;
 import java.util.UUID;
 
 public interface PayloadRepository extends JpaRepository<Payload, UUID> {
-    Optional<Payload> findByScriptLanguageDialectAndTextAndContent(Script script, Language language, Dialect dialect, Content content, Text text, Integer rank);
+    //Optional<Payload> findByScriptAndLanguageDialectAndTextAndContent(Script script, Language language, Dialect dialect, Content content, Text text);
+
+    @Query("""
+            select p from Payload p
+            where p.script.ordinal = ?1 and p.language.ordinal = ?2 and p.dialect.ordinal = ?3 and p.text.ordinal = ?4 and p.content.ordinal = ?5""")
+    Optional<Payload> findByScriptAndLanguageAndDialectAndTextAndContent(Integer ordinal, Integer language, Integer dialect, Integer text, Integer content);
+
+    @Query("""
+            select p from Payload p
+            where p.script = ?1 and p.language = ?2 and p.dialect = ?3 and p.text = ?4 and p.content = ?5""")
+    Optional<Payload> findByScriptAndLanguageAndDialectAndTextAndContent(Script script, Language language, Dialect dialect, Text text, Content content);     //findPayloadByScript_OrdinalAndLanguage_OrdinalAndDialect_OrdinalAndText_OrdinalAndContent_Ordinal
 }

@@ -14,12 +14,7 @@ import java.util.List;
 //@Table(name = "Content", uniqueConstraints = {
 //        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
 //})
-@Table(name = "content", indexes = {
-        @Index(name = "idx_content_ordinal", columnList = "ordinal"),
-        @Index(name = "idx_content_payload", columnList = "payload")
-}, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_ordinal_payload_script", columnNames = {"ordinal", "payload", "script_id"}),
-})
+@Table(name = "content")
 @Entity
 @Getter
 @Setter
@@ -33,11 +28,11 @@ public class Content extends BaseIdentifier {
     private Text text;
 
     @ManyToOne(cascade = {CascadeType.ALL})
-    @JoinColumn
+    @JoinColumn(name = "script_id")
     private Script script;
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "language_id", nullable = false)
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "language_id")
     private Language language;
 
     @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
