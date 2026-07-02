@@ -24,4 +24,8 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
     Optional<Payload> findByValueAndContent(String value, Content content);
 
     Optional<Payload> findByValueAndRankAndContent(String value, Integer rank, Content content);
+
+    Optional<Payload> findByContent(Content content);
+
+    Optional<Payload> findByValueAndRank(String value, Integer rank);
 }

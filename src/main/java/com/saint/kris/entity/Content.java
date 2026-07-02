@@ -14,7 +14,9 @@ import java.util.List;
 //@Table(name = "Content", uniqueConstraints = {
 //        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
 //})
-@Table(name = "content")
+@Table(name = "content", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_content_ordinal_text_id", columnNames = {"ordinal", "text_id", "script_id", "language_id", "word_id"})
+})
 @Entity
 @Getter
 @Setter

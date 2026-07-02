@@ -25,7 +25,7 @@ import java.util.Collection;
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_payload_sku_value", columnNames = {"sku", "value"}),
         @UniqueConstraint(name = "uc_payload_ordinal_row", columnNames = {"ordinal", "row", "script_id", "language_id", "dialect_id", "text_id", "word_id", "root_id", "content_id", "value", "rank"}),
-        @UniqueConstraint(name = "uc_payload_value_rank", columnNames = {"value", "rank"}),
+        @UniqueConstraint(name = "uc_payload_value_rank_content_id", columnNames = {"value", "rank", "content_id"}),
         @UniqueConstraint(name = "uc_payload_value_script_id", columnNames = {"value", "script_id", "language_id", "dialect_id", "text_id"})
 })
 public class Payload extends BaseIdentifier{

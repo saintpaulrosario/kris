@@ -12,7 +12,6 @@ public class PayloadService {
     public Payload add(Word word, Word root, Script script, Language language, Dialect dialect, Text text,
                        Content content, Integer row, String value, Integer rank) {
 
-        // find by content.. if payload with aforementioned content exists-> we assert the value and rank
         Payload payload = payloadRepository
                 .findByValueAndRankAndContent(value,rank,content)
                 .orElseGet(()->payloadRepository.save(Payload.builder()
