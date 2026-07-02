@@ -11,7 +11,7 @@ import java.util.List;
 @Entity
 @Table(name = "word", uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal", "type"})
+        @UniqueConstraint(name = "uc_word_ordinal", columnNames = {"ordinal"})
 })
 @Getter
 @Setter
