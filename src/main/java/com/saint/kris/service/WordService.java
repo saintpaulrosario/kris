@@ -53,7 +53,7 @@ public class WordService {
         Language language = languageService.findEntityByOrdinal(languageOrdinal).orElseThrow();
         Dialect dialect = dialectService.findEntityByOrdinal(dialectOrdinal).orElseThrow();
 
-        Word word = wordRepository.findByOrdinal(ordinal).orElseGet(() -> wordRepository.save(Word.builder()
+        Word word = wordRepository.findByOrdinalAndType(ordinal,"WORD").orElseGet(() -> wordRepository.save(Word.builder()
                 .sku(UUID.randomUUID())
                 .ordinal(ordinal)
                 .build()));
