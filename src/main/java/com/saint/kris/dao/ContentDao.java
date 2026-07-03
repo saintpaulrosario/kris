@@ -8,4 +8,5 @@ public interface ContentDao extends BaseIdentifierDao {
     BaseIdentifierDao getScript();
     BaseIdentifierDao getLanguage();
     BaseIdentifierDao getText();
+
 }

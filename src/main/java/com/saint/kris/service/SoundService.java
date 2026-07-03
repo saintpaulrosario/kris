@@ -1,20 +1,14 @@
 package com.saint.kris.service;
 
-import com.saint.kris.entity.Content;
-import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.PayloadRepository;
 import com.saint.kris.repository.SoundRepository;
 import com.saint.kris.repository.dao.SoundDaoService;
-import com.saint.kris.web.request.ContentRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ObjectUtils;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -37,7 +31,7 @@ public class SoundService {
                         mediaRequest.getScript(),
                         mediaRequest.getLanguage(),
                         mediaRequest.getDialect(),
-                mediaRequest.getTarget()
+                mediaRequest.getWord()
                 )
                 .orElseThrow();
 

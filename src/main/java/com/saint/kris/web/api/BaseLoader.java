@@ -2,7 +2,6 @@ package com.saint.kris.web.api;
 
 import com.saint.kris.model.FileMultipartFile;
 import com.saint.kris.model.MediaRequest;
-import com.saint.kris.web.request.ReferenceRequest;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
@@ -11,8 +10,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
@@ -88,7 +85,7 @@ public abstract class BaseLoader {
                         //.contentType(file.getContentType())
                         //.size(file.getSize())
                         .ordinal(ordinal)
-                        .target(refOrdinal)
+                        .word(refOrdinal)
                         .rank(rank)
                         .build();
                  requests.add(request);

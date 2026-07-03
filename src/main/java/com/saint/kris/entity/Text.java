@@ -29,4 +29,7 @@ public class Text extends BaseIdentifier {
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
+    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<Content> contents = new ArrayList<>();
+
 }

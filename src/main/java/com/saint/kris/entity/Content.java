@@ -26,9 +26,13 @@ import java.util.List;
 // TODO make body generic
 public class Content extends BaseIdentifier {
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "text_id", nullable = false)
+//    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+//    @JoinColumn(name = "text_id", nullable = false)
+//    private Text text;
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "text_id",nullable = false)
     private Text text;
+
 
     @ManyToOne(cascade = {CascadeType.ALL})
     @JoinColumn(name = "script_id")
@@ -45,4 +49,5 @@ public class Content extends BaseIdentifier {
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
+
 }

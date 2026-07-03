@@ -3,8 +3,8 @@ package com.saint.kris.dao;
 import java.util.List;
 
 public interface TextDao extends BaseIdentifierDao {
-    List<BaseIdentifierDao> getWords();
+    BaseIdentifierDao getWord();
     List<BaseIdentifierDao> getContents();
-    List<BaseIdentifierDao> getElements();
+    //List<BaseIdentifierDao> getElements();
     BaseIdentifierDao getScript();
 }

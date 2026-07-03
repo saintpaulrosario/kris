@@ -1,10 +1,6 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dao.ImageDao;
-import com.saint.kris.dao.InstrumentDao;
 import com.saint.kris.dao.SoundDao;
-import com.saint.kris.entity.Image;
-import com.saint.kris.entity.Instrument;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.SoundService;
@@ -61,7 +57,7 @@ public class SoundController extends BaseLoader {
                     mediaRequest.setDialect(dialect);
                     mediaRequest.setScript(script);
                     mediaRequest.setRank(rank);
-                    mediaRequest.setTarget(wordOrdinal);
+                    mediaRequest.setWord(wordOrdinal);
                     Sound sound = soundService.add(mediaRequest);
 
                     result.add(sound);

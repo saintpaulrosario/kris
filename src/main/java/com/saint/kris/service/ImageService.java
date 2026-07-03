@@ -9,9 +9,7 @@ import com.saint.kris.repository.dao.ImageDaoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ObjectUtils;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -69,7 +67,7 @@ public class ImageService {
     }
 
     public Image add(MediaRequest request) {
-        Word word = wordService.findByOrdinalAndType(request.getTarget(),"WORD")
+        Word word = wordService.findByOrdinalAndType(request.getWord(),"WORD")
                 .orElseThrow(() -> new RuntimeException("Word not found"));
         Image image = imageRepository.findByOrdinal(request.getOrdinal())
                 .orElse(Image.builder()

@@ -10,7 +10,7 @@ import java.util.List;
 public class MediaRequest {
     private Integer rank;
     private Integer ordinal;
-    private Integer target;
+    private Integer word;
     private byte[] payload;
     private String fileName;
     private String contentType;
