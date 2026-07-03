@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dao.DialectDao;
 import com.saint.kris.entity.Dialect;
 import com.saint.kris.service.DialectService;
 import com.saint.kris.web.api.BaseLoader;
@@ -22,6 +23,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DialectController extends BaseLoader {
     private final DialectService dialectService;
+
+    @GetMapping
+    public ResponseEntity<ApiResult<Collection<DialectDao>>> retrieveAll(){
+        List<DialectDao> results = dialectService.fetchAll();
+        ApiResult<Collection<DialectDao>> apiResult = ApiResult.<Collection<DialectDao>>builder()
+                .payload(results)
+                .build();
+        return ResponseEntity.ok(apiResult);
+    }
 
     @PostMapping
     public ResponseEntity<ApiResult<List<Dialect>>> add(@RequestBody @Valid WordRequest request){

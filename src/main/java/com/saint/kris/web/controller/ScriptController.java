@@ -29,6 +29,17 @@ public class ScriptController extends BaseLoader {
     private final ScriptService scriptService;
     final ModelMapper modelMapper;
 
+    @GetMapping
+    public ResponseEntity<ApiResult<List<ScriptDao>>> retrieveAll() {
+        List<ScriptDao>  results = scriptService.fetchAll();
+
+        ApiResult<List<ScriptDao>> payload = ApiResult.<List<ScriptDao>>builder()
+                .payload(results)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(payload);
+    }
+
     @PostMapping
     public ResponseEntity<ApiResult<List<ScriptDao>>> add(@RequestBody @Valid WordRequest request){
         // get the script sheet

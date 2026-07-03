@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.DialectDao;
 import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.Language;
 import com.saint.kris.entity.Script;
@@ -13,10 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.ErrorResponse;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -81,5 +79,9 @@ public class DialectService {
 
     public Optional<Dialect> findEntityByOrdinal(int dialect) {
         return dialectRepository.findByOrdinal(dialect);
+    }
+
+    public List<DialectDao> fetchAll() {
+        return dialectRepository.findAllProjectedBy();
     }
 }

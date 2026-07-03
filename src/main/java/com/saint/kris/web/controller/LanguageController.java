@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dao.LanguageDao;
 import com.saint.kris.entity.Language;
 import com.saint.kris.service.LanguageService;
 import com.saint.kris.web.api.BaseLoader;
@@ -9,6 +10,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +23,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class LanguageController extends BaseLoader {
     private final LanguageService languageService;
+
+    @GetMapping
+    public ResponseEntity<ApiResult<List<LanguageDao>>> retrieveAll(){
+        List<LanguageDao> results = languageService.fetchAll();
+        ApiResult<List<LanguageDao>> payload = ApiResult.<List<LanguageDao>>builder()
+                .payload(results)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(payload);
+    }
 
     @PostMapping
     public ResponseEntity<ApiResult<List<Language>>> add(@RequestBody @Valid WordRequest request){

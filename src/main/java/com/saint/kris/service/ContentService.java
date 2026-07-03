@@ -20,12 +20,10 @@ public class ContentService {
     public Content add(Word word,Script script, Language language, Dialect dialect,
                         Text text, Integer row,String body, Integer rank) {
 
-        Integer textOrdinal = text.getOrdinal();
-        // maybe only check for the text of the content
         Content content = contentRepository
                 .findByText(text)
                 .orElseGet(() -> contentRepository.save( Content.builder()
-                            .ordinal(textOrdinal)
+                            .ordinal(text.getOrdinal())
                                 .word(word)
                             .script(script)
                             .text(text)

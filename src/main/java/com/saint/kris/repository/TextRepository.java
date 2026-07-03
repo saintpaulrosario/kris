@@ -3,6 +3,7 @@ package com.saint.kris.repository;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.scheduling.annotation.Async;
 
@@ -23,4 +24,6 @@ public interface TextRepository extends JpaRepository<Text, UUID> {
     Optional<Text> findByOrdinalAndScript_ordinal(Integer ordinal, Integer script);
 
     Optional<Text> findByOrdinalAndScript(Integer ordinal, Script script);
+
+    Optional<Text> findByWord(Word word);
 }
