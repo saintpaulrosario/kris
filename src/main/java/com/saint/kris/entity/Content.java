@@ -35,7 +35,7 @@ public class Content extends BaseIdentifier {
 
 
     @ManyToOne(cascade = {CascadeType.ALL})
-    @JoinColumn(name = "script_id")
+    @JoinColumn(name = "script_id",nullable = false)
     private Script script;
 
     @ManyToOne(cascade = CascadeType.ALL)
