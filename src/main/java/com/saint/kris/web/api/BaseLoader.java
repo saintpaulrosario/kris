@@ -25,6 +25,9 @@ public abstract class BaseLoader {
         if (row == null || row.getRowNum() < 1) {
             return true;
         }
+        if(row.getCell(0) == null || row.getCell(1) == null){
+            return true;
+        }
 
         for (int c = row.getFirstCellNum(); c < row.getLastCellNum(); c++) {
             Cell cell = row.getCell(c);
