@@ -52,4 +52,6 @@ public class WordRequest {
     @NotNull(message = "rank column is required")
     private Integer rank;
 
+    private Integer limit;
+
 }

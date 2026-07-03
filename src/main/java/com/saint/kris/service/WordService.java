@@ -43,7 +43,7 @@ public class WordService {
         return result;
     }
 
-
+    @Transactional
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
                     Integer type, Integer root, Integer rank, String payload) {
         log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
@@ -53,14 +53,11 @@ public class WordService {
         Language language = languageService.findEntityByOrdinal(languageOrdinal).orElseThrow();
         Dialect dialect = dialectService.findEntityByOrdinal(dialectOrdinal).orElseThrow();
 
-        Word word = wordRepository.findByOrdinalAndType(ordinal,"WORD").orElseGet(() -> {
-            Word w = Word.builder()
-                    .sku(UUID.randomUUID())
-                    .ordinal(ordinal)
-                    .build();
+        Word word = wordRepository.findByOrdinal(ordinal).orElseGet(() -> wordRepository.save(Word.builder()
+                .sku(UUID.randomUUID())
+                .ordinal(ordinal)
+                .build()));
 
-            return wordRepository.save(w);
-        });
         Text text = textService.add(word,script,language,dialect,rowNum,payload,rank);
         return word;
     }

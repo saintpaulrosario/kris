@@ -22,6 +22,7 @@ public class PayloadService {
                                 .language(language)
                                 .dialect(dialect)
                                 .content(content)
+                                 .text(text)
                                 .word(word)
                                 .root(root)
                                 .value(value)
