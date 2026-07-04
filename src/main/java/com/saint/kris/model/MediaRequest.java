@@ -19,7 +19,6 @@ public class MediaRequest {
     private Integer dialect;
     private Integer language;
     private Integer script;
-    private Integer image;
     private Integer content;
     private List<String> tags;
     // needed for redquest descripton

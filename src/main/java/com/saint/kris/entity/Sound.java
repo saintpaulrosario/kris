@@ -9,7 +9,6 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 
 @Table(name = "sound")
 @Entity
@@ -17,34 +16,12 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
-public class Sound extends BaseIdentifier {
-
-    @Lob
-    @Column(name = "payload", columnDefinition = "LONGBLOB")
-    private byte[] content;
-
-    private String contentType;
-
-    private String fileName;
-
-    private String description;
-
-    @Builder.Default
-    private List<String> tags = new ArrayList<>();
-
-    private Long size;
-
+public class Sound extends Instrument {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "sound_dialects",
+    @JoinTable(name = "sound_payload",
             joinColumns = @JoinColumn(name = "sound_id"),
-            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+            inverseJoinColumns = @JoinColumn(name = "payload_id"))
     @Builder.Default
-    private List<Dialect> dialects = new ArrayList<>();
-
-    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private Collection<Payload> payloads = new ArrayList<>();
-
-
-// todo maybe add language?
 
 }

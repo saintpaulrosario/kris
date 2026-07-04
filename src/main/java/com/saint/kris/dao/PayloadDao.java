@@ -8,12 +8,12 @@ public interface PayloadDao extends BaseIdentifierDao{
     Integer getRow();
     String getValue();
     Integer getRank();
-    BaseIdentifier getWord();
-    BaseIdentifier getRoot();
-    BaseIdentifier getScript();
-    BaseIdentifier getLanguage();
-    BaseIdentifier getDialect();
-    BaseIdentifier getText();
-    BaseIdentifier getContent();
-    Collection<BaseIdentifier> getSounds();
+    BaseIdentifierDao getWord();
+    BaseIdentifierDao getRoot();
+    BaseIdentifierDao getScript();
+    BaseIdentifierDao getLanguage();
+    BaseIdentifierDao getDialect();
+    BaseIdentifierDao getText();
+    BaseIdentifierDao getContent();
+    Collection<BaseIdentifierDao> getSounds();
 }

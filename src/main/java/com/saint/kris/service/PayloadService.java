@@ -1,9 +1,13 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.PayloadRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -29,5 +33,9 @@ public class PayloadService {
                         .build()));
 
         return payload;
+    }
+
+    public Optional<PayloadDao> findBySku(UUID identifier) {
+        return payloadRepository.findProjectedBySku(identifier);
     }
 }

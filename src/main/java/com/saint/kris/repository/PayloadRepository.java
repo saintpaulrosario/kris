@@ -1,10 +1,12 @@
 package com.saint.kris.repository;
 
+import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,4 +30,10 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
     Optional<Payload> findByContent(Content content);
 
     Optional<Payload> findByValueAndRank(String value, Integer rank);
+
+    Optional<PayloadDao> findProjectedBySku(UUID identifier);
+
+    Optional<Payload> findByOrdinalAndRankIn(Integer ordinal, List<Integer> list);
+
+    Optional<Payload> findByOrdinalAndRankAndContent(Integer ordinal, Integer rank, Content content);
 }

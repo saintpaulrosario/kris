@@ -1,6 +1,9 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -15,7 +18,8 @@ import java.util.Collection;
 @NoArgsConstructor
 @Entity
 @Table(name = "payload", indexes = {
-        @Index(name = "idx_payload_sku_row_rank,script_id", columnList = "sku, row, rank, script_id, body, ordinal, text_id, dialect_id, language_id, content_id, word_id"),
+        @Index(name = "idx_payload_sku_row_rank,script_id",
+                columnList = "sku, row, rank, script_id, value, ordinal, text_id, dialect_id, language_id, content_id, word_id"),
         @Index(name = "idx_payload_rank", columnList = "rank"),
         @Index(name = "idx_payload_ordinal", columnList = "ordinal"),
         @Index(name = "idx_payload_row", columnList = "row"),
@@ -34,7 +38,6 @@ public class Payload extends BaseIdentifier{
 
     @Column(name = "rank", nullable = false)
     private Integer rank;
-
 
     @Column(name = "value", nullable = false)
     private String value;
@@ -57,6 +60,7 @@ public class Payload extends BaseIdentifier{
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
+    @JsonBackReference
     private Word word;
 
     @ManyToOne(cascade = CascadeType.ALL)
@@ -67,9 +71,8 @@ public class Payload extends BaseIdentifier{
     @JoinColumn(name = "content_id")
     private Content content;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "payload_sound",
-            joinColumns = @JoinColumn(name = "payload_id"),
-            inverseJoinColumns = @JoinColumn(name = "sound_id"))
+    @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
     private Collection<Sound> sounds = new ArrayList<>();
+
 }

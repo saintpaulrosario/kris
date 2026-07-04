@@ -196,8 +196,8 @@ public abstract class BaseLoader {
         return references;
     }
 
-    public Map<Integer,Set<Integer>> getReferenceMapping(Sheet sheet, int referenceCol) {
-        Map<Integer,Set<Integer>> references = new HashMap<>();
+    public Map<Integer,Collection<Integer>> getReferenceMapping(Sheet sheet, int referenceCol) {
+        Map<Integer,Collection<Integer>> references = new HashMap<>();
         int rowIndex = 1;
         Row row = sheet.getRow(rowIndex);
 
