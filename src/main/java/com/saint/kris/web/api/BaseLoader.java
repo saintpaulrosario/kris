@@ -187,17 +187,12 @@ public abstract class BaseLoader {
         Row row = sheet.getRow(rowIndex);
 
         do {
-            Integer ordinal = getNumeric(row, referenceCol);
-            Integer rank = getNumeric(row, 9);
+            int ordinal = getNumeric(row, referenceCol);
+            int rank = getNumeric(row, 9);
 
-            for(Integer[] reference : references){
-                if(reference[0].equals(ordinal) && reference[1].equals(rank)){
-
-                    references.add(new Integer[]{ordinal,rank});
-                    rowIndex++;
-                    row = sheet.getRow(rowIndex);
-                }
-            }
+            references.add(new Integer[]{ordinal,rank});
+            rowIndex++;
+            row = sheet.getRow(rowIndex);
         }while(!isRowEmpty(row));
 
         return references;
@@ -230,7 +225,7 @@ public abstract class BaseLoader {
 
         while(!isRowEmpty(row)){
             int ordinal = getNumeric(row, referredCol);
-            int rank = getNumeric(row, 9);
+            int rank = getNumeric(row, 12);
 
             for(Integer[] reference : references){
                 if(reference[0].equals(ordinal) && reference[1].equals(rank)){

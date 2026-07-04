@@ -65,7 +65,6 @@ public class DialectService {
 
         Dialect dialect = dialectRepository.findByOrdinal(ordinal)
                 .orElse(Dialect.builder()
-                        .sku(UUID.randomUUID())
                         .ordinal(ordinal)
                         .build());
 
