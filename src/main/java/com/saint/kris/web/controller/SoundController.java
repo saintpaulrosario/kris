@@ -33,16 +33,15 @@ public class SoundController extends BaseLoader {
     public ResponseEntity<ApiResult<Collection<List<SoundDao>>>> add(@RequestBody @Valid WordRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        Map<Integer, Collection<Integer>> references = getReferenceMapping(sheet, request.getReferenceCol());
-        Map<Integer, Collection<Integer>> rankReferences = getReferenceMapping(sheet, 4);
+
+        Map<Integer, Collection<Integer[]>> references = getReferenceMapping(sheet, request.getReferenceCol());
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
 
         Collection<List<Sound>> results = new ArrayList<>();
 
         for(Integer soundOrdinal : references.keySet()){
-            Collection<Integer> referredWordsOrdinal = references.get(soundOrdinal);
-            Collection<Integer> referredRanks = references.get(soundOrdinal);
+            Collection<Integer[]> referredWordsOrdinal = references.get(soundOrdinal);
 
             Collection<Row> rows = getReferredRows(words, referredWordsOrdinal, 1);
             List<Sound> result = new ArrayList<>();
@@ -52,16 +51,14 @@ public class SoundController extends BaseLoader {
                 int dialect = getNumeric(row, request.getDialect());
                 int rank = getNumeric(row, request.getRank());
                 int script = getNumeric(row, request.getScript());
-
-                if(!rankReferences.containsKey(payloadOrdinal)){
-
-                }
+                int language = getNumeric(row, request.getLang());
 
                 File file = getFile(soundOrdinal, "sound").orElseThrow();
                 try {
                     MediaRequest mediaRequest = getMediaRequest(file);
                     mediaRequest.setOrdinal(soundOrdinal);
                     mediaRequest.setDialect(dialect);
+                    mediaRequest.setLanguage(language);
                     mediaRequest.setScript(script);
                     mediaRequest.setRank(rank);
                     mediaRequest.setWord(payloadOrdinal);

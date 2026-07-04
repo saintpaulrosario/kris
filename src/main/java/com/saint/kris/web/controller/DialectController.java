@@ -36,7 +36,7 @@ public class DialectController extends BaseLoader {
     @PostMapping
     public ResponseEntity<ApiResult<List<Dialect>>> add(@RequestBody @Valid WordRequest request){
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        List<Integer> references = getReferences(sheet, request.getReferenceCol());
+        List<Integer[]> references = getReferences(sheet, request.getReferenceCol());
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
         Collection<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());

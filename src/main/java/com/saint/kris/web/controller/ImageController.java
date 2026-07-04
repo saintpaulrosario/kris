@@ -38,14 +38,14 @@ public class ImageController extends BaseLoader {
     public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> add(@RequestBody @Valid WordRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        Map<Integer, Collection<Integer>> references = getReferenceMapping(sheet, request.getReferenceCol());
+        Map<Integer, Collection<Integer[]>> references = getReferenceMapping(sheet, request.getReferenceCol());
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
 
         Collection<List<Image>> results = new ArrayList<>();
 
         for(Integer imageOrdinal : references.keySet()){
-            Collection<Integer> referredWords = references.get(imageOrdinal);
+            Collection<Integer[]> referredWords = references.get(imageOrdinal);
             Collection<Row> rows = getReferredRows(words, referredWords, 1);
             List<Image> result = new ArrayList<>();
 

@@ -60,7 +60,6 @@ public class Payload extends BaseIdentifier{
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
-    @JsonBackReference
     private Word word;
 
     @ManyToOne(cascade = CascadeType.ALL)

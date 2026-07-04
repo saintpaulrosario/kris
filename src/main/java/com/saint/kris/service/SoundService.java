@@ -28,20 +28,20 @@ public class SoundService {
                 .findByOrdinalScriptLanguage(mediaRequest.getWord(), mediaRequest.getScript(),
                         mediaRequest.getLanguage()).orElseThrow() ;
 
-        Payload payload = payloadRepository.findByOrdinalAndRankAndContent(mediaRequest.getOrdinal(),mediaRequest.getRank(),content)
-                .orElseThrow();
-
-
-
         Sound sound = soundRepository.findByOrdinal(mediaRequest.getOrdinal())
                 .orElse(Sound.builder()
-                                .contentType(mediaRequest.getContentType())
-                                .size(mediaRequest.getSize())
-                                .ordinal(mediaRequest.getOrdinal())
-                                .payload(mediaRequest.getPayload())
-                                .build());
+                        .contentType(mediaRequest.getContentType())
+                        .size(mediaRequest.getSize())
+                        .ordinal(mediaRequest.getOrdinal())
+                        .payload(mediaRequest.getPayload())
+                        .build());
 
-        sound.getPayloads().add(payload);
+        for(Payload payload : content.getPayloads()){
+            if (payload.getRank() == mediaRequest.getRank()){
+                sound.getPayloads().add(payload);
+            }
+        }
+
         return soundRepository.save(sound);
     }
 

@@ -181,30 +181,41 @@ public abstract class BaseLoader {
         return  row.getCell(column).getStringCellValue();
     }
 
-    public List<Integer> getReferences(Sheet sheet, int referenceCol) {
-        List<Integer> references = new ArrayList<>();
+    public List<Integer[]> getReferences(Sheet sheet, int referenceCol) {
+        List<Integer[]> references = new ArrayList<>();
         int rowIndex = 1;
         Row row = sheet.getRow(rowIndex);
 
         do {
             Integer ordinal = getNumeric(row, referenceCol);
-            references.add(ordinal);
-            rowIndex++;
-            row = sheet.getRow(rowIndex);
+            Integer rank = getNumeric(row, 9);
+
+            for(Integer[] reference : references){
+                if(reference[0].equals(ordinal) && reference[1].equals(rank)){
+
+                    references.add(new Integer[]{ordinal,rank});
+                    rowIndex++;
+                    row = sheet.getRow(rowIndex);
+                }
+            }
         }while(!isRowEmpty(row));
 
         return references;
     }
 
-    public Map<Integer,Collection<Integer>> getReferenceMapping(Sheet sheet, int referenceCol) {
-        Map<Integer,Collection<Integer>> references = new HashMap<>();
+    public Map<Integer,Collection<Integer[]>> getReferenceMapping(Sheet sheet, int referenceCol) {
+        Map<Integer,Collection<Integer[]>> references = new HashMap<>();
         int rowIndex = 1;
         Row row = sheet.getRow(rowIndex);
 
         do {
             Integer ordinal = getNumeric(row, 1);
             Integer wordOrdinal = getNumeric(row, 3);
-            references.computeIfAbsent(ordinal, k -> new HashSet<>()).add(wordOrdinal);
+            Integer rank = getNumeric(row, 9);
+            if(!references.containsKey(ordinal)){
+                references.put(ordinal,new ArrayList<>());
+            }
+            references.get(ordinal).add(new Integer[]{wordOrdinal,rank});
             rowIndex++;
             row = sheet.getRow(rowIndex);
         }while(!isRowEmpty(row));
@@ -212,20 +223,24 @@ public abstract class BaseLoader {
         return references;
     }
 
-    public Collection<Row> getReferredRows(Sheet sheet, Collection<Integer> references,Integer referredCol) {
+    public Collection<Row> getReferredRows(Sheet sheet, Collection<Integer[]> references,Integer referredCol) {
         int rowIndex = 1;
         Row row = sheet.getRow(rowIndex);
         Collection<Row> rows = new ArrayList<>();
 
         while(!isRowEmpty(row)){
             int ordinal = getNumeric(row, referredCol);
+            int rank = getNumeric(row, 9);
 
-            if(references.contains(ordinal)){
-                rows.add(row);
+            for(Integer[] reference : references){
+                if(reference[0].equals(ordinal) && reference[1].equals(rank)){
+                    rows.add(row);
+                }
             }
             rowIndex++;
             row = sheet.getRow(rowIndex);
         }
         return rows;
     }
+
 }

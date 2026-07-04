@@ -44,7 +44,7 @@ public class ScriptController extends BaseLoader {
     public ResponseEntity<ApiResult<List<ScriptDao>>> add(@RequestBody @Valid WordRequest request){
         // get the script sheet
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        List<Integer> references = getReferences(sheet, request.getReferenceCol());
+        List<Integer[]> references = getReferences(sheet, request.getReferenceCol());
 
         Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
         Collection<Row> referredRows = getReferredRows(words, references,1);
