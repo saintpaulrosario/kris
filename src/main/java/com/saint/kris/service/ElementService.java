@@ -21,7 +21,6 @@ import java.util.UUID;
 @Slf4j
 public class ElementService {
     private final ElementRepository elementRepository;
-    private final PayloadService payloadService;
     private final ScriptService scriptService;
     private final LanguageService languageService;
     private final TextService textService;
@@ -71,8 +70,12 @@ public class ElementService {
                 .build()));
 
         element = elementRepository.save(element);
-        Text text = textService.add(element,script,language,dialect,rowNum,payload,rank);
+        Text text = textService.add(element,script,language,dialect,null,rowNum,payload,rank);
 
         return element;
+    }
+
+    public List<Element> findEntitiesByOrdinals(List<Integer> elements) {
+        return elementRepository.findAllByOrdinalIn(elements);
     }
 }

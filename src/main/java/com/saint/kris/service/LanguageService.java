@@ -50,7 +50,7 @@ public class LanguageService {
             language = languageRepository.save(language);
         }
 
-        textService.add(language,script,language,null,row,payload,rank);
+        textService.add(language,script,language,null,null,row,payload,rank);
 
         return language;
 

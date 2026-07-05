@@ -43,7 +43,7 @@ public class ScriptService {
                                 .build());
 
          script = scriptRepository.save(script);
-        textService.add(script,script,null,null, row, payload,rank);
+        textService.add(script,script,null,null,null, row, payload,rank);
         return script;
     }
 

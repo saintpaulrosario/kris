@@ -15,19 +15,24 @@ public class ContentService {
 
     private final ContentRepository contentRepository;
     private final PayloadService payloadService;
+    private final ElementService elementService;
     // not saving a script
     @Transactional
-    public Content add(Word word,Script script, Language language, Dialect dialect,
+    public Content add(Word word,Script script, Language language, Dialect dialect, List<Integer> elements,
                         Text text, Integer row,String body, Integer rank) {
-
+        List<Element> contentElements = elementService.findEntitiesByOrdinals(elements);
         Content content = contentRepository.findByText(text)
-                .orElseGet(() -> contentRepository.save(Content.builder()
+                .orElse(Content.builder()
                             .ordinal(text.getOrdinal())
-                            .word(word)
-                            .script(script)
-                            .language(language)
-                            .text(text)
-                            .build()));
+                            .build());
+
+        content.setWord(word);
+        content.setScript(script);
+        content.setLanguage(language);
+        content.setText(text);
+        content.getElements().addAll(contentElements);
+
+        content = contentRepository.save(content);
 
         Payload payload = payloadService.add(word,null,script,language,dialect,text,content,row,body,rank);
         return content;

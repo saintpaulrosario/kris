@@ -34,19 +34,21 @@ public class TextService {
      * @return a new instance or updated of @{@link Text}
      */
     @Transactional
-    public Text add(Word word,Script script, Language language, Dialect dialect, Integer row,String payload,Integer rank) {
+    public Text add(Word word,Script script, Language language, Dialect dialect, List<Integer> elements,Integer row,String payload,Integer rank) {
         Text text =  textRepository
                 .findByWord(word)
-                .orElseGet(() -> textRepository.save(Text.builder()
+                .orElse(Text.builder()
                         .sku(UUID.randomUUID())
                         .ordinal(word.getOrdinal())
-                        .script(script)
-                        .word(word)
-                        .build()));
+                        .build());
+
+        text.setWord(word);
+        text.setScript(script);
 
         text = textRepository.save(text);
-        contentService.add(word,script,language,dialect,text,row,payload,rank);
-        return textRepository.save(text);
+        contentService.add(word,script,language,dialect,elements,text,row,payload,rank);
+
+        return text;
     }
 
     public Optional<TextDao> findByOrdinal(Integer ordinal){

@@ -47,5 +47,11 @@ public class Content extends BaseIdentifier {
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
+    @ManyToMany
+    @JoinTable(name = "content_elements",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "element_id"))
+    @Builder.Default
+    private Collection<Element> elements = new ArrayList<>();
 
 }

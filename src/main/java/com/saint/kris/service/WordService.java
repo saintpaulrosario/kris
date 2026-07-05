@@ -45,20 +45,21 @@ public class WordService {
 
     @Transactional
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
-                    Integer type, Integer root, Integer rank, String payload) {
+                    List<Integer> elements,Integer root, Integer rank, String payload) {
         log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
-                rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, type, root, rank, payload);
+                rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, elements, root, rank, payload);
 
         Script script = scriptService.findEntityByOrdinal(scriptOrdinal).orElseThrow();
         Language language = languageService.findEntityByOrdinal(languageOrdinal).orElseThrow();
         Dialect dialect = dialectService.findEntityByOrdinal(dialectOrdinal).orElseThrow();
+
 
         Word word = wordRepository.findByOrdinalAndType(ordinal,"WORD").orElseGet(() -> wordRepository.save(Word.builder()
                 .sku(UUID.randomUUID())
                 .ordinal(ordinal)
                 .build()));
 
-        Text text = textService.add(word,script,language,dialect,rowNum,payload,rank);
+        Text text = textService.add(word,script,language,dialect,elements,rowNum,payload,rank);
         return word;
     }
 
