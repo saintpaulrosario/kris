@@ -38,7 +38,6 @@ public class ScriptService {
     public Script add(Integer row, Integer ordinal, String payload, Integer rank) {
         Script script =  scriptRepository.findByOrdinal(ordinal)
                 .orElse(Script.builder()
-                                .sku(UUID.randomUUID())
                                 .ordinal(ordinal)
                                 .build());
 
