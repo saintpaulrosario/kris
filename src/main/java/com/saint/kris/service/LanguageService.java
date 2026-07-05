@@ -14,12 +14,14 @@ import org.springframework.web.ErrorResponse;
 
 import java.util.*;
 
-@RequiredArgsConstructor
 @Service
+@RequiredArgsConstructor
 public class LanguageService {
     private final LanguageRepository languageRepository;
-    private final ScriptService scriptService;
-    private final TextService textService;
+    private final BaseService services;
+
+
+
 
     public Optional<Language> findByOrdinal(Integer ordinal) {
         return languageRepository.findByOrdinal(ordinal);
@@ -27,7 +29,7 @@ public class LanguageService {
 
     @Transactional
     public Language add(int row, int ordinal, int scriptOrdinal, String payload,int rank) {
-        Script script = scriptService.findEntityByOrdinal(scriptOrdinal).orElseThrow(() -> {
+        Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow(() -> {
 
                     Exception e = new RuntimeException("Script not found");
                     Map<String,Object> detailMessageArguments = new HashMap<>();
@@ -50,7 +52,7 @@ public class LanguageService {
             language = languageRepository.save(language);
         }
 
-        textService.add(language,script,language,null,null,row,payload,rank);
+        services.getTextService().add(language,script,language,null,null,row,payload,rank);
 
         return language;
 

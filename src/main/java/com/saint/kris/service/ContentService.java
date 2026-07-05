@@ -12,15 +12,14 @@ import java.util.*;
 @Service
 @RequiredArgsConstructor
 public class ContentService {
-
     private final ContentRepository contentRepository;
-    private final PayloadService payloadService;
-    private final ElementService elementService;
+    private final BaseService services;
+
     // not saving a script
     @Transactional
     public Content add(Word word,Script script, Language language, Dialect dialect, List<Integer> elements,
                         Text text, Integer row,String body, Integer rank) {
-        List<Element> contentElements = elementService.findEntitiesByOrdinals(elements);
+        List<Element> contentElements = services.getElementService().findEntitiesByOrdinals(elements);
         Content content = contentRepository.findByText(text)
                 .orElse(Content.builder()
                             .ordinal(text.getOrdinal())
@@ -34,7 +33,7 @@ public class ContentService {
 
         content = contentRepository.save(content);
 
-        Payload payload = payloadService.add(word,null,script,language,dialect,text,content,row,body,rank);
+        Payload payload = services.getPayloadService().add(word,null,script,language,dialect,text,content,row,body,rank);
         return content;
     }
 

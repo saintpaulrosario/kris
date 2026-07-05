@@ -16,12 +16,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
+@RequiredArgsConstructor
 public class ImageService {
     private final ImageRepository imageRepository;
-    private final ImageDaoRepository imageDaoRepository;
-    private final WordService wordService;
+    private final BaseService services;
 
 
     public Optional<Image> findEntityByOrdinal(Integer ordinal) {
@@ -33,15 +32,15 @@ public class ImageService {
     }
 
     public Optional<ImageDao> findByOrdinal(Integer ordinal) {
-        return imageDaoRepository.findProjectedByOrdinal(ordinal);
+        return imageRepository.findProjectedByOrdinal(ordinal);
     }
 
     public Optional<ImageDao> findBySku(UUID sku) {
-        return imageDaoRepository.findProjectedBySku(sku);
+        return imageRepository.findProjectedBySku(sku);
     }
 
     public List<ImageDao> findByWordOrdinal(Integer wordOrdinal){
-       return imageDaoRepository.findProjectedByWords_Ordinal(wordOrdinal);
+       return imageRepository.findProjectedByWords_Ordinal(wordOrdinal);
     }
 
 
@@ -51,16 +50,16 @@ public class ImageService {
 
 
     public List<ImageDao> findByWordSku(UUID wordSku) {
-        return  imageDaoRepository.findProjectedByWords_Sku(wordSku);
+        return  imageRepository.findProjectedByWords_Sku(wordSku);
     }
 
 
     public List<ImageDao> findByOrdinals(List<Integer> ordinals) {
-        return imageDaoRepository.findProjectedByOrdinalIn(ordinals);
+        return imageRepository.findProjectedByOrdinalIn(ordinals);
     }
 
     public List<ImageDao> findBySkus(List<String> identifiers) {
-        return imageDaoRepository.findProjectedBySkuIn(identifiers);
+        return imageRepository.findProjectedBySkuIn(identifiers);
     }
 
     @Transactional
@@ -70,7 +69,7 @@ public class ImageService {
 
     public Image add(MediaRequest request) {
         log.info("Adding image {}  for word {}", request.getOrdinal(),request.getWord());
-        Word word = wordService.findByOrdinalAndType(request.getWord(),"WORD")
+        Word word = services.getWordService().findByOrdinalAndType(request.getWord(),"WORD")
                 .orElseThrow(() -> new RuntimeException("Word not found"));
         Image image = imageRepository.findByOrdinal(request.getOrdinal())
                 .orElse(Image.builder()

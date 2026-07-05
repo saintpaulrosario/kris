@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -20,10 +21,10 @@ public class TextController {
     private final TextService textService;
 
     @GetMapping
-    public ResponseEntity<ApiResult<List<TextDao>>> retrieveAll() {
+    public ResponseEntity<ApiResult<Collection<TextDao>>> retrieveAll() {
         var payload = textService.retrieveAll();
 
-        ApiResult<List<TextDao>> apiResult = ApiResult.<List<TextDao>>builder()
+        ApiResult<Collection<TextDao>> apiResult = ApiResult.<Collection<TextDao>>builder()
                 .payload(payload)
                 .build();
 

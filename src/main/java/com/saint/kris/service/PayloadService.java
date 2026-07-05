@@ -13,6 +13,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PayloadService {
     private final PayloadRepository payloadRepository;
+    private final BaseService services;
+
+
     public Payload add(Word word, Word root, Script script, Language language, Dialect dialect, Text text,
                        Content content, Integer row, String value, Integer rank) {
 

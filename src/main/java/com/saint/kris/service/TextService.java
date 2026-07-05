@@ -13,17 +13,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
 public class TextService {
    private final TextRepository textRepository;
-   private final TextDaoRepository textDaoRepository;
     private final ContentService contentService;
+    private final BaseService services;
 
     /***
      * save a script
@@ -52,16 +49,16 @@ public class TextService {
     }
 
     public Optional<TextDao> findByOrdinal(Integer ordinal){
-        return textDaoRepository.findProjectedByOrdinal(ordinal);
+        return textRepository.findProjectedByOrdinal(ordinal);
     }
 
 
-    public List<TextDao> retrieveAll() {
-        var results = textDaoRepository.findAllProjectedBy();
+    public Collection<TextDao> retrieveAll() {
+        var results = textRepository.findAllProjectedBy();
         return results;
     }
 
     public Optional<TextDao> retrieveBySku(UUID sku) {
-        return textDaoRepository.findProjectedBySku(sku);
+        return textRepository.findProjectedBySku(sku);
     }
 }

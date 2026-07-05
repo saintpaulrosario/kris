@@ -1,4 +1,7 @@
 spring:
+  spring:
+    main:
+      allow-bean-definition-overriding: true
   application:
     name: Kris
   servlet:

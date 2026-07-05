@@ -17,14 +17,13 @@ import org.springframework.web.ErrorResponse;
 import java.util.*;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
+@RequiredArgsConstructor
 public class DialectService {
     private final DialectRepository dialectRepository;
-    private final DialectDaoRepository dialectDaoRepository;
-    private final ScriptService scriptService;
-    private final LanguageService languageService;
-    private final TextService textService;
+    private final BaseService services;
+
+
 
     public Optional<Dialect> findByOrdinal(Integer ordinal) {
         return dialectRepository.findByOrdinal(ordinal);
@@ -32,7 +31,7 @@ public class DialectService {
 
     public Dialect add(int scriptOrdinal, int languageOrdinal, int rowNum, int ordinal,int rank, String payload) {
         log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, rowNum={}, ordinal={}, payload={}", scriptOrdinal, languageOrdinal, rowNum, ordinal, payload);
-        Script script = scriptService.findEntityByOrdinal(scriptOrdinal)
+        Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal)
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("Script not found");
 
@@ -51,7 +50,7 @@ public class DialectService {
                     return new AppException("please provided an existing script", errorResponse);
         });
 
-        Language language = languageService.findByOrdinal(languageOrdinal)
+        Language language = services.getLanguageService().findByOrdinal(languageOrdinal)
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("language not found");
 
@@ -71,7 +70,7 @@ public class DialectService {
 
         dialect = dialectRepository.save(dialect);
 
-       Text text = textService.add(dialect,script,language,dialect,null,rowNum,payload,rank);
+       Text text = services.getTextService().add(dialect,script,language,dialect,null,rowNum,payload,rank);
 
         return dialect;
     }

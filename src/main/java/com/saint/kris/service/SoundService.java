@@ -17,14 +17,12 @@ import java.util.*;
 @RequiredArgsConstructor
 public class SoundService {
     private final SoundRepository soundRepository;
-    private final SoundDaoService soundDaoService;
-    private final PayloadRepository payloadRepository;
-    private final ContentService contentService;
+    private final BaseService services;
 
 
     public Sound add(MediaRequest mediaRequest) {
         // scrip and the language are mandatory
-        Content content = contentService
+        Content content = services.getContentService()
                 .findByOrdinalScriptLanguage(mediaRequest.getWord(), mediaRequest.getScript(),
                         mediaRequest.getLanguage()).orElseThrow() ;
 

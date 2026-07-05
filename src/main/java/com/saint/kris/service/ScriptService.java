@@ -19,11 +19,11 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ScriptService {
     private final ScriptRepository scriptRepository;
-    private final ScriptDaoRepository scriptDaoRepository;
-    private final TextService textService;
+    private final BaseService services;
+
 
     public Optional<ScriptDao> findByOrdinal(Integer ordinal) {
-        return scriptDaoRepository.findAllProjectedByOrdinal(ordinal);
+        return scriptRepository.findAllProjectedByOrdinal(ordinal);
     }
 
 
@@ -43,16 +43,16 @@ public class ScriptService {
                                 .build());
 
          script = scriptRepository.save(script);
-        textService.add(script,script,null,null,null, row, payload,rank);
+        services.getTextService().add(script,script,null,null,null, row, payload,rank);
         return script;
     }
 
     public List<ScriptDao> fetchAll() {
-        return scriptDaoRepository.findAllProjectedBy();
+        return scriptRepository.findAllProjectedBy();
     }
 
     public Optional<ScriptDao> findBySku(UUID identifierUuid) {
-        return scriptDaoRepository.findBySku(identifierUuid);
+        return scriptRepository.findBySku(identifierUuid);
     }
 
     public Optional<Script> findEntityByOrdinal(Integer scriptOrdinal) {

@@ -21,12 +21,7 @@ import java.util.UUID;
 public class WordService {
     private final WordRepository wordRepository;
     private final WordDaoRepository wordDaoRepository;
-    private final TextService textService;
-    private final ContentService contentService;
-    private final SoundService soundService;
-    private final ScriptService scriptService;
-    private final LanguageService languageService;
-    private final DialectService dialectService;
+    private final BaseService services;
 
 
     public List<WordDao> retrieveAll() {
@@ -49,9 +44,9 @@ public class WordService {
         log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
                 rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, elements, root, rank, payload);
 
-        Script script = scriptService.findEntityByOrdinal(scriptOrdinal).orElseThrow();
-        Language language = languageService.findEntityByOrdinal(languageOrdinal).orElseThrow();
-        Dialect dialect = dialectService.findEntityByOrdinal(dialectOrdinal).orElseThrow();
+        Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow();
+        Language language = services.getLanguageService().findEntityByOrdinal(languageOrdinal).orElseThrow();
+        Dialect dialect = services.getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
 
 
         Word word = wordRepository.findByOrdinalAndType(ordinal,"WORD").orElseGet(() -> wordRepository.save(Word.builder()
@@ -59,7 +54,7 @@ public class WordService {
                 .ordinal(ordinal)
                 .build()));
 
-        Text text = textService.add(word,script,language,dialect,elements,rowNum,payload,rank);
+        Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank);
         return word;
     }
 
