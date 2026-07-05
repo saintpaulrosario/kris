@@ -45,13 +45,13 @@ public class LanguageController extends BaseLoader {
         List<Language> results = new ArrayList<>();
 
         for(Row row : referredRows){
-            int rowNum = getNumeric(row, 0);
-            int ordinal = getNumeric(row, 1);
-            int script = getNumeric(row, 2);
+            int rowNum = getNumeric(row, request.getRow());
+            int ordinal = getNumeric(row, request.getOrdinal());
+            int script = getNumeric(row, request.getScript());
             int rank = getNumeric(row, request.getRank());
            // int language = getNumeric(row, 3);
 
-            String text = getText(row, 8);
+            String text = getText(row, request.getPayload());
 
 
             Language result = languageService.add(rowNum, ordinal,script,text,rank);
