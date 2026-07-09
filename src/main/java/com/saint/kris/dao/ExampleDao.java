@@ -1,0 +1,7 @@
+package com.saint.kris.dao;
+
+import java.util.Collection;
+
+public interface ExampleDao extends WordDao{
+    Collection<BaseIdentifierDao> getWords();
+}

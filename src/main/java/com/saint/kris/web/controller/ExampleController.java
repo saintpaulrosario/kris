@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.Example;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.BaseService;
@@ -12,16 +13,14 @@ import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/example")
@@ -65,5 +64,25 @@ public class ExampleController extends BaseLoader {
                 .build();
 
         return ResponseEntity.status(201).body(apiResult);
+    }
+
+    @GetMapping(value = "{identifier}")
+    public ResponseEntity<ApiResult<ExampleDao>> add(String identifier, boolean sku, boolean ordinal){
+        if((ordinal && sku) || (!ordinal && !sku)){
+            throw new RuntimeException("only one of ordinal or sku must be set");
+        }
+        ExampleDao payload;
+        if(ordinal){
+            Integer ordinalValue = Integer.parseInt(identifier);
+            payload = exampleService.findByOrdinal(ordinalValue).orElseThrow();
+        }else{
+            UUID identifierUuid = UUID.fromString(identifier);
+            payload = exampleService.findBySku(identifierUuid).orElseThrow();
+        }
+        ApiResult<ExampleDao> apiResult = ApiResult.<ExampleDao>builder()
+                .payload(payload)
+                .build();
+
+        return ResponseEntity.ok(apiResult);
     }
 }

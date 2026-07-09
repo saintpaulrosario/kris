@@ -22,7 +22,7 @@ public class WordService {
     private final BaseService services;
 
 
-    public List<WordDao> retrieveAll() {
+    public Collection<WordDao> retrieveAll() {
         return wordRepository.findAllProjectedByType("WORD");
     }
 

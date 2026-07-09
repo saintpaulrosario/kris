@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.ExampleRepository;
@@ -10,6 +11,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -46,5 +49,13 @@ public class ExampleService {
 
        }
         return example;
+    }
+
+    public Optional<ExampleDao> findByOrdinal(Integer ordinalValue) {
+        return exampleRepository.findProjectedByOrdinal(ordinalValue);
+    }
+
+    public Optional<ExampleDao> findBySku(UUID identifierUuid) {
+        return exampleRepository.findProjectedBySku(identifierUuid);
     }
 }

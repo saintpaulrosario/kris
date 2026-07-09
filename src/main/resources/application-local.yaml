@@ -24,6 +24,11 @@ spring:
         use_sql_comments: true
         dialect: org.hibernate.dialect.MariaDBDialect  # adjust to your DB
     open-in-view: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: changeit
 
 springdoc:
   api-docs:

@@ -3,8 +3,11 @@ package com.saint.kris.web.controller;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
+import com.saint.kris.event.WordEvent;
+import com.saint.kris.event.WordEventType;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.*;
+import com.saint.kris.service.cache.WordCacheService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.WordRequest;
@@ -15,6 +18,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.tika.Tika;
 import org.modelmapper.ModelMapper;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
@@ -22,9 +26,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.File;
 import java.security.MessageDigest;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @RestController
 @RequestMapping("word")
@@ -32,6 +34,8 @@ import java.util.UUID;
 public class WordController extends BaseLoader implements WordApi {
     private final ModelMapper modelMapper;
     private final WordService wordService;
+    private final WordCacheService wordCacheService;
+    private final ApplicationEventPublisher eventPublisher;
 
     @PostMapping
     public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @Valid WordRequest request) {
@@ -89,9 +93,24 @@ public class WordController extends BaseLoader implements WordApi {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResult<List<WordDao>>> retrieveAll() {
-        List<WordDao> payload = wordService.retrieveAll();
-        var apiResult = ApiResult.<List<WordDao>>builder().payload(payload).build();
+    public ResponseEntity<ApiResult<Collection<WordDao>>> retrieveAll() {
+        Collection<WordDao> payloads = null;
+        ApiResult.ApiResultBuilder<Collection<WordDao>> builder = ApiResult.<Collection<WordDao>>builder();
+
+        if(!ObjectUtils.isEmpty(payloads)){
+            payloads = wordCacheService.retrieveAll();
+            builder.payload(payloads).build();
+        }else{
+            payloads = wordService.retrieveAll();
+            builder.payload(payloads).build();
+
+            WordEvent wordEvent = WordEvent.builder()
+                    .type(WordEventType.WORD_FETCHED)
+                    .payload(payloads)
+                    .build();
+        }
+        ApiResult<Collection<WordDao>> apiResult = builder.build();
+
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
@@ -116,6 +135,12 @@ public class WordController extends BaseLoader implements WordApi {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
 
+        WordEvent wordEvent = WordEvent.builder()
+                .type(WordEventType.WORD_FETCHED)
+                .payload(List.of(payload))
+                .build();
+
+        eventPublisher.publishEvent(wordEvent);
         var apiResult = ApiResult.<WordDao>builder();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult.payload(payload).build());
     }

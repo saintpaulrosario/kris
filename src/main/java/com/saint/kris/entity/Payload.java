@@ -62,6 +62,8 @@ public class Payload extends BaseIdentifier{
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
+
+
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "root_id")
     private Payload root;

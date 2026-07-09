@@ -48,3 +48,7 @@ logging:
 data:
   loader:
     base-folder-path: /Users/saintmari/saint/asset
+
+app:
+  cache:
+    word: WORD

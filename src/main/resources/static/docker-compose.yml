@@ -1,5 +1,5 @@
 services:
-  mariadb-node1:
+  db-mariadb:
     image: mariadb:11.8.2
     container_name: mariadb
 
@@ -17,5 +17,15 @@ services:
       - mariadb_data:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
+  cache-redis:
+    image: redis:8.0.2
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --save 20 1 --loglevel warning --requirepass changeit
+    volumes:
+      - redis_data:/data
+
 volumes:
   mariadb_data:
+  redis_data:

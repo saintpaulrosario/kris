@@ -1,5 +1,6 @@
 package com.saint.kris.configuration;
 
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.repository.SoundRepository;
 import com.saint.kris.service.*;
 import org.modelmapper.ModelMapper;
@@ -7,6 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.data.redis.connection.RedisConnectionFactory;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.serializer.JacksonJsonRedisSerializer;
+import org.springframework.data.redis.serializer.RedisSerializer;
+import org.springframework.data.redis.serializer.StringRedisSerializer;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import tools.jackson.databind.DeserializationFeature;
@@ -14,8 +20,29 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.util.UUID;
+
 @Configuration
 public class AppConfiguration {
+
+    @Bean
+    public RedisTemplate<String, WordDao> wordRedisTemplate(
+            RedisConnectionFactory connectionFactory) {
+
+        RedisTemplate<String, WordDao> template = new RedisTemplate<>();
+
+        template.setConnectionFactory(connectionFactory);
+
+        JacksonJsonRedisSerializer<WordDao> serializer =
+                new JacksonJsonRedisSerializer<>(WordDao.class);
+
+        template.setKeySerializer(new StringRedisSerializer());
+        template.setValueSerializer(serializer);
+
+        template.afterPropertiesSet();
+
+        return template;
+    }
 
     @Bean
     public ModelMapper modelMapper(){

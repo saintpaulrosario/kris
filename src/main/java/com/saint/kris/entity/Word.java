@@ -44,4 +44,7 @@ public class Word extends BaseIdentifier {
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
 
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<Payload> payloads = new ArrayList<>();
+
 }
