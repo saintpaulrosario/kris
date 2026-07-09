@@ -3,7 +3,11 @@ package com.saint.kris.web.api;
 import com.saint.kris.model.FileMultipartFile;
 import com.saint.kris.model.MediaRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.poi.ss.usermodel.*;
+import org.apache.tika.Tika;
+import org.apache.tika.exception.TikaException;
+import org.apache.tika.metadata.Metadata;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -67,13 +71,34 @@ public abstract class BaseLoader {
 
     public MediaRequest getMediaRequest(File file) {
         try {
+
             MultipartFile multipartFile = new  FileMultipartFile(file, Files.probeContentType(file.toPath()));
+            String checkSum = DigestUtils.sha256Hex(multipartFile.getInputStream());
+
+
+            Metadata metadata = new Metadata();
+
+            Tika tika = new Tika();
+
+            String content = tika.parseToString(
+                    multipartFile.getInputStream(),
+                    metadata
+            );
+
+            for (String name : metadata.names()) {
+                System.out.println(
+                        name + " = " + metadata.get(name)
+                );
+            }
+
+
             return MediaRequest.builder()
                     .payload(multipartFile.getBytes())
                     .contentType(multipartFile.getContentType())
                     .size(multipartFile.getSize())
+                    .checkSum(checkSum)
                     .build();
-        } catch (IOException e) {
+        } catch (IOException | TikaException e) {
             throw new RuntimeException(e);
         }
     }

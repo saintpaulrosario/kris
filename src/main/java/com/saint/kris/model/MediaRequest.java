@@ -21,6 +21,7 @@ public class MediaRequest {
     private Integer script;
     private Integer content;
     private List<String> tags;
+    private String checkSum;
     // needed for redquest descripton
     //private final TextRequest textRequest;
 }
