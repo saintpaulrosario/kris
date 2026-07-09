@@ -10,7 +10,12 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@Table(name = "sound")
+@Table(name = "sound", indexes = {
+        @Index(name = "idx_sound_id_sku_ordinal", columnList = "id, sku, ordinal, check_sum")
+}, uniqueConstraints = {
+        @UniqueConstraint(name = "uc_sound_ordinal_check_sum", columnNames = {"ordinal", "check_sum"}),
+        @UniqueConstraint(name = "uc_sound_sku_check_sum", columnNames = {"sku", "check_sum"})
+})
 @Entity
 @Getter
 @Setter

@@ -26,4 +26,6 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
     List<ImageDao> findProjectedByOrdinalIn(List<Integer> ordinals);
 
     List<ImageDao> findProjectedBySkuIn(List<String> identifiers);
+
+    Optional<Image> findByOrdinalAndCheckSum(Integer ordinal, String checkSum);
 }

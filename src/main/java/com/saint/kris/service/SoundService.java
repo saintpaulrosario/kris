@@ -5,15 +5,14 @@ import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.model.MediaRequest;
-import com.saint.kris.repository.PayloadRepository;
 import com.saint.kris.repository.SoundRepository;
-import com.saint.kris.repository.dao.SoundDaoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -56,17 +55,21 @@ public class SoundService {
     @Transactional
     public Collection<Sound> add(Collection<MediaRequest> requests, Payload payload) {
         List<Sound> results = new ArrayList<>();
+        Set<String> checkSums = payload.getSounds().stream().map(Sound::getCheckSum).collect(Collectors.toSet());
         if (!ObjectUtils.isEmpty(requests)){
-            for(MediaRequest sound : requests){
-                Sound result =  soundRepository.findByOrdinal(sound.getOrdinal())
-                        .orElse(Sound.builder()
-                                .contentType(sound.getContentType())
-                                .size(sound.getSize())
-                                .payload(sound.getPayload())
-                                .ordinal(sound.getOrdinal()).build());
-                result.getPayloads().add(payload);
-                result = soundRepository.save(result);
-                results.add(result);
+            for(MediaRequest request : requests){
+                if(!checkSums.contains(request.getCheckSum())){
+                    Sound result =  soundRepository.findByOrdinalAndCheckSum(request.getOrdinal(), request.getCheckSum())
+                            .orElse(Sound.builder()
+                                    .contentType(request.getContentType())
+                                    .size(request.getSize())
+                                    .payload(request.getPayload())
+                                    .checkSum(request.getCheckSum())
+                                    .ordinal(request.getOrdinal()).build());
+                    result.getPayloads().add(payload);
+                    result = soundRepository.save(result);
+                    results.add(result);
+                }
             }
         }
         return results;

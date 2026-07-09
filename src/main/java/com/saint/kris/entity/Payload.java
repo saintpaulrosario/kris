@@ -18,7 +18,7 @@ import java.util.Collection;
 @NoArgsConstructor
 @Entity
 @Table(name = "payload", indexes = {
-        @Index(name = "idx_payload_sku_row_rank,script_id",
+        @Index(name = "idx_payload_sku_row_rank_script_id",
                 columnList = "sku, row, rank, script_id, value, ordinal, text_id, dialect_id, language_id, content_id, word_id"),
         @Index(name = "idx_payload_rank", columnList = "rank"),
         @Index(name = "idx_payload_ordinal", columnList = "ordinal"),
@@ -43,7 +43,7 @@ public class Payload extends BaseIdentifier{
     private String value;
 
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "script_id")
+    @JoinColumn(name = "script_id",nullable = false)
     private Script script;
 
     @ManyToOne(cascade = CascadeType.ALL)
@@ -64,7 +64,7 @@ public class Payload extends BaseIdentifier{
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "root_id")
-    private Word root;
+    private Payload root;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "content_id")

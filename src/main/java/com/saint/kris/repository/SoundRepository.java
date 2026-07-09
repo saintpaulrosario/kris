@@ -4,8 +4,6 @@ import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.Sound;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -15,4 +13,6 @@ public interface SoundRepository extends JpaRepository<Sound, UUID> {
     Optional<SoundDao> findProjectedByOrdinal(Integer ordinal);
 
     Optional<SoundDao> findProjectedBySku(UUID imageSku);
+
+    Optional<Sound> findByOrdinalAndCheckSum(Integer ordinal, String checkSum);
 }

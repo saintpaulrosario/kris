@@ -58,6 +58,7 @@ public class WordService {
         word = wordRepository.save(word);
 
         Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank,sounds,null);
+        word.getTexts().add(text);
         return word;
     }
 

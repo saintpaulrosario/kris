@@ -77,19 +77,19 @@ public abstract class BaseLoader {
             MultipartFile multipartFile = new  FileMultipartFile(file, Files.probeContentType(file.toPath()));
             String checkSum = DigestUtils.sha256Hex(multipartFile.getInputStream());
 
-
-            Metadata metadata = new Metadata();
-
-            Tika tika = new Tika();
-
-            String content = tika.parseToString(
-                    multipartFile.getInputStream(),
-                    metadata
-            );
-            Map<String, Object> mapping = new HashMap<>();
-            for (String name : metadata.names()) {
-                mapping.put(name, metadata.get(name));
-            }
+//
+//            Metadata metadata = new Metadata();
+//
+//            Tika tika = new Tika();
+//
+//            String content = tika.parseToString(
+//                    multipartFile.getInputStream(),
+//                    metadata
+//            );
+//            Map<String, Object> mapping = new HashMap<>();
+//            for (String name : metadata.names()) {
+//                mapping.put(name, metadata.get(name));
+//            }
 
 
             return MediaRequest.builder()
@@ -97,47 +97,13 @@ public abstract class BaseLoader {
                     .contentType(multipartFile.getContentType())
                     .size(multipartFile.getSize())
                     .checkSum(checkSum)
-                    .metadata(mapping)
+                    //.metadata(mapping)
                     .build();
-        } catch (IOException | TikaException e) {
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-
-    public List<MediaRequest> getMediaRequest(List<Integer> ordinals, Integer dialectOrdinal,
-                                        Integer refOrdinal, Integer rank, String folder
-    ){
-        List<MediaRequest> requests = new ArrayList<>();
-        for(Integer ordinal : ordinals){
-            MultipartFile file;
-
-            if("image".equals(folder)) {
-                var request =  MediaRequest.builder()
-                        //.payload(file.getBytes())
-                        //.contentType(file.getContentType())
-                        //.size(file.getSize())
-                        .ordinal(ordinal)
-                        .word(refOrdinal)
-                        .rank(rank)
-                        .build();
-                 requests.add(request);
-            }else{
-                var request =  MediaRequest.builder()
-                        //.payload("")
-                        //.contentType(file.getContentType())
-                        //.size(file.getSize())
-                        .ordinal(ordinal)
-                        .dialect(dialectOrdinal)
-                        .content(refOrdinal)
-                        .rank(rank)
-                        .build();
-
-                requests.add(request);
-            }
-        }
-        return requests;
-    }
 
     public static boolean isCellEmpty(Cell cell) {
         return cell == null || cell.getCellType() == CellType.BLANK;

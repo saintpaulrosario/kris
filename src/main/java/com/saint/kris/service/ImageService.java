@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.entity.Image;
+import com.saint.kris.entity.Instrument;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.ImageRepository;
@@ -12,22 +13,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class ImageService {
+public class ImageService extends InstrumentService {
     private final ImageRepository imageRepository;
     private final BaseService services;
 
-
-    public Optional<Image> findEntityByOrdinal(Integer ordinal) {
-        return imageRepository.findByOrdinal(ordinal);
-    }
-
-    public Optional<Image> findEntityBySku(String sku) {
-        return imageRepository.findBySku(sku);
-    }
 
     public Optional<ImageDao> findByOrdinal(Integer ordinal) {
         return imageRepository.findProjectedByOrdinal(ordinal);
@@ -37,52 +31,28 @@ public class ImageService {
         return imageRepository.findProjectedBySku(sku);
     }
 
-    public List<ImageDao> findByWordOrdinal(Integer wordOrdinal){
-       return imageRepository.findProjectedByWords_Ordinal(wordOrdinal);
-    }
-
-
-    public Image update(Image image) {
-        return imageRepository.save(image);
-    }
-
-
-    public List<ImageDao> findByWordSku(UUID wordSku) {
-        return  imageRepository.findProjectedByWords_Sku(wordSku);
-    }
-
-
-    public List<ImageDao> findByOrdinals(List<Integer> ordinals) {
-        return imageRepository.findProjectedByOrdinalIn(ordinals);
-    }
-
-    public List<ImageDao> findBySkus(List<String> identifiers) {
-        return imageRepository.findProjectedBySkuIn(identifiers);
-    }
-
-
-    private Image hasImage(List<Image> images, Integer ordinal) {
-        return images.stream()
-                .filter(image -> image.getOrdinal().equals(ordinal))
-                .findFirst()
-                .orElse(null);
-    }
 
     public Collection<Image> add(Word word, Collection<MediaRequest> requests) {
         List<Image> images = new ArrayList<>();
+        Set<String> checkSums = word.getImages().stream().map(Instrument::getCheckSum).collect(Collectors.toSet());
+
         if(!requests.isEmpty()){
             for (MediaRequest request : requests) {
-                Image image =   imageRepository.findByOrdinal(request.getOrdinal())
-                        .orElse(Image.builder()
-                                .ordinal(request.getOrdinal())
-                                .contentType(request.getContentType())
-                                .size(request.getSize())
-                                .payload(request.getPayload())
-                                .build());
-                image.getWords().add(word);
+                if(!checkSums.contains(request.getCheckSum())){
+                    Image image =   imageRepository.findByOrdinalAndCheckSum(request.getOrdinal(), request.getCheckSum())
+                            .orElse(Image.builder()
+                                    .ordinal(request.getOrdinal())
+                                    .contentType(request.getContentType())
+                                    .size(request.getSize())
+                                    .checkSum(request.getCheckSum())
+                                    .payload(request.getPayload())
+                                    .build());
 
-                image = imageRepository.save(image);
-                images.add(image);
+                    image.getWords().add(word);
+
+                    image = imageRepository.save(image);
+                    images.add(image);
+                }
             }
         }
         return images;

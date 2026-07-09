@@ -10,7 +10,12 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.List;
 
-@Table(name = "image")
+@Table(name = "image", indexes = {
+        @Index(name = "idx_image_id_sku_ordinal", columnList = "id, sku, ordinal, check_sum")
+}, uniqueConstraints = {
+        @UniqueConstraint(name = "uc_image_ordinal_check_sum", columnNames = {"ordinal", "check_sum"}),
+        @UniqueConstraint(name = "uc_image_sku_check_sum", columnNames = {"sku", "check_sum"})
+})
 @Entity
 @Getter
 @Setter

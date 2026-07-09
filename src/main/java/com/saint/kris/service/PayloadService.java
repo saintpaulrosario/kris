@@ -18,29 +18,32 @@ public class PayloadService {
     private final BaseService services;
 
 
-    public Payload add(Word word, Word root, Script script, Language language, Dialect dialect, Text text,
+    public Payload add(Word word, Payload root, Script script, Language language, Dialect dialect, Text text,
                        Content content, Integer row, String value, Integer rank, Collection<MediaRequest> sounds, Example example) {
 
         Payload payload = payloadRepository
                 .findByValueAndRankAndContent(value,rank,content)
-                .orElseGet(()->payloadRepository.save(Payload.builder()
+                .orElse(Payload.builder()
                                 .ordinal(text.getOrdinal())
-                                .row(row)
                                 .rank(rank)
                                 .script(script)
-                                .language(language)
-                                .dialect(dialect)
                                 .content(content)
-                                 .text(text)
-                                .word(word)
-                                .root(root)
                                 .value(value)
-                        .build()));
+                        .build());
 
-
+        payload.setRoot(root);
+        payload.setWord(word);
+        payload.setText(text);
+        payload.setRow(row);
+        payload.setDialect(dialect);
+        payload.setLanguage(language);
         payload.getExamples().add(example);
+
+        payload = payloadRepository.save(payload);
+
         Collection<Sound> soundCollection = services.getSoundService().add(sounds, payload);
         payload.getSounds().addAll(soundCollection);
+
         return  payloadRepository.save(payload);
     }
 

@@ -18,6 +18,7 @@ import java.util.List;
 @SuperBuilder
 @MappedSuperclass
 @RequiredArgsConstructor
+@DiscriminatorColumn(name = "type")
 public class Instrument extends BaseIdentifier {
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
