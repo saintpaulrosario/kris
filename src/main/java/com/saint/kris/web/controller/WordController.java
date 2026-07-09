@@ -51,35 +51,27 @@ public class WordController extends BaseLoader implements WordApi {
                 List<Integer> elements = getNumericList(row, request.getType());
                 int root = getNumeric(row, request.getRoot());
                 int rank = getNumeric(row, request.getRank());
-                List<Integer> sound = getNumericList(row, request.getSound());
-                List<Integer> image = getNumericList(row, request.getImage());
+                String text = getText(row, request.getPayload());
+                List<Integer> soundOrdinals = getNumericList(row, request.getSound());
+                List<Integer> imageOrdinals = getNumericList(row, request.getImage());
 
                 List<MediaRequest> sounds = new ArrayList<>();
                 List<MediaRequest> images = new ArrayList<>();
 
-                if(!sound.isEmpty()){
-                    for(Integer item: sound){
-                        File file = getFile(item,"sound").orElseThrow();
-                        MediaRequest media = getMediaRequest(file);
-                        media.setOrdinal(item);
-                        sounds.add(media);
-                    }
+                for(Integer item: soundOrdinals){
+                    File file = getFile(item,"sound").orElseThrow();
+                    MediaRequest media = getMediaRequest(file);
+                    media.setOrdinal(item);
+                    sounds.add(media);
                 }
 
-                if(!image.isEmpty()){
-                    for(Integer item: sound){
-                        File file = getFile(item,"image").orElseThrow();
-                        MediaRequest media = getMediaRequest(file);
-                        media.setOrdinal(item);
-                        images.add(media);
-                    }
+                for(Integer item: imageOrdinals){
+                    File file = getFile(item,"image").orElseThrow();
+                    MediaRequest media = getMediaRequest(file);
+                    media.setOrdinal(item);
+                    images.add(media);
                 }
 
-
-                //MessageDigest digest = MessageDigest.getInstance("SHA-256");
-
-
-                String text = getText(row, request.getPayload());
 
                 Word word = wordService.add(rowNum, ordinal, script, language, dialect, elements, root, rank, text,sounds,images);
                 results.add(word);

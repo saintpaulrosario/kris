@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
-import org.apache.tika.Tika;
-import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.ArrayList;
 import java.util.Base64;
@@ -15,11 +13,18 @@ import java.util.List;
 
 @Getter
 @Setter
+@Entity
+@Table(name = "medium", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_medium_ordinal_type", columnNames = {"ordinal", "type"})
+})
 @SuperBuilder
-@MappedSuperclass
 @RequiredArgsConstructor
-@DiscriminatorColumn(name = "type")
-public class Instrument extends BaseIdentifier {
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
+public class Medium extends BaseIdentifier {
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
     private byte[] payload;

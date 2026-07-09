@@ -25,10 +25,6 @@ import java.util.List;
 @DiscriminatorValue("WORD")
 public class Word extends BaseIdentifier {
 
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private Collection<Image> images = new ArrayList<>();
-
     @Column(name = "type", insertable = false, updatable = false)
     private String type;
 
@@ -43,4 +39,9 @@ public class Word extends BaseIdentifier {
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<Image> images = new ArrayList<>();
+
 }
