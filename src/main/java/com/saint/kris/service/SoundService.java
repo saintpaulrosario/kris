@@ -58,7 +58,12 @@ public class SoundService {
         List<Sound> results = new ArrayList<>();
         if (!ObjectUtils.isEmpty(requests)){
             for(MediaRequest sound : requests){
-                Sound result =  soundRepository.findByOrdinal(sound.getOrdinal()).orElse(Sound.builder().ordinal(sound.getOrdinal()).build());
+                Sound result =  soundRepository.findByOrdinal(sound.getOrdinal())
+                        .orElse(Sound.builder()
+                                .contentType(sound.getContentType())
+                                .size(sound.getSize())
+                                .payload(sound.getPayload())
+                                .ordinal(sound.getOrdinal()).build());
                 result.getPayloads().add(payload);
                 result = soundRepository.save(result);
                 results.add(result);

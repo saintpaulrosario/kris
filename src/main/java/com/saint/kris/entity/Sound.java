@@ -16,6 +16,7 @@ import java.util.Collection;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
+@DiscriminatorValue("SOUND")
 public class Sound extends Instrument {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "sound_payload",

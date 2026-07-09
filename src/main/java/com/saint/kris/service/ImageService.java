@@ -60,11 +60,6 @@ public class ImageService {
         return imageRepository.findProjectedBySkuIn(identifiers);
     }
 
-    @Transactional
-    public List<Image> save(Word word, List<MediaRequest> requests) {
-        return null;
-    }
-
 
     private Image hasImage(List<Image> images, Integer ordinal) {
         return images.stream()
@@ -77,7 +72,13 @@ public class ImageService {
         List<Image> images = new ArrayList<>();
         if(!requests.isEmpty()){
             for (MediaRequest request : requests) {
-                Image image =   imageRepository.findByOrdinal(request.getOrdinal()).orElse(Image.builder().ordinal(request.getOrdinal()).build());
+                Image image =   imageRepository.findByOrdinal(request.getOrdinal())
+                        .orElse(Image.builder()
+                                .ordinal(request.getOrdinal())
+                                .contentType(request.getContentType())
+                                .size(request.getSize())
+                                .payload(request.getPayload())
+                                .build());
                 image.getWords().add(word);
 
                 image = imageRepository.save(image);

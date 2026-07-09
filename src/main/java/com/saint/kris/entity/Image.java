@@ -16,7 +16,7 @@ import java.util.List;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-//@MappedSuperclass
+@DiscriminatorValue("IMAGE")
 public class Image extends Instrument{
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "image_words",
