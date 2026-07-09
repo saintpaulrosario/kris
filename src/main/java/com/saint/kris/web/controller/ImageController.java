@@ -52,17 +52,13 @@ public class ImageController extends BaseLoader {
             for(Row row : rows){
                 int wordOrdinal = getNumeric(row, request.getOrdinal());
                 File file = getFile(imageOrdinal, "image").orElseThrow();
-                try {
-                    String description = getText(row, 5);
-                    MediaRequest mediaRequest = getMediaRequest(file);
-                    mediaRequest.setOrdinal(imageOrdinal);
-                    mediaRequest.setWord(wordOrdinal);
-                    Image image = imageService.add(mediaRequest);
+                String description = getText(row, 5);
+                MediaRequest mediaRequest = getMediaRequest(file);
+                mediaRequest.setOrdinal(imageOrdinal);
+                mediaRequest.setWord(wordOrdinal);
+                //Image image = imageService.add(mediaRequest);
 
-                    result.add(image);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                result.add(null);
             }
             results.add(result);
         }

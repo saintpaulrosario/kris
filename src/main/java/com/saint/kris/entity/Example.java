@@ -1,17 +1,30 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.util.ArrayList;
+import java.util.Collection;
+
 @Entity
-@Table(name = "example")
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-public class Example extends Text {
+@DiscriminatorValue("EXAMPLE")
+public class Example extends Word {
+    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<Payload> payloads = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "example_word",
+            joinColumns = @JoinColumn(name = "example_id"),
+            inverseJoinColumns = @JoinColumn(name = "word_id"))
+    @Builder.Default
+    private Collection<Word> words = new ArrayList<>();
 
 }

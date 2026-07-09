@@ -54,20 +54,16 @@ public class SoundController extends BaseLoader {
                 int language = getNumeric(row, request.getLang());
 
                 File file = getFile(soundOrdinal, "sound").orElseThrow();
-                try {
-                    MediaRequest mediaRequest = getMediaRequest(file);
-                    mediaRequest.setOrdinal(soundOrdinal);
-                    mediaRequest.setDialect(dialect);
-                    mediaRequest.setLanguage(language);
-                    mediaRequest.setScript(script);
-                    mediaRequest.setRank(rank);
-                    mediaRequest.setWord(payloadOrdinal);
-                    Sound sound = soundService.add(mediaRequest);
+                MediaRequest mediaRequest = getMediaRequest(file);
+                mediaRequest.setOrdinal(soundOrdinal);
+                mediaRequest.setDialect(dialect);
+                mediaRequest.setLanguage(language);
+                mediaRequest.setScript(script);
+                mediaRequest.setRank(rank);
+                mediaRequest.setWord(payloadOrdinal);
+                Sound sound = soundService.add(mediaRequest);
 
-                    result.add(sound);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                result.add(sound);
             }
             results.add(result);
         }

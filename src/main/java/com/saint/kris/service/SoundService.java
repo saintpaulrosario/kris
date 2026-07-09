@@ -10,6 +10,8 @@ import com.saint.kris.repository.SoundRepository;
 import com.saint.kris.repository.dao.SoundDaoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -49,5 +51,19 @@ public class SoundService {
 
     public Optional<SoundDao> findBySku(UUID imageSku) {
         return soundRepository.findProjectedBySku(imageSku);
+    }
+
+    @Transactional
+    public Collection<Sound> add(Collection<MediaRequest> requests, Payload payload) {
+        List<Sound> results = new ArrayList<>();
+        if (!ObjectUtils.isEmpty(requests)){
+            for(MediaRequest sound : requests){
+                Sound result =  soundRepository.findByOrdinal(sound.getOrdinal()).orElse(Sound.builder().ordinal(sound.getOrdinal()).build());
+                result.getPayloads().add(payload);
+                result = soundRepository.save(result);
+                results.add(result);
+            }
+        }
+        return results;
     }
 }

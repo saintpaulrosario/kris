@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,13 +28,14 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
 
     Optional<Payload> findByValueAndRankAndContent(String value, Integer rank, Content content);
 
-    Optional<Payload> findByContent(Content content);
-
-    Optional<Payload> findByValueAndRank(String value, Integer rank);
+    @Query("""
+            select p from Payload p
+            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal = ?5""")
+    Collection<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer ordinal1, Integer ordinal2, Integer ordinal3);
 
     Optional<PayloadDao> findProjectedBySku(UUID identifier);
+    //findByOrdinalRankScriptLanguageAndDialect
 
-    Optional<Payload> findByOrdinalAndRankIn(Integer ordinal, List<Integer> list);
 
-    Optional<Payload> findByOrdinalAndRankAndContent(Integer ordinal, Integer rank, Content content);
+
 }

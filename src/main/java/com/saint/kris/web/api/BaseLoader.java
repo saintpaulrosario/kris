@@ -2,6 +2,7 @@ package com.saint.kris.web.api;
 
 import com.saint.kris.model.FileMultipartFile;
 import com.saint.kris.model.MediaRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
@@ -12,6 +13,7 @@ import java.nio.file.Files;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Slf4j
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
 public abstract class BaseLoader {
 
@@ -40,6 +42,7 @@ public abstract class BaseLoader {
     }
     // //MultipartFile multipartFile = new FileMultipartFile(file, Files.probeContentType(file.toPath()));
     public Optional<File> getFile(int ordinal, String folderName) {
+        log.info("Getting file for ordinal {} in folder {}",ordinal,folderName);
         String path = baseFolderPath + ("sound".equals(folderName) ? "/sound" : "/image");
 
         File folder = new File(path);
@@ -62,13 +65,17 @@ public abstract class BaseLoader {
         return Optional.of(file);
     }
 
-    public MediaRequest getMediaRequest(File file) throws IOException {
-        MultipartFile multipartFile = new  FileMultipartFile(file, Files.probeContentType(file.toPath()));
-        return MediaRequest.builder()
-                .payload(multipartFile.getBytes())
-                .contentType(multipartFile.getContentType())
-                .size(multipartFile.getSize())
-                .build();
+    public MediaRequest getMediaRequest(File file) {
+        try {
+            MultipartFile multipartFile = new  FileMultipartFile(file, Files.probeContentType(file.toPath()));
+            return MediaRequest.builder()
+                    .payload(multipartFile.getBytes())
+                    .contentType(multipartFile.getContentType())
+                    .size(multipartFile.getSize())
+                    .build();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 

@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.dao.TextDaoRepository;
 import com.saint.kris.web.request.TextRequest;
@@ -31,7 +32,8 @@ public class TextService {
      * @return a new instance or updated of @{@link Text}
      */
     @Transactional
-    public Text add(Word word,Script script, Language language, Dialect dialect, List<Integer> elements,Integer row,String payload,Integer rank) {
+    public Text add(Word word, Script script, Language language, Dialect dialect, List<Integer> elements, Integer row,
+                    String payload, Integer rank, Collection<MediaRequest> sounds, Example example) {
         Text text =  textRepository
                 .findByWord(word)
                 .orElse(Text.builder()
@@ -43,7 +45,7 @@ public class TextService {
         text.setScript(script);
 
         text = textRepository.save(text);
-        contentService.add(word,script,language,dialect,elements,text,row,payload,rank);
+        contentService.add(word,script,language,dialect,elements,text,row,payload,rank,sounds,example);
 
         return text;
     }

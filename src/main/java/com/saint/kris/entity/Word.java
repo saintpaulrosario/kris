@@ -11,7 +11,7 @@ import java.util.List;
 @Entity
 @Table(name = "word", uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal","type"})
+        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal", "type"})
 })
 @Getter
 @Setter
@@ -27,18 +27,20 @@ public class Word extends BaseIdentifier {
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
-    private List<Image> images = new ArrayList<>();
+    private Collection<Image> images = new ArrayList<>();
 
     @Column(name = "type", insertable = false, updatable = false)
     private String type;
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Collection<Text> texts = new ArrayList<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Collection<Content> contents = new ArrayList<>();
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Payload> payloads = new ArrayList<>();
-
+    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<Example> examples = new ArrayList<>();
 }

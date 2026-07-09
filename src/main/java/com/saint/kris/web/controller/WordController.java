@@ -3,6 +3,7 @@ package com.saint.kris.web.controller;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
+import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
@@ -18,6 +19,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -47,9 +49,33 @@ public class WordController extends BaseLoader implements WordApi {
                 List<Integer> elements = getNumericList(row, request.getType());
                 int root = getNumeric(row, request.getRoot());
                 int rank = getNumeric(row, request.getRank());
+                List<Integer> sound = getNumericList(row, request.getSound());
+                List<Integer> image = getNumericList(row, request.getImage());
+
+                List<MediaRequest> sounds = new ArrayList<>();
+                List<MediaRequest> images = new ArrayList<>();
+
+                if(!sound.isEmpty()){
+                    for(Integer item: sound){
+                        File file = getFile(item,"sound").orElseThrow();
+                        MediaRequest media = getMediaRequest(file);
+                        media.setOrdinal(item);
+                        sounds.add(media);
+                    }
+                }
+
+                if(!image.isEmpty()){
+                    for(Integer item: sound){
+                        File file = getFile(item,"image").orElseThrow();
+                        MediaRequest media = getMediaRequest(file);
+                        media.setOrdinal(item);
+                        images.add(media);
+                    }
+                }
+
                 String text = getText(row, request.getPayload());
 
-                Word word = wordService.add(rowNum, ordinal, script, language, dialect, elements, root, rank, text);
+                Word word = wordService.add(rowNum, ordinal, script, language, dialect, elements, root, rank, text,sounds,images);
                 results.add(word);
             }
         }

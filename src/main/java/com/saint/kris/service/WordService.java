@@ -2,15 +2,14 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.WordRepository;
-import com.saint.kris.repository.dao.WordDaoRepository;
-import com.saint.kris.web.request.WordRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ObjectUtils;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,27 +19,26 @@ import java.util.UUID;
 @Slf4j
 public class WordService {
     private final WordRepository wordRepository;
-    private final WordDaoRepository wordDaoRepository;
     private final BaseService services;
 
 
     public List<WordDao> retrieveAll() {
-        return wordDaoRepository.findAllProjectedByType("WORD");
+        return wordRepository.findAllProjectedByType("WORD");
     }
 
     public Optional<WordDao> retrieveBySku(UUID sku) {
-        return wordDaoRepository.findProjectedBySku(sku);
+        return wordRepository.findProjectedBySku(sku);
     }
 
 
     public Optional<WordDao> retrieveByOrdinal(Integer ordinal) {
-        var result = wordDaoRepository.findProjectedByOrdinal(ordinal);
+        var result = wordRepository.findProjectedByOrdinal(ordinal);
         return result;
     }
 
     @Transactional
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
-                    List<Integer> elements,Integer root, Integer rank, String payload) {
+                    List<Integer> elements, Integer root, Integer rank, String payload, Collection<MediaRequest> sounds, Collection<MediaRequest> images) {
         log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
                 rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, elements, root, rank, payload);
 
@@ -49,20 +47,22 @@ public class WordService {
         Dialect dialect = services.getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
 
 
-        Word word = wordRepository.findByOrdinalAndType(ordinal,"WORD").orElseGet(() -> wordRepository.save(Word.builder()
+        Word word = wordRepository.findByOrdinalAndType(ordinal,"WORD").orElse(Word.builder()
                 .sku(UUID.randomUUID())
                 .ordinal(ordinal)
-                .build()));
+                .build());
 
-        Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank);
+        Collection<Image> imageList = services.getImageService().add(word,images);
+
+        word.getImages().addAll(imageList);
+        word = wordRepository.save(word);
+
+        Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank,sounds,null);
         return word;
     }
 
     public Optional<Word> findByOrdinal(Integer ordinal) {
-        return wordRepository.findByOrdinal(ordinal);
+        return wordRepository.findByOrdinalAndType(ordinal,"WORD");
     }
 
-    public Optional<Word> findByOrdinalAndType(Integer ordinal, String type) {
-        return wordRepository.findByOrdinalAndType(ordinal,type);
-    }
 }

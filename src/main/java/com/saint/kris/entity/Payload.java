@@ -74,4 +74,10 @@ public class Payload extends BaseIdentifier{
     @Builder.Default
     private Collection<Sound> sounds = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "payload_example",
+            joinColumns = @JoinColumn(name = "payload_id"),
+            inverseJoinColumns = @JoinColumn(name = "example_id"))
+    @Builder.Default
+    private Collection<Example> examples = new ArrayList<>();
 }

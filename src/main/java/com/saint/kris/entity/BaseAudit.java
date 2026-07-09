@@ -25,7 +25,7 @@ import java.time.ZonedDateTime;
 @MappedSuperclass
 @Getter
 public class BaseAudit {
-
+    //todo save datetime in utc
     @CreatedDate
     private LocalDateTime createdDate;
 

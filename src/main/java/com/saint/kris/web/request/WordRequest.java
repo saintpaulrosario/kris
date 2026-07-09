@@ -52,6 +52,12 @@ public class WordRequest {
     @NotNull(message = "rank column is required")
     private Integer rank;
 
+    @NotNull(message = "sound column is required")
+    private Integer sound;
+
+    @NotNull(message = "image column is required")
+    private Integer image;
+
     private Integer limit;
 
 }

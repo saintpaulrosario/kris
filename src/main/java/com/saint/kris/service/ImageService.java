@@ -11,9 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -67,20 +65,25 @@ public class ImageService {
         return null;
     }
 
-    public Image add(MediaRequest request) {
-        log.info("Adding image {}  for word {}", request.getOrdinal(),request.getWord());
-        Word word = services.getWordService().findByOrdinalAndType(request.getWord(),"WORD")
-                .orElseThrow(() -> new RuntimeException("Word not found"));
-        Image image = imageRepository.findByOrdinal(request.getOrdinal())
-                .orElse(Image.builder()
-                        .ordinal(request.getOrdinal())
-                        .payload(request.getPayload())
-                        .fileName(request.getFileName())
-                        .contentType(request.getContentType())
-                        .build());
 
-        image.getWords().add(word);
+    private Image hasImage(List<Image> images, Integer ordinal) {
+        return images.stream()
+                .filter(image -> image.getOrdinal().equals(ordinal))
+                .findFirst()
+                .orElse(null);
+    }
 
-        return imageRepository.save(image);
+    public Collection<Image> add(Word word, Collection<MediaRequest> requests) {
+        List<Image> images = new ArrayList<>();
+        if(!requests.isEmpty()){
+            for (MediaRequest request : requests) {
+                Image image =   imageRepository.findByOrdinal(request.getOrdinal()).orElse(Image.builder().ordinal(request.getOrdinal()).build());
+                image.getWords().add(word);
+
+                image = imageRepository.save(image);
+                images.add(image);
+            }
+        }
+        return images;
     }
 }

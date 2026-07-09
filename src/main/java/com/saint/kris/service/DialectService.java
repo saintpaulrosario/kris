@@ -70,7 +70,7 @@ public class DialectService {
 
         dialect = dialectRepository.save(dialect);
 
-       Text text = services.getTextService().add(dialect,script,language,dialect,null,rowNum,payload,rank);
+       Text text = services.getTextService().add(dialect,script,language,dialect,null,rowNum,payload,rank,null,null);
 
         return dialect;
     }
