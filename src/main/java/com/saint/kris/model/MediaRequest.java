@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.util.List;
+import java.util.Map;
 
 @Data
 @Builder
@@ -22,6 +23,7 @@ public class MediaRequest {
     private Integer content;
     private List<String> tags;
     private String checkSum;
+    private Map<String,Object> metadata;
     // needed for redquest descripton
     //private final TextRequest textRequest;
 }

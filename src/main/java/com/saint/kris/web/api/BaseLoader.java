@@ -16,6 +16,8 @@ import java.io.*;
 import java.nio.file.Files;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 @Slf4j
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
@@ -84,11 +86,9 @@ public abstract class BaseLoader {
                     multipartFile.getInputStream(),
                     metadata
             );
-
+            Map<String, Object> mapping = new HashMap<>();
             for (String name : metadata.names()) {
-                System.out.println(
-                        name + " = " + metadata.get(name)
-                );
+                mapping.put(name, metadata.get(name));
             }
 
 
@@ -97,6 +97,7 @@ public abstract class BaseLoader {
                     .contentType(multipartFile.getContentType())
                     .size(multipartFile.getSize())
                     .checkSum(checkSum)
+                    .metadata(mapping)
                     .build();
         } catch (IOException | TikaException e) {
             throw new RuntimeException(e);
@@ -268,6 +269,38 @@ public abstract class BaseLoader {
             row = sheet.getRow(rowIndex);
         }
         return rows;
+    }
+
+    public byte[] decompress(byte[] compressed) throws IOException {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        try (GZIPInputStream gzip =
+                     new GZIPInputStream(
+                             new ByteArrayInputStream(compressed))) {
+
+            byte[] buffer = new byte[8192];
+            int length;
+
+            while ((length = gzip.read(buffer)) > 0) {
+                output.write(buffer, 0, length);
+            }
+        }
+
+        return output.toByteArray();
+    }
+
+    public byte[] compress(byte[] data) throws IOException {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        try (GZIPOutputStream gzip =
+                     new GZIPOutputStream(output)) {
+
+            gzip.write(data);
+        }
+
+        return output.toByteArray();
     }
 
 }
