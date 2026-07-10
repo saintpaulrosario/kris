@@ -15,14 +15,6 @@ import java.util.concurrent.Future;
 
 public interface WordRepository extends JpaRepository<Word, UUID> {
     Optional<Word> findByOrdinal(Integer ordinal);
-    Optional<Word> findFirstByOrdinal(Integer ordinal);
-
-    List<Word> findAllByOrdinal(Integer ordinal);
-
-    Optional<Word>  findTopByOrdinal(Integer ordinal);
-
-    @Query("select w from Word w where w.lastModifiedBy = ?1")
-    Collection<Word> findByLastModifiedBy(String lastModifiedBy);
 
     Optional<WordDao> findProjectedBySku(UUID sku);
 
@@ -33,7 +25,4 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
     List<WordDao> findAllProjectedByType(String word);
 
     Optional<Word> findByOrdinalAndType(Integer ordinal, String word);
-
-
-    //Optional<Word> getByOrdinal(Integer ordinal);
 }

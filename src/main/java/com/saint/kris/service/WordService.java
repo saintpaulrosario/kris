@@ -6,9 +6,11 @@ import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.WordRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.swing.text.html.Option;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -36,30 +38,37 @@ public class WordService {
         return result;
     }
 
+    private Optional<Word> findWordByOrdinal(Integer ordinal) {
+        return wordRepository.findByOrdinalAndType(ordinal,"WORD");
+    }
+
     @Transactional
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
                     List<Integer> elements, Integer root, Integer rank, String payload, Collection<MediaRequest> sounds, Collection<MediaRequest> images) {
-        log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
-                rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, elements, root, rank, payload);
+        try {
+            log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
+                    rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, elements, root, rank, payload);
 
-        Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow();
-        Language language = services.getLanguageService().findEntityByOrdinal(languageOrdinal).orElseThrow();
-        Dialect dialect = services.getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
+            Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow();
+            Language language = services.getLanguageService().findEntityByOrdinal(languageOrdinal).orElseThrow();
+            Dialect dialect = services.getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
 
 
-        Word word = wordRepository.findByOrdinalAndType(ordinal,"WORD").orElse(Word.builder()
-                .sku(UUID.randomUUID())
-                .ordinal(ordinal)
-                .build());
+            Word word = findWordByOrdinal(ordinal).orElse(Word.builder()
+                    .ordinal(ordinal)
+                    .build());
 
-        Collection<Image> imageList = services.getImageService().add(word,images);
+            Collection<Image> imageList = services.getImageService().add(word,images);
 
-        word.getImages().addAll(imageList);
-        word = wordRepository.save(word);
+            word.getImages().addAll(imageList);
+            word = wordRepository.save(word);
 
-        Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank,sounds,null);
-        word.getTexts().add(text);
-        return word;
+            Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank,sounds,null);
+            word.getTexts().add(text);
+            return word;
+        } catch (DataIntegrityViolationException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public Optional<Word> findByOrdinal(Integer ordinal) {

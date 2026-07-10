@@ -94,22 +94,23 @@ public class WordController extends BaseLoader implements WordApi {
 
     @GetMapping
     public ResponseEntity<ApiResult<Collection<WordDao>>> retrieveAll() {
-        Collection<WordDao> payloads = null;
-        ApiResult.ApiResultBuilder<Collection<WordDao>> builder = ApiResult.<Collection<WordDao>>builder();
+        //Collection<WordDao> payloads = payloads = wordCacheService.retrieveAll();
+//
+//        if(!ObjectUtils.isEmpty(payloads)){
+//            payloads = wordService.retrieveAll();
+//
+//            WordEvent wordEvent = WordEvent.builder()
+//                    .type(WordEventType.WORD_FETCHED)
+//                    .payload(payloads)
+//                    .build();
+//            eventPublisher.publishEvent(wordEvent);
+//        }
 
-        if(!ObjectUtils.isEmpty(payloads)){
-            payloads = wordCacheService.retrieveAll();
-            builder.payload(payloads).build();
-        }else{
-            payloads = wordService.retrieveAll();
-            builder.payload(payloads).build();
+       var  payloads = wordService.retrieveAll();
 
-            WordEvent wordEvent = WordEvent.builder()
-                    .type(WordEventType.WORD_FETCHED)
-                    .payload(payloads)
-                    .build();
-        }
-        ApiResult<Collection<WordDao>> apiResult = builder.build();
+        ApiResult<Collection<WordDao>> apiResult = ApiResult.<Collection<WordDao>>builder()
+                .payload(payloads)
+                .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }

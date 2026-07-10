@@ -20,7 +20,7 @@ public class BaseIdentifier extends BaseAudit{
     @Column(nullable = false)
     private UUID id;
 
-    @Column(name = "sku",nullable = false)
+    @Column(name = "sku",nullable = false,unique = true)
     private UUID sku;
 
     @Column(name = "ordinal",nullable = false)

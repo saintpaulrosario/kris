@@ -37,7 +37,6 @@ public class TextService {
         Text text =  textRepository
                 .findByWord(word)
                 .orElse(Text.builder()
-                        .sku(UUID.randomUUID())
                         .ordinal(word.getOrdinal())
                         .build());
 

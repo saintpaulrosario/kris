@@ -1,10 +1,10 @@
 services:
   db-mariadb:
-    image: mariadb:11.8.2
-    container_name: mariadb
+    image: mariadb:12.0
+    container_name: kris-mariadb
+    restart: always
 
     environment:
-      MARIADB_ROOT_USER: mari
       MARIADB_ROOT_PASSWORD: SaintPaul&RosarioChurch
       MARIADB_DATABASE: kris
       MARIADB_USER: mari
@@ -17,15 +17,52 @@ services:
       - mariadb_data:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
+    networks:
+      - kris-network
+
   cache-redis:
     image: redis:8.0.2
+    container_name: kris-redis
     restart: always
+
+    command: redis-server --save 20 1 --loglevel warning --requirepass changeit
+
     ports:
       - "6379:6379"
-    command: redis-server --save 20 1 --loglevel warning --requirepass changeit
+
     volumes:
       - redis_data:/data
+
+    networks:
+      - kris-network
+
+
+  postgres:
+    image: postgres:15.15
+    container_name: kris-postgres
+    restart: always
+
+    environment:
+      POSTGRES_USER: gabriel
+      POSTGRES_PASSWORD: gabriel
+      POSTGRES_DB: kukulkan
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - kris-network
+
 
 volumes:
   mariadb_data:
   redis_data:
+  postgres_data:
+
+
+networks:
+  kris-network:
+    driver: bridge

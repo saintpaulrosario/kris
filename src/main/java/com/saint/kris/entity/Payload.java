@@ -18,19 +18,18 @@ import java.util.Collection;
 @NoArgsConstructor
 @Entity
 @Table(name = "payload", indexes = {
-        @Index(name = "idx_payload_sku_row_rank_script_id",
-                columnList = "sku, row, rank, script_id, value, ordinal, text_id, dialect_id, language_id, content_id, word_id"),
+        @Index(name = "idx_payload_sku_row_rank_script_id", columnList = "sku, row, rank, script_id, value, ordinal, text_id, dialect_id, language_id, content_id, word_id"),
         @Index(name = "idx_payload_rank", columnList = "rank"),
         @Index(name = "idx_payload_ordinal", columnList = "ordinal"),
         @Index(name = "idx_payload_row", columnList = "row"),
         @Index(name = "idx_payload_content_id", columnList = "content_id"),
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
-        @Index(name = "idx_payload_value", columnList = "value")
+        @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_payload_sku_value", columnNames = {"sku", "value"}),
         @UniqueConstraint(name = "uc_payload_ordinal_row", columnNames = {"ordinal", "row", "script_id", "language_id", "dialect_id", "text_id", "word_id", "root_id", "content_id", "value", "rank"}),
         @UniqueConstraint(name = "uc_payload_value_rank_content_id", columnNames = {"value", "rank", "content_id"}),
-        @UniqueConstraint(name = "uc_payload_value_script_id", columnNames = {"value", "script_id", "language_id", "dialect_id", "text_id"})
+        @UniqueConstraint(name = "uc_payload_value_script_id", columnNames = {"value", "script_id", "language_id", "dialect_id", "text_id"}),
 })
 public class Payload extends BaseIdentifier{
     @Column(name = "row",nullable = false)
