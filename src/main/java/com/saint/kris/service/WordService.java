@@ -7,6 +7,10 @@ import com.saint.kris.repository.WordRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,8 +28,17 @@ public class WordService {
     private final BaseService services;
 
 
-    public Collection<WordDao> retrieveAll() {
-        return wordRepository.findAllProjectedByType("WORD");
+    public Page<WordDao> retrieveAll(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return wordRepository.findAllProjectedByType(
+                "WORD",
+                pageable
+        );
+
     }
 
     public Optional<WordDao> retrieveBySku(UUID sku) {

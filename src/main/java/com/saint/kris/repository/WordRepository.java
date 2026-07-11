@@ -2,6 +2,8 @@ package com.saint.kris.repository;
 
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -23,6 +25,11 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
     List<WordDao> findAllProjectedBy();
 
     List<WordDao> findAllProjectedByType(String word);
+
+    Page<WordDao> findAllProjectedByType(
+            String type,
+            Pageable pageable
+    );
 
     Optional<Word> findByOrdinalAndType(Integer ordinal, String word);
 }

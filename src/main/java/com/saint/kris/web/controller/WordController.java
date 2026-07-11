@@ -19,6 +19,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.tika.Tika;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
@@ -93,7 +94,10 @@ public class WordController extends BaseLoader implements WordApi {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResult<Collection<WordDao>>> retrieveAll() {
+    public ResponseEntity<ApiResult<Page<WordDao>>> retrieveAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
         //Collection<WordDao> payloads = payloads = wordCacheService.retrieveAll();
 //
 //        if(!ObjectUtils.isEmpty(payloads)){
@@ -106,9 +110,9 @@ public class WordController extends BaseLoader implements WordApi {
 //            eventPublisher.publishEvent(wordEvent);
 //        }
 
-       var  payloads = wordService.retrieveAll();
+       Page<WordDao>  payloads = wordService.retrieveAll(page,size);
 
-        ApiResult<Collection<WordDao>> apiResult = ApiResult.<Collection<WordDao>>builder()
+        ApiResult<Page<WordDao>> apiResult = ApiResult.<Page<WordDao>>builder()
                 .payload(payloads)
                 .build();
 
