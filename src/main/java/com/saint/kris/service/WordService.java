@@ -67,7 +67,7 @@ public class WordService {
             Dialect dialect = services.getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
 
 
-            Word word = findWordByOrdinal(ordinal).orElse(Word.builder()
+            Word word = wordRepository.findWordByOrdinal(ordinal).orElse(Word.builder()
                     .ordinal(ordinal)
                     .build());
 

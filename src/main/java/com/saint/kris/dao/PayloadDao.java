@@ -17,5 +17,5 @@ public interface PayloadDao extends BaseIdentifierDao{
     BaseIdentifierDao getText();
     BaseIdentifierDao getContent();
     Collection<BaseIdentifierDao> getSounds();
-    Collection<Example> getExamples();
+    Collection<BaseIdentifierDao> getExamples();
 }

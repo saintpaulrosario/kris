@@ -62,6 +62,7 @@ public class WordController extends BaseLoader implements WordApi {
 
                 List<MediaRequest> sounds = new ArrayList<>();
                 List<MediaRequest> images = new ArrayList<>();
+                rank = rank == -1 ? 1 : rank;
 
                 for(Integer item: soundOrdinals){
                     File file = getFile(item,"sound").orElseThrow();
