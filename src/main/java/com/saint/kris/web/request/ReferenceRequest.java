@@ -12,15 +12,8 @@ import java.util.List;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReferenceRequest {
-    private Integer name;
-    private String language;
-    private Integer version;
-    private Integer referenceCol;
-    private Integer row;
-    private KeyValuePair ordinal;
-    private Integer script;
-    private Integer dialect;
-    private Integer type;
-    private Integer root;
-    private KeyValuePair payload;
+    private String name;
+    private Integer index;
+    private ColumRequest colum;
+    private KeyValuePair ref;
 }
