@@ -2,8 +2,6 @@ package com.saint.kris.service;
 
 import com.saint.kris.entity.*;
 import com.saint.kris.exception.AppException;
-import com.saint.kris.model.MediaRequest;
-import com.saint.kris.repository.DialectRepository;
 import com.saint.kris.repository.ElementRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -14,7 +12,6 @@ import org.springframework.web.ErrorResponse;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 @Service
 @Slf4j
@@ -24,7 +21,7 @@ public class ElementService{
     private final BaseService services;
 
 
-    public Element add(int scriptOrdinal, int languageOrdinal, int dialectOrdinal,int rowNum, int ordinal, int rank, String payload) {
+    public Type add(int scriptOrdinal, int languageOrdinal, int dialectOrdinal, int rowNum, int ordinal, int rank, String payload) {
 
         log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}," +
                         " rowNum={}, ordinal={}, payload={}",
@@ -62,18 +59,18 @@ public class ElementService{
 
         Dialect dialect = services.getDialectService().findByOrdinal(dialectOrdinal).orElseThrow(()-> new RuntimeException("dialect not found"));
 
-        Element element = elementRepository.findByOrdinal(ordinal).orElseGet(()->
-                elementRepository.save(Element.builder()
+        Type type = elementRepository.findByOrdinal(ordinal).orElseGet(()->
+                elementRepository.save(Type.builder()
                 .ordinal(ordinal)
                 .build()));
 
-        element = elementRepository.save(element);
-        Text text = services.getTextService().add(element,script,language,dialect,null,rowNum,payload,rank,null,null);
+        type = elementRepository.save(type);
+        Text text = services.getTextService().add(type,script,language,dialect,null,rowNum,payload,rank);
 
-        return element;
+        return type;
     }
 
-    public List<Element> findEntitiesByOrdinals(List<Integer> elements) {
+    public List<Type> findEntitiesByOrdinals(List<Integer> elements) {
         return elementRepository.findAllByOrdinalIn(elements);
     }
 }

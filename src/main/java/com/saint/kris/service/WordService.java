@@ -53,7 +53,7 @@ public class WordService {
 
     @Transactional
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
-                    List<Integer> elements, Integer root, Integer rank, String payload, Collection<MediaRequest> sounds, Collection<MediaRequest> images) {
+                    List<Integer> elements, Integer root, Integer rank, String payload) {
         try {
             log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
                     rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, elements, root, rank, payload);
@@ -68,11 +68,8 @@ public class WordService {
                     .build());
 
             word = wordRepository.save(word);
-            Collection<Image> imageList = services.getImageService().add(word,images);
 
-            word.getImages().addAll(imageList);
-
-            Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank,sounds,null);
+            Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank);
             word.getTexts().add(text);
             return word;
         } catch (DataIntegrityViolationException e) {

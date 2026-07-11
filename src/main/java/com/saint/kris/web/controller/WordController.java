@@ -57,29 +57,9 @@ public class WordController extends BaseLoader implements WordApi {
                 int root = getNumeric(row, request.getRoot());
                 int rank = getNumeric(row, request.getRank());
                 String text = getText(row, request.getPayload());
-                List<Integer> soundOrdinals = getNumericList(row, request.getSound());
-                List<Integer> imageOrdinals = getNumericList(row, request.getImage());
+                rank = rank == 0 ? 1 : rank;
 
-                List<MediaRequest> sounds = new ArrayList<>();
-                List<MediaRequest> images = new ArrayList<>();
-                rank = rank == -1 ? 1 : rank;
-
-                for(Integer item: soundOrdinals){
-                    File file = getFile(item,"sound").orElseThrow();
-                    MediaRequest media = getMediaRequest(file);
-                    media.setOrdinal(item);
-                    sounds.add(media);
-                }
-
-                for(Integer item: imageOrdinals){
-                    File file = getFile(item,"image").orElseThrow();
-                    MediaRequest media = getMediaRequest(file);
-                    media.setOrdinal(item);
-                    images.add(media);
-                }
-
-
-                Word word = wordService.add(rowNum, ordinal, script, language, dialect, elements, root, rank, text,sounds,images);
+                Word word = wordService.add(rowNum, ordinal, script, language, dialect, elements, root, rank, text);
                 results.add(word);
             }
         }

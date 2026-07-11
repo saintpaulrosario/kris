@@ -1,6 +1,7 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ExampleDao;
+import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.Example;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.BaseService;
@@ -43,6 +44,7 @@ public class ExampleController extends BaseLoader {
                 int dialect = getNumeric(row, 6);
                 String text = getText(row, 7);
                 Integer sound = getNumeric(row, 8);
+                // to add images or video
                 List<MediaRequest> sounds = new ArrayList<>();
                 if(sound != -1){
                    File file =  getFile(sound,"sound").orElse(null);
@@ -68,7 +70,8 @@ public class ExampleController extends BaseLoader {
 
     @GetMapping(value = "{identifier}")
     public ResponseEntity<ApiResult<ExampleDao>> add(
-            @PathVariable String identifier, @RequestParam(required = false) boolean sku, @RequestParam(required = false) boolean ordinal){
+            @PathVariable String identifier, @RequestParam(required = false) boolean sku,
+            @RequestParam(required = false) boolean ordinal){
         if((ordinal && sku) || (!ordinal && !sku)){
             throw new RuntimeException("only one of ordinal or sku must be set");
         }
@@ -83,6 +86,15 @@ public class ExampleController extends BaseLoader {
         ApiResult<ExampleDao> apiResult = ApiResult.<ExampleDao>builder()
                 .payload(payload)
                 .build();
+
+        return ResponseEntity.ok(apiResult);
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResult<Collection<ExampleDao>>> retrieveAllWithExamples() {
+        Collection<ExampleDao> payloads = exampleService.findAll();
+
+        ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
 
         return ResponseEntity.ok(apiResult);
     }

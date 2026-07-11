@@ -33,7 +33,7 @@ public class TextService {
      */
     @Transactional
     public Text add(Word word, Script script, Language language, Dialect dialect, List<Integer> elements, Integer row,
-                    String payload, Integer rank, Collection<MediaRequest> sounds, Example example) {
+                    String payload, Integer rank) {
         Text text =  textRepository
                 .findByWord(word)
                 .orElse(Text.builder()
@@ -44,7 +44,7 @@ public class TextService {
         text.setScript(script);
 
         text = textRepository.save(text);
-        contentService.add(word,script,language,dialect,elements,text,row,payload,rank,sounds,example);
+        contentService.add(word,script,language,dialect,elements,text,row,payload,rank);
 
         return text;
     }

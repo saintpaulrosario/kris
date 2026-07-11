@@ -173,9 +173,9 @@ public abstract class BaseLoader {
 
     public String getText(Row row,int column) {
         if(isCellEmpty(row.getCell(column))){
-            return "";
+            throw new RuntimeException("Cell is empty");
         }
-        row.getCell(column).setCellType(CellType.STRING);
+       // row.getCell(column).setCellType(CellType.STRING);
 
         return  row.getCell(column).getStringCellValue();
     }

@@ -26,6 +26,7 @@ import java.util.Collection;
 public class Word extends BaseIdentifier {
 
     @Column(name = "type", insertable = false, updatable = false)
+    @EqualsAndHashCode.Include
     private String type;
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)

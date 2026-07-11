@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -21,9 +22,11 @@ public class BaseIdentifier extends BaseAudit{
     private UUID id;
 
     @Column(name = "sku",nullable = false,unique = true)
+    @EqualsAndHashCode.Include
     private UUID sku;
 
     @Column(name = "ordinal",nullable = false)
+    @EqualsAndHashCode.Include
     private Integer ordinal;
 
     @PrePersist

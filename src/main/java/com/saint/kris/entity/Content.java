@@ -6,7 +6,6 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 
 //@Table(name = "Content", uniqueConstraints = {
 //        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
@@ -48,10 +47,10 @@ public class Content extends BaseIdentifier {
     private Word word;
 
     @ManyToMany
-    @JoinTable(name = "content_elements",
+    @JoinTable(name = "content_type",
             joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "element_id"))
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
     @Builder.Default
-    private Collection<Element> elements = new ArrayList<>();
+    private Collection<Type> types = new ArrayList<>();
 
 }

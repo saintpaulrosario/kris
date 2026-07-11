@@ -14,7 +14,7 @@ import java.util.Collection;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/payload")
+@RequestMapping("payload")
 @RequiredArgsConstructor
 public class PayloadController {
     private final PayloadService payloadService;
@@ -22,6 +22,15 @@ public class PayloadController {
     @GetMapping
     public ResponseEntity<ApiResult<Collection<PayloadDao>>> retrieveAll() {
         Collection<PayloadDao> payloads = payloadService.findAll();
+
+        ApiResult<Collection<PayloadDao>> apiResult = ApiResult.<Collection<PayloadDao>>builder().payload(payloads).build();
+
+        return ResponseEntity.ok(apiResult);
+    }
+
+    @GetMapping("example")
+    public ResponseEntity<ApiResult<Collection<PayloadDao>>> retrieveAllWithExamples() {
+        Collection<PayloadDao> payloads = payloadService.findAllWithExamples();
 
         ApiResult<Collection<PayloadDao>> apiResult = ApiResult.<Collection<PayloadDao>>builder().payload(payloads).build();
 

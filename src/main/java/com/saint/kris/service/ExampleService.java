@@ -22,32 +22,36 @@ public class ExampleService {
     private final ExampleRepository exampleRepository;
 
 
-    public Example add(int ordinal, List<Integer> words, List<Integer> ranks, int row, int script,
-                       int language, int dialect, String text, Collection<MediaRequest> sounds) {
+    public Example add(int ordinal, List<Integer> words,
+                       List<Integer> ranks, int row, int script,
+                       int language, int dialect,
+                       String text, Collection<MediaRequest> sounds) {
 
         log.info("Adding example with ordinal={}, words={}, ranks={}, row={}, script={}, language={}, dialect={}, text={}",ordinal,words,ranks,row,script,language,dialect,text);
-        Example example = exampleRepository.findByOrdinal(ordinal)
-                .orElseGet(() -> exampleRepository.save(Example.builder().ordinal(ordinal)
-                        .build()));
-
 
 
         Script scriptEntity = services.getScriptService().findEntityByOrdinal(script).orElseThrow();
        Language languageEntity =  services.getLanguageService().findByOrdinal(language).orElseThrow();
        Dialect dialectEntity = services.getDialectService().findByOrdinal(dialect).orElseThrow();
 
+        Example example = exampleRepository.findByOrdinal(ordinal)
+                .orElseGet(() -> exampleRepository.save(Example.builder().ordinal(ordinal)
+                        .build()));
+
+
        for(int i = 0; i < words.size(); i++) {
            int wordOrdinal = words.get(i);
-           int rank = ranks.isEmpty() ? -1 : ranks.get(i);
-           Word word = services.getWordService().findByOrdinal(wordOrdinal).orElseThrow();
-           example.getWords().add(word);
+           int rank = ranks.isEmpty() ? 1 : ranks.get(i);
+           // todo maybe find payload here and add to example?
+           Payload payload = services.getPayloadService()
+                   .findByOrdinalRankScriptLanguageAndDialect(wordOrdinal, rank, scriptEntity,
+                           languageEntity, dialectEntity).orElseThrow();
 
-           example = exampleRepository.save(example);
-
-          Text textEntity  = services.getTextService().add(example,scriptEntity,
-                  languageEntity,dialectEntity,null,row,text,rank,sounds, example);
-
+           example.getPayloads().add(payload);
+           Text textEntity  = services.getTextService().add(example,scriptEntity,
+                   languageEntity,dialectEntity,null,row,text,rank);
        }
+        example = exampleRepository.save(example);
         return example;
     }
 
@@ -55,7 +59,11 @@ public class ExampleService {
         return exampleRepository.findProjectedByOrdinal(ordinalValue);
     }
 
-    public Optional<ExampleDao> findBySku(UUID identifierUuid) {
-        return exampleRepository.findProjectedBySku(identifierUuid);
+    public Optional<ExampleDao> findBySku(UUID sku) {
+        return exampleRepository.findProjectedBySku(sku);
+    }
+
+    public Collection<ExampleDao> findAll() {
+        return exampleRepository.findAllProjectedBy();
     }
 }

@@ -1,11 +1,6 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dao.ImageDao;
-import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.Element;
-import com.saint.kris.entity.Image;
-import com.saint.kris.entity.Sound;
-import com.saint.kris.model.MediaRequest;
+import com.saint.kris.entity.Type;
 import com.saint.kris.service.ElementService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.WordRequest;
@@ -22,12 +17,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("element")
@@ -38,7 +30,7 @@ public class ElementController extends BaseLoader {
 
 
     @PostMapping
-    public ResponseEntity<ApiResult<Collection<Element>>> add(@RequestBody @Valid WordRequest request) {
+    public ResponseEntity<ApiResult<Collection<Type>>> add(@RequestBody @Valid WordRequest request) {
         Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
         List<Integer[]> references = getReferences(sheet, request.getReferenceCol());
 
@@ -46,7 +38,7 @@ public class ElementController extends BaseLoader {
         Collection<Row> referredRows = getReferredRows(words, references,1);
 
 
-        List<Element> results = new ArrayList<>();
+        List<Type> results = new ArrayList<>();
 
         for(Row row : referredRows){
             int rowNum = getNumeric(row, request.getRow());
@@ -57,11 +49,11 @@ public class ElementController extends BaseLoader {
             int rank = getNumeric(row, request.getRank());
             String text = getText(row, request.getPayload());
 
-            Element element = elementService.add(script,language,dialect,rowNum,ordinal,rank,text);
-            results.add(element);
+            Type type = elementService.add(script,language,dialect,rowNum,ordinal,rank,text);
+            results.add(type);
         }
 
-        ApiResult<Collection<Element>> apiResult =  ApiResult.<Collection<Element>>builder()
+        ApiResult<Collection<Type>> apiResult =  ApiResult.<Collection<Type>>builder()
                 .payload(results)
                 .build();
 

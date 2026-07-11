@@ -19,32 +19,28 @@ public class PayloadService {
 
 
     public Payload add(Word word, Payload root, Script script, Language language, Dialect dialect, Text text,
-                       Content content, Integer row, String value, Integer rank, Collection<MediaRequest> sounds, Example example) {
+                       Content content, Integer row, String value, Integer rank) {
 
         Payload payload = payloadRepository
-                .findByValueAndRankAndContent(value,rank,content)
+                .findByValueAndRankAndContent(value, rank, content)
                 .orElse(Payload.builder()
-                                .ordinal(text.getOrdinal())
-                                .rank(rank)
-                                .script(script)
-                                .content(content)
-                                .value(value)
+                        .ordinal(text.getOrdinal())
+                        .row(row)
+                        .rank(rank)
+                        .root(root)
+                        .script(script)
+                        .word(word)
+                        .text(text)
+                        .content(content)
+                        .value(value)
                         .build());
 
-        payload.setRoot(root);
-        payload.setWord(word);
-        payload.setText(text);
-        payload.setRow(row);
         payload.setDialect(dialect);
         payload.setLanguage(language);
-        payload.getExamples().add(example);
 
         payload = payloadRepository.save(payload);
 
-        Collection<Sound> soundCollection = services.getSoundService().add(sounds, payload);
-        payload.getSounds().addAll(soundCollection);
-
-        return  payloadRepository.save(payload);
+        return payloadRepository.save(payload);
     }
 
     public Optional<PayloadDao> findBySku(UUID identifier) {
@@ -52,11 +48,16 @@ public class PayloadService {
     }
 
 
-    public Collection<Payload> findByOrdinalRankScriptLanguageAndDialect(int ordinal, int rank, int script, int language, int dialect) {
-        return payloadRepository.findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect);
+    public Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(int ordinal, int rank, Script script, Language language, Dialect dialect) {
+        return payloadRepository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect);
     }
+
 
     public Collection<PayloadDao> findAll() {
         return payloadRepository.findAllProjectedBy();
+    }
+
+    public Collection<PayloadDao> findAllWithExamples() {
+        return payloadRepository.findProjectedByExamplesNotEmpty();
     }
 }

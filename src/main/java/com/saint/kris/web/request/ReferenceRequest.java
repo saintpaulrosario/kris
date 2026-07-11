@@ -12,15 +12,15 @@ import java.util.List;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ReferenceRequest {
-    private boolean searchByRow;
-    private boolean searchByOrdinal;
-
-    private String sheetName;
-
-    private Integer sheetIndex;
-
-    private Integer refCol;
-    // rows and ordinals with same index
-    private List<Integer> rows;
-    private List<Integer> ordinals;
+    private Integer name;
+    private String language;
+    private Integer version;
+    private Integer referenceCol;
+    private Integer row;
+    private KeyValuePair ordinal;
+    private Integer script;
+    private Integer dialect;
+    private Integer type;
+    private Integer root;
+    private KeyValuePair payload;
 }

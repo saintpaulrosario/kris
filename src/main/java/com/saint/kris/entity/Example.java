@@ -17,14 +17,17 @@ import java.util.Collection;
 @NoArgsConstructor
 @DiscriminatorValue("EXAMPLE")
 public class Example extends Word {
-    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    private Collection<Payload> payloads = new ArrayList<>();
-
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "example_word",
             joinColumns = @JoinColumn(name = "example_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private Collection<Word> words = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "example_payload",
+            joinColumns = @JoinColumn(name = "example_id"),
+            inverseJoinColumns = @JoinColumn(name = "payload_id"))
+    private Collection<Payload> payload = new ArrayList<>();
 
 }

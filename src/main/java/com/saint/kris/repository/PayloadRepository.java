@@ -31,13 +31,17 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
     @Query("""
             select p from Payload p
             where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal = ?5""")
-    Collection<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer ordinal1, Integer ordinal2, Integer ordinal3);
+    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer ordinal1, Integer ordinal2, Integer ordinal3);
 
     Optional<PayloadDao> findProjectedBySku(UUID identifier);
 
     Collection<PayloadDao> findAllProjectedBy();
-    //findByOrdinalRankScriptLanguageAndDialect
+
+    Collection<PayloadDao> findProjectedByExamplesNotEmpty();
 
 
-
+    @Query("""
+            select p from Payload p
+            where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5""")
+    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(int ordinal, int rank, Script script, Language language, Dialect dialect);
 }
