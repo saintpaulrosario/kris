@@ -15,4 +15,9 @@ public interface SoundRepository extends JpaRepository<Sound, UUID> {
     Optional<SoundDao> findProjectedBySku(UUID imageSku);
 
     Optional<Sound> findByOrdinalAndCheckSum(Integer ordinal, String checkSum);
+
+
+    Optional<Sound> findByCheckSumOrOrdinal(String checkSum,Integer ordinal);
+
+    boolean existsByCheckSum(String checkSum);
 }

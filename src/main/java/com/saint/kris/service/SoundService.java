@@ -27,21 +27,26 @@ public class SoundService {
                 .findByOrdinalScriptLanguage(mediaRequest.getWord(), mediaRequest.getScript(),
                         mediaRequest.getLanguage()).orElseThrow() ;
 
-        Sound sound = soundRepository.findByOrdinal(mediaRequest.getOrdinal())
-                .orElse(Sound.builder()
-                        .contentType(mediaRequest.getContentType())
-                        .size(mediaRequest.getSize())
-                        .ordinal(mediaRequest.getOrdinal())
-                        .payload(mediaRequest.getPayload())
-                        .build());
+        boolean existsByCheckSum = soundRepository.existsByCheckSum(mediaRequest.getCheckSum());
 
-        for(Payload payload : content.getPayloads()){
-            if (payload.getRank() == mediaRequest.getRank()){
-                sound.getPayloads().add(payload);
+        if (!existsByCheckSum){
+            Sound sound = soundRepository.findByOrdinal(mediaRequest.getOrdinal())
+                    .orElse(Sound.builder()
+                            .contentType(mediaRequest.getContentType())
+                            .size(mediaRequest.getSize())
+                            .ordinal(mediaRequest.getOrdinal())
+                            .payload(mediaRequest.getPayload())
+                            .build());
+
+            for(Payload payload : content.getPayloads()){
+                if (Objects.equals(payload.getRank(), mediaRequest.getRank())){
+                    sound.getPayloads().add(payload);
+                }
             }
-        }
 
-        return soundRepository.save(sound);
+            return soundRepository.save(sound);
+        }
+        return null;
     }
 
     public Optional<SoundDao> findByOrdinal(Integer ordinal) {
@@ -59,7 +64,7 @@ public class SoundService {
         if (!ObjectUtils.isEmpty(requests)){
             for(MediaRequest request : requests){
                 if(!checkSums.contains(request.getCheckSum())){
-                    Sound result =  soundRepository.findByOrdinalAndCheckSum(request.getOrdinal(), request.getCheckSum())
+                    Sound result =  soundRepository.findByCheckSumOrOrdinal(request.getCheckSum(),request.getOrdinal())
                             .orElse(Sound.builder()
                                     .contentType(request.getContentType())
                                     .size(request.getSize())
