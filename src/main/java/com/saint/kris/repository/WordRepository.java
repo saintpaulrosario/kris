@@ -23,7 +23,7 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
     Optional<WordDao> findProjectedByOrdinal(Integer ordinal);
 
     Collection<WordDao> findAllProjectedBy();
-
+    // use PagedModel
     Page<WordDao> findAllProjectedByType(
             String type,
             Pageable pageable

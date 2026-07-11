@@ -34,6 +34,8 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
     Collection<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer ordinal1, Integer ordinal2, Integer ordinal3);
 
     Optional<PayloadDao> findProjectedBySku(UUID identifier);
+
+    Collection<PayloadDao> findAllProjectedBy();
     //findByOrdinalRankScriptLanguageAndDialect
 
 

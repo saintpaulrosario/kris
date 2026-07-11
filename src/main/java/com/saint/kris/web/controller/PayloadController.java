@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Collection;
 import java.util.UUID;
 
 @RestController
@@ -17,6 +18,15 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PayloadController {
     private final PayloadService payloadService;
+
+    @GetMapping
+    public ResponseEntity<ApiResult<Collection<PayloadDao>>> retrieveAll() {
+        Collection<PayloadDao> payloads = payloadService.findAll();
+
+        ApiResult<Collection<PayloadDao>> apiResult = ApiResult.<Collection<PayloadDao>>builder().payload(payloads).build();
+
+        return ResponseEntity.ok(apiResult);
+    }
 
     @GetMapping("{identifier}")
     public ResponseEntity<ApiResult<PayloadDao>> retrieveByIdentifier(@PathVariable UUID identifier) {

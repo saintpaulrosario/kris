@@ -67,7 +67,8 @@ public class ExampleController extends BaseLoader {
     }
 
     @GetMapping(value = "{identifier}")
-    public ResponseEntity<ApiResult<ExampleDao>> add(String identifier, boolean sku, boolean ordinal){
+    public ResponseEntity<ApiResult<ExampleDao>> add(
+            @PathVariable String identifier, @RequestParam(required = false) boolean sku, @RequestParam(required = false) boolean ordinal){
         if((ordinal && sku) || (!ordinal && !sku)){
             throw new RuntimeException("only one of ordinal or sku must be set");
         }

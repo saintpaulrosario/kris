@@ -67,10 +67,10 @@ public class WordService {
                     .ordinal(ordinal)
                     .build());
 
+            word = wordRepository.save(word);
             Collection<Image> imageList = services.getImageService().add(word,images);
 
             word.getImages().addAll(imageList);
-            word = wordRepository.save(word);
 
             Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank,sounds,null);
             word.getTexts().add(text);

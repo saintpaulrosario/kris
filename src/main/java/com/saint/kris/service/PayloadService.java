@@ -55,4 +55,8 @@ public class PayloadService {
     public Collection<Payload> findByOrdinalRankScriptLanguageAndDialect(int ordinal, int rank, int script, int language, int dialect) {
         return payloadRepository.findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect);
     }
+
+    public Collection<PayloadDao> findAll() {
+        return payloadRepository.findAllProjectedBy();
+    }
 }
