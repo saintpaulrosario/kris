@@ -51,10 +51,6 @@ public class WordService {
         return result;
     }
 
-    private Optional<Word> findWordByOrdinal(Integer ordinal) {
-        return wordRepository.findByOrdinalAndType(ordinal,"WORD");
-    }
-
     @Transactional
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
                     List<Integer> elements, Integer root, Integer rank, String payload, Collection<MediaRequest> sounds, Collection<MediaRequest> images) {
@@ -67,7 +63,7 @@ public class WordService {
             Dialect dialect = services.getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
 
 
-            Word word = wordRepository.findWordByOrdinal(ordinal).orElse(Word.builder()
+            Word word = findByOrdinal(ordinal).orElse(Word.builder()
                     .ordinal(ordinal)
                     .build());
 
