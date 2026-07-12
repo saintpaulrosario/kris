@@ -50,13 +50,13 @@ public class LanguageController extends BaseLoader {
         for(Row row : sheet){
             for(Row refRow : refSheet){
                 if(!(isRowEmpty(refRow) && isRowEmpty(row))){
-                    int refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
+                    int refOrdinal = getNumeric(refRow, refCols.getLanguage().getOrdinal());
                     int ordinal = getNumeric(row, sheetCols.getWord().getOrdinal());
 
-                    if(refCols.getWord().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
-                        int rowNum = getNumeric(refRow, sheetCols.getWord().getRow());
-                        int script = getNumeric(refRow, sheetCols.getScript().getOrdinal());
+                    if(refCols.getLanguage().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
+                        int script = getNumeric(row, sheetCols.getScript().getOrdinal());
                         int rank  = getNumeric(row, sheetCols.getWord().getRank());
+                        int rowNum = getNumeric(row, sheetCols.getWord().getRow());
                         String text = getText(row, sheetCols.getWord().getText());
                         Language result = languageService.add(rowNum, ordinal,script,text,rank);
                         results.add(result);

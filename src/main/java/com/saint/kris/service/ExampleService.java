@@ -49,7 +49,7 @@ public class ExampleService {
         example = exampleRepository.save(example);
 
         Text textEntity  = services.getTextService().add(example,scriptEntity,
-                languageEntity,dialectEntity,null,row,text,rank);
+                languageEntity,dialectEntity,row,text,rank);
 
         return example;
     }

@@ -65,7 +65,7 @@ public class ElementService{
                 .build()));
 
         type = elementRepository.save(type);
-        Text text = services.getTextService().add(type,script,language,dialect,null,rowNum,payload,rank);
+        Text text = services.getTextService().add(type,script,language,dialect,rowNum,payload,rank);
 
         return type;
     }

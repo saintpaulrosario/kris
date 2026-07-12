@@ -134,7 +134,7 @@ public abstract class BaseLoader {
 
     public int getNumeric(Row row, int column) {
         try {
-            double ordinalVal = isCellEmpty(row.getCell(column))? -1: row.getCell(column).getNumericCellValue();
+            double ordinalVal = isCellEmpty(row.getCell(column))? 0: row.getCell(column).getNumericCellValue();
             int ordinal = (int) ordinalVal;
             return ordinal;
         } catch (Exception e) {

@@ -7,6 +7,7 @@ import com.saint.kris.entity.Text;
 import com.saint.kris.exception.AppException;
 import com.saint.kris.repository.LanguageRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,6 +17,7 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class LanguageService {
     private final LanguageRepository languageRepository;
     private final BaseService services;
@@ -29,6 +31,7 @@ public class LanguageService {
 
     @Transactional
     public Language add(int row, int ordinal, int scriptOrdinal, String payload,int rank) {
+        log.info("Adding language with row {}, ordinal {}, script ordinal {}, payload {}, rank {}", row, ordinal, scriptOrdinal, payload, rank);
         Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow(() -> {
 
                     Exception e = new RuntimeException("Script not found");
@@ -52,7 +55,7 @@ public class LanguageService {
             language = languageRepository.save(language);
         }
 
-        services.getTextService().add(language,script,language,null,null,row,payload,rank);
+        services.getTextService().add(language,script,language,null,row,payload,rank);
 
         return language;
 

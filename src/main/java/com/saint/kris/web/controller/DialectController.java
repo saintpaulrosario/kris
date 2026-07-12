@@ -49,13 +49,13 @@ public class DialectController extends BaseLoader {
         for(Row row : sheet){
             for(Row refRow : refSheet){
                 if(!(isRowEmpty(refRow) && isRowEmpty(row))){
-                    int refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
+                    int refOrdinal = getNumeric(refRow, refCols.getDialect().getOrdinal());
                     int ordinal = getNumeric(row, sheetCols.getWord().getOrdinal());
 
-                    if(refCols.getWord().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
-                        int rowNum = getNumeric(refRow, sheetCols.getWord().getRow());
-                        int script = getNumeric(refRow, sheetCols.getScript().getOrdinal());
-                        int language = getNumeric(refRow, sheetCols.getDialect().getOrdinal());
+                    if(refCols.getDialect().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
+                        int rowNum = getNumeric(row, sheetCols.getWord().getRow());
+                        int script = getNumeric(row, sheetCols.getScript().getOrdinal());
+                        int language = getNumeric(row, sheetCols.getLanguage().getOrdinal());
                         int rank  = getNumeric(row, sheetCols.getWord().getRank());
                         String text = getText(row, sheetCols.getWord().getText());
                         Dialect result = dialectService.add(rowNum, ordinal,script,language,rank,text);

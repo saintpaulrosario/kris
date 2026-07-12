@@ -19,12 +19,8 @@ import java.util.Collection;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-// TODO make body generic
 public class Content extends BaseIdentifier {
 
-//    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-//    @JoinColumn(name = "text_id", nullable = false)
-//    private Text text;
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "text_id",nullable = false)
     private Text text;
