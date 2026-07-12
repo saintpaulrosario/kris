@@ -38,9 +38,9 @@ public class ExampleController extends BaseLoader {
         ColumRequest refColumns = request.getRefSheet().getColumns();
         ColumRequest sheetColumns = request.getSheet().getColumns();
 
-        for(Row row : sheet){
-            for(Row refRow : refSheet){
-                if(!(isRowEmpty(refRow) || isRowEmpty(row))){
+        for (Row row : sheet) {
+            for (Row refRow : refSheet) {
+                if (!(isRowEmpty(refRow) || isRowEmpty(row))) {
                     int rowNum = getNumeric(row, sheetColumns.getExample().getRow());
                     int ordinal = getNumeric(row, sheetColumns.getExample().getOrdinal());
                     int rank = getNumeric(row, sheetColumns.getExample().getRank());
@@ -51,20 +51,16 @@ public class ExampleController extends BaseLoader {
                     int dialect = getNumeric(refRow, refColumns.getDialect().getOrdinal());
                     int word = getNumeric(refRow, refColumns.getWord().getOrdinal());
 
-                    if(refColumns.getExample().getReference().isOrdinal()){
-                        if(ordinal != getNumeric(refRow, refColumns.getExample().getOrdinal())){
-                            continue;
-                        }
-                    }
-                    if(refColumns.getExample().getReference().isRank()){
-                        if(rank != getNumeric(refRow, refColumns.getExample().getRank())){
-                            continue;
+                    if (refColumns.getExample().getReference().isOrdinal()
+                            && refColumns.getExample().getReference().isRank()) {
+                        if(Objects.equals(ordinal, getNumeric(refRow,refColumns.getExample().getOrdinal()))
+                                && Objects.equals(rank, getNumeric(refRow,refColumns.getExample().getRank()))){
+
+                            Example example = exampleService.add(rowNum, ordinal, script, language, dialect, word, text, rank);
+                            results.add(example);
                         }
                     }
 
-
-                    Example example = exampleService.add(rowNum,ordinal,script,language,dialect,word,text,rank);
-                    results.add(example);
                 }
             }
         }
@@ -80,15 +76,15 @@ public class ExampleController extends BaseLoader {
     @GetMapping(value = "{identifier}")
     public ResponseEntity<ApiResult<ExampleDao>> add(
             @PathVariable String identifier, @RequestParam(required = false) boolean sku,
-            @RequestParam(required = false) boolean ordinal){
-        if((ordinal && sku) || (!ordinal && !sku)){
+            @RequestParam(required = false) boolean ordinal) {
+        if ((ordinal && sku) || (!ordinal && !sku)) {
             throw new RuntimeException("only one of ordinal or sku must be set");
         }
         ExampleDao payload;
-        if(ordinal){
+        if (ordinal) {
             Integer ordinalValue = Integer.parseInt(identifier);
             payload = exampleService.findByOrdinal(ordinalValue).orElseThrow();
-        }else{
+        } else {
             UUID identifierUuid = UUID.fromString(identifier);
             payload = exampleService.findBySku(identifierUuid).orElseThrow();
         }
