@@ -4,6 +4,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.repository.ExamplePayloadRepository;
 import com.saint.kris.repository.PayloadRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -18,10 +19,10 @@ public class ExamplePayloadService extends  PayloadService{
     }
 
 
-    @Override
-    public Payload add(Word word, Script script, Language language, Dialect dialect, Text text, Content content, Integer row, String value, Integer rank) {
+    @Transactional
+    public ExamplePayload add(Example word, Script script, Language language, Dialect dialect, Text text, Content content, Integer row, String value, Integer rank) {
         ExamplePayload payload = repository
-                .findByValueAndRankAndContent(value, rank, content)
+                .findByRankWordTextScriptLanguageAndDialect(rank,word, text, script,language,dialect)
                 .orElse(ExamplePayload.builder()
                         .ordinal(text.getOrdinal())
                         .row(row)
@@ -29,7 +30,6 @@ public class ExamplePayloadService extends  PayloadService{
                         .script(script)
                         .word(word)
                         .text(text)
-                        .type("PAYLOAD")
                         .content(content)
                         .value(value)
                         .build());
