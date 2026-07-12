@@ -7,6 +7,9 @@ import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.BaseService;
 import com.saint.kris.service.ExampleService;
 import com.saint.kris.web.api.BaseLoader;
+import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.DocumentRequest;
+import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
@@ -18,46 +21,51 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @RestController
-@RequestMapping("/example")
+@RequestMapping("example")
 @RequiredArgsConstructor
 public class ExampleController extends BaseLoader {
     private final ExampleService exampleService;
 
     @PostMapping
-    public ResponseEntity<ApiResult<Collection<Example>>> add(@RequestBody @Valid WordRequest request) throws IOException {
-        Sheet examples = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
-        Collection<Example> results = new ArrayList<>();
-        for(Row row : examples){
-            if(!isRowEmpty(row)){
-                int rowNum = getNumeric(row,0);
-                int ordinal = getNumeric(row, 1);
-                List<Integer> words = getNumericList(row, 2);
-                List<Integer> ranks = getNumericList(row, 3);
-                int script = getNumeric(row, 4);
-                int language = getNumeric(row, 5);
-                int dialect = getNumeric(row, 6);
-                String text = getText(row, 7);
-                Integer sound = getNumeric(row, 8);
-                // to add images or video
-                List<MediaRequest> sounds = new ArrayList<>();
-                if(sound != -1){
-                   File file =  getFile(sound,"sound").orElse(null);
-                   if(file != null){
-                      MediaRequest media = getMediaRequest(file);
-                        media.setOrdinal(sound);
-                       sounds.add(media);
-                   }
+    public ResponseEntity<ApiResult<Collection<Example>>> add(@RequestBody @Valid DocumentRequest request) {
+        Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
 
+        Collection<Example> results = new ArrayList<>();
+        ColumRequest refColumns = request.getRefSheet().getColumns();
+        ColumRequest sheetColumns = request.getSheet().getColumns();
+
+        for(Row row : sheet){
+            for(Row refRow : refSheet){
+                if(!(isRowEmpty(refRow) || isRowEmpty(row))){
+                    int rowNum = getNumeric(row, sheetColumns.getExample().getRow());
+                    int ordinal = getNumeric(row, sheetColumns.getExample().getOrdinal());
+                    int rank = getNumeric(row, sheetColumns.getExample().getRank());
+                    int script = getNumeric(row, sheetColumns.getScript().getOrdinal());
+                    String text = getText(row, sheetColumns.getExample().getText());
+
+                    int language = getNumeric(refRow, refColumns.getLanguage().getOrdinal());
+                    int dialect = getNumeric(refRow, refColumns.getDialect().getOrdinal());
+                    int word = getNumeric(refRow, refColumns.getWord().getOrdinal());
+
+                    if(refColumns.getExample().getReference().isOrdinal()){
+                        if(ordinal != getNumeric(refRow, refColumns.getExample().getOrdinal())){
+                            continue;
+                        }
+                    }
+                    if(refColumns.getExample().getReference().isRank()){
+                        if(rank != getNumeric(refRow, refColumns.getExample().getRank())){
+                            continue;
+                        }
+                    }
+
+
+                    Example example = exampleService.add(rowNum,ordinal,script,language,dialect,word,text,rank);
+                    results.add(example);
                 }
-                Example example = exampleService.add(ordinal, words, ranks,
-                        rowNum, script, language, dialect, text, sounds);
-                results.add(example);
             }
         }
 
@@ -67,6 +75,7 @@ public class ExampleController extends BaseLoader {
 
         return ResponseEntity.status(201).body(apiResult);
     }
+
 
     @GetMapping(value = "{identifier}")
     public ResponseEntity<ApiResult<ExampleDao>> add(

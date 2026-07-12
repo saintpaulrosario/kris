@@ -22,36 +22,35 @@ public class ExampleService {
     private final ExampleRepository exampleRepository;
 
 
-    public Example add(int ordinal, List<Integer> words,
-                       List<Integer> ranks, int row, int script,
-                       int language, int dialect,
-                       String text, Collection<MediaRequest> sounds) {
+    public Example add(Integer row, Integer ordinal,
+                        Integer script,
+                       Integer language,
+                       Integer dialect,
+                       Integer word,
+                       String text,Integer rank) {
 
-        log.info("Adding example with ordinal={}, words={}, ranks={}, row={}, script={}, language={}, dialect={}, text={}",ordinal,words,ranks,row,script,language,dialect,text);
+        log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, word={}, text={}, rank={}", row, ordinal, script, language, dialect, word, text, rank);
 
 
         Script scriptEntity = services.getScriptService().findEntityByOrdinal(script).orElseThrow();
        Language languageEntity =  services.getLanguageService().findByOrdinal(language).orElseThrow();
        Dialect dialectEntity = services.getDialectService().findByOrdinal(dialect).orElseThrow();
 
+        Payload payload = services.getPayloadService()
+                .findByOrdinalRankScriptLanguageAndDialect(word, rank, scriptEntity,
+                        languageEntity, dialectEntity).orElseThrow();
+
         Example example = exampleRepository.findByOrdinal(ordinal)
                 .orElseGet(() -> exampleRepository.save(Example.builder().ordinal(ordinal)
                         .build()));
 
+        example.getPayloads().add(payload);
 
-       for(int i = 0; i < words.size(); i++) {
-           int wordOrdinal = words.get(i);
-           int rank = ranks.isEmpty() ? 1 : ranks.get(i);
-           // todo maybe find payload here and add to example?
-           Payload payload = services.getPayloadService()
-                   .findByOrdinalRankScriptLanguageAndDialect(wordOrdinal, rank, scriptEntity,
-                           languageEntity, dialectEntity).orElseThrow();
-
-           example.getPayloads().add(payload);
-           Text textEntity  = services.getTextService().add(example,scriptEntity,
-                   languageEntity,dialectEntity,null,row,text,rank);
-       }
         example = exampleRepository.save(example);
+
+        Text textEntity  = services.getTextService().add(example,scriptEntity,
+                languageEntity,dialectEntity,null,row,text,rank);
+
         return example;
     }
 

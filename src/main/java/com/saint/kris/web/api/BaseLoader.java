@@ -2,6 +2,9 @@ package com.saint.kris.web.api;
 
 import com.saint.kris.model.FileMultipartFile;
 import com.saint.kris.model.MediaRequest;
+import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.KeyValuePair;
+import com.saint.kris.web.request.ReferenceRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.poi.ss.usermodel.*;
@@ -268,5 +271,29 @@ public abstract class BaseLoader {
 
         return output.toByteArray();
     }
+
+//    private Collection<Row> getReferenceRows(Sheet sheet, ColumRequest columns, Collection<ColumRequest> refCols) {
+//        int rowIndex = 1;
+//        Row row = sheet.getRow(rowIndex);
+//        Collection<Row> rows = new ArrayList<>();
+//
+//        while(!isRowEmpty(row)){
+//            for(ColumRequest refCol : refCols){
+//                refCol.ord
+//            }
+//
+//            int refOrdinal = getNumeric(row, refCol.getOrdinal());
+//            int rank = getNumeric(row, 12);
+//
+//            for(Integer[] reference : references){
+//                if(reference[0].equals(ordinal) && reference[1].equals(rank)){
+//                    rows.add(row);
+//                }
+//            }
+//            rowIndex++;
+//            row = sheet.getRow(rowIndex);
+//        }
+//        return rows;
+//    }
 
 }

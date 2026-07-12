@@ -1,17 +1,14 @@
 package com.saint.kris.web.request;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 public class ColumRequest {
-    private Integer name;
-    private String language;
-    private Integer row;
-    private KeyValuePair ordinal;
+    private KeyValuePair script;
+    private KeyValuePair dialect;
+    private KeyValuePair language;
+    private KeyValuePair example;
     private KeyValuePair word;
-    private Integer script;
-    private Integer dialect;
-    private Integer type;
-    private Integer root;
-    private KeyValuePair payload;
 }
