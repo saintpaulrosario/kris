@@ -18,4 +18,5 @@ public class BaseService {
     private final ElementService elementService;
     private final ExamplePayloadService examplePayloadService;
     private final ExampleContentService exampleContentService;
+    private final ExampleTextService exampleTextService;
 }

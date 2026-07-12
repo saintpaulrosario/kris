@@ -17,14 +17,28 @@ public class ExamplePayloadService extends  PayloadService{
         this.repository = repository;
     }
 
-    @Override
-    public Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(int ordinal, int rank, Script script, Language language, Dialect dialect) {
-        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect);
-    }
 
     @Override
     public Payload add(Word word, Script script, Language language, Dialect dialect, Text text, Content content, Integer row, String value, Integer rank) {
+        ExamplePayload payload = repository
+                .findByValueAndRankAndContent(value, rank, content)
+                .orElse(ExamplePayload.builder()
+                        .ordinal(text.getOrdinal())
+                        .row(row)
+                        .rank(rank)
+                        .script(script)
+                        .word(word)
+                        .text(text)
+                        .type("PAYLOAD")
+                        .content(content)
+                        .value(value)
+                        .build());
 
-        return super.add(word, script, language, dialect, text, content, row, value, rank);
+        payload.setDialect(dialect);
+        payload.setLanguage(language);
+
+        payload = repository.save(payload);
+
+        return payload;
     }
 }

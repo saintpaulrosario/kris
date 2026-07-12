@@ -22,7 +22,7 @@ public class PayloadService {
                        Content content, Integer row, String value, Integer rank) {
 
         Payload payload = payloadRepository
-                .findByValueAndRankAndContent(value, rank, content)
+                .findByScriptAndLanguageAndDialectAndTextAndContent(script, language, dialect, text, content)
                 .orElse(Payload.builder()
                         .ordinal(text.getOrdinal())
                         .row(row)
@@ -39,7 +39,7 @@ public class PayloadService {
 
         payload = payloadRepository.save(payload);
 
-        return payloadRepository.save(payload);
+        return payload;
     }
 
     public Optional<PayloadDao> findBySku(UUID identifier) {

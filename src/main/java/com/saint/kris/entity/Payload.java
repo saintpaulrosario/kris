@@ -24,7 +24,7 @@ import java.util.Collection;
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
         @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_ordinal_type", columnNames = {"ordinal", "type", "script_id", "language_id", "dialect_id"})
+        @UniqueConstraint(name = "uc_payload_identifiers", columnNames = {"ordinal", "type", "script_id", "language_id", "dialect_id"})
 })
 
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
@@ -33,7 +33,7 @@ import java.util.Collection;
         discriminatorType = DiscriminatorType.STRING
 )
 @DiscriminatorValue("PAYLOAD")
-public class Payload<U,V> extends BaseIdentifier{
+public class Payload extends BaseIdentifier{
     @Column(name = "row",nullable = false)
     @Positive
     private  Integer row;
@@ -63,7 +63,7 @@ public class Payload<U,V> extends BaseIdentifier{
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "text_id")
-    private U text;
+    private Text text;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
@@ -75,7 +75,7 @@ public class Payload<U,V> extends BaseIdentifier{
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "content_id")
-    private V content;
+    private Content content;
 
     @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default

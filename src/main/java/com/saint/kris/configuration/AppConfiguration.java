@@ -66,12 +66,13 @@ public class AppConfiguration {
                                   @Lazy ImageService imageService,@Lazy SoundService soundService,
                                   @Lazy PayloadService payloadService, @Lazy ElementService elementService,
                                  @Lazy ExamplePayloadService examplePayloadService,
-                                 @Lazy  ExampleContentService exampleContentService
+                                 @Lazy  ExampleContentService exampleContentService,
+                                   @Lazy ExampleTextService exampleTextService
     ) {
 
         BaseService service = new BaseService(scriptService, dialectService,
                 languageService, contentService, textService, wordService,
-                imageService, soundService, payloadService, elementService,examplePayloadService,exampleContentService);
+                imageService, soundService, payloadService, elementService,examplePayloadService,exampleContentService,exampleTextService);
 
         return service;
     }

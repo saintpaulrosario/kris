@@ -29,7 +29,7 @@ public class ExampleTextService extends TextService {
         text.setScript(script);
 
         text = repository.save(text);
-
+        getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank);
         return text;
     }
 

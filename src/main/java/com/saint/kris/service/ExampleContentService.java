@@ -28,7 +28,7 @@ public class ExampleContentService extends ContentService{
         content.setText(text);
 
         content = repository.save(content);
-       Payload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank);
+        Payload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank);
 
         return content;
 
