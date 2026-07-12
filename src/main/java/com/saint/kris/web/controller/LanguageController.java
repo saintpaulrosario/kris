@@ -2,8 +2,11 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.LanguageDao;
 import com.saint.kris.entity.Language;
+import com.saint.kris.entity.Script;
 import com.saint.kris.service.LanguageService;
 import com.saint.kris.web.api.BaseLoader;
+import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
@@ -17,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/language")
@@ -35,30 +39,32 @@ public class LanguageController extends BaseLoader {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<Language>>> add(@RequestBody @Valid WordRequest request){
-        Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        List<Integer[]> references = getReferences(sheet, request.getReferenceCol());
+    public ResponseEntity<ApiResult<Collection<Language>>> add(@RequestBody @Valid DocumentRequest request){
+        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
 
-        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
-        Collection<Row> referredRows = getReferredRows(words, references, request.getReferenceCol());
+        ColumRequest sheetCols = request.getSheet().getColumns();
+        ColumRequest refCols = request.getRefSheet().getColumns();
+        Collection<Language> results = new ArrayList<>();
 
-        List<Language> results = new ArrayList<>();
+        for(Row row : sheet){
+            for(Row refRow : refSheet){
+                if(!(isRowEmpty(refRow) && isRowEmpty(row))){
+                    int refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
+                    int ordinal = getNumeric(row, sheetCols.getWord().getOrdinal());
 
-        for(Row row : referredRows){
-            int rowNum = getNumeric(row, request.getRow());
-            int ordinal = getNumeric(row, request.getOrdinal());
-            int script = getNumeric(row, request.getScript());
-            int rank = getNumeric(row, request.getRank());
-           // int language = getNumeric(row, 3);
-
-            String text = getText(row, request.getPayload());
-
-
-            Language result = languageService.add(rowNum, ordinal,script,text,rank);
-
-            results.add(result);
+                    if(refCols.getWord().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
+                        int rowNum = getNumeric(refRow, sheetCols.getWord().getRow());
+                        int script = getNumeric(refRow, sheetCols.getScript().getOrdinal());
+                        int rank  = getNumeric(row, sheetCols.getWord().getRank());
+                        String text = getText(row, sheetCols.getWord().getText());
+                        Language result = languageService.add(rowNum, ordinal,script,text,rank);
+                        results.add(result);
+                    }
+                }
+            }
         }
-        ApiResult<List<Language>> apiResult = ApiResult.<List<Language>>builder()
+        ApiResult<Collection<Language>> apiResult = ApiResult.<Collection<Language>>builder()
                 .payload(results)
                 .build();
         return ResponseEntity.status(201).body(apiResult);

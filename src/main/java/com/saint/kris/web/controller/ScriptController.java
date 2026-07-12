@@ -4,6 +4,8 @@ import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.service.ScriptService;
 import com.saint.kris.web.api.BaseLoader;
+import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
@@ -16,10 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @RestController
 @RequestMapping("/script")
@@ -41,31 +40,35 @@ public class ScriptController extends BaseLoader {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<ScriptDao>>> add(@RequestBody @Valid WordRequest request){
+    public ResponseEntity<ApiResult<Collection<ScriptDao>>> add(@RequestBody @Valid DocumentRequest request){
         // get the script sheet
-        Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        List<Integer[]> references = getReferences(sheet, request.getReferenceCol());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
 
-        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
-        Collection<Row> referredRows = getReferredRows(words, references,1);
+        ColumRequest sheetCols = request.getSheet().getColumns();
+        ColumRequest refCols = request.getRefSheet().getColumns();
+        Collection<Script> results = new ArrayList<>();
 
-        List<Script> results = new ArrayList<>();
+        for(Row row : sheet){
+            for(Row refRow : refSheet){
+                if(!(isRowEmpty(refRow) && isRowEmpty(row))){
+                    int refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
+                    int ordinal = getNumeric(row, sheetCols.getWord().getOrdinal());
 
-        for(Row row : referredRows){
-            int rowNum = getNumeric(row, request.getRow());
-            int ordinal = getNumeric(row, request.getOrdinal());
-            int rank = getNumeric(row, request.getRank());
-
-            String text = getText(row, request.getPayload());
-
-
-            Script result = scriptService.add(rowNum, ordinal,text,rank);
-            results.add(result);
+                    if(refCols.getWord().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
+                        int rowNum = getNumeric(refRow, sheetCols.getWord().getRow());
+                        int rank  = getNumeric(row, sheetCols.getWord().getRank());
+                        String text = getText(row, sheetCols.getWord().getText());
+                        Script result = scriptService.add(rowNum, ordinal,text,rank);
+                        results.add(result);
+                    }
+                }
+            }
         }
 
-        List<ScriptDao> payload = modelMapper.map(results, List.class);
+        Collection<ScriptDao> payload = modelMapper.map(results, Collection.class);
 
-        ApiResult<List<ScriptDao>> apiResult = ApiResult.<List<ScriptDao>>builder()
+        ApiResult<Collection<ScriptDao>> apiResult = ApiResult.<Collection<ScriptDao>>builder()
                 .payload(payload)
                 .build();
 

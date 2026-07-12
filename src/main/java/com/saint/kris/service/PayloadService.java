@@ -18,7 +18,7 @@ public class PayloadService {
     private final BaseService services;
 
 
-    public Payload add(Word word, Payload root, Script script, Language language, Dialect dialect, Text text,
+    public Payload add(Word word,Script script, Language language, Dialect dialect, Text text,
                        Content content, Integer row, String value, Integer rank) {
 
         Payload payload = payloadRepository
@@ -27,7 +27,6 @@ public class PayloadService {
                         .ordinal(text.getOrdinal())
                         .row(row)
                         .rank(rank)
-                        .root(root)
                         .script(script)
                         .word(word)
                         .text(text)

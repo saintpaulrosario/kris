@@ -32,7 +32,7 @@ public class TextService {
      * @return a new instance or updated of @{@link Text}
      */
     @Transactional
-    public Text add(Word word, Script script, Language language, Dialect dialect, List<Integer> elements, Integer row,
+    public Text add(Word word, Script script, Language language, Dialect dialect, Integer row,
                     String payload, Integer rank) {
         Text text =  textRepository
                 .findByWord(word)
@@ -44,7 +44,7 @@ public class TextService {
         text.setScript(script);
 
         text = textRepository.save(text);
-        contentService.add(word,script,language,dialect,elements,text,row,payload,rank);
+        contentService.add(word,script,language,dialect,text,row,payload,rank);
 
         return text;
     }

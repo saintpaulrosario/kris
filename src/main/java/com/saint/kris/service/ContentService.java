@@ -17,9 +17,9 @@ public class ContentService {
 
     // not saving a script
     @Transactional
-    public Content add(Word word,Script script, Language language, Dialect dialect, List<Integer> elements,
+    public Content add(Word word,Script script, Language language, Dialect dialect,
                         Text text, Integer row,String body, Integer rank) {
-        List<Type> contentTypes = services.getElementService().findEntitiesByOrdinals(elements);
+
         Content content = contentRepository.findByText(text)
                 .orElse(Content.builder()
                             .ordinal(text.getOrdinal())
@@ -29,11 +29,10 @@ public class ContentService {
         content.setScript(script);
         content.setLanguage(language);
         content.setText(text);
-        content.getTypes().addAll(contentTypes);
 
         content = contentRepository.save(content);
 
-        Payload payload = services.getPayloadService().add(word,null,script,language,dialect,text,content,row,body,rank);
+        Payload payload = services.getPayloadService().add(word,script,language,dialect,text,content,row,body,rank);
         return content;
     }
 

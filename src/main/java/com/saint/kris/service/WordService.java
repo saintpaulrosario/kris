@@ -53,10 +53,10 @@ public class WordService {
 
     @Transactional
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
-                    List<Integer> elements, Integer root, Integer rank, String payload) {
+                   Integer rank, String payload) {
         try {
-            log.info("Adding word with rowNum={}, ordinal={}, script={}, language={}, dialect={}, type={}, root={}, rank={}, text={}",
-                    rowNum, ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, elements, root, rank, payload);
+            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, rowNum, payload);
+
 
             Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow();
             Language language = services.getLanguageService().findEntityByOrdinal(languageOrdinal).orElseThrow();
@@ -69,7 +69,7 @@ public class WordService {
 
             word = wordRepository.save(word);
 
-            Text text = services.getTextService().add(word,script,language,dialect,elements,rowNum,payload,rank);
+            Text text = services.getTextService().add(word,script,language,dialect,rowNum,payload,rank);
             word.getTexts().add(text);
             return word;
         } catch (DataIntegrityViolationException e) {

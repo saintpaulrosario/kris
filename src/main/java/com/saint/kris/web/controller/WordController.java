@@ -10,6 +10,8 @@ import com.saint.kris.service.*;
 import com.saint.kris.service.cache.WordCacheService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
+import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
@@ -39,27 +41,25 @@ public class WordController extends BaseLoader implements WordApi {
     private final ApplicationEventPublisher eventPublisher;
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @Valid WordRequest request) {
+    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
 
-        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
-
+        Sheet words = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+        ColumRequest sheetCols = request.getSheet().getColumns();
         List<Word> results = new ArrayList<>();
 
         for(Row row : words){
             if(!isRowEmpty(row)){
-                int rowNum = getNumeric(row, request.getRow());
-                int ordinal = getNumeric(row, request.getOrdinal());
-                int script = getNumeric(row, request.getScript());
-                int language = getNumeric(row, request.getLang());
-                int dialect = getNumeric(row, request.getDialect());
-                List<Integer> elements = getNumericList(row, request.getType());
-                int root = getNumeric(row, request.getRoot());
-                int rank = getNumeric(row, request.getRank());
-                String text = getText(row, request.getPayload());
+                int rowNum = getNumeric(row, sheetCols.getWord().getRow());
+                int ordinal = getNumeric(row, sheetCols.getWord().getOrdinal());
+                int script = getNumeric(row, sheetCols.getScript().getOrdinal());
+                int language = getNumeric(row, sheetCols.getLanguage().getOrdinal());
+                int dialect = getNumeric(row, sheetCols.getDialect().getOrdinal());
+                int rank = getNumeric(row, sheetCols.getWord().getRank());
+                String text = getText(row, sheetCols.getWord().getText());
                 rank = rank == 0 ? 1 : rank;
 
-                Word word = wordService.add(rowNum, ordinal, script, language, dialect, elements, root, rank, text);
+                Word word = wordService.add(rowNum, ordinal, script, language, dialect, rank, text);
                 results.add(word);
             }
         }
