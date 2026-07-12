@@ -3,8 +3,10 @@ package com.saint.kris.repository;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
 import jakarta.persistence.LockModeType;
+import jakarta.validation.constraints.Positive;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -21,4 +23,10 @@ public interface ExamplePayloadRepository extends  JpaRepository<ExamplePayload,
     <S extends ExamplePayload> S save(S entity);
 
     Optional<ExamplePayload> findByRankAndDialectAndContent(Integer rank, Dialect dialect, ExampleContent content);
+
+    @Query("""
+            select p from ExamplePayload p
+            where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5""")
+    Optional<ExamplePayload> findByOrdinalRankScriptLanguageDialect(Integer ordinal, int rank,
+                                                                    int script, int language, int dialect);
 }

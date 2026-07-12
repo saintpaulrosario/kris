@@ -1,24 +1,20 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
 import com.saint.kris.event.WordEvent;
 import com.saint.kris.event.WordEventType;
-import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.*;
 import com.saint.kris.service.cache.WordCacheService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
-import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
-import org.apache.tika.Tika;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
@@ -27,8 +23,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.File;
-import java.security.MessageDigest;
 import java.util.*;
 
 @RestController

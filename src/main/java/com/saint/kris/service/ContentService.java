@@ -34,7 +34,7 @@ public class ContentService {
 
         content = contentRepository.save(content);
 
-        Payload payload = services.getPayloadService().add(word,script,language,dialect,text,content,row,body,rank);
+        Payload payload = services.getPayloadService().add();
         return content;
     }
 

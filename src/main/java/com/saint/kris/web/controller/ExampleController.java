@@ -44,22 +44,36 @@ public class ExampleController extends BaseLoader {
         for (Row row : sheet) {
             for (Row refRow : refSheet) {
                 if (!(isRowEmpty(refRow) || isRowEmpty(row))) {
-                    int rowNum = getNumeric(row, sheetColumns.getExample().getRow());
-                    int ordinal = getNumeric(row, sheetColumns.getExample().getOrdinal());
-                    int rank = getNumeric(row, sheetColumns.getExample().getRank());
-                    int script = getNumeric(row, sheetColumns.getScript().getOrdinal());
-                    String text = getText(row, sheetColumns.getExample().getText());
+                    // example
+                    int refOrdinal = getNumeric(row, refColumns.getExample().getOrdinal());
+                    int refRank = getNumeric(row, refColumns.getExample().getRank());
 
-                    int language = getNumeric(refRow, refColumns.getLanguage().getOrdinal());
+                    int exampleRow = getNumeric(refRow, refColumns.getExample().getRow());
+                    int exampleRank = getNumeric(refRow, refColumns.getExample().getRank());
+                    int exampleOrdinal = getNumeric(refRow, refColumns.getExample().getRank());
+
+
+                    // word
+
+                    int wordRank = getNumeric(refRow, refColumns.getWord().getRank());
+                    int wordOrdinal = getNumeric(refRow, refColumns.getWord().getOrdinal());
+                    String payload = getText(row, sheetColumns.getExample().getText());
+
+
+                    int script = getNumeric(row, sheetColumns.getScript().getOrdinal());
                     int dialect = getNumeric(refRow, refColumns.getDialect().getOrdinal());
-                    int word = getNumeric(refRow, refColumns.getWord().getOrdinal());
+                    int language = getNumeric(refRow, refColumns.getLanguage().getOrdinal());
+
 
                     if (refColumns.getExample().getReference().isOrdinal()
                             && refColumns.getExample().getReference().isRank()) {
-                        if(Objects.equals(ordinal, getNumeric(refRow,refColumns.getExample().getOrdinal()))
-                                && Objects.equals(rank, getNumeric(refRow,refColumns.getExample().getRank()))){
+                        if(Objects.equals(refOrdinal, exampleOrdinal)
+                                && Objects.equals(refRank, exampleRank)){
 
-                            Example example = exampleService.add(rowNum, ordinal, script, language, dialect, word, text, rank);
+                            Example example = exampleService.add(exampleRow, refOrdinal, script, language, dialect, refRank, payload);
+
+                            // should be work rank here
+                            example = exampleService.add(example,script,language,dialect,wordOrdinal,wordRank);
                             results.add(example);
                         }
                     }

@@ -2,7 +2,6 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.PayloadRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,7 +21,7 @@ public class PayloadService {
                        Content content, Integer row, String value, Integer rank) {
 
         Payload payload = payloadRepository
-                .findByRankContentAndDialect(rank,content,dialect)
+                .findByRankAndContentAndDialect(rank,content,dialect)
                 .orElse(Payload.builder()
                         .ordinal(text.getOrdinal())
                         .row(row)
@@ -59,4 +58,5 @@ public class PayloadService {
     public Collection<PayloadDao> findAllWithExamples() {
         return payloadRepository.findProjectedByExamplesNotEmpty();
     }
+
 }

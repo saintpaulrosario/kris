@@ -48,4 +48,13 @@ public class ExamplePayloadService extends  PayloadService{
             throw new RuntimeException(e);
         }
     }
+
+    public ExamplePayload update(Example example, int ordinal, int script, int language, int dialect, int rank) {
+        ExamplePayload payload = repository
+                .findByOrdinalRankScriptLanguageDialect(ordinal,rank,script,language,dialect).orElseThrow();
+
+        payload.getExamples().add(example);
+
+        return repository.save(payload);
+    }
 }

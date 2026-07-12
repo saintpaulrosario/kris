@@ -2,7 +2,6 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.WordRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -12,18 +11,14 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import javax.swing.text.html.Option;
-import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class WordService {
+public class WordService implements WordFacade {
     private final WordRepository wordRepository;
     private final BaseService services;
 
@@ -51,7 +46,7 @@ public class WordService {
         return result;
     }
 
-    @Transactional
+    @Override
     public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
                    Integer rank, String payload) {
         try {

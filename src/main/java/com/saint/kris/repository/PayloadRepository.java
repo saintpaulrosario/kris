@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.Query;
 
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -32,5 +31,6 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
             where p.ordinal = ?1 and p.rank = ?2 and p.content = ?3""")
     Optional<Payload> findByOrdinalRankContent(@Positive Integer ordinal, Integer rank, Content content);
 
-    Optional<Payload>findByRankContentAndDialect(Integer rank, Content content, Dialect dialect);
+
+    Optional<Payload> findByRankAndContentAndDialect(Integer rank, Content content, Dialect dialect);
 }
