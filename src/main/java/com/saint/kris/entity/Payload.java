@@ -4,10 +4,7 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
@@ -27,11 +24,15 @@ import java.util.Collection;
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
         @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_sku_value", columnNames = {"sku", "value"}),
-        @UniqueConstraint(name = "uc_payload_ordinal_row", columnNames = {"ordinal", "row", "script_id", "language_id", "dialect_id", "text_id", "word_id", "root_id", "content_id", "value", "rank"}),
-        @UniqueConstraint(name = "uc_payload_value_rank_content_id", columnNames = {"value", "rank", "content_id"}),
-        @UniqueConstraint(name = "uc_payload_value_script_id", columnNames = {"value", "script_id", "language_id", "dialect_id", "text_id"}),
+        @UniqueConstraint(name = "uc_payload_ordinal_type", columnNames = {"ordinal", "type", "script_id", "language_id", "dialect_id"})
 })
+
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
+@DiscriminatorValue("PAYLOAD")
 public class Payload extends BaseIdentifier{
     @Column(name = "row",nullable = false)
     @Positive
@@ -40,6 +41,10 @@ public class Payload extends BaseIdentifier{
     @Column(name = "rank", nullable = false)
     @Positive
     private Integer rank;
+
+    @Column(name = "type", insertable = false, updatable = false)
+    @EqualsAndHashCode.Include
+    private String type;
 
     @Column(name = "value", nullable = false)
     private String value;

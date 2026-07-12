@@ -11,15 +11,25 @@ import java.util.Collection;
 //        @UniqueConstraint(name = "uc_content_row_ordinal_lang", columnNames = {"row", "ordinal", "language_id"})
 //})
 @Table(name = "content", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_ordinal_text_script_language_word",
-                columnNames = {"ordinal", "text_id", "script_id", "language_id", "word_id"})
+        @UniqueConstraint(name = "uc_content_ordinal_text_script_language_word_type",
+                columnNames = {"ordinal", "text_id", "script_id", "language_id", "word_id","type"})
 })
 @Entity
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
+@DiscriminatorValue("CONTENT")
 public class Content extends BaseIdentifier {
+
+    @Column(name = "type", insertable = false, updatable = false)
+    @EqualsAndHashCode.Include
+    private String type;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "text_id",nullable = false)

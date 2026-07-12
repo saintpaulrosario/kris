@@ -10,16 +10,23 @@ import java.util.List;
 
 @Entity
 @Table(name = "Text", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_text_script_word", columnNames = {"script_id","word_id"})
+        @UniqueConstraint(name = "uc_text_script_word_type", columnNames = {"script_id","word_id","type"})
 })
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-//TODO should only have script and langauage
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
+@DiscriminatorValue("TEXT")
 public class Text extends BaseIdentifier {
 
+    @Column(name = "type", insertable = false, updatable = false)
+    @EqualsAndHashCode.Include
+    private String type;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "script_id", nullable = false)
