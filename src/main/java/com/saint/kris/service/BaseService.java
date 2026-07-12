@@ -16,4 +16,6 @@ public class BaseService {
     private final SoundService soundService;
     private final PayloadService payloadService;
     private final ElementService elementService;
+    private final ExamplePayloadService examplePayloadService;
+    private final ExampleContentService exampleContentService;
 }

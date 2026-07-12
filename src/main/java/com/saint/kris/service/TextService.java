@@ -7,6 +7,8 @@ import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.TextRepository;
 import com.saint.kris.repository.dao.TextDaoRepository;
 import com.saint.kris.web.request.TextRequest;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.formula.functions.T;
 import org.hibernate.NonUniqueResultException;
@@ -17,11 +19,16 @@ import org.springframework.util.ObjectUtils;
 import java.util.*;
 
 @Service
-@RequiredArgsConstructor
+@Getter
 public class TextService {
    private final TextRepository textRepository;
-    private final ContentService contentService;
     private final BaseService services;
+
+    public TextService(TextRepository textRepository, BaseService services) {
+        this.textRepository = textRepository;
+        this.services = services;
+    }
+
 
     /***
      * save a script
@@ -34,17 +41,18 @@ public class TextService {
     @Transactional
     public Text add(Word word, Script script, Language language, Dialect dialect, Integer row,
                     String payload, Integer rank) {
+
         Text text =  textRepository
                 .findByWord(word)
                 .orElse(Text.builder()
                         .ordinal(word.getOrdinal())
                         .build());
-
+        // for ease of update
         text.setWord(word);
         text.setScript(script);
 
         text = textRepository.save(text);
-        contentService.add(word,script,language,dialect,text,row,payload,rank);
+        services.getContentService().add(word,script,language,dialect,text,row,payload,rank);
 
         return text;
     }

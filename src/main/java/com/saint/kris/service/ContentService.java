@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ContentRepository;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +12,7 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
+@Getter
 public class ContentService {
     private final ContentRepository contentRepository;
     private final BaseService services;

@@ -64,11 +64,14 @@ public class AppConfiguration {
                                    @Lazy LanguageService languageService, @Lazy ContentService contentService,
                                    @Lazy TextService textService, @Lazy WordService wordService,
                                   @Lazy ImageService imageService,@Lazy SoundService soundService,
-                                  @Lazy PayloadService payloadService, @Lazy ElementService elementService) {
+                                  @Lazy PayloadService payloadService, @Lazy ElementService elementService,
+                                 @Lazy ExamplePayloadService examplePayloadService,
+                                 @Lazy  ExampleContentService exampleContentService
+    ) {
 
         BaseService service = new BaseService(scriptService, dialectService,
                 languageService, contentService, textService, wordService,
-                imageService, soundService, payloadService, elementService);
+                imageService, soundService, payloadService, elementService,examplePayloadService,exampleContentService);
 
         return service;
     }

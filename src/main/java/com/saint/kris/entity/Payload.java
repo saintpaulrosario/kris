@@ -33,7 +33,7 @@ import java.util.Collection;
         discriminatorType = DiscriminatorType.STRING
 )
 @DiscriminatorValue("PAYLOAD")
-public class Payload extends BaseIdentifier{
+public class Payload<U,V> extends BaseIdentifier{
     @Column(name = "row",nullable = false)
     @Positive
     private  Integer row;
@@ -63,7 +63,7 @@ public class Payload extends BaseIdentifier{
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "text_id")
-    private Text text;
+    private U text;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
@@ -75,7 +75,7 @@ public class Payload extends BaseIdentifier{
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "content_id")
-    private Content content;
+    private V content;
 
     @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default

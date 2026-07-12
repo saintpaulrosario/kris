@@ -35,22 +35,25 @@ public class ExampleService {
         Script scriptEntity = services.getScriptService().findEntityByOrdinal(script).orElseThrow();
        Language languageEntity =  services.getLanguageService().findByOrdinal(language).orElseThrow();
        Dialect dialectEntity = services.getDialectService().findByOrdinal(dialect).orElseThrow();
+       Word wordEntity = services.getWordService().findByOrdinal(word).orElseThrow();
 
-        Payload payload = services.getPayloadService()
+        Payload payload = services.getExamplePayloadService()
                 .findByOrdinalRankScriptLanguageAndDialect(word, rank, scriptEntity,
                         languageEntity, dialectEntity).orElseThrow();
 
         Example example = exampleRepository.findByOrdinal(ordinal)
-                .orElseGet(() -> exampleRepository.save(Example.builder().ordinal(ordinal)
-                        .build()));
+                .orElse(Example.builder().ordinal(ordinal)
+                        .build());
 
         example.getPayloads().add(payload);
+        example.getWords().add(wordEntity);
 
         example = exampleRepository.save(example);
 
         Text textEntity  = services.getTextService().add(example,scriptEntity,
                 languageEntity,dialectEntity,row,text,rank);
 
+        example.getTexts().add(textEntity);
         return example;
     }
 
