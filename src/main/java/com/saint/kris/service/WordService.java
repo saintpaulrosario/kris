@@ -16,11 +16,45 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
-public class WordService implements WordFacade {
+public class WordService extends WordFacade {
     private final WordRepository wordRepository;
-    private final BaseService services;
+
+    public WordService(BaseService services, WordRepository wordRepository) {
+        super(services);
+        this.wordRepository = wordRepository;
+    }
+
+    @Override
+    public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
+                    Integer rank, String payload) {
+        try {
+            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, rowNum, payload);
+
+
+            Script script = getServices().getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow();
+            Language language = getServices().getLanguageService().findEntityByOrdinal(languageOrdinal).orElseThrow();
+            Dialect dialect = getServices().getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
+
+
+            Word word = Optional.ofNullable(fetchEntityByOrdinal(ordinal)).orElse(Word.builder()
+                    .ordinal(ordinal)
+                    .build());
+
+            word = wordRepository.save(word);
+
+            Text text = getServices().getTextService().add(word,script,language,dialect,rowNum,payload,rank);
+            word.getTexts().add(text);
+            return word;
+        } catch (DataIntegrityViolationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    Word fetchEntityByOrdinal(Integer ordinal) {
+        return  wordRepository.findByOrdinalAndType(ordinal,"WORD").orElse(null);
+    }
 
 
     public Page<WordDao> retrieveAll(Integer page, Integer size) {
@@ -44,36 +78,6 @@ public class WordService implements WordFacade {
     public Optional<WordDao> retrieveByOrdinal(Integer ordinal) {
         var result = wordRepository.findProjectedByOrdinal(ordinal);
         return result;
-    }
-
-    @Override
-    public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
-                   Integer rank, String payload) {
-        try {
-            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, rowNum, payload);
-
-
-            Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal).orElseThrow();
-            Language language = services.getLanguageService().findEntityByOrdinal(languageOrdinal).orElseThrow();
-            Dialect dialect = services.getDialectService().findEntityByOrdinal(dialectOrdinal).orElseThrow();
-
-
-            Word word = findByOrdinal(ordinal).orElse(Word.builder()
-                    .ordinal(ordinal)
-                    .build());
-
-            word = wordRepository.save(word);
-
-            Text text = services.getTextService().add(word,script,language,dialect,rowNum,payload,rank);
-            word.getTexts().add(text);
-            return word;
-        } catch (DataIntegrityViolationException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public Optional<Word> findByOrdinal(Integer ordinal) {
-        return wordRepository.findByOrdinalAndType(ordinal,"WORD");
     }
 
 }

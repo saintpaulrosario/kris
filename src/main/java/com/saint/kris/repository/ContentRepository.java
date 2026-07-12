@@ -20,7 +20,7 @@ public interface ContentRepository extends JpaRepository<Content, UUID> {
     @Query("""
             select c from Content c inner join c.language language
             where c.ordinal = ?1 and c.script.ordinal = ?2 and language.ordinal = ?3""")
-    Optional<Content> findByOrdinalScriptLanguage(@NonNull Integer ordinal,
+    Content findByOrdinalScriptLanguage(@NonNull Integer ordinal,
                                                               @NonNull Integer ordinal1, @NonNull Integer ordinal2);
 
 

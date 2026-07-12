@@ -6,17 +6,20 @@ import com.saint.kris.repository.ExampleContentRepository;
 import jakarta.persistence.PersistenceException;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
-public class ExampleContentService extends ContentService{
+public class ExampleContentService extends ContentFacade {
     private final ExampleContentRepository repository;
 
-    public ExampleContentService(ContentRepository contentRepository, BaseService services, ExampleContentRepository repository) {
-        super(contentRepository, services);
+    public ExampleContentService(BaseService services,ExampleContentRepository repository) {
+        super(services);
         this.repository = repository;
     }
 
+
     @Override
-    public Content add(Word word, Script script, Language language, Dialect dialect, Text text, Integer row, String body, Integer rank) {
+    public ExampleContent add(Word word, Script script, Language language, Dialect dialect, Text text, Integer row, String body, Integer rank) {
 
         try {
             ExampleContent content = repository.findByLanguageAndText(language,text)
@@ -37,5 +40,10 @@ public class ExampleContentService extends ContentService{
             throw new RuntimeException(e);
         }
 
+    }
+
+    @Override
+    public ExampleContent findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language) {
+        return repository.findByOrdinalScriptLanguage(ordinal,script,language);
     }
 }

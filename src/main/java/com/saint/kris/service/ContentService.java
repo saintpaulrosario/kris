@@ -11,14 +11,16 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
 
 @Service
-@RequiredArgsConstructor
 @Getter
-public class ContentService {
+public class ContentService extends ContentFacade {
     private final ContentRepository contentRepository;
-    private final BaseService services;
 
-    // not saving a script
-    @Transactional
+    public ContentService(BaseService services,ContentRepository contentRepository) {
+        super(services);
+        this.contentRepository = contentRepository;
+    }
+
+    @Override
     public Content add(Word word,Script script, Language language, Dialect dialect,
                         Text text, Integer row,String body, Integer rank) {
 
@@ -34,8 +36,13 @@ public class ContentService {
 
         content = contentRepository.save(content);
 
-        Payload payload = services.getPayloadService().add();
+        Payload payload = getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank);
         return content;
+    }
+
+    @Override
+    public Content findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language) {
+        return contentRepository.findByOrdinalScriptLanguage(ordinal,script,language);
     }
 
 
@@ -52,7 +59,4 @@ public class ContentService {
         return contentRepository.findProjectedByText_sku(textIdentifier);
     }
 
-    public Optional<Content> findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language) {
-        return contentRepository.findByOrdinalScriptLanguage(ordinal,script,language);
-    }
 }
