@@ -2,6 +2,7 @@ package com.saint.kris.repository;
 
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
+import jakarta.validation.constraints.Positive;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -12,7 +13,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface PayloadRepository extends JpaRepository<Payload, UUID> {
-    //Optional<Payload> findByScriptAndLanguageDialectAndTextAndContent(Script script, Language language, Dialect dialect, Content content, Text text);
 
     @Query("""
             select p from Payload p
@@ -44,4 +44,10 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
             select p from Payload p
             where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5""")
     Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(int ordinal, int rank, Script script, Language language, Dialect dialect);
+
+
+    @Query("""
+            select p from Payload p
+            where p.ordinal = ?1 and p.rank = ?2 and p.content = ?3  and p.dialect= ?4""")
+    Optional<Payload> findByOrdinalRankContentAndDialect(Integer ordinal, Integer rank, Content content, Dialect dialect);
 }
