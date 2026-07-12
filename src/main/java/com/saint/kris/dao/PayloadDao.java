@@ -1,8 +1,5 @@
 package com.saint.kris.dao;
 
-import com.saint.kris.entity.BaseIdentifier;
-import com.saint.kris.entity.Example;
-
 import java.util.Collection;
 
 public interface PayloadDao extends BaseIdentifierDao{

@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.ExampleContentRepository;
+import jakarta.persistence.PersistenceException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,20 +18,24 @@ public class ExampleContentService extends ContentService{
     @Override
     public Content add(Word word, Script script, Language language, Dialect dialect, Text text, Integer row, String body, Integer rank) {
 
-        ExampleContent content = repository.findByText(text)
-                .orElse(ExampleContent.builder()
-                        .ordinal(text.getOrdinal())
-                        .build());
+        try {
+            ExampleContent content = repository.findByLanguageAndText(language,text)
+                    .orElse(ExampleContent.builder()
+                            .ordinal(text.getOrdinal())
+                            .build());
 
-        content.setWord(word);
-        content.setScript(script);
-        content.setLanguage(language);
-        content.setText(text);
+            content.setWord(word);
+            content.setScript(script);
+            content.setLanguage(language);
+            content.setText(text);
 
-        content = repository.save(content);
-        Payload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank);
+            content = repository.save(content);
+            getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank);
 
-        return content;
+            return content;
+        } catch (PersistenceException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 }

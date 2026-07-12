@@ -14,4 +14,5 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @DiscriminatorValue("EXAMPLE")
 public class ExamplePayload extends Payload {
+
 }

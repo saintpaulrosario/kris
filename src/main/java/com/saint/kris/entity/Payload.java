@@ -24,7 +24,7 @@ import java.util.Collection;
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
         @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_identifiers", columnNames = {"ordinal", "rank", "type", "content_id","dialect_id"})
+        @UniqueConstraint(name = "uc_payload_ordinal_rank_type", columnNames = {"ordinal", "rank", "content_id","type"})
 })
 
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)

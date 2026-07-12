@@ -43,7 +43,7 @@ public class TextService {
                     String payload, Integer rank) {
 
         Text text =  textRepository
-                .findByWord(word)
+                .findByScriptAndWord(script,word)
                 .orElse(Text.builder()
                         .ordinal(word.getOrdinal())
                         .build());

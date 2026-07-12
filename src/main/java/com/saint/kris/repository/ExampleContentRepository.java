@@ -1,6 +1,7 @@
 package com.saint.kris.repository;
 
 import com.saint.kris.entity.ExampleContent;
+import com.saint.kris.entity.Language;
 import com.saint.kris.entity.Text;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -8,5 +9,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ExampleContentRepository extends JpaRepository<ExampleContent, UUID> {
-    Optional<ExampleContent> findByText(Text text);
+    Optional<ExampleContent>findByLanguageAndText(Language language, Text text);
 }

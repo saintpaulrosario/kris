@@ -22,7 +22,7 @@ public class ContentService {
     public Content add(Word word,Script script, Language language, Dialect dialect,
                         Text text, Integer row,String body, Integer rank) {
 
-        Content content = contentRepository.findByText(text)
+        Content content = contentRepository.findByTextAndLanguage(text,language)
                 .orElse(Content.builder()
                             .ordinal(text.getOrdinal())
                             .build());

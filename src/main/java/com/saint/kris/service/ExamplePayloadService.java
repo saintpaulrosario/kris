@@ -3,9 +3,12 @@ package com.saint.kris.service;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ExamplePayloadRepository;
 import com.saint.kris.repository.PayloadRepository;
+import jakarta.persistence.PersistenceException;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -14,31 +17,35 @@ public class ExamplePayloadService extends  PayloadService{
 
     public ExamplePayloadService(PayloadRepository payloadRepository, BaseService services, PayloadRepository payloadRepository1, ExamplePayloadRepository repository) {
         super(payloadRepository, services);
-
         this.repository = repository;
     }
 
 
     @Transactional
-    public ExamplePayload add(Example word, Script script, Language language, Dialect dialect, Text text, Content content, Integer row, String value, Integer rank) {
-        ExamplePayload payload = repository
-                .findByRankWordTextScriptLanguageAndDialect(rank,word, text, script,language,dialect)
-                .orElse(ExamplePayload.builder()
-                        .ordinal(text.getOrdinal())
-                        .row(row)
-                        .rank(rank)
-                        .script(script)
-                        .word(word)
-                        .text(text)
-                        .content(content)
-                        .value(value)
-                        .build());
+    public ExamplePayload add(Word word, Script script, Language language, Dialect dialect, Text text, ExampleContent content, Integer row, String value, Integer rank) {
 
-        payload.setDialect(dialect);
-        payload.setLanguage(language);
+        try {
+            ExamplePayload payload = repository
+                    .findByRankAndDialectAndContent(rank, dialect, content)
+                    .orElse(ExamplePayload.builder()
+                            .ordinal(text.getOrdinal())
+                            .rank(rank)
+                            .word(word)
+                            .script(script)
+                            .text(text)
+                            .content(content)
+                            .language(language)
+                            .dialect(dialect)
+                            .build());
 
-        payload = repository.save(payload);
+            payload.setRow(row);
+            payload.setValue(value);
 
-        return payload;
+            payload = repository.save(payload);
+
+            return payload;
+        } catch (PersistenceException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

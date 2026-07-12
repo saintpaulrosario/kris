@@ -1,13 +1,10 @@
 package com.saint.kris.repository;
 
 import com.saint.kris.dao.TextDao;
-import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.scheduling.annotation.Async;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -34,4 +31,6 @@ public interface TextRepository extends JpaRepository<Text, UUID> {
     Collection<TextDao> findAllProjectedBy();
 
     Optional<TextDao> findProjectedBySku(UUID sku);
+
+    Optional<Text> findByScriptAndWord(Script script, Word word);
 }

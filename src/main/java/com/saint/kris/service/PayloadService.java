@@ -22,7 +22,7 @@ public class PayloadService {
                        Content content, Integer row, String value, Integer rank) {
 
         Payload payload = payloadRepository
-                .findByOrdinalRankContentAndDialect(word.getOrdinal(),rank,content,dialect)
+                .findByRankContentAndDialect(rank,content,dialect)
                 .orElse(Payload.builder()
                         .ordinal(text.getOrdinal())
                         .row(row)

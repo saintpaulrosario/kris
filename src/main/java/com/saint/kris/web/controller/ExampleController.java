@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dao.BaseIdentifierDao;
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.Example;
@@ -16,6 +17,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,9 +30,10 @@ import java.util.*;
 @RequiredArgsConstructor
 public class ExampleController extends BaseLoader {
     private final ExampleService exampleService;
+    private final ModelMapper modelMapper;
 
     @PostMapping
-    public ResponseEntity<ApiResult<Collection<Example>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<BaseIdentifierDao>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
         Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
 
@@ -65,8 +68,10 @@ public class ExampleController extends BaseLoader {
             }
         }
 
-        ApiResult<Collection<Example>> apiResult = ApiResult.<Collection<Example>>builder()
-                .payload(results)
+        Collection<BaseIdentifierDao> response = modelMapper.map(results, Collection.class);
+
+        ApiResult<Collection<BaseIdentifierDao>> apiResult = ApiResult.<Collection<BaseIdentifierDao>>builder()
+                .payload(response)
                 .build();
 
         return ResponseEntity.status(201).body(apiResult);
