@@ -23,10 +23,4 @@ public class Example extends Word {
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private Collection<Word> words = new ArrayList<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "example_payload",
-            joinColumns = @JoinColumn(name = "example_id"),
-            inverseJoinColumns = @JoinColumn(name = "payload_id"))
-    private Collection<Payload> payload = new ArrayList<>();
 }
