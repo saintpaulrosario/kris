@@ -135,7 +135,7 @@ public abstract class BaseLoader {
 
     public Integer getNumeric(Row row, int column) {
             if(!isCellEmpty(row.getCell(column))){
-                return (int) row.getCell(column).getNumericCellValue();
+                return (int) row.getCell(column, Row.MissingCellPolicy.RETURN_BLANK_AS_NULL).getNumericCellValue();
             }
             throw new RuntimeException("not a number");
     }

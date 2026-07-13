@@ -10,6 +10,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.util.Collection;
 import java.util.List;
@@ -32,10 +33,20 @@ public class WordService extends WordFacade {
         try {
             log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, script, language, dialect, row, payload);
 
+            Word scriptEntity = null;
+            Word languageEntity = null;
+            Word dialectEntity =  null;
+            if(!ObjectUtils.isEmpty(script)){
+                 scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
+            }
+            if(ObjectUtils.isEmpty(language)){
+                languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
+            }
+            if(ObjectUtils.isEmpty(dialect)){
+                 dialectEntity = getServices().getWordService().fetchEntity(dialect).orElseThrow();
+            }
 
-            Word scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
-            Word languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
-            Word dialectEntity = getServices().getWordService().fetchEntity(dialect).orElseThrow();
+
 
             Word word = fetchEntity(ordinal).orElse(Word.builder()
                     .ordinal(ordinal)
