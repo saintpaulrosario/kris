@@ -7,12 +7,13 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
 @Service
 @Getter
-public class ContentService extends ContentFacade {
+public class ContentService extends ContentFacade<Content,ContentDao> {
     private final ContentRepository contentRepository;
 
     public ContentService(BaseService services,ContentRepository contentRepository) {
@@ -23,11 +24,20 @@ public class ContentService extends ContentFacade {
     @Override
     public Content add(Word word,Script script, Language language, Dialect dialect,
                         Text text, Integer row,String body, Integer rank) {
+        Content content;
+        if(ObjectUtils.isEmpty(language)){
+            content = contentRepository.findByOrdinalAndScript(text.getOrdinal(),script.getOrdinal()).orElse(null);
 
-        Content content = contentRepository.findByTextAndLanguage(text,language)
-                .orElse(Content.builder()
-                            .ordinal(text.getOrdinal())
-                            .build());
+        }else{
+            content = findByOrdinalScriptAndLanguage(text.getOrdinal(),script.getOrdinal(),language.getOrdinal())
+                    .orElse(null);
+        }
+
+        if(ObjectUtils.isEmpty(content)){
+            content = Content.builder()
+                    .ordinal(text.getOrdinal())
+                    .build();
+        }
 
         content.setWord(word);
         content.setScript(script);
@@ -41,7 +51,7 @@ public class ContentService extends ContentFacade {
     }
 
     @Override
-    public Content findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language) {
+    public Optional<Content> findByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
         return contentRepository.findByOrdinalScriptLanguage(ordinal,script,language);
     }
 

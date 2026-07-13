@@ -8,6 +8,7 @@ import com.saint.kris.entity.Word;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -31,4 +32,9 @@ public interface ExampleTextRepository extends JpaRepository<ExampleText, UUID> 
     Optional<ExampleText> findBySku(UUID sku);
 
     Collection<ExampleTextDao> findAllProjectedBy();
+
+
+    @Query("""
+            select e from ExampleText e where e.ordinal = ?1 and e.script.ordinal = ?2""")
+    Optional<ExampleText> findByOrdinalAndScript(Integer ordinal, Integer script);
 }

@@ -44,19 +44,18 @@ public class ExampleController extends BaseLoader {
         for (Row row : sheet) {
             for (Row refRow : refSheet) {
                 if (!(isRowEmpty(refRow) || isRowEmpty(row))) {
-                    // example
+
                     int refOrdinal = getNumeric(row, refColumns.getExample().getOrdinal());
                     int refRank = getNumeric(row, refColumns.getExample().getRank());
 
-                    int exampleRow = getNumeric(refRow, refColumns.getExample().getRow());
-                    int exampleRank = getNumeric(refRow, refColumns.getExample().getRank());
-                    int exampleOrdinal = getNumeric(refRow, refColumns.getExample().getRank());
+                    int exampleRow = getNumeric(refRow, sheetColumns.getExample().getRow());
+                    int exampleRank = getNumeric(refRow, sheetColumns.getExample().getRank());
+                    int exampleOrdinal = getNumeric(refRow, sheetColumns.getExample().getOrdinal());
 
-
-                    // word
 
                     int wordRank = getNumeric(refRow, refColumns.getWord().getRank());
                     int wordOrdinal = getNumeric(refRow, refColumns.getWord().getOrdinal());
+
                     String payload = getText(row, sheetColumns.getExample().getText());
 
 
@@ -70,7 +69,7 @@ public class ExampleController extends BaseLoader {
                         if(Objects.equals(refOrdinal, exampleOrdinal)
                                 && Objects.equals(refRank, exampleRank)){
 
-                            Example example = exampleService.add(exampleRow, refOrdinal, script, language, dialect, refRank, payload);
+                            Example example = exampleService.add(exampleRow, exampleOrdinal, script, language, dialect, refRank, payload);
 
                             // should be work rank here
                             example = exampleService.add(example,script,language,dialect,wordOrdinal,wordRank);

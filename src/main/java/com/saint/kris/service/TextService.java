@@ -40,11 +40,10 @@ public class TextService extends TextFacade<Text,TextDao> {
      */
     @Transactional
     @Override
-    public Text add(Word word, Script script, Language language, Dialect dialect, Integer row,
+    public Text add(Word word, Script script,  Language language, Dialect dialect, Integer row,
                     String payload, Integer rank) {
 
-        Text text =  textRepository
-                .findByScriptAndWord(script,word)
+        Text text = findByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
                 .orElse(Text.builder()
                         .ordinal(word.getOrdinal())
                         .build());
@@ -82,5 +81,10 @@ public class TextService extends TextFacade<Text,TextDao> {
     @Override
     public Optional<Text> fetchEntity(UUID sku) {
         return textRepository.findBySku(sku);
+    }
+
+    @Override
+    public Optional<Text> findByOrdinalAndScript(Integer ordinal, Integer script) {
+        return textRepository.findByOrdinalAndScript(ordinal,script);
     }
 }

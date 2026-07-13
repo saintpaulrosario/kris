@@ -31,11 +31,9 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
     public ExampleText add(Word word, Script script, Language language, Dialect dialect, Integer row, String payload, Integer rank) {
         try {
             ExampleText text = repository.findByScriptAndWord(script,word).orElse(ExampleText.builder()
-                            .ordinal(word.getOrdinal())
+                            .ordinal(word.getOrdinal()).word(word).script(script)
                     .build());
 
-            text.setWord(word);
-            text.setScript(script);
 
             text = repository.save(text);
             getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank);
@@ -64,6 +62,11 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
     @Override
     public Optional<ExampleText> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
+    }
+
+    @Override
+    public Optional<ExampleText> findByOrdinalAndScript(Integer ordinal, Integer script) {
+        return repository.findByOrdinalAndScript(ordinal,script);
     }
 
     @Override

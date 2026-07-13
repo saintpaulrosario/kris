@@ -18,7 +18,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class ScriptService extends WordFacade {
+public class ScriptService extends WordFacade<Script,ScriptDao> {
     private final ScriptRepository repository;
 
     public ScriptService(BaseService services,ScriptRepository scriptRepository) {
@@ -36,7 +36,7 @@ public class ScriptService extends WordFacade {
 
     @Override
     public Script add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
-        Script entity = repository.findByOrdinal(ordinal)
+        Script entity = fetchEntity(ordinal)
                 .orElseGet(()-> repository.save(Script.builder()
                         .ordinal(ordinal)
                         .build()));

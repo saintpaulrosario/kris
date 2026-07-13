@@ -13,7 +13,6 @@ public interface ExampleContentRepository extends JpaRepository<ExampleContent, 
     Optional<ExampleContent>findByLanguageAndText(Language language, Text text);
 
     @Query("""
-            select c from Content c inner join c.language language
-            where c.ordinal = ?1 and c.script.ordinal = ?2 and language.ordinal = ?3""")
-    ExampleContent findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language);
+    select c from ExampleContent c where c.ordinal = ?1 and c.script.ordinal = ?2 and c.language.ordinal = ?3""")
+    Optional<ExampleContent> findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language);
 }

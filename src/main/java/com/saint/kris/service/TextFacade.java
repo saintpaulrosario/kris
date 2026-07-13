@@ -20,6 +20,6 @@ public abstract class TextFacade<T,V> {
     public abstract Optional<V> fetch(UUID sku);
     public abstract Optional<T> fetchEntity(Integer ordinal);
     public abstract Optional<T> fetchEntity(UUID sku);
-
+    public abstract Optional<T> findByOrdinalAndScript(Integer ordinal, Integer script);
     public  abstract Collection<V> fetchAll();
 }

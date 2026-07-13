@@ -19,18 +19,18 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
 
     Collection<PayloadDao> findProjectedByExamplesNotEmpty();
 
+    @Query("""
+            select p from Payload p
+            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal = ?5""")
+    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
 
     @Query("""
             select p from Payload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5""")
-    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(int ordinal, int rank, Script script, Language language, Dialect dialect);
-
+            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4""")
+    Optional<Payload> findByOrdinalRankScriptAndLanguage(Integer ordinal, Integer rank, Integer script,Integer language);
 
     @Query("""
             select p from Payload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.content = ?3""")
-    Optional<Payload> findByOrdinalRankContent(@Positive Integer ordinal, Integer rank, Content content);
-
-
-    Optional<Payload> findByRankAndContentAndDialect(Integer rank, Content content, Dialect dialect);
+            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3""")
+    Optional<Payload> findByOrdinalRankAndScript(Integer ordinal, Integer rank,Integer script);
 }

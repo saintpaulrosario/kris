@@ -2,33 +2,31 @@ package com.saint.kris.service;
 
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ExamplePayloadRepository;
-import com.saint.kris.repository.PayloadRepository;
 import jakarta.persistence.PersistenceException;
-import org.apache.commons.collections4.CollectionUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ExamplePayloadService extends  PayloadService{
+@Slf4j
+public class ExamplePayloadService extends  PayloadFacade{
     private final ExamplePayloadRepository repository;
 
-    public ExamplePayloadService(PayloadRepository payloadRepository, BaseService services, PayloadRepository payloadRepository1, ExamplePayloadRepository repository) {
-        super(payloadRepository, services);
-        this.repository = repository;
+    public ExamplePayloadService(BaseService services,ExamplePayloadRepository examplePayloadRepository) {
+        super(services);
+        this.repository = examplePayloadRepository;
     }
 
 
-    @Transactional
-    public ExamplePayload add(Word word, Script script, Language language, Dialect dialect, Text text, ExampleContent content, Integer row, String value, Integer rank) {
+
+    @Override
+    public Payload add(Word word, Script script, Language language, Dialect dialect, Text text, Content content, Integer row, String value, Integer rank) {
 
         try {
-            ExamplePayload payload = repository
-                    .findByRankAndDialectAndContent(rank, dialect, content)
+            ExamplePayload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank, script.getOrdinal(), language.getOrdinal(),dialect.getOrdinal())
                     .orElse(ExamplePayload.builder()
-                            .ordinal(text.getOrdinal())
+                            .ordinal(word.getOrdinal())
                             .rank(rank)
                             .word(word)
                             .script(script)
@@ -49,12 +47,8 @@ public class ExamplePayloadService extends  PayloadService{
         }
     }
 
-    public ExamplePayload update(Example example, int ordinal, int script, int language, int dialect, int rank) {
-        ExamplePayload payload = repository
-                .findByOrdinalRankScriptLanguageDialect(ordinal,rank,script,language,dialect).orElseThrow();
-
-        payload.getExamples().add(example);
-
-        return repository.save(payload);
+    @Override
+    public Optional<ExamplePayload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
+        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect);
     }
 }

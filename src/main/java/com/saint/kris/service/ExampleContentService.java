@@ -1,7 +1,6 @@
 package com.saint.kris.service;
 
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.ExampleContentRepository;
 import jakarta.persistence.PersistenceException;
 import org.springframework.stereotype.Service;
@@ -22,17 +21,15 @@ public class ExampleContentService extends ContentFacade {
     public ExampleContent add(Word word, Script script, Language language, Dialect dialect, Text text, Integer row, String body, Integer rank) {
 
         try {
-            ExampleContent content = repository.findByLanguageAndText(language,text)
-                    .orElse(ExampleContent.builder()
+            ExampleContent content = findByOrdinalScriptAndLanguage(text.getOrdinal(),script.getOrdinal(),language.getOrdinal())
+                    .orElseGet(()-> repository.save(ExampleContent.builder()
                             .ordinal(text.getOrdinal())
-                            .build());
+                            .language(language)
+                            .text(text)
+                            .script(script)
+                            .word(word)
+                            .build()));
 
-            content.setWord(word);
-            content.setScript(script);
-            content.setLanguage(language);
-            content.setText(text);
-
-            content = repository.save(content);
             getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank);
 
             return content;
@@ -43,7 +40,7 @@ public class ExampleContentService extends ContentFacade {
     }
 
     @Override
-    public ExampleContent findByOrdinalScriptLanguage(Integer ordinal, Integer script, Integer language) {
+    public Optional<ExampleContent> findByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
         return repository.findByOrdinalScriptLanguage(ordinal,script,language);
     }
 }
