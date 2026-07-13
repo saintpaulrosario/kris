@@ -49,8 +49,8 @@ public class ElementController extends BaseLoader {
             int rank = getNumeric(row, request.getRank());
             String text = getText(row, request.getPayload());
 
-            Type type = elementService.add(script,language,dialect,rowNum,ordinal,rank,text);
-            results.add(type);
+            //Type type = elementService.add(script,language,dialect,rowNum,ordinal,rank,text);
+            //results.add(type);
         }
 
         ApiResult<Collection<Type>> apiResult =  ApiResult.<Collection<Type>>builder()

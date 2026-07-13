@@ -57,8 +57,8 @@ public class DialectController extends BaseLoader {
                         int script = getNumeric(row, sheetCols.getScript().getOrdinal());
                         int language = getNumeric(row, sheetCols.getLanguage().getOrdinal());
                         int rank  = getNumeric(row, sheetCols.getWord().getRank());
-                        String text = getText(row, sheetCols.getWord().getText());
-                        Dialect result = dialectService.add(rowNum, ordinal,script,language,rank,text);
+                        String payload = getText(row, sheetCols.getWord().getText());
+                        Dialect result = dialectService.add(rowNum, ordinal,script,language,null,rank,payload);
                         results.add(result);
                     }
                 }

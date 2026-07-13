@@ -11,21 +11,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
-public class ScriptService {
-    private final ScriptRepository scriptRepository;
-    private final BaseService services;
+public class ScriptService extends WordFacade {
+    private final ScriptRepository repository;
 
-
-    public Optional<ScriptDao> findByOrdinal(Integer ordinal) {
-        return scriptRepository.findAllProjectedByOrdinal(ordinal);
+    public ScriptService(BaseService services,ScriptRepository scriptRepository) {
+        super(services);
+        this.repository = scriptRepository;
     }
-
 
     /***
      * add or update a script
@@ -34,27 +32,42 @@ public class ScriptService {
      * @param payload the text value of the script
      * @return {@link Script}
      */
-    @Transactional
-    public Script add(Integer row, Integer ordinal, String payload, Integer rank) {
-        Script script =  scriptRepository.findByOrdinal(ordinal)
-                .orElse(Script.builder()
-                                .ordinal(ordinal)
-                                .build());
 
-         script = scriptRepository.save(script);
-        services.getTextService().add(script,script,null,null, row, payload,rank);
-        return script;
+    @Override
+    public Script add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
+        Script entity = Optional.ofNullable(repository.findByOrdinal(ordinal))
+                .orElseGet(()-> repository.save(Script.builder()
+                        .ordinal(ordinal)
+                        .build()));
+
+
+        getServices().getTextService().add(entity,entity,null,null, row, payload,rank);
+        return entity;
     }
 
-    public List<ScriptDao> fetchAll() {
-        return scriptRepository.findAllProjectedBy();
+    @Override
+    public ScriptDao fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinal(ordinal);
     }
 
-    public Optional<ScriptDao> findBySku(UUID identifierUuid) {
-        return scriptRepository.findBySku(identifierUuid);
+    @Override
+    public ScriptDao fetch(UUID sku) {
+        return repository.findProjectedBySku(sku);
     }
 
-    public Optional<Script> findEntityByOrdinal(Integer scriptOrdinal) {
-        return scriptRepository.findByOrdinal(scriptOrdinal);
+    @Override
+    public Collection<ScriptDao> fetchAll() {
+        return repository.findAllProjectedBy();
+    }
+
+
+    @Override
+    public Script fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
+
+    @Override
+    public Script fetchEntity(UUID sku) {
+        return repository.findBySku(sku);
     }
 }

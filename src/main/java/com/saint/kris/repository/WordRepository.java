@@ -16,11 +16,11 @@ import java.util.UUID;
 import java.util.concurrent.Future;
 
 public interface WordRepository extends JpaRepository<Word, UUID> {
-    Optional<Word> findByOrdinal(Integer ordinal);
+    Word findByOrdinal(Integer ordinal);
 
-    Optional<WordDao> findProjectedBySku(UUID sku);
+    WordDao findProjectedBySku(UUID sku);
 
-    Optional<WordDao> findProjectedByOrdinal(Integer ordinal);
+    WordDao findProjectedByOrdinal(Integer ordinal);
 
     Collection<WordDao> findAllProjectedBy();
     // use PagedModel
@@ -29,7 +29,6 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
             Pageable pageable
     );
 
-    Optional<Word> findByOrdinalAndType(Integer ordinal, String word);
+    Word findByOrdinalAndType(Integer ordinal, String type);
 
-    Optional<Word> findWordByOrdinal(Integer ordinal);
 }

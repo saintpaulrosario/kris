@@ -102,10 +102,10 @@ public class ExampleController extends BaseLoader {
         ExampleDao payload;
         if (ordinal) {
             Integer ordinalValue = Integer.parseInt(identifier);
-            payload = exampleService.findByOrdinal(ordinalValue).orElseThrow();
+            payload = Optional.ofNullable(exampleService.fetch(ordinalValue)).orElseThrow();
         } else {
             UUID identifierUuid = UUID.fromString(identifier);
-            payload = exampleService.findBySku(identifierUuid).orElseThrow();
+            payload = Optional.ofNullable(exampleService.fetch(identifierUuid)).orElseThrow();
         }
         ApiResult<ExampleDao> apiResult = ApiResult.<ExampleDao>builder()
                 .payload(payload)
@@ -116,7 +116,7 @@ public class ExampleController extends BaseLoader {
 
     @GetMapping
     public ResponseEntity<ApiResult<Collection<ExampleDao>>> retrieveAllWithExamples() {
-        Collection<ExampleDao> payloads = exampleService.findAll();
+        Collection<ExampleDao> payloads = exampleService.fetchAll();
 
         ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
 

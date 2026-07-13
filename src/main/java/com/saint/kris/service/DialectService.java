@@ -1,10 +1,9 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DialectDao;
-import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.Language;
-import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Text;
+import com.saint.kris.dao.ScriptDao;
+import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.*;
 import com.saint.kris.exception.AppException;
 import com.saint.kris.repository.DialectRepository;
 import com.saint.kris.repository.dao.DialectDaoRepository;
@@ -18,68 +17,86 @@ import java.util.*;
 
 @Service
 @Slf4j
-@RequiredArgsConstructor
-public class DialectService {
-    private final DialectRepository dialectRepository;
-    private final BaseService services;
+public class DialectService extends WordFacade {
+    private final DialectRepository repository;
 
+    public DialectService(BaseService services,DialectRepository dialectRepository) {
+        super(services);
+        this.repository = dialectRepository;
 
-
-    public Optional<Dialect> findByOrdinal(Integer ordinal) {
-        return dialectRepository.findByOrdinal(ordinal);
     }
 
-    public Dialect add(int rowNum, int ordinal,int scriptOrdinal, int languageOrdinal, int rank, String payload) {
-        log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, rowNum={}, ordinal={}, payload={}", scriptOrdinal, languageOrdinal, rowNum, ordinal, payload);
-        Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal)
+
+    @Override
+    public Dialect add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
+        log.info("Adding dialect with script={}, language={}, row={}, ordinal={}, payload={}", script, language, row, ordinal, payload);
+
+        Script scriptEntity = Optional.ofNullable(getServices().getScriptService().fetchEntity(script))
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("Script not found");
 
                     Map<String,Object> detailMessageArguments = new HashMap<>();
-                    detailMessageArguments.put("script",scriptOrdinal);
-                    detailMessageArguments.put("language",languageOrdinal);
+                    detailMessageArguments.put("script",script);
+                    detailMessageArguments.put("language",language);
                     detailMessageArguments.put("ordinal",ordinal);
-                    detailMessageArguments.put("rowNum",rowNum);
+                    detailMessageArguments.put("row",row);
                     detailMessageArguments.put("payload",payload);
 
-            ErrorResponse errorResponse = ErrorResponse
-                    .builder(e, HttpStatus.NOT_FOUND, "Script.ordinal")
-                    .detailMessageArguments(detailMessageArguments)
-                    .build();
+                    ErrorResponse errorResponse = ErrorResponse
+                            .builder(e, HttpStatus.NOT_FOUND, "Script.ordinal")
+                            .detailMessageArguments(detailMessageArguments)
+                            .build();
 
                     return new AppException("please provided an existing script", errorResponse);
-        });
+                });
 
-        Language language = services.getLanguageService().findByOrdinal(languageOrdinal)
+        Language languageEntity = Optional.ofNullable(getServices().getLanguageService().fetchEntity(language))
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("language not found");
 
                     ErrorResponse errorResponse = ErrorResponse
                             .builder(e, HttpStatus.NOT_FOUND, "language.ordinal")
-                            .detailMessageArguments(Map.of("language",Map.of("ordinal",scriptOrdinal)))
+                            .detailMessageArguments(Map.of("language",Map.of("ordinal",script)))
                             .build();
 
                     return new AppException("please provided an existing language", errorResponse);
                 });
 
-        Dialect dialect = dialectRepository.findByOrdinal(ordinal)
+        Dialect dialectEntity = Optional.ofNullable(fetchEntity(dialect))
                 .orElse(Dialect.builder()
                         .ordinal(ordinal)
                         .build());
 
 
-        dialect = dialectRepository.save(dialect);
+        dialectEntity = repository.save(dialectEntity);
 
-       Text text = services.getTextService().add(dialect,script,language,dialect,rowNum,payload,rank);
-
-        return dialect;
+        Text text = getServices().getTextService().add(dialectEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank);
+        return dialectEntity;
     }
 
-    public Optional<Dialect> findEntityByOrdinal(int dialect) {
-        return dialectRepository.findByOrdinal(dialect);
+    @Override
+    public DialectDao fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinal(ordinal);
     }
 
+    @Override
+    public WordDao fetch(UUID ordinal) {
+        return null;
+    }
+
+
+    @Override
+    public Dialect fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
+
+    @Override
+    public Word fetchEntity(UUID ordinal) {
+        return null;
+    }
+
+    @Override
     public List<DialectDao> fetchAll() {
-        return dialectRepository.findAllProjectedBy();
+        return repository.findAllProjectedBy();
     }
 }

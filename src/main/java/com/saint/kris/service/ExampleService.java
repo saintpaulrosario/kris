@@ -1,15 +1,11 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ExampleDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.ExampleRepository;
 import jakarta.persistence.PersistenceException;
-import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
-import org.hibernate.NonUniqueResultException;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -31,13 +27,13 @@ public class ExampleService extends WordFacade {
     @Override
     public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
         try {
-
             log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, payload, rank);
-            Script scriptEntity = getServices().getScriptService().findEntityByOrdinal(script).orElseThrow();
-            Language languageEntity =  getServices().getLanguageService().findByOrdinal(language).orElseThrow();
-            Dialect dialectEntity = getServices().getDialectService().findByOrdinal(dialect).orElseThrow();
 
-            Example example = repository.findByOrdinal(ordinal)
+            Script scriptEntity = Optional.ofNullable(getServices().getScriptService().fetchEntity(script)).orElseThrow();
+            Language languageEntity = Optional.ofNullable(getServices().getLanguageService().fetchEntity(language)).orElseThrow();
+            Dialect dialectEntity = Optional.ofNullable(getServices().getDialectService().fetchEntity(dialect)).orElseThrow();
+
+            Example example = Optional.ofNullable(repository.findByOrdinal(ordinal))
                     .orElse(Example.builder().ordinal(ordinal)
                             .build());
 
@@ -54,29 +50,37 @@ public class ExampleService extends WordFacade {
     }
 
     @Override
-    Example fetchEntityByOrdinal(Integer ordinal) {
-        return repository.findByOrdinal(ordinal).orElse(null);
+    public ExampleDao fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinal(ordinal);
+    }
+
+    @Override
+    public ExampleDao fetch(UUID sku) {
+        return repository.findProjectedBySku(sku);
+    }
+
+    @Override
+    public Collection<ExampleDao> fetchAll() {
+        return repository.findAllProjectedBy();
+    }
+
+    @Override
+    public Example fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
+
+    @Override
+    public Example fetchEntity(UUID sku) {
+        return repository.findBySku(sku);
     }
 
 
     public Example add(Example example, int script, int language, int dialect, int ordinal, int rank) {
-        Word word =  Optional.ofNullable(getServices().getWordService().fetchEntityByOrdinal(ordinal)).orElseThrow();
+        Word word =  Optional.ofNullable(getServices().getWordService().fetchEntity(ordinal)).orElseThrow();
         example.getWords().add(word);
         example = repository.save(example);
         getServices().getExamplePayloadService().update(example,ordinal,script,language,dialect,rank);
         return example;
     }
 
-
-    public Optional<ExampleDao> findByOrdinal(Integer ordinalValue) {
-        return repository.findProjectedByOrdinal(ordinalValue);
-    }
-
-    public Optional<ExampleDao> findBySku(UUID sku) {
-        return repository.findProjectedBySku(sku);
-    }
-
-    public Collection<ExampleDao> findAll() {
-        return repository.findAllProjectedBy();
-    }
 }

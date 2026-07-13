@@ -29,10 +29,10 @@ public class ScriptController extends BaseLoader {
     final ModelMapper modelMapper;
 
     @GetMapping
-    public ResponseEntity<ApiResult<List<ScriptDao>>> retrieveAll() {
-        List<ScriptDao>  results = scriptService.fetchAll();
+    public ResponseEntity<ApiResult<Collection<ScriptDao>>> retrieveAll() {
+        Collection<ScriptDao>  results = scriptService.fetchAll();
 
-        ApiResult<List<ScriptDao>> payload = ApiResult.<List<ScriptDao>>builder()
+        ApiResult<Collection<ScriptDao>> payload = ApiResult.<Collection<ScriptDao>>builder()
                 .payload(results)
                 .build();
 
@@ -58,8 +58,8 @@ public class ScriptController extends BaseLoader {
                     if(refCols.getWord().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
                         int rowNum = getNumeric(refRow, sheetCols.getWord().getRow());
                         int rank  = getNumeric(row, sheetCols.getWord().getRank());
-                        String text = getText(row, sheetCols.getWord().getText());
-                        Script result = scriptService.add(rowNum, ordinal,text,rank);
+                        String payload = getText(row, sheetCols.getWord().getText());
+                        Script result = scriptService.add(rowNum, ordinal,null,null,null,null,payload);
                         results.add(result);
                     }
                 }
@@ -87,10 +87,10 @@ public class ScriptController extends BaseLoader {
         ScriptDao payload;
         if(ordinal){
             Integer ordinalValue = Integer.parseInt(identifier);
-            payload = scriptService.findByOrdinal(ordinalValue).orElseThrow(()-> new RuntimeException("not found"));
+            payload = Optional.ofNullable(scriptService.fetch(ordinalValue)).orElseThrow(()-> new RuntimeException("not found"));
         }else{
             UUID identifierUuid = UUID.fromString(identifier);
-            payload = scriptService.findBySku(identifierUuid).orElseThrow(()-> new RuntimeException("not found"));
+            payload = Optional.ofNullable(scriptService.fetch(identifierUuid)).orElseThrow(()-> new RuntimeException("not found"));
         }
 
         ApiResult<ScriptDao> apiResult = ApiResult.<ScriptDao>builder()

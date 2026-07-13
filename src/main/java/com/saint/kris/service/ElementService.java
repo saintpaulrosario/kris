@@ -1,17 +1,9 @@
 package com.saint.kris.service;
 
-import com.saint.kris.entity.*;
-import com.saint.kris.exception.AppException;
 import com.saint.kris.repository.ElementRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.ErrorResponse;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Service
 @Slf4j
@@ -21,56 +13,56 @@ public class ElementService{
     private final BaseService services;
 
 
-    public Type add(int scriptOrdinal, int languageOrdinal, int dialectOrdinal, int rowNum, int ordinal, int rank, String payload) {
-
-        log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}," +
-                        " rowNum={}, ordinal={}, payload={}",
-                scriptOrdinal, languageOrdinal, dialectOrdinal, rowNum, ordinal, payload);
-        Script script = services.getScriptService().findEntityByOrdinal(scriptOrdinal)
-                .orElseThrow(()-> {
-                    Exception e = new RuntimeException("Script not found");
-
-                    Map<String,Object> detailMessageArguments = new HashMap<>();
-                    detailMessageArguments.put("script",scriptOrdinal);
-                    detailMessageArguments.put("language",languageOrdinal);
-                    detailMessageArguments.put("ordinal",ordinal);
-                    detailMessageArguments.put("rowNum",rowNum);
-                    detailMessageArguments.put("payload",payload);
-
-                    ErrorResponse errorResponse = ErrorResponse
-                            .builder(e, HttpStatus.NOT_FOUND, "Script.ordinal")
-                            .detailMessageArguments(detailMessageArguments)
-                            .build();
-
-                    return new AppException("please provided an existing script", errorResponse);
-                });
-
-        Language language = services.getLanguageService().findByOrdinal(languageOrdinal)
-                .orElseThrow(()-> {
-                    Exception e = new RuntimeException("language not found");
-
-                    ErrorResponse errorResponse = ErrorResponse
-                            .builder(e, HttpStatus.NOT_FOUND, "language.ordinal")
-                            .detailMessageArguments(Map.of("language",Map.of("ordinal",scriptOrdinal)))
-                            .build();
-
-                    return new AppException("please provided an existing language", errorResponse);
-                });
-
-        Dialect dialect = services.getDialectService().findByOrdinal(dialectOrdinal).orElseThrow(()-> new RuntimeException("dialect not found"));
-
-        Type type = elementRepository.findByOrdinal(ordinal).orElseGet(()->
-                elementRepository.save(Type.builder()
-                .ordinal(ordinal)
-                .build()));
-
-        type = elementRepository.save(type);
-        Text text = services.getTextService().add(type,script,language,dialect,rowNum,payload,rank);
-
-        return type;
-    }
-
-    public List<Type> findEntitiesByOrdinals(List<Integer> elements) {
-        return elementRepository.findAllByOrdinalIn(elements);
-    }
+//    public Type add(int scriptOrdinal, int languageOrdinal, int dialectOrdinal, int rowNum, int ordinal, int rank, String payload) {
+//
+//        log.info("Adding dialect with scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}," +
+//                        " rowNum={}, ordinal={}, payload={}",
+//                scriptOrdinal, languageOrdinal, dialectOrdinal, rowNum, ordinal, payload);
+//        Script script = services.getScriptService().fetchEntity(scriptOrdinal)
+//                .orElseThrow(()-> {
+//                    Exception e = new RuntimeException("Script not found");
+//
+//                    Map<String,Object> detailMessageArguments = new HashMap<>();
+//                    detailMessageArguments.put("script",scriptOrdinal);
+//                    detailMessageArguments.put("language",languageOrdinal);
+//                    detailMessageArguments.put("ordinal",ordinal);
+//                    detailMessageArguments.put("rowNum",rowNum);
+//                    detailMessageArguments.put("payload",payload);
+//
+//                    ErrorResponse errorResponse = ErrorResponse
+//                            .builder(e, HttpStatus.NOT_FOUND, "Script.ordinal")
+//                            .detailMessageArguments(detailMessageArguments)
+//                            .build();
+//
+//                    return new AppException("please provided an existing script", errorResponse);
+//                });
+//
+//        Language language = services.getLanguageService().findByOrdinal(languageOrdinal)
+//                .orElseThrow(()-> {
+//                    Exception e = new RuntimeException("language not found");
+//
+//                    ErrorResponse errorResponse = ErrorResponse
+//                            .builder(e, HttpStatus.NOT_FOUND, "language.ordinal")
+//                            .detailMessageArguments(Map.of("language",Map.of("ordinal",scriptOrdinal)))
+//                            .build();
+//
+//                    return new AppException("please provided an existing language", errorResponse);
+//                });
+//
+//        Dialect dialect = services.getDialectService().findByOrdinal(dialectOrdinal).orElseThrow(()-> new RuntimeException("dialect not found"));
+//
+//        Type type = elementRepository.findByOrdinal(ordinal).orElseGet(()->
+//                elementRepository.save(Type.builder()
+//                .ordinal(ordinal)
+//                .build()));
+//
+//        type = elementRepository.save(type);
+//        Text text = services.getTextService().add(type,script,language,dialect,rowNum,payload,rank);
+//
+//        return type;
+//    }
+//
+//    public List<Type> findEntitiesByOrdinals(List<Integer> elements) {
+//        return elementRepository.findAllByOrdinalIn(elements);
+//    }
 }

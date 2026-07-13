@@ -29,9 +29,9 @@ public class LanguageController extends BaseLoader {
     private final LanguageService languageService;
 
     @GetMapping
-    public ResponseEntity<ApiResult<List<LanguageDao>>> retrieveAll(){
-        List<LanguageDao> results = languageService.fetchAll();
-        ApiResult<List<LanguageDao>> payload = ApiResult.<List<LanguageDao>>builder()
+    public ResponseEntity<ApiResult<Collection<LanguageDao>>> retrieveAll(){
+        Collection<LanguageDao> results = languageService.fetchAll();
+        ApiResult<Collection<LanguageDao>> payload = ApiResult.<Collection<LanguageDao>>builder()
                 .payload(results)
                 .build();
 
@@ -57,8 +57,8 @@ public class LanguageController extends BaseLoader {
                         int script = getNumeric(row, sheetCols.getScript().getOrdinal());
                         int rank  = getNumeric(row, sheetCols.getWord().getRank());
                         int rowNum = getNumeric(row, sheetCols.getWord().getRow());
-                        String text = getText(row, sheetCols.getWord().getText());
-                        Language result = languageService.add(rowNum, ordinal,script,text,rank);
+                        String payload = getText(row, sheetCols.getWord().getText());
+                        Language result = languageService.add(rowNum, ordinal,script,null,null,rank,payload);
                         results.add(result);
                     }
                 }

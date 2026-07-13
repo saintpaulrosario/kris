@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface DialectRepository extends JpaRepository<Dialect, UUID> {
-    Optional<Dialect> findByOrdinal(Integer ordinal);
-
+    Dialect findByOrdinal(Integer ordinal);
+    DialectDao findProjectedByOrdinal(Integer ordinal);
     List<DialectDao> findAllProjectedBy();
 }
