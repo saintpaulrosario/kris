@@ -29,11 +29,11 @@ public class ExampleService extends WordFacade {
         try {
             log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, payload, rank);
 
-            Script scriptEntity = Optional.ofNullable(getServices().getScriptService().fetchEntity(script)).orElseThrow();
-            Language languageEntity = Optional.ofNullable(getServices().getLanguageService().fetchEntity(language)).orElseThrow();
-            Dialect dialectEntity = Optional.ofNullable(getServices().getDialectService().fetchEntity(dialect)).orElseThrow();
+            Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow();
+            Language languageEntity = getServices().getLanguageService().fetchEntity(language).orElseThrow();
+            Dialect dialectEntity = getServices().getDialectService().fetchEntity(dialect).orElseThrow();
 
-            Example example = Optional.ofNullable(repository.findByOrdinal(ordinal))
+            Example example = repository.findByOrdinal(ordinal)
                     .orElse(Example.builder().ordinal(ordinal)
                             .build());
 
@@ -50,12 +50,12 @@ public class ExampleService extends WordFacade {
     }
 
     @Override
-    public ExampleDao fetch(Integer ordinal) {
+    public Optional<ExampleDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public ExampleDao fetch(UUID sku) {
+    public Optional<ExampleDao> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
@@ -65,18 +65,18 @@ public class ExampleService extends WordFacade {
     }
 
     @Override
-    public Example fetchEntity(Integer ordinal) {
+    public Optional<Example> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public Example fetchEntity(UUID sku) {
+    public Optional<Example> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
 
 
     public Example add(Example example, int script, int language, int dialect, int ordinal, int rank) {
-        Word word =  Optional.ofNullable(getServices().getWordService().fetchEntity(ordinal)).orElseThrow();
+        Word word =  getServices().getWordService().fetchEntity(ordinal).orElseThrow();
         example.getWords().add(word);
         example = repository.save(example);
         getServices().getExamplePayloadService().update(example,ordinal,script,language,dialect,rank);

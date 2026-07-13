@@ -30,7 +30,7 @@ public class DialectController extends BaseLoader {
 
     @GetMapping
     public ResponseEntity<ApiResult<Collection<DialectDao>>> retrieveAll(){
-        List<DialectDao> results = dialectService.fetchAll();
+        Collection<DialectDao> results = dialectService.fetchAll();
         ApiResult<Collection<DialectDao>> apiResult = ApiResult.<Collection<DialectDao>>builder()
                 .payload(results)
                 .build();

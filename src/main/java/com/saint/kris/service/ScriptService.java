@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Script;
@@ -35,7 +36,7 @@ public class ScriptService extends WordFacade {
 
     @Override
     public Script add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
-        Script entity = Optional.ofNullable(repository.findByOrdinal(ordinal))
+        Script entity = repository.findByOrdinal(ordinal)
                 .orElseGet(()-> repository.save(Script.builder()
                         .ordinal(ordinal)
                         .build()));
@@ -46,12 +47,12 @@ public class ScriptService extends WordFacade {
     }
 
     @Override
-    public ScriptDao fetch(Integer ordinal) {
+    public Optional<ScriptDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public ScriptDao fetch(UUID sku) {
+    public Optional<ScriptDao> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
@@ -62,12 +63,12 @@ public class ScriptService extends WordFacade {
 
 
     @Override
-    public Script fetchEntity(Integer ordinal) {
+    public Optional<Script> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public Script fetchEntity(UUID sku) {
+    public Optional<Script> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
 }

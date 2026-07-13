@@ -27,7 +27,7 @@ public class LanguageService extends WordFacade {
     public Language add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
         log.info("Adding language with row {}, ordinal {}, script ordinal {}, payload {}, rank {}", row, ordinal, script, payload, rank);
 
-        Script scriptEntity = Optional.ofNullable(getServices().getScriptService().fetchEntity(script)).orElseThrow(() -> {
+        Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow(() -> {
 
                     Exception e = new RuntimeException("Script not found");
                     Map<String,Object> detailMessageArguments = new HashMap<>();
@@ -40,7 +40,7 @@ public class LanguageService extends WordFacade {
                 }
         );
 
-        Language languageEntity = Optional.ofNullable(fetchEntity(ordinal)).orElseGet(()-> repository.save(Language.builder()
+        Language languageEntity = fetchEntity(ordinal).orElseGet(()-> repository.save(Language.builder()
                         .ordinal(language)
                 .build()));
 
@@ -50,12 +50,12 @@ public class LanguageService extends WordFacade {
     }
 
     @Override
-    public WordDao fetch(Integer ordinal) {
+    public Optional<WordDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public WordDao fetch(UUID sku) {
+    public Optional<WordDao> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
@@ -65,12 +65,12 @@ public class LanguageService extends WordFacade {
     }
 
     @Override
-    public Language fetchEntity(Integer ordinal) {
+    public Optional<Language> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public Language fetchEntity(UUID sku) {
+    public Optional<Language> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
 }

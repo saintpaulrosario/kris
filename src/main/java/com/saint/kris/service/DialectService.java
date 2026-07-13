@@ -31,7 +31,7 @@ public class DialectService extends WordFacade {
     public Dialect add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
         log.info("Adding dialect with script={}, language={}, row={}, ordinal={}, payload={}", script, language, row, ordinal, payload);
 
-        Script scriptEntity = Optional.ofNullable(getServices().getScriptService().fetchEntity(script))
+        Script scriptEntity = getServices().getScriptService().fetchEntity(script)
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("Script not found");
 
@@ -50,7 +50,7 @@ public class DialectService extends WordFacade {
                     return new AppException("please provided an existing script", errorResponse);
                 });
 
-        Language languageEntity = Optional.ofNullable(getServices().getLanguageService().fetchEntity(language))
+        Language languageEntity = getServices().getLanguageService().fetchEntity(language)
                 .orElseThrow(()-> {
                     Exception e = new RuntimeException("language not found");
 
@@ -62,7 +62,7 @@ public class DialectService extends WordFacade {
                     return new AppException("please provided an existing language", errorResponse);
                 });
 
-        Dialect dialectEntity = Optional.ofNullable(fetchEntity(dialect))
+        Dialect dialectEntity = fetchEntity(dialect)
                 .orElse(Dialect.builder()
                         .ordinal(ordinal)
                         .build());
@@ -75,28 +75,28 @@ public class DialectService extends WordFacade {
     }
 
     @Override
-    public DialectDao fetch(Integer ordinal) {
+    public Optional<DialectDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public WordDao fetch(UUID ordinal) {
+    public Optional<WordDao> fetch(UUID ordinal) {
         return null;
     }
 
 
     @Override
-    public Dialect fetchEntity(Integer ordinal) {
+    public Optional<Dialect> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public Word fetchEntity(UUID ordinal) {
+    public Optional<Dialect> fetchEntity(UUID ordinal) {
         return null;
     }
 
     @Override
-    public List<DialectDao> fetchAll() {
+    public Collection<DialectDao> fetchAll() {
         return repository.findAllProjectedBy();
     }
 }

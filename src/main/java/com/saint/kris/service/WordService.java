@@ -33,12 +33,12 @@ public class WordService extends WordFacade {
             log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, rowNum, payload);
 
 
-            Script script = Optional.ofNullable(getServices().getScriptService().fetchEntity(scriptOrdinal)).orElseThrow();
-            Language language = Optional.ofNullable(getServices().getLanguageService().fetchEntity(languageOrdinal)).orElseThrow();
-            Dialect dialect = Optional.ofNullable(getServices().getDialectService().fetchEntity(dialectOrdinal)).orElseThrow();
+            Script script = getServices().getScriptService().fetchEntity(scriptOrdinal).orElseThrow();
+            Language language = getServices().getLanguageService().fetchEntity(languageOrdinal).orElseThrow();
+            Dialect dialect = getServices().getDialectService().fetchEntity(dialectOrdinal).orElseThrow();
 
 
-            Word word = Optional.ofNullable(fetchEntity(ordinal)).orElse(Word.builder()
+            Word word = fetchEntity(ordinal).orElse(Word.builder()
                     .ordinal(ordinal)
                     .build());
 
@@ -53,13 +53,13 @@ public class WordService extends WordFacade {
     }
 
     @Override
-    public WordDao fetch(Integer ordinal) {
+    public Optional<WordDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public WordDao fetch(UUID ordinal) {
-        return null;
+    public Optional<WordDao> fetch(UUID sku) {
+        return repository.findProjectedBySku(sku);
     }
 
     @Override
@@ -68,13 +68,13 @@ public class WordService extends WordFacade {
     }
 
     @Override
-    public Word fetchEntity(Integer ordinal) {
+    public Optional<Word> fetchEntity(Integer ordinal) {
         return repository.findByOrdinalAndType(ordinal,"WORD");
     }
 
     @Override
-    public Word fetchEntity(UUID ordinal) {
-        return null;
+    public Optional<Word> fetchEntity(UUID sku) {
+        return repository.findBySku(sku);
     }
 
 

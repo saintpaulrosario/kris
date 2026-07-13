@@ -12,11 +12,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ScriptRepository extends JpaRepository<Script, UUID> {
-    Script findByOrdinal(Integer ordinal);
-    Script findBySku(UUID sku);
-    ScriptDao findProjectedByOrdinal(Integer ordinal);
+    Optional<Script> findByOrdinal(Integer ordinal);
+    Optional<Script> findBySku(UUID sku);
+    Optional<ScriptDao> findProjectedByOrdinal(Integer ordinal);
 
-    ScriptDao findProjectedBySku(UUID sku);
+    Optional<ScriptDao>  findProjectedBySku(UUID sku);
 
     Collection<ScriptDao> findAllProjectedBy();
 

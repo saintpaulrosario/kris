@@ -11,11 +11,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface LanguageRepository extends JpaRepository<Language, UUID> {
-    Language findByOrdinal(Integer ordinal);
+    Optional<Language> findByOrdinal(Integer ordinal);
     Collection<LanguageDao> findAllProjectedBy();
-    Language findBySku(UUID sku);
+    Optional<Language> findBySku(UUID sku);
 
-    WordDao findProjectedByOrdinal(Integer ordinal);
+    Optional<WordDao> findProjectedByOrdinal(Integer ordinal);
 
-    WordDao findProjectedBySku(UUID sku);
+    Optional<WordDao> findProjectedBySku(UUID sku);
 }

@@ -105,14 +105,10 @@ public class WordController extends BaseLoader implements WordApi {
         }
         else if(!ObjectUtils.isEmpty(sku)){
             UUID skuUuid = UUID.fromString(identifier);
-            payload = wordService.fetch(skuUuid);
+            payload = wordService.fetch(skuUuid).orElseThrow();
         }else {
             Integer ordinalInt = Integer.parseInt(identifier);
-            payload = wordService.fetch(ordinalInt);
-        }
-
-        if(ObjectUtils.isEmpty(payload)) {
-            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+            payload = wordService.fetch(ordinalInt).orElseThrow();
         }
 
         WordEvent wordEvent = WordEvent.builder()

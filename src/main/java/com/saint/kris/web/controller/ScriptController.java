@@ -87,10 +87,10 @@ public class ScriptController extends BaseLoader {
         ScriptDao payload;
         if(ordinal){
             Integer ordinalValue = Integer.parseInt(identifier);
-            payload = Optional.ofNullable(scriptService.fetch(ordinalValue)).orElseThrow(()-> new RuntimeException("not found"));
+            payload = scriptService.fetch(ordinalValue).orElseThrow(()-> new RuntimeException("not found"));
         }else{
             UUID identifierUuid = UUID.fromString(identifier);
-            payload = Optional.ofNullable(scriptService.fetch(identifierUuid)).orElseThrow(()-> new RuntimeException("not found"));
+            payload = scriptService.fetch(identifierUuid).orElseThrow(()-> new RuntimeException("not found"));
         }
 
         ApiResult<ScriptDao> apiResult = ApiResult.<ScriptDao>builder()

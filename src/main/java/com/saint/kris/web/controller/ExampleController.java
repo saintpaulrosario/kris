@@ -102,10 +102,10 @@ public class ExampleController extends BaseLoader {
         ExampleDao payload;
         if (ordinal) {
             Integer ordinalValue = Integer.parseInt(identifier);
-            payload = Optional.ofNullable(exampleService.fetch(ordinalValue)).orElseThrow();
+            payload = exampleService.fetch(ordinalValue).orElseThrow();
         } else {
             UUID identifierUuid = UUID.fromString(identifier);
-            payload = Optional.ofNullable(exampleService.fetch(identifierUuid)).orElseThrow();
+            payload = exampleService.fetch(identifierUuid).orElseThrow();
         }
         ApiResult<ExampleDao> apiResult = ApiResult.<ExampleDao>builder()
                 .payload(payload)
