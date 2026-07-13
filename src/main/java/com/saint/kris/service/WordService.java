@@ -34,29 +34,50 @@ public class WordService extends WordFacade {
             log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, script, language, dialect, row, payload);
 
             Word scriptEntity = null;
-            Word languageEntity = null;
-            Word dialectEntity =  null;
-            if(!ObjectUtils.isEmpty(script)){
-                 scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
+            Word languageEntity;
+            Word dialectEntity;
+            Word wordEntity = null;
+
+            if( ObjectUtils.isEmpty(language) && ObjectUtils.isEmpty(dialect)){
+                wordEntity =  fetchEntity(script).orElseGet(()-> repository.save(Word.builder()
+                        .ordinal(script)
+                        .build()));
+
+                scriptEntity = wordEntity;
+                languageEntity = scriptEntity;
+                dialectEntity = scriptEntity;
             }
-            if(ObjectUtils.isEmpty(language)){
-                languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
+            else if(ObjectUtils.isEmpty(language)){
+                scriptEntity  =  fetchEntity(script).orElseGet(()-> repository.save(Word.builder()
+                        .ordinal(script)
+                        .build()));
+
+               languageEntity = scriptEntity;
+               dialectEntity = scriptEntity;
+            }else if(ObjectUtils.isEmpty(dialect)){
+                languageEntity = fetchEntity(language).orElseGet(()-> repository.save(Word.builder()
+                                .ordinal(language)
+                        .build()));
+
+                dialectEntity = languageEntity;
+
             }
-            if(ObjectUtils.isEmpty(dialect)){
-                 dialectEntity = getServices().getWordService().fetchEntity(dialect).orElseThrow();
+
+            else{
+                languageEntity = fetchEntity(language).orElseThrow();
+                scriptEntity = fetchEntity(dialect).orElseThrow();
+                dialectEntity = fetchEntity(script).orElseThrow();
+
+                wordEntity = fetchEntity(ordinal).orElse(Word.builder()
+                        .ordinal(ordinal)
+                        .build());
             }
 
+            wordEntity = repository.save(wordEntity);
 
-
-            Word word = fetchEntity(ordinal).orElse(Word.builder()
-                    .ordinal(ordinal)
-                    .build());
-
-            word = repository.save(word);
-
-            Text text = getServices().getTextService().add(word,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root);
-            word.getTexts().add(text);
-            return word;
+            Text text = getServices().getTextService().add(wordEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root);
+            wordEntity.getTexts().add(text);
+            return wordEntity;
         } catch (DataIntegrityViolationException e) {
             throw new RuntimeException(e);
         }

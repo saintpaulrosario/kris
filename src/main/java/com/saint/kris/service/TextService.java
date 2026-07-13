@@ -43,10 +43,18 @@ public class TextService extends TextFacade<Text,TextDao> {
     public Text add(Word word, Word script,  Word language, Word dialect, Integer row,
                     String payload, Integer rank, Integer root) {
 
-        Text text = findByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
-                .orElse(Text.builder()
-                        .ordinal(word.getOrdinal())
-                        .build());
+        Text text;
+        if(ObjectUtils.isEmpty(script)){
+            text = fetchEntity(word.getOrdinal()).orElse(Text.builder()
+                            .ordinal(word.getOrdinal())
+                    .build());
+        }else{
+             text = findByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
+                    .orElse(Text.builder()
+                            .ordinal(word.getOrdinal())
+                            .build());
+        }
+
         // for ease of update
         text.setWord(word);
         text.setScript(script);
