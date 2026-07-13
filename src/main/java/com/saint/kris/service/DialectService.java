@@ -62,7 +62,7 @@ public class DialectService extends WordFacade<Dialect,DialectDao> {
                     return new AppException("please provided an existing language", errorResponse);
                 });
 
-        Dialect dialectEntity = fetchEntity(dialect)
+        Dialect dialectEntity = fetchEntity(ordinal)
                 .orElse(Dialect.builder()
                         .ordinal(ordinal)
                         .build());

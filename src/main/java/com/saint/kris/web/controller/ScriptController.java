@@ -59,7 +59,7 @@ public class ScriptController extends BaseLoader {
                         int rowNum = getNumeric(refRow, sheetCols.getWord().getRow());
                         int rank  = getNumeric(row, sheetCols.getWord().getRank());
                         String payload = getText(row, sheetCols.getWord().getText());
-                        Script result = scriptService.add(rowNum, ordinal,null,null,null,null,payload);
+                        Script result = scriptService.add(rowNum, ordinal,null,null,null,rank,payload);
                         results.add(result);
                     }
                 }

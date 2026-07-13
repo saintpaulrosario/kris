@@ -22,7 +22,7 @@ public class TextController {
 
     @GetMapping
     public ResponseEntity<ApiResult<Collection<TextDao>>> retrieveAll() {
-        var payload = textService.retrieveAll();
+        var payload = textService.fetchAll();
 
         ApiResult<Collection<TextDao>> apiResult = ApiResult.<Collection<TextDao>>builder()
                 .payload(payload)
@@ -82,7 +82,7 @@ public class TextController {
             @PathVariable UUID identifier) {
 
 
-        TextDao payload = textService.retrieveBySku(identifier)
+        TextDao payload = textService.fetch(identifier)
                 .orElseThrow(()-> new RuntimeException("not found"));
 
         ApiResult<TextDao> apiResult = ApiResult.<TextDao>builder()
