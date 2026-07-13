@@ -33,19 +33,7 @@ public class Word extends BaseIdentifier {
     @Builder.Default
     private Collection<Text> texts = new ArrayList<>();
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Collection<Content> contents = new ArrayList<>();
-
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private Collection<Example> examples = new ArrayList<>();
-
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
-
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Collection<Payload> wordPayloads = new ArrayList<>();
 }

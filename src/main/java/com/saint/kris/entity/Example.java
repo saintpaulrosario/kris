@@ -28,6 +28,6 @@ public class Example extends Word {
     @JoinTable(name = "example_payloads",
             joinColumns = @JoinColumn(name = "example_id"),
             inverseJoinColumns = @JoinColumn(name = "payload_id"))
-    @Getter
-    private Collection<Payload> examplePayloads = new ArrayList<>();
+   @Builder.Default
+    private Collection<Payload> payloads = new ArrayList<>();
 }

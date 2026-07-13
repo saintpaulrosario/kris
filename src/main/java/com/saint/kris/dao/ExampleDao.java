@@ -10,5 +10,5 @@ public interface ExampleDao extends WordDao{
     Collection<BaseIdentifierDao> getWords();
 
     @JsonProperty("payloads")
-    Collection<BaseIdentifierDao> getExamplePayloads();
+    Collection<BaseIdentifierDao> getPayloads();
 }

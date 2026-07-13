@@ -10,10 +10,6 @@ import java.util.List;
 public interface WordDao extends BaseIdentifierDao {
     List<BaseIdentifierDao> getTexts();
     List<BaseIdentifierDao> getContents();
-
-    @JsonProperty("payloads")
-    List<BaseIdentifierDao> getWordPayloads();
-
     List<BaseIdentifierDao> getImages();
 
     //List<BaseIdentifierDao> getRoots();
