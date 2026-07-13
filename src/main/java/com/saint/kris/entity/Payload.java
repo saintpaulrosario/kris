@@ -84,5 +84,4 @@ public class Payload extends BaseIdentifier{
 
     @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private Collection<Example> examples = new ArrayList<>();
-
 }
