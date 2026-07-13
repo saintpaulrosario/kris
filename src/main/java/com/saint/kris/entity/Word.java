@@ -23,7 +23,7 @@ import java.util.Collection;
         discriminatorType = DiscriminatorType.STRING
 )
 @DiscriminatorValue("WORD")
-public class Word extends BaseIdentifier {
+public class Word<T,P> extends BaseIdentifier {
 
     @Column(name = "type", insertable = false, updatable = false)
     @EqualsAndHashCode.Include
@@ -31,7 +31,7 @@ public class Word extends BaseIdentifier {
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private Collection<Text> texts = new ArrayList<>();
+    private Collection<T> texts = new ArrayList<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
@@ -47,5 +47,5 @@ public class Word extends BaseIdentifier {
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private Collection<Payload> payloads = new ArrayList<>();
+    private Collection<P> payloads = new ArrayList<>();
 }

@@ -81,8 +81,8 @@ public class Payload extends BaseIdentifier{
     @Builder.Default
     private Collection<Sound> sounds = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "payload", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
+
+    @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private Collection<Example> examples = new ArrayList<>();
 
 }

@@ -16,7 +16,8 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @DiscriminatorValue("EXAMPLE")
-public class Example extends Word {
+public class Example extends Word<ExamplePayload,ExampleText> {
+    private Collection<ExampleText> texts;
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "example_word",
             joinColumns = @JoinColumn(name = "example_id"),
@@ -25,9 +26,9 @@ public class Example extends Word {
     private Collection<Word> words = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "example_payload",
+    @JoinTable(name = "example_payloads",
             joinColumns = @JoinColumn(name = "example_id"),
             inverseJoinColumns = @JoinColumn(name = "payload_id"))
-    private Collection<Payload> payload = new ArrayList<>();
+    private Collection<Payload> payloads = new ArrayList<>();
 
 }
