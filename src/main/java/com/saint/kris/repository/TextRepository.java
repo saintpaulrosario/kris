@@ -33,4 +33,6 @@ public interface TextRepository extends JpaRepository<Text, UUID> {
     Optional<TextDao> findProjectedBySku(UUID sku);
 
     Optional<Text> findByScriptAndWord(Script script, Word word);
+
+    Optional<Text> findBySku(UUID sku);
 }

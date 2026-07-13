@@ -20,13 +20,13 @@ import java.util.*;
 
 @Service
 @Getter
-public class TextService {
+public class TextService extends TextFacade<Text,TextDao> {
    private final TextRepository textRepository;
-    private final BaseService services;
 
-    public TextService(TextRepository textRepository, BaseService services) {
+
+    public TextService(BaseService services,TextRepository textRepository) {
+        super(services);
         this.textRepository = textRepository;
-        this.services = services;
     }
 
 
@@ -39,6 +39,7 @@ public class TextService {
      * @return a new instance or updated of @{@link Text}
      */
     @Transactional
+    @Override
     public Text add(Word word, Script script, Language language, Dialect dialect, Integer row,
                     String payload, Integer rank) {
 
@@ -52,22 +53,34 @@ public class TextService {
         text.setScript(script);
 
         text = textRepository.save(text);
-        services.getContentService().add(word,script,language,dialect,text,row,payload,rank);
+        getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank);
 
         return text;
     }
 
-    public Optional<TextDao> findByOrdinal(Integer ordinal){
+    @Override
+    public Optional<TextDao> fetch(Integer ordinal){
         return textRepository.findProjectedByOrdinal(ordinal);
     }
 
-
-    public Collection<TextDao> retrieveAll() {
+    @Override
+    public Collection<TextDao> fetchAll() {
         var results = textRepository.findAllProjectedBy();
         return results;
     }
 
-    public Optional<TextDao> retrieveBySku(UUID sku) {
+    @Override
+    public Optional<TextDao> fetch(UUID sku) {
         return textRepository.findProjectedBySku(sku);
+    }
+
+    @Override
+    public Optional<Text> fetchEntity(Integer ordinal) {
+        return textRepository.findByOrdinal(ordinal);
+    }
+
+    @Override
+    public Optional<Text> fetchEntity(UUID sku) {
+        return textRepository.findBySku(sku);
     }
 }

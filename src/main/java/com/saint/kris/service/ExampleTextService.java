@@ -1,5 +1,7 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.ExampleDao;
+import com.saint.kris.dao.ExampleTextDao;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ExampleTextRepository;
@@ -11,18 +13,22 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
-public class ExampleTextService extends TextService {
+public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> {
     private final ExampleTextRepository repository;
 
-    public ExampleTextService(TextRepository textRepository, BaseService services, ExampleTextRepository repository) {
-        super(textRepository, services);
+    public ExampleTextService(BaseService services,ExampleTextRepository repository) {
+        super(services);
         this.repository = repository;
     }
 
 
-    public ExampleText add(Example word, Script script, Language language, Dialect dialect, Integer row, String payload, Integer rank) {
+    @Override
+    public ExampleText add(Word word, Script script, Language language, Dialect dialect, Integer row, String payload, Integer rank) {
         try {
             ExampleText text = repository.findByScriptAndWord(script,word).orElse(ExampleText.builder()
                             .ordinal(word.getOrdinal())
@@ -39,8 +45,29 @@ public class ExampleTextService extends TextService {
         }
     }
 
+
     @Override
-    public Collection<TextDao> retrieveAll() {
-        return super.retrieveAll();
+    public Optional<ExampleTextDao> fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinal(ordinal);
+    }
+
+    @Override
+    public Optional<ExampleTextDao> fetch(UUID sku) {
+        return repository.findProjectedBySku(sku);
+    }
+
+    @Override
+    public Optional<ExampleText> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
+
+    @Override
+    public Optional<ExampleText> fetchEntity(UUID sku) {
+        return repository.findBySku(sku);
+    }
+
+    @Override
+    public Collection<ExampleTextDao> fetchAll() {
+        return repository.findAllProjectedBy();
     }
 }

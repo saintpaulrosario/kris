@@ -15,7 +15,7 @@ public interface LanguageRepository extends JpaRepository<Language, UUID> {
     Collection<LanguageDao> findAllProjectedBy();
     Optional<Language> findBySku(UUID sku);
 
-    Optional<WordDao> findProjectedByOrdinal(Integer ordinal);
+    Optional<LanguageDao> findProjectedByOrdinal(Integer ordinal);
 
-    Optional<WordDao> findProjectedBySku(UUID sku);
+    Optional<LanguageDao> findProjectedBySku(UUID sku);
 }

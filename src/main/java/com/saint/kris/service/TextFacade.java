@@ -1,0 +1,25 @@
+package com.saint.kris.service;
+
+import com.saint.kris.entity.*;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+import java.util.Collection;
+import java.util.Optional;
+import java.util.UUID;
+
+@Getter
+@RequiredArgsConstructor
+public abstract class TextFacade<T,V> {
+    private final BaseService services;
+
+    public abstract T add(Word word, Script script, Language language, Dialect dialect, Integer row,
+                    String payload, Integer rank);
+
+    public abstract Optional<V> fetch(Integer ordinal);
+    public abstract Optional<V> fetch(UUID sku);
+    public abstract Optional<T> fetchEntity(Integer ordinal);
+    public abstract Optional<T> fetchEntity(UUID sku);
+
+    public  abstract Collection<V> fetchAll();
+}

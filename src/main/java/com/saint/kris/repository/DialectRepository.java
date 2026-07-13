@@ -13,4 +13,6 @@ public interface DialectRepository extends JpaRepository<Dialect, UUID> {
     Optional<Dialect> findByOrdinal(Integer ordinal);
     Optional<DialectDao> findProjectedByOrdinal(Integer ordinal);
     Collection<DialectDao> findAllProjectedBy();
+
+    Optional<DialectDao> findProjectedBySku(UUID sku);
 }

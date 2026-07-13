@@ -1,7 +1,6 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ExampleDao;
-import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ExampleRepository;
 import jakarta.persistence.PersistenceException;
@@ -9,13 +8,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @Slf4j
-public class ExampleService extends WordFacade {
+public class ExampleService extends WordFacade<Example,ExampleDao> {
     private final ExampleRepository repository;
 
     public ExampleService(BaseService services, ExampleRepository repository) {

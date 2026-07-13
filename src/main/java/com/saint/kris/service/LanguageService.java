@@ -15,7 +15,7 @@ import java.util.*;
 
 @Service
 @Slf4j
-public class LanguageService extends WordFacade {
+public class LanguageService extends WordFacade<Language,LanguageDao> {
     private final LanguageRepository repository;
 
     public LanguageService(BaseService services, LanguageRepository languageRepository) {
@@ -50,12 +50,12 @@ public class LanguageService extends WordFacade {
     }
 
     @Override
-    public Optional<WordDao> fetch(Integer ordinal) {
+    public Optional<LanguageDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public Optional<WordDao> fetch(UUID sku) {
+    public Optional<LanguageDao> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
