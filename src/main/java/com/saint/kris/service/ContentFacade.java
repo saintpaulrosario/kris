@@ -16,6 +16,6 @@ public abstract class ContentFacade<C,V> {
     abstract Optional<C> findByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language);
 
     @Transactional
-    abstract C add(Word word, Script script, Language language, Dialect dialect,
-                       Text text, Integer row, String body, Integer rank);
+    abstract C add(Word word, Word script, Word language, Word dialect,
+                       Text text, Integer row, String body, Integer rank, Integer root);
 }

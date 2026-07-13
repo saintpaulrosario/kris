@@ -22,8 +22,8 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
     }
 
     @Override
-    public Content add(Word word,Script script, Language language, Dialect dialect,
-                        Text text, Integer row,String body, Integer rank) {
+    public Content add(Word word,Word script, Word language, Word dialect,
+                        Text text, Integer row,String body, Integer rank,Integer root) {
         Content content;
         if(ObjectUtils.isEmpty(language)){
             content = contentRepository.findByOrdinalAndScript(text.getOrdinal(),script.getOrdinal()).orElse(null);
@@ -46,7 +46,7 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
 
         content = contentRepository.save(content);
 
-        Payload payload = getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank);
+        Payload payload = getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
         return content;
     }
 

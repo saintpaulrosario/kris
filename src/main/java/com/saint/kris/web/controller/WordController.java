@@ -4,6 +4,7 @@ import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
 import com.saint.kris.event.WordEvent;
 import com.saint.kris.event.WordEventType;
+import com.saint.kris.model.Types;
 import com.saint.kris.service.*;
 import com.saint.kris.service.cache.WordCacheService;
 import com.saint.kris.web.api.BaseLoader;
@@ -30,43 +31,93 @@ import java.util.*;
 @RequiredArgsConstructor
 public class WordController extends BaseLoader implements WordApi {
     private final ModelMapper modelMapper;
-    private final WordService wordService;
+    private final WordService service;
     private final WordCacheService wordCacheService;
     private final ApplicationEventPublisher eventPublisher;
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @Valid DocumentRequest request,
+                                                        @RequestParam(name = "type") Types type) {
         // get the script sheet
 
         Sheet words = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
         ColumRequest sheetCols = request.getSheet().getColumns();
-        List<Word> results = new ArrayList<>();
+        Collection<Word> results = new ArrayList<>();
 
-        for(Row row : words){
-            if(!isRowEmpty(row)){
-                int rowNum = getNumeric(row, sheetCols.getWord().getRow());
-                int ordinal = getNumeric(row, sheetCols.getWord().getOrdinal());
-                int script = getNumeric(row, sheetCols.getScript().getOrdinal());
-                int language = getNumeric(row, sheetCols.getLanguage().getOrdinal());
-                int dialect = getNumeric(row, sheetCols.getDialect().getOrdinal());
-                int rank = getNumeric(row, sheetCols.getWord().getRank());
-                String text = getText(row, sheetCols.getWord().getText());
-                rank = rank == 0 ? 1 : rank;
+        if(Types.SCRIPT.equals(type) || Types.DIALECT.equals(type) || Types.LANGUAGE.equals(type)){
+            results = add(type,request);
+        }else{
+            for(Row word : words){
+                if(!isRowEmpty(word)){
+                    Integer row = getNumeric(word, sheetCols.getWord().getRow());
+                    Integer ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
+                    Integer script = getNumeric(word, sheetCols.getScript().getOrdinal());
+                    Integer language = getNumeric(word, sheetCols.getLanguage().getOrdinal());
+                    Integer dialect = getNumeric(word, sheetCols.getDialect().getOrdinal());
+                    Integer rank = getNumeric(word, sheetCols.getWord().getRank());
+                    Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
+                    String text = getText(word, sheetCols.getWord().getText());
 
-                Word word = wordService.add(rowNum, ordinal, script, language, dialect, rank, text);
-                results.add(word);
+                    Word result = service.add(row, ordinal, script, language, dialect, rank, text,root);
+                    results.add(result);
+                }
             }
         }
 
-        List<WordDao> payload = modelMapper.map(results, List.class);
+        List<WordDao> payloads = modelMapper.map(results, List.class);
 
         ApiResult<List<WordDao>> apiResult = ApiResult.<List<WordDao>>builder()
                 .success(true)
-                .payload(payload)
+                .payload(payloads)
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
+
+    private Collection<Word> add(Types type,DocumentRequest request){
+        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+
+        ColumRequest sheetCols = request.getSheet().getColumns();
+        ColumRequest refCols = request.getRefSheet().getColumns();
+        Collection<Word> results = new ArrayList<>();
+
+        for(Row word : sheet){
+            for(Row refRow : refSheet){
+                if(!(isRowEmpty(refRow) && isRowEmpty(word))){
+                    int refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
+                    int ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
+
+                    if(refCols.getWord().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
+                        int row = getNumeric(refRow, sheetCols.getWord().getRow());
+                        int rank  = getNumeric(word, sheetCols.getWord().getRank());
+                        int script  = getNumeric(word, sheetCols.getScript().getOrdinal());
+                        int language  = getNumeric(word, sheetCols.getLanguage().getOrdinal());
+                        int dialect  = getNumeric(word, sheetCols.getDialect().getOrdinal());
+                        Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
+                        String payload = getText(word,sheetCols.getWord().getText());
+                        switch (type){
+                            case SCRIPT -> {
+                                Word result = service.add(row, ordinal,script,null,null,rank,payload,null);
+                                results.add(result);
+                            }
+                            case LANGUAGE -> {
+                                Word result = service.add(row, ordinal,script,language,null,rank,payload,null);
+                                results.add(result);
+                            }
+                            default -> {
+                                Word result = service.add(row, ordinal,script,language,dialect,rank,payload,null);
+                                results.add(result);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return results;
+    }
+
+
 
     @GetMapping
     public ResponseEntity<ApiResult<Page<WordDao>>> retrieveAll(
@@ -85,7 +136,7 @@ public class WordController extends BaseLoader implements WordApi {
 //            eventPublisher.publishEvent(wordEvent);
 //        }
 
-       Page<WordDao>  payloads = wordService.retrieveAll(page,size);
+       Page<WordDao>  payloads = service.retrieveAll(page,size);
 
         ApiResult<Page<WordDao>> apiResult = ApiResult.<Page<WordDao>>builder()
                 .payload(payloads)
@@ -105,10 +156,10 @@ public class WordController extends BaseLoader implements WordApi {
         }
         else if(!ObjectUtils.isEmpty(sku)){
             UUID skuUuid = UUID.fromString(identifier);
-            payload = wordService.fetch(skuUuid).orElseThrow();
+            payload = service.fetch(skuUuid).orElseThrow();
         }else {
             Integer ordinalInt = Integer.parseInt(identifier);
-            payload = wordService.fetch(ordinalInt).orElseThrow();
+            payload = service.fetch(ordinalInt).orElseThrow();
         }
 
         WordEvent wordEvent = WordEvent.builder()

@@ -27,16 +27,15 @@ public class WordService extends WordFacade {
     }
 
     @Override
-    public Word add(Integer rowNum, Integer ordinal, Integer scriptOrdinal, Integer languageOrdinal, Integer dialectOrdinal,
-                    Integer rank, String payload) {
+    public Word add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
+                    Integer rank, String payload,Integer root) {
         try {
-            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, scriptOrdinal, languageOrdinal, dialectOrdinal, rowNum, payload);
+            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, script, language, dialect, row, payload);
 
 
-            Script script = getServices().getScriptService().fetchEntity(scriptOrdinal).orElseThrow();
-            Language language = getServices().getLanguageService().fetchEntity(languageOrdinal).orElseThrow();
-            Dialect dialect = getServices().getDialectService().fetchEntity(dialectOrdinal).orElseThrow();
-
+            Word scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
+            Word languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
+            Word dialectEntity = getServices().getWordService().fetchEntity(dialect).orElseThrow();
 
             Word word = fetchEntity(ordinal).orElse(Word.builder()
                     .ordinal(ordinal)
@@ -44,7 +43,7 @@ public class WordService extends WordFacade {
 
             word = repository.save(word);
 
-            Text text = getServices().getTextService().add(word,script,language,dialect,rowNum,payload,rank);
+            Text text = getServices().getTextService().add(word,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root);
             word.getTexts().add(text);
             return word;
         } catch (DataIntegrityViolationException e) {
@@ -69,7 +68,7 @@ public class WordService extends WordFacade {
 
     @Override
     public Optional<Word> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinalAndType(ordinal,"WORD");
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override
@@ -84,10 +83,7 @@ public class WordService extends WordFacade {
                 size,
                 Sort.by("createdDate").descending()
         );
-        return repository.findAllProjectedByType(
-                "WORD",
-                pageable
-        );
+        return repository.findAllProjectedBy(pageable);
 
     }
 

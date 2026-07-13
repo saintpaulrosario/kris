@@ -69,7 +69,7 @@ public class ExampleController extends BaseLoader {
                         if(Objects.equals(refOrdinal, exampleOrdinal)
                                 && Objects.equals(refRank, exampleRank)){
 
-                            Example example = exampleService.add(exampleRow, exampleOrdinal, script, language, dialect, refRank, payload);
+                            Example example = exampleService.add(exampleRow, exampleOrdinal, script, language, dialect, refRank, payload,null);
 
                             // should be work rank here
                             example = exampleService.add(example,script,language,dialect,wordOrdinal,wordRank);

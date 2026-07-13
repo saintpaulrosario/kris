@@ -5,6 +5,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.repository.ExampleRepository;
 import jakarta.persistence.PersistenceException;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.dialect.Dialect;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -23,13 +24,13 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
 
     @Override
-    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload) {
+    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload,Integer root) {
         try {
             log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, rank, payload);
 
-            Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow();
-            Language languageEntity = getServices().getLanguageService().fetchEntity(language).orElseThrow();
-            Dialect dialectEntity = getServices().getDialectService().fetchEntity(dialect).orElseThrow();
+            Word scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
+            Word languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
+            Word dialectEntity = getServices().getWordService().fetchEntity(dialect).orElseThrow();
 
             Example example = repository.findByOrdinal(ordinal)
                     .orElse(Example.builder().ordinal(ordinal)
@@ -39,7 +40,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             example = repository.save(example);
 
             getServices().getExampleTextService().add(example,scriptEntity,
-                    languageEntity,dialectEntity,row,payload,rank);
+                    languageEntity,dialectEntity,row,payload,rank,root);
 
             return example;
         } catch (PersistenceException e) {

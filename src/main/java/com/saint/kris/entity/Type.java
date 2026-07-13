@@ -12,7 +12,7 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-@DiscriminatorValue("ELEMENT")
+@DiscriminatorValue("Type")
 // part of speech
 public class Type extends Word {
 

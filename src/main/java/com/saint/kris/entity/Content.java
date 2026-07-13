@@ -38,11 +38,11 @@ public class Content extends BaseIdentifier {
 
     @ManyToOne(cascade = {CascadeType.ALL})
     @JoinColumn(name = "script_id",nullable = false)
-    private Script script;
+    private Word script;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "language_id")
-    private Language language;
+    private Word language;
 
     @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

@@ -1,11 +1,14 @@
 package com.saint.kris.entity;
 
+import com.saint.kris.model.Types;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "word", uniqueConstraints = {
@@ -17,12 +20,7 @@ import java.util.Collection;
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "type",
-        discriminatorType = DiscriminatorType.STRING
-)
-@DiscriminatorValue("WORD")
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Word extends BaseIdentifier {
 
     @Column(name = "type", insertable = false, updatable = false)
@@ -36,4 +34,13 @@ public class Word extends BaseIdentifier {
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
+
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private Collection<Types> types = new HashSet<>();
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Collection<Payload> payloads = new ArrayList<>();
+
 }

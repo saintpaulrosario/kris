@@ -32,7 +32,7 @@ public class TextService extends TextFacade<Text,TextDao> {
 
     /***
      * save a script
-     * @param script persisted {@link Script}
+     * @param script persisted {@link Word}
      * @param row of the text
      * @param payload persisted object
      * @param rank of the text
@@ -40,8 +40,8 @@ public class TextService extends TextFacade<Text,TextDao> {
      */
     @Transactional
     @Override
-    public Text add(Word word, Script script,  Language language, Dialect dialect, Integer row,
-                    String payload, Integer rank) {
+    public Text add(Word word, Word script,  Word language, Word dialect, Integer row,
+                    String payload, Integer rank, Integer root) {
 
         Text text = findByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
                 .orElse(Text.builder()
@@ -52,7 +52,7 @@ public class TextService extends TextFacade<Text,TextDao> {
         text.setScript(script);
 
         text = textRepository.save(text);
-        getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank);
+        getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root);
 
         return text;
     }

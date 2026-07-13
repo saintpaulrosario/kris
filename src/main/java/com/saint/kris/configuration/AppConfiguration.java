@@ -54,8 +54,8 @@ public class AppConfiguration {
     }
 
     @Bean
-    public BaseService getServices(@Lazy ScriptService scriptService, @Lazy DialectService dialectService,
-                                   @Lazy LanguageService languageService, @Lazy ContentService contentService,
+    public BaseService getServices(
+                                    @Lazy ContentService contentService,
                                    @Lazy TextService textService, @Lazy WordService wordService,
                                   @Lazy ImageService imageService,@Lazy SoundService soundService,
                                   @Lazy PayloadService payloadService, @Lazy ElementService elementService,
@@ -64,8 +64,8 @@ public class AppConfiguration {
                                    @Lazy ExampleTextService exampleTextService
     ) {
 
-        BaseService service = new BaseService(scriptService, dialectService,
-                languageService, contentService, textService, wordService,
+        BaseService service = new BaseService(
+                 contentService, textService, wordService,
                 imageService, soundService, payloadService, elementService,examplePayloadService,exampleContentService,exampleTextService);
 
         return service;

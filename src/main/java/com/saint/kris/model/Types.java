@@ -16,6 +16,7 @@ public enum Types {
     IMAGE("image"),
     WORD("word"),
     LANGUAGE("language"),
+    DIALECT("dialect"),
     TRANSLATION("translation"),
     TRANSLITERATION("transliteration"),
     VIDEO("video"),

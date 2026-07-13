@@ -21,7 +21,7 @@ public class ExamplePayloadService extends  PayloadFacade{
 
 
     @Override
-    public Payload add(Word word, Script script, Language language, Dialect dialect, Text text, Content content, Integer row, String value, Integer rank) {
+    public Payload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank,Integer root) {
 
         try {
             ExamplePayload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank, script.getOrdinal(), language.getOrdinal(),dialect.getOrdinal())

@@ -24,12 +24,9 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
 
     Collection<WordDao> findAllProjectedBy();
     // use PagedModel
-    Page<WordDao> findAllProjectedByType(
-            String type,
+    Page<WordDao> findAllProjectedBy(
             Pageable pageable
     );
-
-    Optional<Word> findByOrdinalAndType(Integer ordinal, String type);
 
     Optional<Word> findBySku(UUID sku);
 }

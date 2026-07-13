@@ -3,6 +3,7 @@ package com.saint.kris.web.api;
 import com.saint.kris.model.FileMultipartFile;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.request.ReferenceRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -132,47 +133,21 @@ public abstract class BaseLoader {
         }
     }
 
-    public int getNumeric(Row row, int column) {
+    public Integer getNumeric(Row row, int column) {
+            if(!isCellEmpty(row.getCell(column))){
+                return (int) row.getCell(column).getNumericCellValue();
+            }
+            throw new RuntimeException("not a number");
+    }
+
+    public Integer getOptionalNumeric(Row row, Integer column){
         try {
-            double ordinalVal = isCellEmpty(row.getCell(column))? 0: row.getCell(column).getNumericCellValue();
-            int ordinal = (int) ordinalVal;
-            return ordinal;
+            return getNumeric(row,column);
         } catch (Exception e) {
-            return 0;
+            return null;
         }
     }
 
-    public List<Integer> getNumericList(Row row, int column) {
-
-        if (isRowEmpty(row) || isCellEmpty(row.getCell(column))) {
-            return Collections.emptyList();
-        }
-
-        Cell cell = row.getCell(column);
-
-        if (cell.getCellType() == CellType.NUMERIC || cell.getCellType() == CellType.FORMULA) {
-            return Collections.singletonList((int) cell.getNumericCellValue());
-        }
-
-        if (cell.getCellType() == CellType.STRING) {
-            String items = cell.getStringCellValue().trim();
-
-            if (!StringUtils.hasText(items)) {
-                return Collections.emptyList();
-            }
-            if (!items.matches("\\d+(\\s*\\|\\s*\\d+)*")) {
-                throw new IllegalArgumentException(
-                        "Invalid numeric list format: " + items);
-            }
-
-            return Arrays.stream(items.split("\\|"))
-                    .map(String::trim)
-                    .map(Integer::parseInt)
-                    .collect(Collectors.toList());
-        }
-
-        return Collections.emptyList();
-    }
 
     public String getText(Row row,int column) {
         if(isCellEmpty(row.getCell(column))){

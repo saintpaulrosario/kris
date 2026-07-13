@@ -20,8 +20,8 @@ public class PayloadService extends PayloadFacade<Payload> {
     }
 
     @Override
-    public Payload add(Word word,Script script, Language language, Dialect dialect, Text text,
-                       Content content, Integer row, String value, Integer rank) {
+    public Payload add(Word word,Word script, Word language, Word dialect, Text text,
+                       Content content, Integer row, String value, Integer rank,Integer root) {
         Payload payload;
 
         if(ObjectUtils.isEmpty(language)){

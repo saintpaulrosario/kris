@@ -24,15 +24,10 @@ import java.util.Collection;
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
         @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_ordinal_rank_type", columnNames = {"ordinal", "rank", "content_id","type"})
+        @UniqueConstraint(name = "uc_payload_ordinal_rank_type", columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id","type"})
 })
 
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "type",
-        discriminatorType = DiscriminatorType.STRING
-)
-@DiscriminatorValue("PAYLOAD")
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Payload extends BaseIdentifier{
     @Column(name = "row",nullable = false)
     @Positive
@@ -42,38 +37,32 @@ public class Payload extends BaseIdentifier{
     @Positive
     private Integer rank;
 
-    @Column(name = "type", insertable = false, updatable = false)
-    @EqualsAndHashCode.Include
-    private String type;
 
     @Column(name = "value", nullable = false)
     private String value;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,optional = false)
     @JoinColumn(name = "script_id",nullable = false)
-    private Script script;
+    private Word script;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "language_id")
-    private Language language;
+    private Word language;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "dialect_id")
-    private Dialect dialect;
+    private Word dialect;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,optional = false)
     @JoinColumn(name = "text_id")
     private Text text;
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false)
-    private Word word;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "root_id")
     private Payload root;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,optional = false)
     @JoinColumn(name = "content_id")
     private Content content;
 
@@ -81,7 +70,12 @@ public class Payload extends BaseIdentifier{
     @Builder.Default
     private Collection<Sound> sounds = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(mappedBy = "examplePayloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "word_id", nullable = false)
+    private Word word;
+
 }
