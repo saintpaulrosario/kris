@@ -45,10 +45,7 @@ public class Word extends BaseIdentifier {
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "word_payload",
-            joinColumns = @JoinColumn(name = "word_id"),
-            inverseJoinColumns = @JoinColumn(name = "payload_id"))
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private Collection<Payload> payloads = new ArrayList<>();
+    private Collection<Payload> wordPayloads = new ArrayList<>();
 }
