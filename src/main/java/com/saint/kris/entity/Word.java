@@ -8,6 +8,7 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "word", indexes = {
@@ -39,7 +40,7 @@ public class Word extends Identifier {
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(name = "types")
-    private Collection<Types> types = new HashSet<>();
+    private Set<Types> types = new HashSet<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

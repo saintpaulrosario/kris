@@ -45,7 +45,8 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
                             .build()));
         }
 
-        getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root,type);
+       Payload payload =  getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root,type);
+        content.getPayloads().add(payload);
         return content;
     }
 

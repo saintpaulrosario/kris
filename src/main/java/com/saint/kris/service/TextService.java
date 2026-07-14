@@ -45,8 +45,8 @@ public class TextService extends TextFacade<Text,TextDao> {
                         .script(script)
                 .build()));
 
-        getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
-
+       Content content =  getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
+        text.getContents().add(content);
         return text;
     }
 
