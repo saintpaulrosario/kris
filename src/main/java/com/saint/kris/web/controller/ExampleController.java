@@ -41,12 +41,12 @@ public class ExampleController extends BaseLoader {
             for (Row refRow : refSheet) {
                 if (!(isRowEmpty(refRow) || isRowEmpty(row))) {
 
-                    int refOrdinal = getNumeric(row, refColumns.getExample().getOrdinal());
-                    int refRank = getNumeric(row, refColumns.getExample().getRank());
+                    int refOrdinal = getNumeric(refRow, refColumns.getExample().getOrdinal());
+                    int refRank = getNumeric(refRow, refColumns.getExample().getRank());
 
-                    int exampleRow = getNumeric(refRow, sheetColumns.getExample().getRow());
-                    int exampleRank = getNumeric(refRow, sheetColumns.getExample().getRank());
-                    int exampleOrdinal = getNumeric(refRow, sheetColumns.getExample().getOrdinal());
+                    int exampleRow = getNumeric(row, sheetColumns.getExample().getRow());
+                    int exampleRank = getNumeric(row, sheetColumns.getExample().getRank());
+                    int exampleOrdinal = getNumeric(row, sheetColumns.getExample().getOrdinal());
 
 
                     int wordRank = getNumeric(refRow, refColumns.getWord().getRank());

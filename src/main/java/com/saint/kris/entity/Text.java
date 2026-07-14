@@ -16,12 +16,7 @@ import java.util.Collection;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "type",
-        discriminatorType = DiscriminatorType.STRING
-)
-@DiscriminatorValue("TEXT")
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Text extends Identifier {
 
     @Column(name = "type", insertable = false, updatable = false)

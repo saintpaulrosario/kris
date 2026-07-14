@@ -40,9 +40,10 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
             example = repository.save(example);
 
-            getServices().getExampleTextService().add(example,scriptEntity,
+           ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,
                     languageEntity,dialectEntity,row,payload,rank,root,type);
 
+            example.getTexts().add(text);
             return example;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);

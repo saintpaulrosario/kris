@@ -18,7 +18,7 @@ import java.util.Collection;
 @NoArgsConstructor
 public class Example extends Word {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "example_payloads",
+    @JoinTable(name = "example_word",
             joinColumns = @JoinColumn(name = "example_id"),
             inverseJoinColumns = @JoinColumn(name = "payload_id"))
    @Builder.Default
