@@ -1,17 +1,13 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dao.BaseIdentifierDao;
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.ExampleDao;
-import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.Example;
-import com.saint.kris.model.MediaRequest;
-import com.saint.kris.service.BaseService;
+import com.saint.kris.model.Types;
 import com.saint.kris.service.ExampleService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
-import com.saint.kris.web.request.KeyValuePair;
-import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,8 +17,6 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.File;
-import java.io.IOException;
 import java.util.*;
 
 @RestController
@@ -33,7 +27,7 @@ public class ExampleController extends BaseLoader {
     private final ModelMapper modelMapper;
 
     @PostMapping
-    public ResponseEntity<ApiResult<Collection<BaseIdentifierDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDao>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
         Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
 
@@ -69,7 +63,7 @@ public class ExampleController extends BaseLoader {
                         if(Objects.equals(refOrdinal, exampleOrdinal)
                                 && Objects.equals(refRank, exampleRank)){
 
-                            Example example = exampleService.add(exampleRow, exampleOrdinal, script, language, dialect, refRank, payload,null);
+                            Example example = exampleService.add(exampleRow, exampleOrdinal, script, language, dialect, refRank, payload,null, Types.EXAMPLE);
 
                             // should be work rank here
                             example = exampleService.add(example,script,language,dialect,wordOrdinal,wordRank);
@@ -81,9 +75,9 @@ public class ExampleController extends BaseLoader {
             }
         }
 
-        Collection<BaseIdentifierDao> response = modelMapper.map(results, Collection.class);
+        Collection<IdentifierDao> response = modelMapper.map(results, Collection.class);
 
-        ApiResult<Collection<BaseIdentifierDao>> apiResult = ApiResult.<Collection<BaseIdentifierDao>>builder()
+        ApiResult<Collection<IdentifierDao>> apiResult = ApiResult.<Collection<IdentifierDao>>builder()
                 .payload(response)
                 .build();
 

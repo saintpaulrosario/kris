@@ -1,7 +1,5 @@
 package com.saint.kris.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
 import lombok.*;
@@ -24,11 +22,11 @@ import java.util.Collection;
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
         @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_ordinal_rank_type", columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id","type"})
+        @UniqueConstraint(name = "uc_payload_ordinal_script_id", columnNames = {"ordinal", "script_id", "language_id", "dialect_id"})
 })
 
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-public class Payload extends BaseIdentifier{
+public class Payload extends Identifier {
     @Column(name = "row",nullable = false)
     @Positive
     private  Integer row;

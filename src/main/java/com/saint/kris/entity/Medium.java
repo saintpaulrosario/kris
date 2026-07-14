@@ -24,7 +24,7 @@ import java.util.List;
         name = "type",
         discriminatorType = DiscriminatorType.STRING
 )
-public class Medium extends BaseIdentifier {
+public class Medium extends Identifier {
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
     private byte[] payload;

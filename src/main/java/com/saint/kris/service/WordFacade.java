@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.model.Types;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,7 +16,7 @@ public abstract class WordFacade<T,V> {
 
     @Transactional
     public abstract T add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
-             Integer rank, String payload,Integer root);
+                          Integer rank, String payload, Integer root, Types type);
 
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);

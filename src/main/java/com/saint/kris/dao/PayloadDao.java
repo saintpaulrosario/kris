@@ -2,17 +2,17 @@ package com.saint.kris.dao;
 
 import java.util.Collection;
 
-public interface PayloadDao extends BaseIdentifierDao{
+public interface PayloadDao extends IdentifierDao {
     Integer getRow();
     String getValue();
     Integer getRank();
-    BaseIdentifierDao getWord();
-    BaseIdentifierDao getRoot();
-    BaseIdentifierDao getScript();
-    BaseIdentifierDao getLanguage();
-    BaseIdentifierDao getDialect();
-    BaseIdentifierDao getText();
-    BaseIdentifierDao getContent();
-    Collection<BaseIdentifierDao> getSounds();
-    Collection<BaseIdentifierDao> getExamples();
+    IdentifierDao getWord();
+    IdentifierDao getRoot();
+    IdentifierDao getScript();
+    IdentifierDao getLanguage();
+    IdentifierDao getDialect();
+    IdentifierDao getText();
+    IdentifierDao getContent();
+    Collection<IdentifierDao> getSounds();
+    Collection<IdentifierDao> getExamples();
 }

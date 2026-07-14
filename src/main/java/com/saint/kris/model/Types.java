@@ -16,6 +16,7 @@ public enum Types {
     IMAGE("image"),
     WORD("word"),
     LANGUAGE("language"),
+    EXAMPLE("language"),
     DIALECT("dialect"),
     TRANSLATION("translation"),
     TRANSLITERATION("transliteration"),
@@ -23,7 +24,6 @@ public enum Types {
     AUDIO("audio");
 
     @EnumeratedValue
-    @JsonValue
     private final String value;
 
 

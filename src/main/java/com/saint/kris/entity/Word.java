@@ -8,12 +8,17 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.Set;
 
 @Entity
-@Table(name = "word", uniqueConstraints = {
+@Table(name = "word", indexes = {
+        @Index(name = "idx_word_sku", columnList = "sku"),
+        @Index(name = "idx_word_ordinal", columnList = "ordinal"),
+        @Index(name = "idx_word_types", columnList = "types"),
+        @Index(name = "idx_word_sku_types", columnList = "sku, types"),
+        @Index(name = "idx_word_ordinal_types", columnList = "ordinal, types")
+}, uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal", "type"})
+        @UniqueConstraint(name = "uc_word_ordinal", columnNames = {"ordinal"})
 })
 
 @Getter
@@ -21,12 +26,7 @@ import java.util.Set;
 @SuperBuilder
 @RequiredArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-public class Word extends BaseIdentifier {
-
-    @Column(name = "type", insertable = false, updatable = false)
-    @EqualsAndHashCode.Include
-    private String type;
-
+public class Word extends Identifier {
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private Collection<Text> texts = new ArrayList<>();
@@ -35,12 +35,19 @@ public class Word extends BaseIdentifier {
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
 
+
     @Enumerated(EnumType.STRING)
     @Builder.Default
+    @Column(name = "types")
     private Collection<Types> types = new HashSet<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private Collection<Payload> payloads = new ArrayList<>();
+
+//    @ElementCollection
+//    @Column(name = "type")
+//    @CollectionTable(name = "word_types", joinColumns = @JoinColumn(name = "owner_id"))
+//    private Collection<Types> types = new ArrayList<>();
 
 }

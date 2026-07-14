@@ -2,7 +2,9 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.PayloadRepository;
+import lombok.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
@@ -20,40 +22,54 @@ public class PayloadService extends PayloadFacade<Payload> {
     }
 
     @Override
-    public Payload add(Word word,Word script, Word language, Word dialect, Text text,
-                       Content content, Integer row, String value, Integer rank,Integer root) {
+    public Payload add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, @NonNull Text text,
+                       @NonNull Content content, Integer row, String value, Integer rank, Integer root, @NonNull Types type) {
         Payload payload;
 
-        if(ObjectUtils.isEmpty(language)){
-            payload = payloadRepository.findByOrdinalRankAndScript(word.getOrdinal(),rank,script.getOrdinal()).orElse(null);
+        switch (type){
+            case SCRIPT -> {
+                payload = payloadRepository.findByOrdinalRankAndScript(content.getOrdinal(),rank,script.getOrdinal())
+                        .orElseGet(()-> payloadRepository.save(Payload.builder()
+                                .ordinal(content.getOrdinal())
+                                .rank(rank)
+                                        .row(row)
+                                .word(word)
+                                .script(script)
+                                .language(language)
+                                .dialect(dialect)
+                                .text(text)
+                                .content(content)
+                                .value(value)
+                                .build()));
+            }
+            case LANGUAGE -> {
+                payload = payloadRepository.findByOrdinalRankScriptAndLanguage(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal())
+                        .orElseGet(()-> Payload.builder()
+                                .ordinal(text.getOrdinal())
+                                .rank(rank)
+                                .word(word)
+                                .text(text)
+                                .script(script)
+                                .language(language)
+                                .dialect(dialect)
+                                .content(content)
+                                .value(value)
+                                .build());
+            }
+            default -> payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal(),dialect.getOrdinal())
+                    .orElseGet(()-> Payload.builder()
+                            .ordinal(text.getOrdinal())
+                            .rank(rank)
+                            .word(word)
+                            .text(text)
+                            .script(script)
+                            .language(language)
+                            .dialect(dialect)
+                            .content(content)
+                            .value(value)
+                            .build());
+
         }
-        else if(ObjectUtils.isEmpty(dialect)){
-            payload = payloadRepository.findByOrdinalRankScriptAndLanguage(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal())
-                    .orElse(null);
-
-        }else{
-             payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal(),dialect.getOrdinal())
-                    .orElse(null);
-        }
-
-        if(ObjectUtils.isEmpty(payload)){
-            payload = Payload.builder()
-                    .ordinal(text.getOrdinal())
-                    .rank(rank)
-                    .script(script)
-                    .content(content)
-                    .value(value)
-                    .build();
-        }
-
-        payload.setWord(word);
-        payload.setText(text);
-        payload.setValue(value);
-        payload.setRow(row);
-        payload.setDialect(dialect);
-        payload.setLanguage(language);
-
-        payload = payloadRepository.save(payload);
 
         return payload;
     }

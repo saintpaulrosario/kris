@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExamplePayloadRepository;
 import jakarta.persistence.PersistenceException;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +22,7 @@ public class ExamplePayloadService extends  PayloadFacade{
 
 
     @Override
-    public Payload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank,Integer root) {
+    public Payload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root, Types type) {
 
         try {
             ExamplePayload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank, script.getOrdinal(), language.getOrdinal(),dialect.getOrdinal())

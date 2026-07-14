@@ -1,98 +1,83 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
-import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.MediaRequest;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.TextRepository;
-import com.saint.kris.repository.dao.TextDaoRepository;
-import com.saint.kris.web.request.TextRequest;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
-import org.apache.poi.ss.formula.functions.T;
-import org.hibernate.NonUniqueResultException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
 @Service
 @Getter
 public class TextService extends TextFacade<Text,TextDao> {
-   private final TextRepository textRepository;
+   private final TextRepository repository;
 
 
-    public TextService(BaseService services,TextRepository textRepository) {
+    public TextService(BaseService services,TextRepository repository) {
         super(services);
-        this.textRepository = textRepository;
+        this.repository = repository;
     }
 
 
     /***
-     * save a script
+     * add a text for a word
+     * @param word persisted {@link Word}
      * @param script persisted {@link Word}
-     * @param row of the text
-     * @param payload persisted object
-     * @param rank of the text
-     * @return a new instance or updated of @{@link Text}
+     * @param language persisted {@link Word}
+     * @param dialect persisted {@link Word}
+     * @param row of the word's payload
+     * @param payload of the word
+     * @param rank of the payload
+     * @param root of the payload
+     * @return instance of persisted word's text {@link Text}
      */
     @Transactional
     @Override
-    public Text add(Word word, Word script,  Word language, Word dialect, Integer row,
-                    String payload, Integer rank, Integer root) {
+    public Text add(Word word, Word script, Word language, Word dialect, Integer row,
+                    String payload, Integer rank, Integer root, Types type) {
 
-        Text text;
-        if(ObjectUtils.isEmpty(script)){
-            text = fetchEntity(word.getOrdinal()).orElse(Text.builder()
-                            .ordinal(word.getOrdinal())
-                    .build());
-        }else{
-             text = findByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
-                    .orElse(Text.builder()
-                            .ordinal(word.getOrdinal())
-                            .build());
-        }
+        Text text = fetchEntity(word.getOrdinal()).orElseGet(()-> repository.save(Text.builder()
+                .ordinal(word.getOrdinal())
+                        .word(word)
+                        .script(script)
+                .build()));
 
-        // for ease of update
-        text.setWord(word);
-        text.setScript(script);
-
-        text = textRepository.save(text);
-        getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root);
+        getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
 
         return text;
     }
 
     @Override
     public Optional<TextDao> fetch(Integer ordinal){
-        return textRepository.findProjectedByOrdinal(ordinal);
+        return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
     public Collection<TextDao> fetchAll() {
-        var results = textRepository.findAllProjectedBy();
+        var results = repository.findAllProjectedBy();
         return results;
     }
 
     @Override
     public Optional<TextDao> fetch(UUID sku) {
-        return textRepository.findProjectedBySku(sku);
+        return repository.findProjectedBySku(sku);
     }
 
     @Override
     public Optional<Text> fetchEntity(Integer ordinal) {
-        return textRepository.findByOrdinal(ordinal);
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override
     public Optional<Text> fetchEntity(UUID sku) {
-        return textRepository.findBySku(sku);
+        return repository.findBySku(sku);
     }
 
     @Override
     public Optional<Text> findByOrdinalAndScript(Integer ordinal, Integer script) {
-        return textRepository.findByOrdinalAndScript(ordinal,script);
+        return repository.findByOrdinalAndScript(ordinal,script);
     }
 }

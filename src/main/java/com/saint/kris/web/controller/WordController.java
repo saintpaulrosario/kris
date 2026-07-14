@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.annotation.ValidDocument;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
 import com.saint.kris.event.WordEvent;
@@ -36,7 +37,7 @@ public class WordController extends BaseLoader implements WordApi {
     private final ApplicationEventPublisher eventPublisher;
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @Valid DocumentRequest request,
+    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request,
                                                         @RequestParam(name = "type") Types type) {
         // get the script sheet
 
@@ -58,7 +59,7 @@ public class WordController extends BaseLoader implements WordApi {
                     Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
                     String text = getText(word, sheetCols.getWord().getText());
 
-                    Word result = service.add(row, ordinal, script, language, dialect, rank, text,root);
+                    Word result = service.add(row, ordinal, script, language, dialect, rank, text,root,Types.WORD);
                     results.add(result);
                 }
             }
@@ -85,31 +86,20 @@ public class WordController extends BaseLoader implements WordApi {
         for(Row word : sheet){
             for(Row refRow : refSheet){
                 if(!(isRowEmpty(refRow)|| isRowEmpty(word))){
-                    int refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
-                    int ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
+                    Integer refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
+                    Integer ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
 
                     if(refCols.getWord().getReference().isOrdinal() && Objects.equals(ordinal, refOrdinal)){
-                        int row = getNumeric(refRow, sheetCols.getWord().getRow());
-                        int rank  = getNumeric(word, sheetCols.getWord().getRank());
-                        int script  = getNumeric(word, sheetCols.getScript().getOrdinal());
-                        int language  = getNumeric(word, sheetCols.getLanguage().getOrdinal());
-                        int dialect  = getNumeric(word, sheetCols.getDialect().getOrdinal());
+                        Integer row = getNumeric(refRow, sheetCols.getWord().getRow());
+                        Integer rank  = getNumeric(word, sheetCols.getWord().getRank());
+                        Integer script  = getNumeric(word, sheetCols.getScript().getOrdinal());
+                        Integer language  = getNumeric(word, sheetCols.getLanguage().getOrdinal());
+                        Integer dialect  = getNumeric(word, sheetCols.getDialect().getOrdinal());
                         Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
                         String payload = getText(word,sheetCols.getWord().getText());
-                        switch (type){
-                            case SCRIPT -> {
-                                Word result = service.add(row, ordinal,script,null,null,rank,payload,null);
-                                results.add(result);
-                            }
-                            case LANGUAGE -> {
-                                Word result = service.add(row, ordinal,script,language,null,rank,payload,null);
-                                results.add(result);
-                            }
-                            default -> {
-                                Word result = service.add(row, ordinal,script,language,dialect,rank,payload,null);
-                                results.add(result);
-                            }
-                        }
+
+                        Word result = service.add(row, ordinal,script,language,dialect,rank,payload,root,type);
+                        results.add(result);
                     }
                 }
             }

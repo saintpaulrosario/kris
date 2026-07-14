@@ -4,6 +4,7 @@ import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.dao.ExampleTextDao;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExampleTextRepository;
 import com.saint.kris.repository.TextRepository;
 import jakarta.persistence.LockModeType;
@@ -28,7 +29,7 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
 
 
     @Override
-    public ExampleText add(Word word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
+    public ExampleText add(Word word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root, Types type) {
         try {
 //            ExampleText text = repository.findByScriptAndWord(script,word).orElse(ExampleText.builder()
 //                            .ordinal(word.getOrdinal()).word(word).script(script)

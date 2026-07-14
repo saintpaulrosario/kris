@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExampleRepository;
 import jakarta.persistence.PersistenceException;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +25,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
 
     @Override
-    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload,Integer root) {
+    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload, Integer root, Types type) {
         try {
             log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, rank, payload);
 
@@ -40,7 +41,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             example = repository.save(example);
 
             getServices().getExampleTextService().add(example,scriptEntity,
-                    languageEntity,dialectEntity,row,payload,rank,root);
+                    languageEntity,dialectEntity,row,payload,rank,root,type);
 
             return example;
         } catch (PersistenceException e) {

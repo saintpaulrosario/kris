@@ -1,6 +1,8 @@
 package com.saint.kris.service;
 
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,8 +13,8 @@ public  abstract class PayloadFacade<P> {
     private final BaseService services;
 
     @Transactional
-    public abstract Payload add(Word word, Word script, Word language, Word dialect, Text text,
-                Content content, Integer row, String value, Integer rank,Integer root);
+    public abstract Payload add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, Text text,
+                                Content content, Integer row, String value, Integer rank, Integer root, @NonNull Types type);
 
     public abstract Optional<P> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
 }

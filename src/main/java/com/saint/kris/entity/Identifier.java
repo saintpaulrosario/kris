@@ -1,7 +1,6 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Positive;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -16,7 +15,7 @@ import java.util.UUID;
 @SuperBuilder
 @MappedSuperclass
 @RequiredArgsConstructor
-public class BaseIdentifier extends BaseAudit{
+public class Identifier extends BaseAudit{
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

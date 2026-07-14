@@ -6,11 +6,11 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 
 @Entity
 @Table(name = "Text", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_text_script_word_type", columnNames = {"script_id","word_id","type"})
+        @UniqueConstraint(name = "uc_text_script_word", columnNames = {"script_id", "word_id"}),
+        @UniqueConstraint(name = "uc_text_ordinal_script", columnNames = {"ordinal", "script_id"})
 })
 @Getter
 @Setter
@@ -22,7 +22,7 @@ import java.util.List;
         discriminatorType = DiscriminatorType.STRING
 )
 @DiscriminatorValue("TEXT")
-public class Text extends BaseIdentifier {
+public class Text extends Identifier {
 
     @Column(name = "type", insertable = false, updatable = false)
     @EqualsAndHashCode.Include

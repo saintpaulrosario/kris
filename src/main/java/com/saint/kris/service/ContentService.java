@@ -2,8 +2,10 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.ContentRepository;
 import lombok.Getter;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,31 +24,28 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
     }
 
     @Override
-    public Content add(Word word,Word script, Word language, Word dialect,
-                        Text text, Integer row,String body, Integer rank,Integer root) {
+    public Content add(@NonNull Word word, @NonNull Word script, Word language, Word dialect,
+                       Text text, Integer row, String body, Integer rank, Integer root, Types type) {
         Content content;
-        if(ObjectUtils.isEmpty(language)){
-            content = contentRepository.findByOrdinalAndScript(text.getOrdinal(),script.getOrdinal()).orElse(null);
-
-        }else{
-            content = findByOrdinalScriptAndLanguage(text.getOrdinal(),script.getOrdinal(),language.getOrdinal())
-                    .orElse(null);
-        }
-
-        if(ObjectUtils.isEmpty(content)){
-            content = Content.builder()
+        if (Types.SCRIPT.equals(type)) {
+            content = contentRepository.findByOrdinalAndScript(text.getOrdinal(), script.getOrdinal()).orElseGet(() -> contentRepository.save(Content.builder()
                     .ordinal(text.getOrdinal())
-                    .build();
+                    .word(word)
+                            .text(text)
+                    .script(script)
+                    .build()));
+        } else {
+            content = findByOrdinalScriptAndLanguage(text.getOrdinal(), script.getOrdinal(), language.getOrdinal())
+                    .orElseGet(() -> contentRepository.save(Content.builder()
+                            .ordinal(text.getOrdinal())
+                            .word(word)
+                                    .text(text)
+                            .script(script)
+                            .language(language)
+                            .build()));
         }
 
-        content.setWord(word);
-        content.setScript(script);
-        content.setLanguage(language);
-        content.setText(text);
-
-        content = contentRepository.save(content);
-
-        Payload payload = getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
+        getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root,type);
         return content;
     }
 

@@ -2,15 +2,15 @@ package com.saint.kris.dao;
 
 import java.util.Collection;
 
-public interface ContentDao extends BaseIdentifierDao {
+public interface ContentDao extends IdentifierDao {
 
-    Collection<BaseIdentifierDao> getPayloads();
+    Collection<IdentifierDao> getPayloads();
 
-    BaseIdentifierDao getWord();
-    BaseIdentifierDao getScript();
+    IdentifierDao getWord();
+    IdentifierDao getScript();
 
-    BaseIdentifierDao getLanguage();
+    IdentifierDao getLanguage();
 
-    BaseIdentifierDao getText();
+    IdentifierDao getText();
 
 }
