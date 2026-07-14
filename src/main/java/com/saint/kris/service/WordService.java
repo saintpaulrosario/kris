@@ -69,7 +69,7 @@ public class WordService extends WordFacade<Word,WordDao> {
                    languageEntity = fetchEntityByType(language, LANGUAGE).orElseThrow(()-> new RuntimeException("language not found"));
 
                    dialectEntity = fetchEntityByType(ordinal,Set.of(SCRIPT,LANGUAGE,DIALECT)).orElse(Word.builder()
-                           .ordinal(dialect)
+                           .ordinal(ordinal)
                            .build());
 
                    dialectEntity.getTypes().add(DIALECT);
