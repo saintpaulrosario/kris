@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExamplePayloadRepository;
@@ -11,7 +12,7 @@ import java.util.Optional;
 
 @Service
 @Slf4j
-public class ExamplePayloadService extends  PayloadFacade{
+public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, ExamplePayloadDao>{
     private final ExamplePayloadRepository repository;
 
     public ExamplePayloadService(BaseService services,ExamplePayloadRepository examplePayloadRepository) {

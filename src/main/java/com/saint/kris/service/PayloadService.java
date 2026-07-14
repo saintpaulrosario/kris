@@ -13,7 +13,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class PayloadService extends PayloadFacade<Payload> {
+public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
     private final PayloadRepository payloadRepository;
 
     public PayloadService(BaseService services,PayloadRepository payloadRepository) {
@@ -95,8 +95,12 @@ public class PayloadService extends PayloadFacade<Payload> {
     }
 
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
-        Payload payload = findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect).orElseThrow();
-        payload.getExamples().add(example);
-        return payloadRepository.save(payload);
+        try {
+            Payload payload = findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect).orElseThrow();
+            payload.getExamples().add(example);
+            return payloadRepository.save(payload);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }

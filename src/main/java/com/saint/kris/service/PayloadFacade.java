@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 
 @RequiredArgsConstructor
-public  abstract class PayloadFacade<P> {
+public  abstract class PayloadFacade<P,V> {
     private final BaseService services;
 
     @Transactional

@@ -11,6 +11,7 @@ import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
@@ -22,6 +23,7 @@ import java.util.*;
 @RestController
 @RequestMapping("example")
 @RequiredArgsConstructor
+@Slf4j
 public class ExampleController extends BaseLoader {
     private final ExampleService exampleService;
     private final ModelMapper modelMapper;
@@ -62,7 +64,8 @@ public class ExampleController extends BaseLoader {
                             && refColumns.getExample().getReference().isRank()) {
                         if(Objects.equals(refOrdinal, exampleOrdinal)
                                 && Objects.equals(refRank, exampleRank)){
-
+                    log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
+                            exampleRow,exampleOrdinal,payload,script,language,dialect,wordOrdinal,wordRank);
                             Example example = exampleService.add(exampleRow, exampleOrdinal, script, language, dialect, refRank, payload,null, Types.EXAMPLE);
 
                             // should be work rank here

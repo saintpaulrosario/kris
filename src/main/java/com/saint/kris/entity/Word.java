@@ -32,6 +32,10 @@ public class Word extends Identifier {
     @Builder.Default
     private Collection<Text> texts = new ArrayList<>();
 
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Collection<Content> contents = new ArrayList<>();
+
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
@@ -45,6 +49,8 @@ public class Word extends Identifier {
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private Collection<Payload> payloads = new ArrayList<>();
+
+
 
 //    @ElementCollection
 //    @Column(name = "type")

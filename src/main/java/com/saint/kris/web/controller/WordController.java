@@ -38,7 +38,7 @@ public class WordController extends BaseLoader implements WordApi {
 
     @PostMapping
     public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request,
-                                                        @RequestParam(name = "type") Types type) {
+                                                        @RequestParam(name = "type",required = false) Types type) {
         // get the script sheet
 
         Sheet words = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
@@ -114,17 +114,6 @@ public class WordController extends BaseLoader implements WordApi {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
-        //Collection<WordDao> payloads = payloads = wordCacheService.retrieveAll();
-//
-//        if(!ObjectUtils.isEmpty(payloads)){
-//            payloads = wordService.retrieveAll();
-//
-//            WordEvent wordEvent = WordEvent.builder()
-//                    .type(WordEventType.WORD_FETCHED)
-//                    .payload(payloads)
-//                    .build();
-//            eventPublisher.publishEvent(wordEvent);
-//        }
 
        Page<WordDao>  payloads = service.retrieveAll(page,size);
 
