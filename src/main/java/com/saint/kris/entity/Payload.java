@@ -22,10 +22,15 @@ import java.util.Collection;
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
         @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_ordinal_rank__script_id", columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id"})
+        @UniqueConstraint(name = "uc_payload_ordinal_rank_script_language_dialect_type",
+                columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id","type"})
 })
 
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
+@DiscriminatorValue("WORD")
 public class Payload extends Identifier {
     @Column(name = "row",nullable = false)
     @Positive
@@ -35,6 +40,8 @@ public class Payload extends Identifier {
     @Positive
     private Integer rank;
 
+    @Column(insertable=false, updatable=false)
+    private String type;
 
     @Column(name = "value", nullable = false)
     private String value;

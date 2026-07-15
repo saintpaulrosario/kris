@@ -52,17 +52,17 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
     @Override
     public Optional<ExampleDao> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinal(ordinal);
+        return repository.findProjectedByOrdinalAndType(ordinal,"EXAMPLE");
     }
 
     @Override
     public Optional<ExampleDao> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
+        return repository.findProjectedBySkuAndType(sku,"EXAMPLE");
     }
 
     @Override
     public Collection<ExampleDao> fetchAll() {
-        return repository.findAllProjectedBy();
+        return repository.findAllProjectedByType("EXAMPLE");
     }
 
     @Override
@@ -72,7 +72,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
     @Override
     public Optional<Example> fetchEntity(UUID sku) {
-        return repository.findBySku(sku);
+        return repository.findBySkuAndType(sku,"EXAMPLE");
     }
 
 

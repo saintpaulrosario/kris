@@ -4,17 +4,21 @@ import com.saint.kris.dao.ExampleContentDao;
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
+import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.ExampleContentRepository;
 import jakarta.persistence.PersistenceException;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ExampleContentService extends ContentFacade<ExampleContent, ExampleContentDao> {
     private final ExampleContentRepository repository;
 
-    public ExampleContentService(BaseService services,ExampleContentRepository repository) {
+    public ExampleContentService(BaseService services, ExampleContentRepository repository) {
         super(services);
         this.repository = repository;
     }
@@ -24,7 +28,7 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
     public ExampleContent add(Word word, Word script, Word language, Word dialect, Text text, Integer row, String body, Integer rank, Integer root, Types type) {
 
         try {
-            ExampleContent content = findByOrdinalScriptAndLanguage(text.getOrdinal(),script.getOrdinal(),language.getOrdinal())
+            ExampleContent content = fetchByOrdinalScriptAndLanguage(text.getOrdinal(),script.getOrdinal(),language.getOrdinal())
                     .orElseGet(()-> repository.save(ExampleContent.builder()
                             .ordinal(text.getOrdinal())
                             .language(language)
@@ -43,7 +47,37 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
     }
 
     @Override
-    public Optional<ExampleContent> findByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
-        return repository.findByOrdinalScriptLanguage(ordinal,script,language);
+    public Optional<ExampleContent> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<ExampleContent> fetchEntity(UUID sku) {
+        return repository.findBySkuAndType(sku,"EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExampleContent> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinalAndType(ordinal,"EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExampleContentDao> fetch(UUID sku) {
+        return repository.findProjectedBySkuAndType(sku,"EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExampleContentDao> fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinalAndType(ordinal,"EXAMPLE");
+    }
+
+    @Override
+    public Collection<ExampleContentDao> fetchAll() {
+        return repository.findAllProjectedByType("EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExampleContent> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
+        return repository.findByOrdinalScriptLanguageAndType(ordinal,script,language,"EXAMPLE");
     }
 }

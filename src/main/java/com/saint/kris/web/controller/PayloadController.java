@@ -21,25 +21,25 @@ public class PayloadController {
 
     @GetMapping
     public ResponseEntity<ApiResult<Collection<PayloadDao>>> retrieveAll() {
-        Collection<PayloadDao> payloads = payloadService.findAll();
+        Collection<PayloadDao> payloads = payloadService.fetchAll();
 
         ApiResult<Collection<PayloadDao>> apiResult = ApiResult.<Collection<PayloadDao>>builder().payload(payloads).build();
 
         return ResponseEntity.ok(apiResult);
     }
 
-    @GetMapping("example")
-    public ResponseEntity<ApiResult<Collection<PayloadDao>>> retrieveAllWithExamples() {
-        Collection<PayloadDao> payloads = payloadService.findAllWithExamples();
-
-        ApiResult<Collection<PayloadDao>> apiResult = ApiResult.<Collection<PayloadDao>>builder().payload(payloads).build();
-
-        return ResponseEntity.ok(apiResult);
-    }
+//    @GetMapping("example")
+//    public ResponseEntity<ApiResult<Collection<PayloadDao>>> retrieveAllWithExamples() {
+//        Collection<PayloadDao> payloads = payloadService.findAllWithExamples();
+//
+//        ApiResult<Collection<PayloadDao>> apiResult = ApiResult.<Collection<PayloadDao>>builder().payload(payloads).build();
+//
+//        return ResponseEntity.ok(apiResult);
+//    }
 
     @GetMapping("{identifier}")
     public ResponseEntity<ApiResult<PayloadDao>> retrieveByIdentifier(@PathVariable UUID identifier) {
-        PayloadDao payload = payloadService.findBySku(identifier).orElseThrow();
+        PayloadDao payload = payloadService.fetch(identifier).orElseThrow();
 
         ApiResult<PayloadDao> apiResult = ApiResult.<PayloadDao>builder().payload(payload).build();
 

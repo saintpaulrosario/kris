@@ -10,18 +10,18 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface TextRepository extends JpaRepository<Text, UUID> {
-    Optional<Text> findByOrdinal(Integer ordinal);
+    Optional<Text> findByOrdinalAndType(Integer ordinal, String type);
 
 
     @Query("""
         select t from Text t where t.ordinal = ?1 and t.script.ordinal = ?2""")
-    Optional<Text> findByOrdinalAndScript(Integer ordinal, Integer script);
+    Optional<Text> findByOrdinalAndScriptAndType(Integer ordinal, Integer script, String type);
 
-    Optional<TextDao> findProjectedByOrdinal(Integer ordinal);
+    Optional<TextDao> findProjectedByOrdinalAndType(Integer ordinal, String type);
 
-    Collection<TextDao> findAllProjectedBy();
+    Collection<TextDao> findAllProjectedByType(String type);
 
-    Optional<TextDao> findProjectedBySku(UUID sku);
+    Optional<TextDao> findProjectedBySkuAndType(UUID sku, String type);
 
-    Optional<Text> findBySku(UUID sku);
+    Optional<Text> findBySkuAndType(UUID sku,String type);
 }

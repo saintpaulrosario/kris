@@ -24,7 +24,7 @@ public class SoundService {
     public Sound add(MediaRequest mediaRequest) {
         // scrip and the language are mandatory
         Content content = services.getContentService()
-                .findByOrdinalScriptAndLanguage(mediaRequest.getWord(), mediaRequest.getScript(),
+                .fetchByOrdinalScriptAndLanguage(mediaRequest.getWord(), mediaRequest.getScript(),
                         mediaRequest.getLanguage()).orElseThrow() ;
 
         boolean existsByCheckSum = soundRepository.existsByCheckSum(mediaRequest.getCheckSum());

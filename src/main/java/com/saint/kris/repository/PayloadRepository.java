@@ -33,4 +33,14 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
             select p from Payload p
             where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3""")
     Optional<Payload> findByOrdinalRankAndScript(Integer ordinal, Integer rank,Integer script);
+
+    Optional<Payload> findBySkuAndType(UUID sku, String word);
+
+    Optional<Payload> findByOrdinalAndType(Integer ordinal, String word);
+
+    Optional<PayloadDao> findProjectedBySkuAndType(UUID sku, String word);
+
+    Optional<PayloadDao> findProjectedByOrdinalAndType(Integer ordinal, String word);
+
+    Collection<PayloadDao> findAllProjectedByType(String word);
 }

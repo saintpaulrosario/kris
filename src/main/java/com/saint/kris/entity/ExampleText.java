@@ -8,11 +8,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-@Table(name = "example_text")
 @Entity
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
+@DiscriminatorValue("EXAMPLE")
 public class ExampleText extends Text {
 }

@@ -1,5 +1,6 @@
 package com.saint.kris.repository;
 
+import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
 import jakarta.persistence.LockModeType;
@@ -13,23 +14,23 @@ import java.util.UUID;
 
 public interface ExamplePayloadRepository extends  JpaRepository<ExamplePayload, UUID> {
 
-    Optional<PayloadDao> findProjectedBySku(UUID identifier);
-
-    Collection<PayloadDao> findAllProjectedBy();
-
     @Override
     @Lock(LockModeType.PESSIMISTIC_FORCE_INCREMENT)
     <S extends ExamplePayload> S save(S entity);
 
 
     @Query("""
-            select p from ExamplePayload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5""")
-    Optional<ExamplePayload> findByOrdinalRankScriptLanguageDialect(Integer ordinal, int rank,
-                                                                    int script, int language, int dialect);
+            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5 and p.type= ?6""")
+    Optional<ExamplePayload> findByOrdinalRankScriptLanguageDialectAndType(Integer ordinal, int rank, Integer script,
+                                                                           Integer language, Integer dialect, String type);
 
-    @Query("""
-            select p from ExamplePayload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5""")
-    Optional<ExamplePayload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, int rank, Integer script, Integer language, Integer dialect);
+    Optional<ExamplePayloadDao> findProjectedByOrdinalAndType(Integer ordinal, String example);
+
+    Optional<ExamplePayloadDao> findProjectedBySkuAndType(UUID sku, String example);
+
+    Optional<ExamplePayload> findByOrdinalAndType(Integer ordinal, String example);
+
+    Optional<ExamplePayload> findBySkuAndType(UUID sku, String example);
+
+    Collection<ExamplePayloadDao> findAllProjectedByType(String type);
 }

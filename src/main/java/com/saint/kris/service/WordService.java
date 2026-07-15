@@ -99,27 +99,27 @@ public class WordService extends WordFacade<Word,WordDao> {
 
     @Override
     public Optional<WordDao> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinal(ordinal);
+        return repository.findProjectedByOrdinalAndType(ordinal,"WORD");
     }
 
     @Override
     public Optional<WordDao> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
+        return repository.findProjectedBySkuAndType(sku,"WORD");
     }
 
     @Override
     public Collection<WordDao> fetchAll() {
-        return repository.findAllProjectedBy();
+        return repository.findAllProjectedByType("WORD");
     }
 
     @Override
     public Optional<Word> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
+        return repository.findByOrdinalAndType(ordinal,"WORD");
     }
 
     @Override
     public Optional<Word> fetchEntity(UUID sku) {
-        return repository.findBySku(sku);
+        return repository.findBySkuAndType(sku,"WORD");
     }
 
     public Optional<Word> fetchEntityByType(Integer ordinal, Collection<Types> types) {
@@ -137,7 +137,7 @@ public class WordService extends WordFacade<Word,WordDao> {
                 size,
                 Sort.by("createdDate").descending()
         );
-        return repository.findAllProjectedBy(pageable);
+        return repository.findAllProjectedByType(pageable,"WORD");
 
     }
 

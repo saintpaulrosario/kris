@@ -8,16 +8,23 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 @Table(name = "content", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_content_text_script_language_word", columnNames = {"text_id", "script_id", "language_id", "word_id"}),
-        @UniqueConstraint(name = "uc_content_ordinal_script_id", columnNames = {"ordinal", "script_id", "language_id"})
+        @UniqueConstraint(name = "uc_content_ordinal_script_language_type", columnNames = {"ordinal", "script_id", "language_id","type"})
 })
 @Entity
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
+@DiscriminatorValue("WORD")
 public class Content extends Identifier {
+
+    @Column(insertable=false, updatable=false)
+    private String type;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "text_id",nullable = false)

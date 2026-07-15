@@ -14,21 +14,22 @@ import java.util.*;
 import java.util.concurrent.Future;
 
 public interface WordRepository extends JpaRepository<Word, UUID> {
-    Optional<Word> findByOrdinal(Integer ordinal);
 
-    Optional<WordDao> findProjectedBySku(UUID sku);
+    Optional<WordDao> findProjectedBySkuAndType(UUID sku,String type);
 
-    Optional<WordDao> findProjectedByOrdinal(Integer ordinal);
+    Optional<WordDao> findProjectedByOrdinalAndType(Integer ordinal,String type);
 
-    Collection<WordDao> findAllProjectedBy();
+    Collection<WordDao> findAllProjectedByType(String type);
     // use PagedModel
-    Page<WordDao> findAllProjectedBy(
-            Pageable pageable
+    Page<WordDao> findAllProjectedByType(
+            Pageable pageable,
+            String type
     );
 
-    Optional<Word> findBySku(UUID sku);
+    Optional<Word> findBySkuAndType(UUID sku,String type);
 
     @Query("select w from Word w inner join w.types types where w.ordinal = ?1 and types in ?2")
     Optional<Word> findByOrdinalAndTypesIn(Integer ordinal, Collection<Types> types);
 
+    Optional<Word> findByOrdinalAndType(Integer ordinal, String type);
 }

@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,10 +22,10 @@ public class ContentController {
     private final ContentService contentService;
 
     @GetMapping
-    public ResponseEntity<ApiResult<List<ContentDao>>> retrieveAll() {
-        var payload = contentService.retrieveAll();
+    public ResponseEntity<ApiResult<Collection<ContentDao>>> retrieveAll() {
+        var payload = contentService.fetchAll();
 
-        var apiResult = ApiResult.<List<ContentDao>>builder()
+        var apiResult = ApiResult.<Collection<ContentDao>>builder()
                 .payload(payload)
                 .build();
 
@@ -36,7 +37,7 @@ public class ContentController {
     public ResponseEntity<ApiResult<ContentDao>> retrieveByIdentifier(
             @PathVariable UUID identifier
     ) {
-        ContentDao payload = contentService.retrieveBySku(identifier).orElseThrow(()-> new AppException("content not found", null));
+        ContentDao payload = contentService.fetch(identifier).orElseThrow(()-> new AppException("content not found", null));
 
         var apiResult = ApiResult.<ContentDao>builder()
                 .payload(payload)
@@ -46,24 +47,24 @@ public class ContentController {
 
     // retrive contents based on text identifier
     //@GetMapping("{textIdentifier}/text/{script}/script/{lang}/lang/{dialect}/dialect")
-    @GetMapping("text/{textIdentifier}")
-    public ResponseEntity<ApiResult<List<ContentDao>>> retrieveByText(@PathVariable String textIdentifier,
-                                                                @RequestParam(required = false) boolean sku,
-                                                               @RequestParam(required = false) boolean ordinal) {
-        if((ordinal && sku) || !(ordinal || sku)){
-            throw new AppException("only one of ordinal or  sku must be set tot true",null);
-        }
-        UUID textSku = UUID.fromString(textIdentifier);
-        List<ContentDao> payload = contentService.retrieveByTextSku(textSku);
-
-        if(payload.isEmpty()){
-            return ResponseEntity.noContent().build();
-        }
-        var apiResult = ApiResult.<List<ContentDao>>builder()
-                .payload(payload)
-                .build();
-        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
-    }
+//    @GetMapping("text/{textIdentifier}")
+//    public ResponseEntity<ApiResult<List<ContentDao>>> retrieveByText(@PathVariable String textIdentifier,
+//                                                                @RequestParam(required = false) boolean sku,
+//                                                               @RequestParam(required = false) boolean ordinal) {
+//        if((ordinal && sku) || !(ordinal || sku)){
+//            throw new AppException("only one of ordinal or  sku must be set tot true",null);
+//        }
+//        UUID textSku = UUID.fromString(textIdentifier);
+//        List<ContentDao> payload = contentService.retrieveByTextSku(textSku);
+//
+//        if(payload.isEmpty()){
+//            return ResponseEntity.noContent().build();
+//        }
+//        var apiResult = ApiResult.<List<ContentDao>>builder()
+//                .payload(payload)
+//                .build();
+//        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+//    }
 
     // retrieve contents based on ordinal,row identifier
 //    @GetMapping("{identifier}")

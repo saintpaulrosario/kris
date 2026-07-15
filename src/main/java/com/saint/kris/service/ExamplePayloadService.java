@@ -8,7 +8,10 @@ import jakarta.persistence.PersistenceException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Slf4j
@@ -23,7 +26,7 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
 
     @Override
-    public Payload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root, Types type) {
+    public ExamplePayload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root, Types type) {
 
         try {
             ExamplePayload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank, script.getOrdinal(), language.getOrdinal(),dialect.getOrdinal())
@@ -51,6 +54,31 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
     @Override
     public Optional<ExamplePayload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
-        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect);
+        return repository.findByOrdinalRankScriptLanguageDialectAndType(ordinal,rank,script,language,dialect,"EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExamplePayload> fetchEntity(UUID sku) {
+        return repository.findBySkuAndType(sku,"EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExamplePayload> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinalAndType(ordinal,"EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExamplePayloadDao> fetch(UUID sku) {
+        return  repository.findProjectedBySkuAndType(sku,"EXAMPLE");
+    }
+
+    @Override
+    public Optional<ExamplePayloadDao> fetch(Integer ordinal) {
+        return  repository.findProjectedByOrdinalAndType(ordinal,"EXAMPLE");
+    }
+
+    @Override
+    public Collection<ExamplePayloadDao> fetchAll() {
+        return repository.findAllProjectedByType("EXAMPLE");
     }
 }

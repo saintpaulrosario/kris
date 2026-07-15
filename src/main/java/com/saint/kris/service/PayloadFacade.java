@@ -6,15 +6,23 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.Optional;
+import java.util.UUID;
 
 @RequiredArgsConstructor
 public  abstract class PayloadFacade<P,V> {
     private final BaseService services;
 
     @Transactional
-    public abstract Payload add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, Text text,
+    public abstract P add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, Text text,
                                 Content content, Integer row, String value, Integer rank, Integer root, @NonNull Types type);
 
     public abstract Optional<P> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
+
+    public abstract Optional<P> fetchEntity(UUID sku);
+    public abstract Optional<P> fetchEntity(Integer ordinal);
+    public abstract Optional<V> fetch(UUID sku);
+    public abstract Optional<V> fetch(Integer ordinal);
+    public abstract Collection<V> fetchAll();
 }

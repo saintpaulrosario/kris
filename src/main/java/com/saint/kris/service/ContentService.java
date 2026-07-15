@@ -28,14 +28,14 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
                        Text text, Integer row, String body, Integer rank, Integer root, Types type) {
         Content content;
         if (Types.SCRIPT.equals(type)) {
-            content = contentRepository.findByOrdinalAndScript(text.getOrdinal(), script.getOrdinal()).orElseGet(() -> contentRepository.save(Content.builder()
+            content = fetchByOrdinalAndScript(text.getOrdinal(), script.getOrdinal()).orElseGet(() -> contentRepository.save(Content.builder()
                     .ordinal(text.getOrdinal())
                     .word(word)
                             .text(text)
                     .script(script)
                     .build()));
         } else {
-            content = findByOrdinalScriptAndLanguage(text.getOrdinal(), script.getOrdinal(), language.getOrdinal())
+            content = fetchByOrdinalScriptAndLanguage(text.getOrdinal(), script.getOrdinal(), language.getOrdinal())
                     .orElseGet(() -> contentRepository.save(Content.builder()
                             .ordinal(text.getOrdinal())
                             .word(word)
@@ -51,22 +51,38 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
     }
 
     @Override
-    public Optional<Content> findByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
-        return contentRepository.findByOrdinalScriptLanguage(ordinal,script,language);
+    public Optional<Content> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+        return contentRepository.findByOrdinalAndScriptAndType(ordinal,script,"EXAMPLE");
     }
 
-
-    public List<ContentDao> retrieveAll() {
-        return contentRepository.findAllProjectedBy();
+    @Override
+    public Optional<Content> fetchEntity(UUID sku) {
+        return contentRepository.findBySkuAndType(sku,"WORD");
     }
 
-    public Optional<ContentDao> retrieveBySku(UUID sku) {
-        var result = contentRepository.findProjectedBySku(sku);
-        return result;
+    @Override
+    public Optional<Content> fetchEntity(Integer ordinal) {
+        return contentRepository.findByOrdinalAndType(ordinal,"WORD");
     }
 
-    public List<ContentDao> retrieveByTextSku(UUID textIdentifier) {
-        return contentRepository.findProjectedByText_sku(textIdentifier);
+    @Override
+    public Optional<ContentDao> fetch(UUID sku) {
+        return contentRepository.findProjectedBySkuAndType(sku,"WORD");
+    }
+
+    @Override
+    public Optional<ContentDao> fetch(Integer ordinal) {
+        return contentRepository.findProjectedByOrdinalAndType(ordinal,"WORD");
+    }
+
+    @Override
+    public Collection<ContentDao> fetchAll() {
+        return contentRepository.findAllProjectedByType("WORD");
+    }
+
+    @Override
+    public Optional<Content> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
+        return contentRepository.findByOrdinalScriptLanguageAndType(ordinal,script,language,"WORD");
     }
 
 }

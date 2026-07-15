@@ -11,11 +11,11 @@ import java.util.UUID;
 public interface ExampleRepository extends JpaRepository<Example, UUID> {
     Optional<Example> findByOrdinal(int ordinal);
 
-    Optional<ExampleDao> findProjectedByOrdinal(Integer ordinalValue);
+    Optional<ExampleDao> findProjectedByOrdinalAndType(Integer ordinal, String type);
 
-    Optional<ExampleDao> findProjectedBySku(UUID identifierUuid);
+    Optional<ExampleDao> findProjectedBySkuAndType(UUID identifierUuid, String type);
 
-    Collection<ExampleDao> findAllProjectedBy();
+    Collection<ExampleDao> findAllProjectedByType(String type);
 
-    Optional<Example> findBySku(UUID sku);
+    Optional<Example> findBySkuAndType(UUID sku,String type);
 }

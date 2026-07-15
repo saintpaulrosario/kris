@@ -6,19 +6,19 @@ import com.saint.kris.model.Types;
 import com.saint.kris.repository.PayloadRepository;
 import lombok.NonNull;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ObjectUtils;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
-    private final PayloadRepository payloadRepository;
+    private final PayloadRepository repository;
 
-    public PayloadService(BaseService services,PayloadRepository payloadRepository) {
+    public PayloadService(BaseService services,PayloadRepository repository) {
         super(services);
-        this.payloadRepository = payloadRepository;
+        this.repository = repository;
     }
 
     @Override
@@ -28,8 +28,8 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
         switch (type){
             case SCRIPT -> {
-                payload = payloadRepository.findByOrdinalRankAndScript(content.getOrdinal(),rank,script.getOrdinal())
-                        .orElseGet(()-> payloadRepository.save(Payload.builder()
+                payload = repository.findByOrdinalRankAndScript(content.getOrdinal(),rank,script.getOrdinal())
+                        .orElseGet(()-> repository.save(Payload.builder()
                                 .ordinal(content.getOrdinal())
                                 .rank(rank)
                                 .row(row)
@@ -43,7 +43,7 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
                                 .build()));
             }
             case LANGUAGE -> {
-                payload = payloadRepository.findByOrdinalRankScriptAndLanguage(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal())
+                payload = repository.findByOrdinalRankScriptAndLanguage(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal())
                         .orElseGet(()-> Payload.builder()
                                 .ordinal(text.getOrdinal())
                                 .rank(rank)
@@ -78,27 +78,39 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     @Override
     public Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
-        return payloadRepository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect);
+        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect);
     }
 
-    public Optional<PayloadDao> findBySku(UUID identifier) {
-        return payloadRepository.findProjectedBySku(identifier);
+    @Override
+    public Optional<Payload> fetchEntity(UUID sku) {
+        return repository.findBySkuAndType(sku,"WORD");
     }
 
-
-    public Collection<PayloadDao> findAll() {
-        return payloadRepository.findAllProjectedBy();
+    @Override
+    public Optional<Payload> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinalAndType(ordinal,"WORD");
     }
 
-    public Collection<PayloadDao> findAllWithExamples() {
-        return payloadRepository.findProjectedByExamplesNotEmpty();
+    @Override
+    public Optional<PayloadDao> fetch(UUID sku) {
+        return repository.findProjectedBySkuAndType(sku,"WORD");
+    }
+
+    @Override
+    public Optional<PayloadDao> fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinalAndType(ordinal,"WORD");
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAll() {
+        return repository.findAllProjectedByType("WORD");
     }
 
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
         try {
             Payload payload = findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect).orElseThrow();
             payload.getExamples().add(example);
-            return payloadRepository.save(payload);
+            return repository.save(payload);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

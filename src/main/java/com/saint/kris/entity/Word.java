@@ -19,13 +19,18 @@ import java.util.Set;
         @Index(name = "idx_word_ordinal_types", columnList = "ordinal, types")
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_word_ordinal", columnNames = {"ordinal"})
+        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal","type"})
 })
 
 @Getter
 @Setter
 @SuperBuilder
 @RequiredArgsConstructor
+@DiscriminatorColumn(
+        name = "type",
+        discriminatorType = DiscriminatorType.STRING
+)
+@DiscriminatorValue("WORD")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class Word extends Identifier {
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -40,6 +45,9 @@ public class Word extends Identifier {
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
 
+    @Column(insertable=false, updatable=false)
+    @EqualsAndHashCode.Include
+    private String type;
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
