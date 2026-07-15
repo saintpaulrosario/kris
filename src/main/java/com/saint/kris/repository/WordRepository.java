@@ -28,8 +28,8 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
 
     Optional<Word> findBySkuAndType(UUID sku,String type);
 
-    @Query("select w from Word w inner join w.types types where w.ordinal = ?1 and types in ?2")
-    Optional<Word> findByOrdinalAndTypesIn(Integer ordinal, Collection<Types> types);
+    @Query("select w from Word w inner join w.maya maya where w.ordinal = ?1 and maya in ?2")
+    Optional<Word> findByOrdinalAndMaya(Integer ordinal, Collection<Types> maya);
 
     Optional<Word> findByOrdinalAndType(Integer ordinal, String type);
 }

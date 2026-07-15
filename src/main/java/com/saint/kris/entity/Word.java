@@ -13,13 +13,11 @@ import java.util.Set;
 @Entity
 @Table(name = "word", indexes = {
         @Index(name = "idx_word_sku", columnList = "sku"),
-        @Index(name = "idx_word_ordinal", columnList = "ordinal"),
-        @Index(name = "idx_word_types", columnList = "types"),
-        @Index(name = "idx_word_sku_types", columnList = "sku, types"),
-        @Index(name = "idx_word_ordinal_types", columnList = "ordinal, types")
+        @Index(name = "idx_word_ordinal", columnList = "ordinal")
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal","type"})
+        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal", "type"}),
+        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
 })
 
 @Getter
@@ -49,20 +47,13 @@ public class Word extends Identifier {
     @EqualsAndHashCode.Include
     private String type;
 
-    @Enumerated(EnumType.STRING)
-    @Builder.Default
-    @Column(name = "types")
-    private Set<Types> types = new HashSet<>();
-
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private Collection<Payload> payloads = new ArrayList<>();
 
-
-
-//    @ElementCollection
-//    @Column(name = "type")
-//    @CollectionTable(name = "word_types", joinColumns = @JoinColumn(name = "owner_id"))
-//    private Collection<Types> types = new ArrayList<>();
+    @Column(name = "maya")
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private Collection<Types> maya = new HashSet<>();
 
 }

@@ -42,7 +42,7 @@ public class WordService extends WordFacade<Word,WordDao> {
                case SCRIPT -> {
                    scriptEntity = fetchEntityByType(ordinal, SCRIPT).orElseGet(()-> repository.save(Word.builder()
                            .ordinal(ordinal)
-                                   .types(Set.of(SCRIPT))
+                                   .maya(Set.of(SCRIPT))
                            .build()));
 
                    getServices().getTextService().add(scriptEntity,scriptEntity,null,null,row,payload,rank,root,type);
@@ -57,7 +57,7 @@ public class WordService extends WordFacade<Word,WordDao> {
                            .ordinal(ordinal)
                            .build());
 
-                   languageEntity.getTypes().add(LANGUAGE);
+                   languageEntity.getMaya().add(LANGUAGE);
                    languageEntity = repository.save(languageEntity);
 
                   Text text = getServices().getTextService().add(languageEntity,scriptEntity,languageEntity,null,row,payload,rank,root,type);
@@ -72,7 +72,7 @@ public class WordService extends WordFacade<Word,WordDao> {
                            .ordinal(ordinal)
                            .build());
 
-                   dialectEntity.getTypes().add(DIALECT);
+                   dialectEntity.getMaya().add(DIALECT);
                    dialectEntity = repository.save(dialectEntity);
 
                    getServices().getTextService().add(dialectEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root,type);
@@ -123,11 +123,11 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     public Optional<Word> fetchEntityByType(Integer ordinal, Collection<Types> types) {
-        return repository.findByOrdinalAndTypesIn(ordinal,types);
+        return repository.findByOrdinalAndMaya(ordinal,types);
     }
 
     public Optional<Word> fetchEntityByType(Integer ordinal, Types type) {
-        return repository.findByOrdinalAndTypesIn(ordinal,Set.of(type));
+        return repository.findByOrdinalAndMaya(ordinal,Set.of(type));
     }
 
 
