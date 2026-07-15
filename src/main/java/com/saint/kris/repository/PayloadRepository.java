@@ -21,8 +21,8 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
 
     @Query("""
             select p from Payload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal = ?5""")
-    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
+            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal = ?5 and p.type = ?6""")
+    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect,String type);
 
     @Query("""
             select p from Payload p

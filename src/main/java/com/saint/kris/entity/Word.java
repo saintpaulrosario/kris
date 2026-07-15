@@ -16,8 +16,8 @@ import java.util.Set;
         @Index(name = "idx_word_ordinal", columnList = "ordinal")
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_word_ordinal_type", columnNames = {"ordinal", "type"}),
-        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
+        @UniqueConstraint(name = "uc_word_ordinal_type_maya", columnNames = {"ordinal", "type","maya"}),
+//        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
 })
 
 @Getter

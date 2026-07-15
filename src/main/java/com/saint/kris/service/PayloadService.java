@@ -78,7 +78,7 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     @Override
     public Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
-        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect);
+        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect,"WORD");
     }
 
     @Override
@@ -108,7 +108,7 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
         try {
-            Payload payload = findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect).orElseThrow();
+            Payload payload = findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect).orElseThrow(()-> new RuntimeException("Payload not found"));
             payload.getExamples().add(example);
             return repository.save(payload);
         } catch (Exception e) {

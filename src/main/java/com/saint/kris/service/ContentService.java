@@ -52,7 +52,7 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
 
     @Override
     public Optional<Content> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return contentRepository.findByOrdinalAndScriptAndType(ordinal,script,"EXAMPLE");
+        return contentRepository.findByOrdinalAndScriptAndType(ordinal,script,"WORD");
     }
 
     @Override

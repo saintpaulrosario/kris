@@ -8,6 +8,7 @@ import jakarta.persistence.PersistenceException;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.dialect.Dialect;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -39,7 +40,6 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             Example example = fetchEntity(ordinal)
                     .orElse(Example.builder()
                             .ordinal(ordinal)
-                            .maya(Set.of(EXAMPLE))
                             .build());
 
 
@@ -89,4 +89,16 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
         return repository.save(example);
     }
 
+    @Transactional
+    public Example add(int row, int ordinal, int script, int language, int dialect, int rank,
+                       String body, Integer root, int wordOrdinal, int wordRank, Types types) {
+
+        log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
+                row,ordinal,body,script,language,dialect,wordOrdinal,wordRank);
+
+        Example example = add(row,ordinal,script,language,dialect,rank,body,root,types);
+        Payload payload = getServices().getPayloadService().update(example,script,language,dialect,wordOrdinal,wordRank);
+        example.getPayloads().add(payload);
+        return example;
+    }
 }
