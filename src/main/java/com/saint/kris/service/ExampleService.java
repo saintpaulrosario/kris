@@ -11,7 +11,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
+
+import static com.saint.kris.model.Types.EXAMPLE;
 
 @Service
 @Slf4j
@@ -33,8 +36,10 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             Word languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
             Word dialectEntity = getServices().getWordService().fetchEntity(dialect).orElseThrow();
 
-            Example example = repository.findByOrdinal(ordinal)
-                    .orElse(Example.builder().ordinal(ordinal)
+            Example example = fetchEntity(ordinal)
+                    .orElse(Example.builder()
+                            .ordinal(ordinal)
+                            .maya(Set.of(EXAMPLE))
                             .build());
 
 
@@ -67,7 +72,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
     @Override
     public Optional<Example> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
+        return repository.findByOrdinalAndType(ordinal,"EXAMPLE");
     }
 
     @Override

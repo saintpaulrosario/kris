@@ -18,4 +18,6 @@ public interface ExampleRepository extends JpaRepository<Example, UUID> {
     Collection<ExampleDao> findAllProjectedByType(String type);
 
     Optional<Example> findBySkuAndType(UUID sku,String type);
+
+    Optional<Example> findByOrdinalAndType(Integer ordinal, String example);
 }
