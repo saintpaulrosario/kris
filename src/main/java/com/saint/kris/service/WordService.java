@@ -113,6 +113,17 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     @Override
+    public Page<WordDao> fetchAllByMaya(Types maya,Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return repository.findAllProjectedByTypeAndMaya(pageable,"WORD",maya);
+    }
+
+
+    @Override
     public Optional<Word> fetchEntity(Integer ordinal) {
         return repository.findByOrdinalAndType(ordinal,"WORD");
     }
@@ -131,7 +142,8 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
 
-    public Page<WordDao> retrieveAll(Integer page, Integer size) {
+    @Override
+    public Page<WordDao> fetchAll(Integer page, Integer size) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,

@@ -37,8 +37,8 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
                             .word(word)
                             .build()));
 
-            getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank,root,type);
-
+           ExamplePayload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank,root,type);
+            content.getPayloads().add(payload);
             return content;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);

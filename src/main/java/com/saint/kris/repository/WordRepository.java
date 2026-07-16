@@ -32,4 +32,6 @@ public interface WordRepository extends JpaRepository<Word, UUID> {
     Optional<Word> findByOrdinalAndMaya(Integer ordinal, Collection<Types> maya);
 
     Optional<Word> findByOrdinalAndType(Integer ordinal, String type);
+
+    Page<WordDao> findAllProjectedByTypeAndMaya(Pageable pageable, String word, Types maya);
 }

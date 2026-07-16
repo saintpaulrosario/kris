@@ -7,13 +7,14 @@ import com.saint.kris.repository.ExampleRepository;
 import jakarta.persistence.PersistenceException;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.dialect.Dialect;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collection;
-import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 import static com.saint.kris.model.Types.EXAMPLE;
 
@@ -72,6 +73,12 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     }
 
     @Override
+    public Page<ExampleDao> fetchAllByMaya(Types maya, Integer page, Integer size) {
+        return null;
+    }
+
+
+    @Override
     public Optional<Example> fetchEntity(Integer ordinal) {
         return repository.findByOrdinalAndType(ordinal,"EXAMPLE");
     }
@@ -79,6 +86,17 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     @Override
     public Optional<Example> fetchEntity(UUID sku) {
         return repository.findBySkuAndType(sku,"EXAMPLE");
+    }
+
+    @Override
+    public Page<ExampleDao> fetchAll(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return repository.findAllProjectedByType(pageable,"EXAMPLE");
+
     }
 
 

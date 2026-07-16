@@ -37,7 +37,8 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
 
 
             text = repository.save(text);
-            getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
+           ExampleContent content =  getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
+           text.getContents().add(content);
             return text;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);

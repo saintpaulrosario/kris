@@ -1,9 +1,7 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.Example;
-import com.saint.kris.exception.AppException;
 import com.saint.kris.model.Types;
 import com.saint.kris.service.ExampleService;
 import com.saint.kris.web.api.BaseLoader;
@@ -18,10 +16,8 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
-import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -53,6 +49,7 @@ public class ExampleController extends BaseLoader {
                 int dialect = getNumeric(row, refColumns.getDialect().getOrdinal());
                 int language = getNumeric(row, refColumns.getLanguage().getOrdinal());
                 int rowNum = getNumeric(row, sheetColumns.getExample().getRow());
+
 
                 KeyValuePair exampleKey = KeyValuePair.builder()
                         .ordinal(refOrdinal)
@@ -86,16 +83,14 @@ public class ExampleController extends BaseLoader {
                         .build();
 
                 //todo valid with words
-                ColumRequest cols = fetchRow(row,sheet,columRequest,request);
+                ColumRequest cols = fetchRow(sheet,columRequest,request);
                 if(isValidWord(cols,request)){
                     String examplePayload = cols.getExample().getPayload();
-                    int exampleOrdinal = cols.getExample().getOrdinal();
-
 
                     log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
-                            row,exampleOrdinal,examplePayload, script, language, dialect, wordOrdinal, wordRank);
+                            row,refOrdinal,examplePayload, script, language, dialect, wordOrdinal, wordRank);
 
-                    Example example = exampleService.add(rowNum, exampleOrdinal, script, language, dialect, refRank, examplePayload, null,
+                    Example example = exampleService.add(rowNum, refOrdinal, script, language, dialect, refRank, examplePayload, null,
                             wordOrdinal, wordRank, Types.EXAMPLE);
 
                     results.add(example);
@@ -108,7 +103,7 @@ public class ExampleController extends BaseLoader {
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
-    private ColumRequest fetchRow(Row row, Sheet sheet, ColumRequest refColumnsValues, DocumentRequest request) {
+    private ColumRequest fetchRow(Sheet sheet, ColumRequest refColumnsValues, DocumentRequest request) {
         ColumRequest exampleSheet = request.getSheet().getColumns();
         for(Row sheetRow: sheet){
             if(!isRowEmpty(sheetRow)){
@@ -130,6 +125,7 @@ public class ExampleController extends BaseLoader {
                 }}
             }
         }
+        log.info(refColumnsValues.toString());
         throw new RuntimeException("not a valid example");
     }
 

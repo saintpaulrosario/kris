@@ -14,5 +14,4 @@ public interface PayloadDao extends IdentifierDao {
     IdentifierDao getText();
     IdentifierDao getContent();
     Collection<IdentifierDao> getSounds();
-    Collection<IdentifierDao> getExamples();
 }

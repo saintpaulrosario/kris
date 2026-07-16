@@ -1,4 +1,7 @@
 package com.saint.kris.dao;
 
-public class ExamplePayloadDao {
+import java.util.Collection;
+
+public interface ExamplePayloadDao extends PayloadDao {
+    Collection<IdentifierDao> getExamples();
 }

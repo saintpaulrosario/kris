@@ -112,11 +112,15 @@ public class WordController extends BaseLoader implements WordApi {
     @GetMapping
     public ResponseEntity<ApiResult<Page<WordDao>>> retrieveAll(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(name = "maya",required = false) Types maya
     ) {
-
-       Page<WordDao>  payloads = service.retrieveAll(page,size);
-
+        Page<WordDao>  payloads;
+       if(!ObjectUtils.isEmpty(maya)){
+            payloads = service.fetchAllByMaya(maya,page,size);
+       }else{
+           payloads = service.fetchAll(page,size);
+       }
         ApiResult<Page<WordDao>> apiResult = ApiResult.<Page<WordDao>>builder()
                 .payload(payloads)
                 .build();

@@ -1,8 +1,10 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.model.Types;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
@@ -22,7 +24,11 @@ public abstract class WordFacade<T,V> {
     public abstract Optional<V> fetch(UUID sku);
     public abstract Collection<V> fetchAll();
 
+    public abstract Page<V> fetchAllByMaya(Types maya,Integer page, Integer size);
+
    public abstract Optional<T> fetchEntity(Integer ordinal);
    public abstract Optional<T> fetchEntity(UUID sku);
+
+    public abstract Page<V> fetchAll(Integer page, Integer size);
 
 }
