@@ -5,6 +5,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.repository.PayloadRepository;
 import lombok.NonNull;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -13,6 +14,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
+@Slf4j
 public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
     private final PayloadRepository repository;
 
@@ -108,6 +110,7 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
         try {
+            log.info("finding word payload for example {} with scrip {} language{} , dialect {} ordinal {} rank {}", example.getOrdinal(), script,language,dialect,ordinal,rank);
             Payload payload = findByOrdinalRankScriptLanguageAndDialect(ordinal,rank,script,language,dialect).orElseThrow(()-> new RuntimeException("Payload not found"));
             payload.getExamples().add(example);
             return repository.save(payload);

@@ -40,6 +40,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             Example example = fetchEntity(ordinal)
                     .orElse(Example.builder()
                             .ordinal(ordinal)
+                            //.type("EXAMPLE")
                             .build());
 
 
@@ -91,12 +92,12 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
     @Transactional
     public Example add(int row, int ordinal, int script, int language, int dialect, int rank,
-                       String body, Integer root, int wordOrdinal, int wordRank, Types types) {
+                       String body, Integer root, int wordOrdinal, int wordRank, Types type) {
 
         log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
                 row,ordinal,body,script,language,dialect,wordOrdinal,wordRank);
 
-        Example example = add(row,ordinal,script,language,dialect,rank,body,root,types);
+        Example example = add(row,ordinal,script,language,dialect,rank,body,root,type);
         Payload payload = getServices().getPayloadService().update(example,script,language,dialect,wordOrdinal,wordRank);
         example.getPayloads().add(payload);
         return example;

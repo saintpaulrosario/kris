@@ -31,14 +31,14 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
     @Override
     public ExampleText add(Word word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root, Types type) {
         try {
-//            ExampleText text = repository.findByScriptAndWord(script,word).orElse(ExampleText.builder()
-//                            .ordinal(word.getOrdinal()).word(word).script(script)
-//                    .build());
-//
-//
-//            text = repository.save(text);
-            //getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank);
-            return null;
+            ExampleText text = findByOrdinalAndScript(word.getOrdinal(), script.getOrdinal()).orElse(ExampleText.builder()
+                            .ordinal(word.getOrdinal()).word(word).script(script)
+                    .build());
+
+
+            text = repository.save(text);
+            getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
+            return text;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }

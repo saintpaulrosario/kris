@@ -20,7 +20,7 @@ public interface ExamplePayloadRepository extends  JpaRepository<ExamplePayload,
 
 
     @Query("""
-            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script = ?3 and p.language = ?4 and p.dialect= ?5 and p.type= ?6""")
+            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal= ?5 and p.type= ?6""")
     Optional<ExamplePayload> findByOrdinalRankScriptLanguageDialectAndType(Integer ordinal, int rank, Integer script,
                                                                            Integer language, Integer dialect, String type);
 

@@ -90,7 +90,7 @@ public class WordController extends BaseLoader implements WordApi {
                     Integer ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
 
                     if(refCols.getWord().getReference().getOrdinal() && Objects.equals(ordinal, refOrdinal)){
-                        Integer row = getNumeric(refRow, sheetCols.getWord().getRow());
+                        Integer row = getNumeric(word, sheetCols.getWord().getRow());
                         Integer rank  = getNumeric(word, sheetCols.getWord().getRank());
                         Integer script  = getNumeric(word, sheetCols.getScript().getOrdinal());
                         Integer language  = getNumeric(word, sheetCols.getLanguage().getOrdinal());
