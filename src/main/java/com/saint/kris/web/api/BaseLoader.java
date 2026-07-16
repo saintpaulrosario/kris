@@ -31,10 +31,7 @@ public abstract class BaseLoader {
     private String baseFolderPath;
 
     public boolean isRowEmpty(Row row) {
-        if (row == null || row.getRowNum() < 1) {
-            return true;
-        }
-        if(row.getCell(0) == null || row.getCell(1) == null){
+        if (row == null || row.getRowNum() < 1 || row.getCell(0) == null) {
             return true;
         }
 
@@ -134,10 +131,8 @@ public abstract class BaseLoader {
     }
 
     public Integer getNumeric(Row row, Integer column) {
-            if(!isCellEmpty(row.getCell(column))){
-                return (int) row.getCell(column, Row.MissingCellPolicy.RETURN_BLANK_AS_NULL).getNumericCellValue();
-            }
-            return null;
+        Cell cell = row.getCell(column);
+        return (int) cell.getNumericCellValue();
     }
 
     public Integer getOptionalNumeric(Row row, Integer column){
@@ -150,11 +145,7 @@ public abstract class BaseLoader {
 
 
     public String getText(Row row,int column) {
-        if(isCellEmpty(row.getCell(column))){
-            throw new RuntimeException("Cell is empty");
-        }
-       // row.getCell(column).setCellType(CellType.STRING);
-
+       row.getCell(column).setCellType(CellType.STRING);
         return  row.getCell(column).getStringCellValue();
     }
 
