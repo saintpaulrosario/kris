@@ -1,20 +1,25 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.annotation.ValidDocument;
+import com.saint.kris.dao.ExampleDao;
+import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Example;
+import com.saint.kris.entity.ExamplePayload;
 import com.saint.kris.entity.Word;
 import com.saint.kris.event.WordEvent;
 import com.saint.kris.event.WordEventType;
 import com.saint.kris.model.Types;
 import com.saint.kris.service.*;
-import com.saint.kris.service.cache.WordCacheService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
+import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
@@ -29,16 +34,17 @@ import java.util.*;
 
 @RestController
 @RequestMapping("word")
+@Slf4j
 @RequiredArgsConstructor
-public class WordController extends BaseLoader implements WordApi {
+public class WordController extends BaseLoader implements WordApi<Word,WordDao> {
     private final ModelMapper modelMapper;
-    private final WordService service;
-    private final WordCacheService wordCacheService;
+    private final WordFacade<Word,WordDao> wordService;
     private final ApplicationEventPublisher eventPublisher;
 
     @PostMapping
-    public ResponseEntity<ApiResult<List<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request,
-                                                        @RequestParam(name = "type",required = false) Types type) {
+    @Override
+    public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request,
+                                                              @RequestParam(name = "type",required = false) Types type) {
         // get the script sheet
 
         Sheet words = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
@@ -59,15 +65,15 @@ public class WordController extends BaseLoader implements WordApi {
                     Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
                     String text = getText(word, sheetCols.getWord().getText());
 
-                    Word result = service.add(row, ordinal, script, language, dialect, rank, text,root,Types.WORD);
+                    Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root,Types.WORD);
                     results.add(result);
                 }
             }
         }
 
-        List<WordDao> payloads = modelMapper.map(results, List.class);
+        Collection<WordDao> payloads = modelMapper.map(results, List.class);
 
-        ApiResult<List<WordDao>> apiResult = ApiResult.<List<WordDao>>builder()
+        ApiResult<Collection<WordDao>> apiResult = ApiResult.<Collection<WordDao>>builder()
                 .success(true)
                 .payload(payloads)
                 .build();
@@ -98,7 +104,7 @@ public class WordController extends BaseLoader implements WordApi {
                         Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
                         String payload = getText(word,sheetCols.getWord().getText());
 
-                        Word result = service.add(row, ordinal,script,language,dialect,rank,payload,root,type);
+                        Word result = wordService.add(row, ordinal,script,language,dialect,rank,payload,root,type);
                         results.add(result);
                     }
                 }
@@ -117,9 +123,9 @@ public class WordController extends BaseLoader implements WordApi {
     ) {
         Page<WordDao>  payloads;
        if(!ObjectUtils.isEmpty(maya)){
-            payloads = service.fetchAllByMaya(maya,page,size);
+            payloads = wordService.fetchAllByMaya(maya,page,size);
        }else{
-           payloads = service.fetchAll(page,size);
+           payloads = wordService.fetchAll(page,size);
        }
         ApiResult<Page<WordDao>> apiResult = ApiResult.<Page<WordDao>>builder()
                 .payload(payloads)
@@ -132,27 +138,30 @@ public class WordController extends BaseLoader implements WordApi {
     public ResponseEntity<ApiResult<WordDao>> retrieveBySkuOrOrdinal(
             @PathVariable String identifier,
             @RequestParam(name = "sku",required = false) boolean sku,
-            @RequestParam(name = "ordinal",required = false) boolean ordinal) {
+            @RequestParam(name = "ordinal",required = false) boolean ordinal
+    ) {
         WordDao payload;
         if((ordinal && sku) || (!ordinal && !sku)){
             throw new RuntimeException("only one of ordinal or sku must be set");
         }
         else if(!ObjectUtils.isEmpty(sku)){
             UUID skuUuid = UUID.fromString(identifier);
-            payload = service.fetch(skuUuid).orElseThrow();
+            payload = wordService.fetch(skuUuid).orElseThrow();
         }else {
             Integer ordinalInt = Integer.parseInt(identifier);
-            payload = service.fetch(ordinalInt).orElseThrow();
+            payload = wordService.fetch(ordinalInt).orElseThrow();
         }
 
-        WordEvent wordEvent = WordEvent.builder()
-                .type(WordEventType.WORD_FETCHED)
-                .payload(List.of(payload))
-                .build();
+//        WordEvent wordEvent = WordEvent.builder()
+//                .type(WordEventType.WORD_FETCHED)
+//                .payload(List.of(payload))
+//                .build();
 
-        eventPublisher.publishEvent(wordEvent);
-        var apiResult = ApiResult.<WordDao>builder();
-        return ResponseEntity.status(HttpStatus.OK).body(apiResult.payload(payload).build());
+        //eventPublisher.publishEvent(wordEvent);
+        var apiResult = ApiResult.<WordDao>builder()
+                .payload(payload)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
 }

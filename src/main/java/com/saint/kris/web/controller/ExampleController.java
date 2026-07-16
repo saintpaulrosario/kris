@@ -1,10 +1,14 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ExampleDao;
+import com.saint.kris.dao.ExamplePayloadDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Example;
+import com.saint.kris.entity.ExamplePayload;
 import com.saint.kris.model.Types;
-import com.saint.kris.service.ExampleService;
+import com.saint.kris.service.WordFacade;
 import com.saint.kris.web.api.BaseLoader;
+import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.request.KeyValuePair;
@@ -26,12 +30,13 @@ import java.util.*;
 @RequestMapping("example")
 @RequiredArgsConstructor
 @Slf4j
-public class ExampleController extends BaseLoader {
-    private final ExampleService exampleService;
+public class ExampleController extends BaseLoader implements WordApi<Example, ExampleDao> {
+    private final WordFacade<Example,ExampleDao> exampleService;
     private final ModelMapper modelMapper;
 
     @PostMapping
-    public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    @Override
+    public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request, Types type) {
         Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
         Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
 
@@ -90,17 +95,40 @@ public class ExampleController extends BaseLoader {
                     log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
                             row,refOrdinal,examplePayload, script, language, dialect, wordOrdinal, wordRank);
 
-                    Example example = exampleService.add(rowNum, refOrdinal, script, language, dialect, refRank, examplePayload, null,
-                            wordOrdinal, wordRank, Types.EXAMPLE);
-
+                    Example example = exampleService.add(rowNum, refOrdinal, script, language, dialect, refRank, examplePayload, null, Types.EXAMPLE);
+                    example = exampleService.update(example,wordOrdinal,script,language,dialect,wordRank,null);
                     results.add(example);
 
                 }
             }
-            }
+        }
         Collection<ExampleDao> payloads = modelMapper.map(results,Collection.class);
         ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @GetMapping("{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<ExampleDao>> retrieveBySkuOrOrdinal(
+            @PathVariable String identifier,
+            @RequestParam(name = "sku",required = false) boolean sku,
+            @RequestParam(name = "ordinal",required = false) boolean ordinal
+    ) {
+        ExampleDao payload;
+        if ((ordinal && sku) || (!ordinal && !sku)) {
+            throw new RuntimeException("only one of ordinal or sku must be set");
+        } else if (!ObjectUtils.isEmpty(sku)) {
+            UUID skuUuid = UUID.fromString(identifier);
+            payload = exampleService.fetch(skuUuid).orElseThrow();
+        } else {
+            Integer ordinalInt = Integer.parseInt(identifier);
+            payload = exampleService.fetch(ordinalInt).orElseThrow();
+        }
+
+        var apiResult = ApiResult.<ExampleDao>builder()
+                .payload(payload)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     private ColumRequest fetchRow(Sheet sheet, ColumRequest refColumnsValues, DocumentRequest request) {
@@ -153,37 +181,5 @@ public class ExampleController extends BaseLoader {
             }
         }
         return false;
-    }
-
-
-    @GetMapping(value = "{identifier}")
-    public ResponseEntity<ApiResult<ExampleDao>> add(
-            @PathVariable String identifier, @RequestParam(required = false) boolean sku,
-            @RequestParam(required = false) boolean ordinal) {
-        if ((ordinal && sku) || (!ordinal && !sku)) {
-            throw new RuntimeException("only one of ordinal or sku must be set");
-        }
-        ExampleDao payload;
-        if (ordinal) {
-            Integer ordinalValue = Integer.parseInt(identifier);
-            payload = exampleService.fetch(ordinalValue).orElseThrow();
-        } else {
-            UUID identifierUuid = UUID.fromString(identifier);
-            payload = exampleService.fetch(identifierUuid).orElseThrow();
-        }
-        ApiResult<ExampleDao> apiResult = ApiResult.<ExampleDao>builder()
-                .payload(payload)
-                .build();
-
-        return ResponseEntity.ok(apiResult);
-    }
-
-    @GetMapping
-    public ResponseEntity<ApiResult<Collection<ExampleDao>>> retrieveAllWithExamples() {
-        Collection<ExampleDao> payloads = exampleService.fetchAll();
-
-        ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
-
-        return ResponseEntity.ok(apiResult);
     }
 }

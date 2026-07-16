@@ -100,24 +100,23 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     }
 
 
-    public Example add(Example example, int script, int language, int dialect, int ordinal, int rank) {
-        example = repository.save(example);
+//    public Example add(Example example, int script, int language, int dialect, int ordinal, int rank) {
+//        example = repository.save(example);
+//        Payload payload = getServices().getPayloadService().update(example,script,language,dialect,ordinal,rank);
+//        example.getPayloads().add(payload);
+//
+//        return repository.save(example);
+//    }
+
+    @Override
+    public Example update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root) {
+
+        log.info("adding example ordinal: {} script: {}, language {} , dialect: {}  rank: {}",
+                ordinal,ordinal,script,language,dialect);
+
         Payload payload = getServices().getPayloadService().update(example,script,language,dialect,ordinal,rank);
         example.getPayloads().add(payload);
-
-        return repository.save(example);
-    }
-
-    @Transactional
-    public Example add(int row, int ordinal, int script, int language, int dialect, int rank,
-                       String body, Integer root, int wordOrdinal, int wordRank, Types type) {
-
-        log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
-                row,ordinal,body,script,language,dialect,wordOrdinal,wordRank);
-
-        Example example = add(row,ordinal,script,language,dialect,rank,body,root,type);
-        Payload payload = getServices().getPayloadService().update(example,script,language,dialect,wordOrdinal,wordRank);
-        example.getPayloads().add(payload);
+        example = repository.save(example);
         return example;
     }
 }

@@ -1,6 +1,6 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Example;
 import com.saint.kris.model.Types;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -30,5 +30,8 @@ public abstract class WordFacade<T,V> {
    public abstract Optional<T> fetchEntity(UUID sku);
 
     public abstract Page<V> fetchAll(Integer page, Integer size);
+
+    @Transactional
+    public abstract Example update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root);
 
 }
