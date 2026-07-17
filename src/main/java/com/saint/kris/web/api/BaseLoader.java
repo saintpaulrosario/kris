@@ -174,7 +174,7 @@ public abstract class BaseLoader {
         do {
             Integer ordinal = getNumeric(row, 1);
             Integer wordOrdinal = getNumeric(row, 3);
-            Integer rank = getNumeric(row, 9);
+            Integer rank = -1;
             if(!references.containsKey(ordinal)){
                 references.put(ordinal,new ArrayList<>());
             }
@@ -193,10 +193,10 @@ public abstract class BaseLoader {
 
         while(!isRowEmpty(row)){
             int ordinal = getNumeric(row, referredCol);
-            int rank = getNumeric(row, 12);
+
 
             for(Integer[] reference : references){
-                if(reference[0].equals(ordinal) && reference[1].equals(rank)){
+                if(reference[0].equals(ordinal)){
                     rows.add(row);
                 }
             }

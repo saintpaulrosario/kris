@@ -11,19 +11,19 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+@Table(name = "image")
 @Entity
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-@DiscriminatorValue("IMAGE")
+//@DiscriminatorValue("IMAGE")
 public class Image extends Medium {
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "medium_word",
+    @JoinTable(name = "image_word",
             joinColumns = @JoinColumn(name = "image_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private Collection<Word> words = new ArrayList<>();
-
 }

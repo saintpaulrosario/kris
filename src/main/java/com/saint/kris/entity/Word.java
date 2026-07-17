@@ -55,5 +55,4 @@ public class Word extends Identifier {
     @Enumerated(EnumType.STRING)
     @Builder.Default
     private Collection<Types> maya = new HashSet<>();
-
 }

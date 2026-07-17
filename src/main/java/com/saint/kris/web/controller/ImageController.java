@@ -5,6 +5,9 @@ import com.saint.kris.entity.Image;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.ImageService;
 import com.saint.kris.web.api.BaseLoader;
+import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.DocumentRequest;
+import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
@@ -35,32 +38,34 @@ public class ImageController extends BaseLoader {
 
 
     @PostMapping
-    public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> add(@RequestBody @Valid WordRequest request) {
+    public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getRefSheetName(), request.getLanguage(), request.getVersion());
-        Map<Integer, Collection<Integer[]>> references = getReferenceMapping(sheet, request.getReferenceCol());
+        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
 
-        Sheet words = getByName(request.getSheetName(), request.getLanguage(), request.getVersion());
+        Collection<Image> results = new ArrayList<>();
 
-        Collection<List<Image>> results = new ArrayList<>();
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
+                Integer wordOrdinal = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
 
-        for(Integer imageOrdinal : references.keySet()){
-            Collection<Integer[]> referredWords = references.get(imageOrdinal);
-            Collection<Row> rows = getReferredRows(words, referredWords, 1);
-            List<Image> result = new ArrayList<>();
+                ColumRequest rowSearch = ColumRequest.builder()
+                        .word(KeyValuePair.builder()
+                                .ordinal(wordOrdinal)
+                                .build())
+                        .build();
+                //todo validate the existence of the word
 
-            for(Row row : rows){
-                int wordOrdinal = getNumeric(row, request.getOrdinal());
                 File file = getFile(imageOrdinal, "image").orElseThrow();
-                String description = getText(row, 5);
+                //String description = getText(row, 5);
                 MediaRequest mediaRequest = getMediaRequest(file);
                 mediaRequest.setOrdinal(imageOrdinal);
+                mediaRequest.setRank(imageRank);
                 mediaRequest.setWord(wordOrdinal);
-                //Image image = imageService.add(mediaRequest);
-
-                result.add(null);
+                Image image = imageService.add(mediaRequest);
+                results.add(image);
             }
-            results.add(result);
         }
 
             Collection<List<ImageDao>> payload = modelMapper.map(results, Collection.class);

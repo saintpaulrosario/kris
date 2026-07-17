@@ -15,15 +15,12 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "medium", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_medium_ordinal_type", columnNames = {"ordinal", "type"})
+        @UniqueConstraint(name = "uc_medium_ordinal", columnNames = {"ordinal"})
 })
 @SuperBuilder
 @RequiredArgsConstructor
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "type",
-        discriminatorType = DiscriminatorType.STRING
-)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+
 public class Medium extends Identifier {
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
@@ -44,7 +41,6 @@ public class Medium extends Identifier {
 
     @Column(name = "check_sum",nullable = false,unique = true)
     private String checkSum;
-
 
 
     public String getPayloadAsString() {

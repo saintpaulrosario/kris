@@ -15,4 +15,6 @@ public class ColumRequest {
     private KeyValuePair language;
     private KeyValuePair example;
     private KeyValuePair word;
+    private KeyValuePair image;
+    private KeyValuePair sound;
 }
