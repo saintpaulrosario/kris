@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 @RestController
-@RequestMapping("example")
+@RequestMapping("word/example")
 @RequiredArgsConstructor
 @Slf4j
 public class ExampleController extends BaseLoader implements WordApi<Example, ExampleDao> {
@@ -36,7 +36,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request, Types type) {
+    public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request, @RequestParam(required = false) Types maya) {
         Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
         Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
 

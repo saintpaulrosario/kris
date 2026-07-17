@@ -44,15 +44,15 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request,
-                                                              @RequestParam(name = "type",required = false) Types type) {
+                                                              @RequestParam(name = "maya",required = false) Types maya) {
         // get the script sheet
 
         Sheet words = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
         ColumRequest sheetCols = request.getSheet().getColumns();
         Collection<Word> results = new ArrayList<>();
 
-        if(Types.SCRIPT.equals(type) || Types.DIALECT.equals(type) || Types.LANGUAGE.equals(type)){
-            results = add(type,request);
+        if(Types.SCRIPT.equals(maya) || Types.DIALECT.equals(maya) || Types.LANGUAGE.equals(maya)){
+            results = add(maya,request);
         }else{
             for(Row word : words){
                 if(!isRowEmpty(word)){

@@ -115,7 +115,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
                 ordinal,ordinal,script,language,dialect);
 
         Payload payload = getServices().getPayloadService().update(example,script,language,dialect,ordinal,rank);
-        example.getPayloads().add(payload);
+        example.getExamplePayloads().add(payload);
         example = repository.save(example);
         return example;
     }

@@ -1,8 +1,10 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ContentDao;
+import com.saint.kris.entity.Content;
 import com.saint.kris.exception.AppException;
 import com.saint.kris.service.ContentService;
+import com.saint.kris.web.api.ContentApi;
 import com.saint.kris.web.response.ApiResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,7 +20,7 @@ import java.util.UUID;
 @RequestMapping("content")
 @RequiredArgsConstructor
 @Slf4j
-public class ContentController {
+public class ContentController implements ContentApi<Content,ContentDao> {
     private final ContentService contentService;
 
     @GetMapping
@@ -32,8 +34,9 @@ public class ContentController {
         return ResponseEntity.ok(apiResult);
     }
 
-    // retrive a single content
+
     @GetMapping("{identifier}")
+    @Override
     public ResponseEntity<ApiResult<ContentDao>> retrieveByIdentifier(
             @PathVariable UUID identifier
     ) {

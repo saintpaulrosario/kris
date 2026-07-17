@@ -25,11 +25,18 @@ spring:
         dialect: org.hibernate.dialect.MariaDBDialect  # adjust to your DB
     open-in-view: true
 
+
 springdoc:
   api-docs:
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
+
+
+openapi:
+  server:
+    url: http://auth.marielsoftwares.com
+    description: Production Server
 
 server:
   port: 8080
