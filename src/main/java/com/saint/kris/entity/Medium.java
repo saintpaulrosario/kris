@@ -15,12 +15,15 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "medium", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_medium_ordinal", columnNames = {"ordinal"})
+        @UniqueConstraint(name = "uc_medium_ordinal_rank", columnNames = {"ordinal", "rank", "check_sum"}),
+        @UniqueConstraint(name = "uc_medium_check_sum", columnNames = {"check_sum"}),
+        @UniqueConstraint(name = "uc_medium_ordinal_type", columnNames = {"ordinal", "type"})
 })
 @SuperBuilder
 @RequiredArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "type",discriminatorType = DiscriminatorType.STRING)
+@DiscriminatorValue("MEDIUM")
 public class Medium extends Identifier {
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
@@ -31,6 +34,11 @@ public class Medium extends Identifier {
     private String fileName;
 
     private String description;
+
+    private Integer rank;
+
+    @Column(name = "type", insertable=false, updatable=false)
+    private String type;
 
     @Builder.Default
     private List<String> tags = new ArrayList<>();

@@ -11,13 +11,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-@Table(name = "image")
+
 @Entity
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-//@DiscriminatorValue("IMAGE")
+@DiscriminatorValue("IMAGE")
 public class Image extends Medium {
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})

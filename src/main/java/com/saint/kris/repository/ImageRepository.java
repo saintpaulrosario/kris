@@ -3,6 +3,7 @@ package com.saint.kris.repository;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.entity.Image;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -10,22 +11,11 @@ import java.util.UUID;
 
 public interface ImageRepository extends JpaRepository<Image, Long> {
     Optional<Image> findByOrdinal(Integer ordinal);
+    Optional<ImageDao> findBySkuAndType(UUID sku, String type);
 
-    Optional<Image> findBySku(String sku);
+    Optional<Image> findByCheckSum(String checkSum);
 
-    boolean existsByOrdinal(Integer ordinal);
+    @Query("select i from Image i where i.ordinal = ?1 and i.rank = ?2 and i.checkSum = ?3 and i.type = ?4")
+    Optional<Image> findByOrdinalAndRankCheckSumAndType(Integer ordinal, Integer rank, String checkSum, String type);
 
-    Optional<ImageDao> findProjectedByOrdinal(Integer ordinal);
-
-    Optional<ImageDao> findProjectedBySku(UUID sku);
-
-    List<ImageDao> findProjectedByWords_Ordinal(Integer wordOrdinal);
-
-    List<ImageDao> findProjectedByWords_Sku(UUID wordSku);
-
-    List<ImageDao> findProjectedByOrdinalIn(List<Integer> ordinals);
-
-    List<ImageDao> findProjectedBySkuIn(List<String> identifiers);
-
-    Optional<Image> findByOrdinalAndCheckSum(Integer ordinal, String checkSum);
 }

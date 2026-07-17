@@ -133,23 +133,8 @@ public class ImageController extends BaseLoader {
 
     @GetMapping("{identifier}")
     public ResponseEntity<ApiResult<ImageDao>> fetchBySku(
-            @PathVariable String identifier,
-            @RequestParam(name = "sku", required = false) boolean sku,
-            @RequestParam(name = "ordinal", required = false) boolean ordinal) {
-
-        ImageDao result;
-        if ((ordinal && sku) || !(ordinal || sku)) {
-            //throw new AppException("only one of ordinal or  sku must be set tot true",null,null);
-            throw new RuntimeException("only one of ordinal or  sku must be set tot true");
-        }
-
-        if (ordinal) {
-            Integer parseInt = Integer.parseInt(identifier);
-            result = imageService.findByOrdinal(parseInt).orElse(null);
-        } else {
-            UUID imageSku = UUID.fromString(identifier);
-            result = imageService.findBySku(imageSku).orElse(null);
-        }
+            @PathVariable(name = "identifier") UUID sku) {
+        ImageDao result = imageService.fetch(sku).orElse(null);
 
         if (ObjectUtils.isEmpty(result)) {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
