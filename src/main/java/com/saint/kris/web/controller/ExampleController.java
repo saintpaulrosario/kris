@@ -121,6 +121,18 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping("{identifier}/word")
+    public ResponseEntity<ApiResult<ExampleDao>> retrieveByWordIdentifier(
+            @PathVariable UUID identifier
+    ) {
+        ExampleDao payload = exampleService.fetchByWord(identifier).orElseThrow();
+
+        var apiResult = ApiResult.<ExampleDao>builder()
+                .payload(payload)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
     private ColumRequest fetchRow(Sheet sheet, ColumRequest refColumnsValues, DocumentRequest request) {
         ColumRequest exampleSheet = request.getSheet().getColumns();
         for(Row sheetRow: sheet){

@@ -154,6 +154,11 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     @Override
+    public Optional<WordDao> fetchByWord(UUID sku) {
+        return Optional.empty();
+    }
+
+    @Override
     public Example update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root) {
         return null;
     }

@@ -99,6 +99,11 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
     }
 
+    @Override
+    public Optional<ExampleDao> fetchByWord(UUID sku) {
+        return repository.findByWordSku("EXAMPLE",sku);
+    }
+
 
 //    public Example add(Example example, int script, int language, int dialect, int ordinal, int rank) {
 //        example = repository.save(example);
