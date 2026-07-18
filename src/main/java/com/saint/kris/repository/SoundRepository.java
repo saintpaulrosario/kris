@@ -1,6 +1,7 @@
 package com.saint.kris.repository;
 
 import com.saint.kris.dao.SoundDao;
+import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Sound;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -14,10 +15,9 @@ public interface SoundRepository extends JpaRepository<Sound, UUID> {
 
     Optional<SoundDao> findProjectedBySku(UUID imageSku);
 
-    Optional<Sound> findByOrdinalAndCheckSum(Integer ordinal, String checkSum);
-
-
-    Optional<Sound> findByCheckSumOrOrdinal(String checkSum,Integer ordinal);
+    Optional<Sound> findByOrdinalAndRankAndTypeOrCheckSum(Integer ordinal, Integer rank, String type, String checkSum);
 
     boolean existsByCheckSum(String checkSum);
+
+    Optional<SoundDao> findProjectedBySkuAndType(UUID sku, String sound);
 }

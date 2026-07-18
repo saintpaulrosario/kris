@@ -108,6 +108,11 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
         return repository.findAllProjectedByType("WORD");
     }
 
+    @Override
+    public Optional<Payload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect) {
+        return  repository.fetchByOrdinalRankLanguageAndDialect(ordinal,rank,language,dialect,"WORD");
+    }
+
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
         try {
             log.info("finding word payload for example {} with scrip {} language{} , dialect {} ordinal {} rank {}", example.getOrdinal(), script,language,dialect,ordinal,rank);

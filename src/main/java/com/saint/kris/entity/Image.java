@@ -26,4 +26,9 @@ public class Image extends Medium {
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private Collection<Word> words = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "exampleImages", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<Example> examples = new ArrayList<>();
+
 }

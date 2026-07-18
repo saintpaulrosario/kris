@@ -43,4 +43,10 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
     Optional<PayloadDao> findProjectedByOrdinalAndType(Integer ordinal, String word);
 
     Collection<PayloadDao> findAllProjectedByType(String word);
+
+    @Query("""
+            select e from Payload e
+            where e.ordinal = ?1 and e.rank = ?2 and e.language.ordinal = ?3 and e.dialect.ordinal = ?4 and e.type = ?5""")
+    Optional<Payload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect, String type);
+
 }

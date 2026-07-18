@@ -1,12 +1,16 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.dao.SoundDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Sound;
+import com.saint.kris.entity.Word;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.SoundRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
@@ -16,67 +20,62 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class SoundService {
+@Slf4j
+public class SoundService implements MediumFacade<Sound,SoundDao>{
     private final SoundRepository soundRepository;
-    private final BaseService services;
+    private final PayloadFacade<Payload, PayloadDao> payloadFacade;
+    private final WordFacade<Word, WordDao> wordFacade;
 
-
+    @Override
     public Sound add(MediaRequest mediaRequest) {
-        // scrip and the language are mandatory
-        Content content = services.getContentService()
-                .fetchByOrdinalScriptAndLanguage(mediaRequest.getWord(), mediaRequest.getScript(),
-                        mediaRequest.getLanguage()).orElseThrow() ;
 
-        boolean existsByCheckSum = soundRepository.existsByCheckSum(mediaRequest.getCheckSum());
+        Integer ordinal = mediaRequest.getOrdinal();
+        Integer rank = mediaRequest.getRank();
+        Integer language = mediaRequest.getLanguage();
+        Integer dialect = mediaRequest.getDialect();
+        Integer word = mediaRequest.getWord();
+        Integer wordRank = mediaRequest.getWordRank();
 
-        if (!existsByCheckSum){
-            Sound sound = soundRepository.findByOrdinal(mediaRequest.getOrdinal())
-                    .orElse(Sound.builder()
-                            .contentType(mediaRequest.getContentType())
-                            .size(mediaRequest.getSize())
-                            .ordinal(mediaRequest.getOrdinal())
-                            .payload(mediaRequest.getPayload())
-                            .build());
+        log.info("add sound request ordinal {} rank {} language {} dialect {} for word {} with rank {} ",
+                ordinal,rank,
+                language, dialect,word,wordRank);
 
-            for(Payload payload : content.getPayloads()){
-                if (Objects.equals(payload.getRank(), mediaRequest.getRank())){
-                    sound.getPayloads().add(payload);
-                }
-            }
 
-            return soundRepository.save(sound);
-        }
+        Payload payload = payloadFacade.fetchByOrdinalRankLanguageAndDialect(word,wordRank,language,dialect).orElseThrow();
+        Word dialectEntity = wordFacade.fetchEntity(dialect).orElseThrow();
+        Word languageEntity = wordFacade.fetchEntity(language).orElseThrow();
+
+
+        Sound sound = findByRankOrdinalOrCheckSum(mediaRequest.getOrdinal(),mediaRequest.getRank(), mediaRequest.getCheckSum())
+                .orElse(Sound.builder()
+                        .contentType(mediaRequest.getContentType())
+                        .size(mediaRequest.getSize())
+                        .ordinal(mediaRequest.getOrdinal())
+                        .rank(rank)
+                        .payload(mediaRequest.getPayload())
+                        .checkSum(mediaRequest.getCheckSum())
+                        .build());
+
+        sound.getDialects().add(dialectEntity);
+        sound.getLanguages().add(languageEntity);
+        sound.getPayloads().add(payload);
+        return soundRepository.save(sound);
+    }
+
+    @Override
+    public Optional<SoundDao> fetch(UUID sku) {
+        return soundRepository.findProjectedBySkuAndType(sku,"SOUND");
+    }
+
+    @Override
+    public Optional<Sound> findByRankOrdinalOrCheckSum(Integer ordinal, Integer rank, String checkSum) {
+        return soundRepository.findByOrdinalAndRankAndTypeOrCheckSum(ordinal,rank,"SOUND",checkSum);
+    }
+
+    @Override
+    public Sound addExample(MediaRequest mediaRequest) {
         return null;
     }
 
-    public Optional<SoundDao> findByOrdinal(Integer ordinal) {
-        return soundRepository.findProjectedByOrdinal(ordinal);
-    }
 
-    public Optional<SoundDao> findBySku(UUID imageSku) {
-        return soundRepository.findProjectedBySku(imageSku);
-    }
-
-    @Transactional
-    public Collection<Sound> add(Collection<MediaRequest> requests, Payload payload) {
-        List<Sound> results = new ArrayList<>();
-        Set<String> checkSums = payload.getSounds().stream().map(Sound::getCheckSum).collect(Collectors.toSet());
-        if (!ObjectUtils.isEmpty(requests)){
-            for(MediaRequest request : requests){
-                if(!checkSums.contains(request.getCheckSum())){
-                    Sound result =  soundRepository.findByCheckSumOrOrdinal(request.getCheckSum(),request.getOrdinal())
-                            .orElse(Sound.builder()
-                                    .contentType(request.getContentType())
-                                    .size(request.getSize())
-                                    .payload(request.getPayload())
-                                    .checkSum(request.getCheckSum())
-                                    .ordinal(request.getOrdinal()).build());
-                    result.getPayloads().add(payload);
-                    result = soundRepository.save(result);
-                    results.add(result);
-                }
-            }
-        }
-        return results;
-    }
 }

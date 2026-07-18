@@ -81,4 +81,9 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
     public Collection<ExamplePayloadDao> fetchAll() {
         return repository.findAllProjectedByType("EXAMPLE");
     }
+
+    @Override
+    public Optional<ExamplePayload> fetchByOrdinalRankLanguageAndDialect(Integer word, Integer wordRank, Integer language, Integer dialect) {
+        return null;
+    }
 }

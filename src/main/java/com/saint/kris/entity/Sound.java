@@ -24,4 +24,19 @@ public class Sound extends Medium {
             inverseJoinColumns = @JoinColumn(name = "payload_id"))
     @Builder.Default
     private Collection<Payload> payloads = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "sound_dialect",
+            joinColumns = @JoinColumn(name = "sound_id"),
+            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+    @Builder.Default
+    private Collection<Word> dialects = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "sound_dialect",
+            joinColumns = @JoinColumn(name = "sound_id"),
+            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+    @Builder.Default
+    private Collection<Word> languages = new ArrayList<>();
+
 }

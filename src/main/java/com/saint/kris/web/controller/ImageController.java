@@ -77,6 +77,43 @@ public class ImageController extends BaseLoader {
             return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
         }
 
+
+    @PostMapping("/example")
+    public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> addExample(@RequestBody @Valid DocumentRequest request) {
+        // get the script sheet
+        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+
+        Collection<Image> results = new ArrayList<>();
+
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
+                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
+                Integer exampleRank = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
+
+                File file = getFile(imageOrdinal, "image").orElseThrow();
+                //String description = getText(row, 5);
+                MediaRequest mediaRequest = getMediaRequest(file);
+                mediaRequest.setOrdinal(imageOrdinal);
+                mediaRequest.setRank(imageRank);
+                mediaRequest.setWord(exampleOrdinal);
+                mediaRequest.setWordRank(exampleRank);
+                Image image = imageService.addExample(mediaRequest);
+                results.add(image);
+            }
+        }
+
+        Collection<List<ImageDao>> payload = modelMapper.map(results, Collection.class);
+
+        ApiResult<Collection<List<ImageDao>>> apiResult = ApiResult.<Collection<List<ImageDao>>>builder()
+                .payload(payload)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+
     //todo imageOrds and files are mapped index wise hence they must have same size
     @PostMapping(consumes = {
             MediaType.IMAGE_PNG_VALUE,

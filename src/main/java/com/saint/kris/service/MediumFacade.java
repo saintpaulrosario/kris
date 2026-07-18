@@ -15,6 +15,7 @@ public interface MediumFacade<O,P> {
     @Transactional
     O add(MediaRequest request);
     Optional<P> fetch(UUID sku);
-    Optional<O> fetchByOrdinalRankAndCheckSum(Integer ordinal, Integer rank,String checkSum);
-    Optional<O> findByCheckSum(String checkSum);
+    Optional<O> findByRankOrdinalOrCheckSum(Integer ordinal, Integer rank,String checkSum);
+
+    O addExample(MediaRequest mediaRequest);
 }

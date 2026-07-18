@@ -26,4 +26,6 @@ public  abstract class PayloadFacade<P,V> {
     public abstract Optional<V> fetch(UUID sku);
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Collection<V> fetchAll();
+
+    public abstract Optional<P> fetchByOrdinalRankLanguageAndDialect(Integer word, Integer wordRank, Integer language, Integer dialect);
 }

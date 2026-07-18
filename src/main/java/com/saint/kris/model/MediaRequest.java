@@ -23,6 +23,7 @@ public class MediaRequest {
     private Integer content;
     private List<String> tags;
     private String checkSum;
+    private Integer wordRank;
     private Map<String,Object> metadata;
     // needed for redquest descripton
     //private final TextRequest textRequest;

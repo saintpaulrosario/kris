@@ -15,7 +15,8 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
 
     Optional<Image> findByCheckSum(String checkSum);
 
-    @Query("select i from Image i where i.ordinal = ?1 and i.rank = ?2 and i.checkSum = ?3 and i.type = ?4")
-    Optional<Image> findByOrdinalAndRankCheckSumAndType(Integer ordinal, Integer rank, String checkSum, String type);
+//    @Query("select i from Image i where i.ordinal = ?1 and i.rank = ?2 and i.checkSum = ?3 and i.type = ?4")
+    Optional<Image> findByOrdinalAndRankAndTypeOrCheckSum(Integer ordinal, Integer rank, String type, String checkSum);
+
 
 }
