@@ -25,10 +25,6 @@ public class Example extends Word {
     //todo  payloads for the example refactor
     private Collection<Payload> examplePayloads = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private Collection<Image> images = new ArrayList<>();
-
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "example_video",
             joinColumns = @JoinColumn(name = "example_id"),
@@ -36,4 +32,7 @@ public class Example extends Word {
     @Builder.Default
     private Collection<Video> videos = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<Image> exampleImages = new ArrayList<>();
 }

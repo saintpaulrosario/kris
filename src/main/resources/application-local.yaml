@@ -8,7 +8,7 @@ spring:
       max-file-size: 15MB
       max-request-size: 15MB
   datasource:
-    url: jdbc:mariadb://localhost:3307/poter
+    url: jdbc:mariadb://localhost:3307/jus
     username: root
     password: SaintPaul&RosarioChurch
     driver-class-name: org.mariadb.jdbc.Driver
@@ -51,3 +51,12 @@ server:
 data:
   loader:
     base-folder-path: /Users/saintmari/saint/asset
+
+image:
+  example:
+    extension:
+      anime:
+        - gif
+        - apgn
+        - webp
+        - avif

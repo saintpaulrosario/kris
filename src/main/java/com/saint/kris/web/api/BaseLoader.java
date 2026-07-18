@@ -8,6 +8,7 @@ import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.request.ReferenceRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.apache.commons.io.FileUtils;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.tika.Tika;
 import org.apache.tika.exception.TikaException;
@@ -26,6 +27,13 @@ import java.util.zip.GZIPOutputStream;
 @Slf4j
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
 public abstract class BaseLoader {
+
+    public String getExtension(File file){
+        String fileName =  FileUtils.getFile(file).getName();
+        int index = fileName.lastIndexOf(".");
+        String extension = fileName.substring(index);
+        return extension;
+    }
 
     @Value("${data.loader.base-folder-path}")
     private String baseFolderPath;
@@ -75,7 +83,7 @@ public abstract class BaseLoader {
 
     public MediaRequest getMediaRequest(File file) {
         try {
-
+            //FileUtils.checksumCRC32(file);
             MultipartFile multipartFile = new  FileMultipartFile(file, Files.probeContentType(file.toPath()));
             String checkSum = DigestUtils.sha256Hex(multipartFile.getInputStream());
 

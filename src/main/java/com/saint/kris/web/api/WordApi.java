@@ -13,6 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Collection;
+import java.util.UUID;
 
 public interface WordApi<T, O> {
     //wk   home
@@ -27,9 +28,7 @@ public interface WordApi<T, O> {
                     schema = @Schema(implementation = ApiResult.class))})})
     ResponseEntity<ApiResult<Collection<O>>> add(DocumentRequest request, Types maya);
 
-    ResponseEntity<ApiResult<O>> retrieveBySkuOrOrdinal(
-            String identifier,
-            boolean sku,
-            boolean ordinal
+    ResponseEntity<ApiResult<O>> retrieveByIdentifier(
+            UUID identifier
     );
 }

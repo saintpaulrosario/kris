@@ -109,21 +109,11 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
 
     @GetMapping("{identifier}")
     @Override
-    public ResponseEntity<ApiResult<ExampleDao>> retrieveBySkuOrOrdinal(
-            @PathVariable String identifier,
-            @RequestParam(name = "sku",required = false) boolean sku,
-            @RequestParam(name = "ordinal",required = false) boolean ordinal
+    public ResponseEntity<ApiResult<ExampleDao>> retrieveByIdentifier(
+            @PathVariable UUID identifier
     ) {
-        ExampleDao payload;
-        if ((ordinal && sku) || (!ordinal && !sku)) {
-            throw new RuntimeException("only one of ordinal or sku must be set");
-        } else if (!ObjectUtils.isEmpty(sku)) {
-            UUID skuUuid = UUID.fromString(identifier);
-            payload = exampleService.fetch(skuUuid).orElseThrow();
-        } else {
-            Integer ordinalInt = Integer.parseInt(identifier);
-            payload = exampleService.fetch(ordinalInt).orElseThrow();
-        }
+        ExampleDao payload = exampleService.fetch(identifier).orElseThrow();
+
 
         var apiResult = ApiResult.<ExampleDao>builder()
                 .payload(payload)

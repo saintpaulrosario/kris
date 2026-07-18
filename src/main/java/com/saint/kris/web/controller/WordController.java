@@ -135,22 +135,10 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     }
 
     @GetMapping("{identifier}")
-    public ResponseEntity<ApiResult<WordDao>> retrieveBySkuOrOrdinal(
-            @PathVariable String identifier,
-            @RequestParam(name = "sku",required = false) boolean sku,
-            @RequestParam(name = "ordinal",required = false) boolean ordinal
+    public ResponseEntity<ApiResult<WordDao>> retrieveByIdentifier(
+            @PathVariable UUID identifier
     ) {
-        WordDao payload;
-        if((ordinal && sku) || (!ordinal && !sku)){
-            throw new RuntimeException("only one of ordinal or sku must be set");
-        }
-        else if(!ObjectUtils.isEmpty(sku)){
-            UUID skuUuid = UUID.fromString(identifier);
-            payload = wordService.fetch(skuUuid).orElseThrow();
-        }else {
-            Integer ordinalInt = Integer.parseInt(identifier);
-            payload = wordService.fetch(ordinalInt).orElseThrow();
-        }
+        WordDao payload = wordService.fetch(identifier).orElseThrow();
 
 //        WordEvent wordEvent = WordEvent.builder()
 //                .type(WordEventType.WORD_FETCHED)

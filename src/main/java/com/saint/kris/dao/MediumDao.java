@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 
-public interface InstrumentDao extends IdentifierDao {
+public interface MediumDao extends IdentifierDao {
     @Value("#{target.getPayloadAsString()}")
     String getPayload();
     String getContentType();

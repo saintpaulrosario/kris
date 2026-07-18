@@ -27,6 +27,7 @@ public class ImageService implements MediumFacade<Image,ImageDao> {
     public Image add(MediaRequest request) {
         log.info("add media request for word {} with image {}",request.getWord(),request.getOrdinal());
         Word word = wordService.fetchEntity(request.getWord()).orElseThrow(()-> new RuntimeException("word not found"));
+
         Image image = findByRankOrdinalOrCheckSum(request.getOrdinal(),request.getRank(),request.getCheckSum())
                 .orElse(Image.builder()
                         .ordinal(request.getOrdinal())

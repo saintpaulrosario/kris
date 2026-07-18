@@ -9,7 +9,6 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 
 
 @Entity
@@ -27,15 +26,12 @@ public class Image extends Medium {
     @Builder.Default
     private Collection<Word> words = new ArrayList<>();
 
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "image_example",
             joinColumns = @JoinColumn(name = "image_id"),
             inverseJoinColumns = @JoinColumn(name = "example_id"))
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
-
-//    @ManyToMany(mappedBy = "exampleImages", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-//    @Builder.Default
-//    private Collection<Example> examples = new ArrayList<>();
 
 }

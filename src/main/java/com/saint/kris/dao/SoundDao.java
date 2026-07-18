@@ -1,8 +1,6 @@
 package com.saint.kris.dao;
 
-import java.util.List;
-
-public interface SoundDao extends InstrumentDao{
+public interface SoundDao extends MediumDao {
     //List<BaseIdentifierDao> getPayloads();
    // List<BaseIdentifierDao> getImages();
 }
