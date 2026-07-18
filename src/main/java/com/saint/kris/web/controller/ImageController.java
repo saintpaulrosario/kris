@@ -130,24 +130,10 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
     }
 
 
-    //todo imageOrds and files are mapped index wise hence they must have same size
-    @PostMapping(consumes = {
-            MediaType.IMAGE_PNG_VALUE,
-            MediaType.IMAGE_JPEG_VALUE,
-            // MediaType.APPLICATION_OCTET_STREAM_VALUE,
-            MediaType.MULTIPART_FORM_DATA_VALUE,
-            "image/png;charset=UTF-8"
-    })
-
-
     @GetMapping("{identifier}")
     public ResponseEntity<ApiResult<ImageDao>> fetchBySku(
             @PathVariable(name = "identifier") UUID sku) {
         ImageDao result = imageService.fetch(sku).orElse(null);
-
-        if (ObjectUtils.isEmpty(result)) {
-            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-        }
 
         ApiResult<ImageDao> apiResult = ApiResult.<ImageDao>builder()
                 .payload(result)
