@@ -78,7 +78,7 @@ public class ImageController extends BaseLoader {
         }
 
 
-    @PostMapping("/example")
+    @PostMapping("example")
     public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> addExample(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
@@ -89,8 +89,8 @@ public class ImageController extends BaseLoader {
             if(!isRowEmpty(row)){
                 Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
                 Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
-                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
-                Integer exampleRank = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
+                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getExample().getOrdinal());
+                Integer exampleRank = getNumeric(row,request.getRefSheet().getColumns().getExample().getRank());
 
                 File file = getFile(imageOrdinal, "image").orElseThrow();
                 //String description = getText(row, 5);

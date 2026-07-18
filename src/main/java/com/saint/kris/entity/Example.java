@@ -25,12 +25,9 @@ public class Example extends Word {
     //todo  payloads for the example refactor
     private Collection<Payload> examplePayloads = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "example_images",
-            joinColumns = @JoinColumn(name = "example_id"),
-            inverseJoinColumns = @JoinColumn(name = "image_id"))
+    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
-    private Collection<Image> exampleImages = new ArrayList<>();
+    private Collection<Image> images = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "example_video",

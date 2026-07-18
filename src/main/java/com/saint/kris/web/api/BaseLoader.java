@@ -31,7 +31,7 @@ public abstract class BaseLoader {
     private String baseFolderPath;
 
     public boolean isRowEmpty(Row row) {
-        if (row == null || row.getRowNum() < 1 || row.getCell(0) == null) {
+        if (row == null || row.getRowNum() < 1 || row.getCell(0) == null || !row.getCell(0).getCellType().equals(CellType.NUMERIC)) {
             return true;
         }
 
@@ -45,6 +45,7 @@ public abstract class BaseLoader {
                 }
             }
         }
+
         return true;
     }
     // //MultipartFile multipartFile = new FileMultipartFile(file, Files.probeContentType(file.toPath()));
