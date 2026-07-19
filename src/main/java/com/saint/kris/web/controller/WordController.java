@@ -91,7 +91,7 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
         for(Row word : sheet){
             for(Row refRow : refSheet){
-                if(!(isRowEmpty(refRow)|| isRowEmpty(word))){
+                if(!isRowEmpty(refRow) && !isRowEmpty(word)){
                     Integer refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
                     Integer ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
 
