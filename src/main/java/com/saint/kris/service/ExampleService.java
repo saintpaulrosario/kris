@@ -100,7 +100,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     }
 
     @Override
-    public Optional<ExampleDao> fetchByWord(UUID sku) {
+    public Collection<ExampleDao> fetchByWord(UUID sku) {
         return repository.findByWordSku("EXAMPLE",sku);
     }
 
@@ -118,8 +118,10 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
         log.info("adding example ordinal: {} script: {}, language {} , dialect: {}  rank: {}",
                 ordinal,ordinal,script,language,dialect);
-
+        Word word = getServices().getWordService().fetchEntity(ordinal).orElseThrow(()-> new RuntimeException("word not found"));
         Payload payload = getServices().getPayloadService().update(example,script,language,dialect,ordinal,rank);
+
+        example.getWords().add(word);
         example.getExamplePayloads().add(payload);
         example = repository.save(example);
         return example;

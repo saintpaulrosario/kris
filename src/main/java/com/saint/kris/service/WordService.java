@@ -154,8 +154,8 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     @Override
-    public Optional<WordDao> fetchByWord(UUID sku) {
-        return Optional.empty();
+    public Collection<WordDao> fetchByWord(UUID sku) {
+        return new ArrayList<>();
     }
 
     @Override

@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 @RestController
-@RequestMapping("word/example")
+@RequestMapping("example")
 @RequiredArgsConstructor
 @Slf4j
 public class ExampleController extends BaseLoader implements WordApi<Example, ExampleDao> {
@@ -122,12 +122,12 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     }
 
     @GetMapping("{identifier}/word")
-    public ResponseEntity<ApiResult<ExampleDao>> retrieveByWordIdentifier(
+    public ResponseEntity<ApiResult<Collection<ExampleDao>>> retrieveByWordIdentifier(
             @PathVariable UUID identifier
     ) {
-        ExampleDao payload = exampleService.fetchByWord(identifier).orElseThrow();
+        Collection<ExampleDao> payload = exampleService.fetchByWord(identifier);
 
-        var apiResult = ApiResult.<ExampleDao>builder()
+        var apiResult = ApiResult.<Collection<ExampleDao>>builder()
                 .payload(payload)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);

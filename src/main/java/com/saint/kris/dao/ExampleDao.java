@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import java.util.Collection;
 
 public interface ExampleDao extends WordDao{
-    //Collection<IdentifierDao> getWords();
+    Collection<IdentifierDao> getWords();
 //    @JsonProperty("payloads")
 //    Collection<IdentifierDao> getPayloads();
     //Collection<IdentifierDao> getVideos();

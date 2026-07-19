@@ -55,4 +55,8 @@ public class Word extends Identifier {
     @Enumerated(EnumType.STRING)
     @Builder.Default
     private Collection<Types> maya = new HashSet<>();
+
+    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<Example> examples = new ArrayList<>();
 }

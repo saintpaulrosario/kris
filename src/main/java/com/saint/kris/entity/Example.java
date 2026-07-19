@@ -9,6 +9,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 @Entity
 @Getter
@@ -18,7 +19,7 @@ import java.util.Collection;
 @DiscriminatorValue("EXAMPLE")
 public class Example extends Word {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "example_word",
+    @JoinTable(name = "example_payload",
             joinColumns = @JoinColumn(name = "example_id"),
             inverseJoinColumns = @JoinColumn(name = "payload_id"))
    @Builder.Default
@@ -35,4 +36,12 @@ public class Example extends Word {
     @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Image> exampleImages = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "example_word",
+            joinColumns = @JoinColumn(name = "example_id"),
+            inverseJoinColumns = @JoinColumn(name = "word_id"))
+    @Builder.Default
+    private Collection<Word> words = new ArrayList<>();
+
 }

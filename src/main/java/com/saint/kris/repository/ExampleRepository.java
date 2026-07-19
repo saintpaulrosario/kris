@@ -26,11 +26,11 @@ public interface ExampleRepository extends JpaRepository<Example, UUID> {
 
     Page<ExampleDao> findAllProjectedByType(Pageable pageable, String type);
 
+    @Query("select e from Example e inner join e.words words where e.type = ?1 and words.sku = ?2")
+    Collection<ExampleDao> findByWordSku(String type, UUID sku);
     // Optional<ExampleDao> findByTypeAndWords_skuIn(UUID sku);
 
 
-    @Query("""
-            select e from Example e inner join e.payloads payloads
-            where e.type = ?1 and payloads.word.sku = ?2""")
-    Optional<ExampleDao> findByWordSku(String type, UUID word);
+
+
 }

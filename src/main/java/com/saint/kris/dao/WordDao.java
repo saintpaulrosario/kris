@@ -13,5 +13,6 @@ public interface WordDao extends IdentifierDao {
     Collection<IdentifierDao> getContents();
     Collection<IdentifierDao> getImages();
     Collection<Types> getMaya();
+    Collection<IdentifierDao> getExamples();
     //List<BaseIdentifierDao> getRoots();
 }

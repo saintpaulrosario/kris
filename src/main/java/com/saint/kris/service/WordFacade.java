@@ -31,7 +31,7 @@ public abstract class WordFacade<T,V> {
 
     public abstract Page<V> fetchAll(Integer page, Integer size);
 
-    public abstract Optional<V> fetchByWord(UUID sku);
+    public abstract Collection<V> fetchByWord(UUID sku);
 
     @Transactional
     public abstract Example update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root);
