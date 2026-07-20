@@ -4,7 +4,7 @@ FROM maven:3.9.11-eclipse-temurin-21 AS build
 WORKDIR /app
 
 # Copy Maven configuration first
-COPY settings.xml .
+#COPY settings.xml .
 COPY pom.xml .
 
 # Download dependencies
