@@ -1,9 +1,12 @@
 name: Build and Publish Docker Image
-
 on:
   push:
     branches:
       - main  # Adjust this to the branch you want to trigger the workflow
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,7 +34,7 @@ jobs:
         with:
           registry: ghcr.io
           username: saintpaulrosario  # GitHub username
-          password: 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  # Token for authentication
+          password: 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  # Token for authentication
       # Step 4: Build and push the Docker image
       - name: Build and push Docker image
         uses: docker/build-push-action@v2
