@@ -33,21 +33,21 @@ public class WordService extends WordFacade<Word,WordDao> {
         try {
             log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, script, language, dialect, row, payload);
 
-            Word scriptEntity = fetchEntityByType(script, SCRIPT).orElse(Word.builder()
+            Word scriptEntity = fetchEntity(script).orElse(Word.builder()
                     .ordinal(script)
                     .build());
 
             scriptEntity.getMaya().add(SCRIPT);
             scriptEntity = repository.save(scriptEntity);
 
-            Word languageEntity = fetchEntityByType(language, Set.of(SCRIPT,LANGUAGE)).orElse(Word.builder()
+            Word languageEntity = fetchEntity(language).orElse(Word.builder()
                     .ordinal(language)
                     .build());
 
             languageEntity.getMaya().add(LANGUAGE);
             languageEntity = repository.save(languageEntity);
 
-            Word dialectEntity = fetchEntityByType(dialect, Set.of(SCRIPT,LANGUAGE,DIALECT)).orElse(Word.builder()
+            Word dialectEntity = fetchEntity(dialect).orElse(Word.builder()
                     .ordinal(dialect)
                     .build());
 
