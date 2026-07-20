@@ -1,5 +1,5 @@
 # ---- Build Stage ----
-FROM jelastic/maven:3.9.5-openjdk-21 AS build
+FROM openjdk:21-rc-slim-bullseye AS build
 
 # Set the working directory
 WORKDIR /app
