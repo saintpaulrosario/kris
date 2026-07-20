@@ -132,7 +132,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
                 .findByOrdinalRankScriptLanguageAndDialect(wordOrdinal,wordRank,script,language,dialect).orElseThrow();
 
         example.getExamplePayloads().add(payload);
-        //example.getWords().add(example);
+        example.getWords().add(payload.getWord());
          example = repository.save(example);
         return example;
     }
