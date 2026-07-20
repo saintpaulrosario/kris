@@ -8,7 +8,7 @@ COPY settings.xml .
 COPY pom.xml .
 
 # Download dependencies
-RUN mvn dependency:go-offline -s settings.xml
+#RUN mvn dependency:go-offline -s settings.xml
 
 # Copy source
 COPY src ./src
