@@ -35,20 +35,17 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, rank, payload);
 
             Word scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
-            Word languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
-            Word dialectEntity = getServices().getWordService().fetchEntity(dialect).orElseThrow();
 
             Example example = fetchEntity(ordinal)
-                    .orElse(Example.builder()
+                    .orElseGet(()-> repository.save(Example.builder()
                             .ordinal(ordinal)
                             //.type("EXAMPLE")
-                            .build());
+                            .build()));
 
 
-            example = repository.save(example);
 
            ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,
-                    languageEntity,dialectEntity,row,payload,rank,root);
+                    null,null,row,payload,rank,root);
 
             example.getTexts().add(text);
             return example;
@@ -124,6 +121,19 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
         example.getWords().add(word);
         example.getExamplePayloads().add(payload);
         example = repository.save(example);
+        return example;
+    }
+
+    @Override
+    public Example update(int ordinal, int rank, int wordOrdinal, int wordRank, int script, int language, int dialect) {
+        Example example = fetchEntity(ordinal).orElseThrow(()-> new RuntimeException("example not found"));
+        // find the word's payload
+        Payload payload = getServices().getPayloadService()
+                .findByOrdinalRankScriptLanguageAndDialect(wordOrdinal,wordRank,script,language,dialect).orElseThrow();
+
+        example.getExamplePayloads().add(payload);
+        //example.getWords().add(example);
+         example = repository.save(example);
         return example;
     }
 }

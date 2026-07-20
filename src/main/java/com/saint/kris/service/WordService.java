@@ -135,4 +135,9 @@ public class WordService extends WordFacade<Word,WordDao> {
         return null;
     }
 
+    @Override
+    public Word update(int ordinal, int rank, int wordOrdinal, int wordRank, int script, int language, int dialect) {
+        return null;
+    }
+
 }

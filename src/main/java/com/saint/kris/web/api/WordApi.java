@@ -26,7 +26,7 @@ public interface WordApi<T, O> {
     @ApiResponses({
             @ApiResponse(responseCode = "201", content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = ApiResult.class))})})
-    ResponseEntity<ApiResult<Collection<O>>> add(DocumentRequest request, Types maya);
+    ResponseEntity<ApiResult<Collection<O>>> add(DocumentRequest request);
 
     ResponseEntity<ApiResult<O>> retrieveByIdentifier(
             UUID identifier

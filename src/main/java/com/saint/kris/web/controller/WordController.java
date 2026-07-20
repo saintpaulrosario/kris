@@ -43,17 +43,12 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request,
-                                                              @RequestParam(name = "maya",required = false) Types maya) {
+    public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request) {
         // get the script sheet
 
         Sheet words = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
         ColumRequest sheetCols = request.getSheet().getColumns();
         Collection<Word> results = new ArrayList<>();
-
-        if(Types.SCRIPT.equals(maya) || Types.DIALECT.equals(maya) || Types.LANGUAGE.equals(maya)){
-            results = add(maya,request);
-        }else{
             for(Row word : words){
                 if(!isRowEmpty(word)){
                     Integer row = getNumeric(word, sheetCols.getWord().getRow());
@@ -70,7 +65,6 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
                     results.add(result);
                 }
             }
-        }
 
         Collection<WordDao> payloads = modelMapper.map(results, List.class);
 
@@ -81,39 +75,6 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
-
-    private Collection<Word> add(Types type,DocumentRequest request){
-        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
-        Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
-
-        ColumRequest sheetCols = request.getSheet().getColumns();
-        ColumRequest refCols = request.getRefSheet().getColumns();
-        Collection<Word> results = new ArrayList<>();
-
-        for(Row word : sheet){
-            for(Row refRow : refSheet){
-                if(!isRowEmpty(refRow) && !isRowEmpty(word)){
-                    Integer refOrdinal = getNumeric(refRow, refCols.getWord().getOrdinal());
-                    Integer ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
-
-                    if(refCols.getWord().getReference().getOrdinal() && Objects.equals(ordinal, refOrdinal)){
-                        Integer row = getNumeric(word, sheetCols.getWord().getRow());
-                        Integer rank  = getNumeric(word, sheetCols.getWord().getRank());
-                        Integer script  = getNumeric(word, sheetCols.getScript().getOrdinal());
-                        Integer language  = getNumeric(word, sheetCols.getLanguage().getOrdinal());
-                        Integer dialect  = getNumeric(word, sheetCols.getDialect().getOrdinal());
-                        Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
-                        String payload = getText(word,sheetCols.getWord().getText());
-
-                        Word result = wordService.add(row, ordinal,script,language,dialect,rank,payload,root);
-                        results.add(result);
-                    }
-                }
-            }
-        }
-        return results;
-    }
-
 
 
     @GetMapping

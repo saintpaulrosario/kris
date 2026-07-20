@@ -43,5 +43,4 @@ public class Example extends Word {
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     private Collection<Word> words = new ArrayList<>();
-
 }

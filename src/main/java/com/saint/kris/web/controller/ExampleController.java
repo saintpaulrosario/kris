@@ -1,17 +1,12 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ExampleDao;
-import com.saint.kris.dao.ExamplePayloadDao;
-import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Example;
-import com.saint.kris.entity.ExamplePayload;
-import com.saint.kris.model.Types;
 import com.saint.kris.service.WordFacade;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
-import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,75 +26,65 @@ import java.util.*;
 @RequiredArgsConstructor
 @Slf4j
 public class ExampleController extends BaseLoader implements WordApi<Example, ExampleDao> {
-    private final WordFacade<Example,ExampleDao> exampleService;
+    private final WordFacade<Example,ExampleDao> service;
     private final ModelMapper modelMapper;
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request, @RequestParam(required = false) Types maya) {
-        Sheet refSheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+    public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
-        ColumRequest refColumns = request.getRefSheet().getColumns();
+        ColumRequest columns = request.getSheet().getColumns();
+
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                int rowNum = getNumeric(row, columns.getExample().getRow());
+                int rank = getNumeric(row, columns.getExample().getRank());
+                int ordinal = getNumeric(row, columns.getExample().getOrdinal());
+                int script = getNumeric(row,columns.getScript().getOrdinal());
+                String text = getText(row,columns.getExample().getText());
+
+
+                log.info("adding example row: {} ordinal: {},  rank {} payload: {} script: {}",
+                        row,ordinal,rank,text, script);
+
+                Example example = service.add(rowNum, ordinal, script, null, null, rank, text, null);
+                results.add(example);
+
+            }
+        }
+        Collection<ExampleDao> payloads = modelMapper.map(results,Collection.class);
+        ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+
+
+    @PutMapping("word")
+    public ResponseEntity<ApiResult<Collection<ExampleDao>>> addWord(@RequestBody @Valid DocumentRequest request) {
+        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+
+        Collection<Example> results = new ArrayList<>();
         ColumRequest sheetColumns = request.getSheet().getColumns();
 
-        for(Row row: refSheet){
+        for(Row row: sheet){
             if(!isRowEmpty(row)){
-                int refOrdinal = getNumeric(row, refColumns.getExample().getOrdinal());
-                int refRank = getNumeric(row, refColumns.getExample().getRank());
-                int wordRank = getNumeric(row, refColumns.getWord().getRank());
-                int wordOrdinal = getNumeric(row, refColumns.getWord().getOrdinal());
-                int script = getNumeric(row,refColumns.getScript().getOrdinal());
-                int dialect = getNumeric(row, refColumns.getDialect().getOrdinal());
-                int language = getNumeric(row, refColumns.getLanguage().getOrdinal());
                 int rowNum = getNumeric(row, sheetColumns.getExample().getRow());
+                int rank = getNumeric(row, sheetColumns.getExample().getRank());
+                int ordinal = getNumeric(row, sheetColumns.getExample().getOrdinal());
+                int script = getNumeric(row,sheetColumns.getScript().getOrdinal());
+                int language = getNumeric(row,sheetColumns.getLanguage().getOrdinal());
+                int dialect = getNumeric(row,sheetColumns.getDialect().getOrdinal());
+                int wordOrdinal = getNumeric(row,sheetColumns.getWord().getOrdinal());
+                int wordRank = getNumeric(row,sheetColumns.getWord().getRank());
 
 
-                KeyValuePair exampleKey = KeyValuePair.builder()
-                        .ordinal(refOrdinal)
-                        .rank(refRank)
-                        .row(rowNum)
-                        .build();
-
-                KeyValuePair wordKey = KeyValuePair.builder()
-                        .ordinal(wordOrdinal)
-                        .rank(wordRank)
-                        .build();
-
-                KeyValuePair languageKey = KeyValuePair.builder()
-                        .ordinal(language)
-                        .build();
-
-                KeyValuePair dialectKey = KeyValuePair.builder()
-                        .ordinal(dialect)
-                        .build();
-
-                KeyValuePair scriptKey = KeyValuePair.builder()
-                        .ordinal(script)
-                        .build();
-
-                ColumRequest columRequest = ColumRequest.builder()
-                        .example(exampleKey)
-                        .word(wordKey)
-                        .language(languageKey)
-                        .dialect(dialectKey)
-                        .script(scriptKey)
-                        .build();
-
-                //todo valid with words
-                ColumRequest cols = fetchRow(sheet,columRequest,request);
-                if(isValidWord(cols,request)){
-                    String examplePayload = cols.getExample().getPayload();
-
-                    log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
-                            row,refOrdinal,examplePayload, script, language, dialect, wordOrdinal, wordRank);
-
-                    Example example = exampleService.add(rowNum, refOrdinal, script, language, dialect, refRank, examplePayload, null);
-                    example = exampleService.update(example,wordOrdinal,script,language,dialect,wordRank,null);
-                    results.add(example);
-
-                }
+                log.info("adding example row: {} ordinal: {},  rank {} script: {}",
+                        rowNum,ordinal,rank, script);
+                Example example = service.update(ordinal,rank,wordOrdinal,wordRank,script,language,dialect);
+                //example = service.update(example, ordinal, script, language, dialect, rank,null );
+                results.add(example);
             }
         }
         Collection<ExampleDao> payloads = modelMapper.map(results,Collection.class);
@@ -112,7 +97,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     public ResponseEntity<ApiResult<ExampleDao>> retrieveByIdentifier(
             @PathVariable UUID identifier
     ) {
-        ExampleDao payload = exampleService.fetch(identifier).orElseThrow();
+        ExampleDao payload = service.fetch(identifier).orElseThrow();
 
 
         var apiResult = ApiResult.<ExampleDao>builder()
@@ -125,7 +110,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     public ResponseEntity<ApiResult<Collection<ExampleDao>>> retrieveByWordIdentifier(
             @PathVariable UUID identifier
     ) {
-        Collection<ExampleDao> payload = exampleService.fetchByWord(identifier);
+        Collection<ExampleDao> payload = service.fetchByWord(identifier);
 
         var apiResult = ApiResult.<Collection<ExampleDao>>builder()
                 .payload(payload)

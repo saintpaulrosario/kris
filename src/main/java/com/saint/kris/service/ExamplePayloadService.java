@@ -5,6 +5,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExamplePayloadRepository;
 import jakarta.persistence.PersistenceException;
+import jakarta.validation.constraints.Positive;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -29,27 +30,26 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
     public ExamplePayload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root) {
 
         try {
-            ExamplePayload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank, script.getOrdinal(), language.getOrdinal(),dialect.getOrdinal())
-                    .orElse(ExamplePayload.builder()
+            ExamplePayload payload = fetchByOrdinalRankScript(word.getOrdinal(),rank, script.getOrdinal())
+                    .orElseGet(()-> repository.save(ExamplePayload.builder()
                             .ordinal(word.getOrdinal())
                             .rank(rank)
                             .word(word)
                             .script(script)
                             .text(text)
                             .content(content)
-                            .language(language)
-                            .dialect(dialect)
-                            .build());
-
-            payload.setRow(row);
-            payload.setValue(value);
-
-            payload = repository.save(payload);
+                                    .value(value)
+                                    .row(row)
+                            .build()));
 
             return payload;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private Optional<ExamplePayload> fetchByOrdinalRankScript(Integer ordinal, Integer rank, Integer script) {
+        return repository.findByOrdinalRankScriptAndType(ordinal,rank,script,"EXAMPLE");
     }
 
     @Override

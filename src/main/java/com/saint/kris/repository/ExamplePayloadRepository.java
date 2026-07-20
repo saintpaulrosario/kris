@@ -24,6 +24,10 @@ public interface ExamplePayloadRepository extends  JpaRepository<ExamplePayload,
     Optional<ExamplePayload> findByOrdinalRankScriptLanguageDialectAndType(Integer ordinal, int rank, Integer script,
                                                                            Integer language, Integer dialect, String type);
 
+    @Query("""
+            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.type= ?4""")
+    Optional<ExamplePayload> findByOrdinalRankScriptAndType(Integer ordinal, Integer rank, Integer script, String type);
+
     Optional<ExamplePayloadDao> findProjectedByOrdinalAndType(Integer ordinal, String example);
 
     Optional<ExamplePayloadDao> findProjectedBySkuAndType(UUID sku, String example);

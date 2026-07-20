@@ -34,6 +34,7 @@ public abstract class WordFacade<T,V> {
     public abstract Collection<V> fetchByWord(UUID sku);
 
     @Transactional
-    public abstract Example update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root);
+    public abstract T update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root);
 
+    public  abstract T update(int ordinal, int rank, int wordOrdinal, int wordRank, int script, int language, int dialect);
 }

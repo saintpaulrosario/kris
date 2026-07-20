@@ -7,6 +7,7 @@ import com.saint.kris.model.Types;
 import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.ExampleContentRepository;
 import jakarta.persistence.PersistenceException;
+import jakarta.validation.constraints.Positive;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -28,7 +29,7 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
     public ExampleContent add(Word word, Word script, Word language, Word dialect, Text text, Integer row, String body, Integer rank, Integer root) {
 
         try {
-            ExampleContent content = fetchByOrdinalScriptAndLanguage(text.getOrdinal(),script.getOrdinal(),language.getOrdinal())
+            ExampleContent content = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
                     .orElseGet(()-> repository.save(ExampleContent.builder()
                             .ordinal(text.getOrdinal())
                             .language(language)
@@ -46,9 +47,10 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
 
     }
 
+
     @Override
     public Optional<ExampleContent> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return Optional.empty();
+        return repository.findByOrdinalScriptAndType(ordinal,script,"EXAMPLE");
     }
 
     @Override

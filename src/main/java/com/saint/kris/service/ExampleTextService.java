@@ -24,12 +24,10 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
     @Override
     public ExampleText add(Word word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
         try {
-            ExampleText text = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal()).orElse(ExampleText.builder()
+            ExampleText text = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal()).orElseGet(()-> repository.save(ExampleText.builder()
                             .ordinal(word.getOrdinal()).word(word).script(script)
-                    .build());
+                    .build()));
 
-
-            text = repository.save(text);
            ExampleContent content =  getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank,root);
            text.getContents().add(content);
             return text;
