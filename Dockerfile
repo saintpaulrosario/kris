@@ -1,31 +1,28 @@
-# ---- Build Stage ----
-FROM openjdk:21-rc-slim-bullseye AS build
+# ---------- Build Stage ----------
+FROM maven:3.9.11-eclipse-temurin-21 AS build
 
-# Set the working directory
 WORKDIR /app
 
-# Copy settings.xml and pom.xml first (optimize layer caching)
+# Copy Maven configuration first
 COPY settings.xml .
 COPY pom.xml .
 
-# Download dependencies (offline mode), using the provided settings.xml
+# Download dependencies
 RUN mvn dependency:go-offline -s settings.xml
 
-# Now copy the full source tree
+# Copy source
 COPY src ./src
 
-
-# Package the application using the settings file, skipping tests for speed
+# Build application
 RUN mvn clean package -DskipTests -s settings.xml
 
-# ---- Runtime Stage ----
-FROM openjdk:21-jdk-slim
+# ---------- Runtime Stage ----------
+FROM eclipse-temurin:21-jre
 
-# Set working directory
 WORKDIR /app
 
-# Copy the built JAR from the build stage
 COPY --from=build /app/target/*.jar app.jar
 
-# Define the default command
-CMD ["java", "-jar", "app.jar"]
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
