@@ -25,7 +25,7 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
 
 
     @Override
-    public ExampleContent add(Word word, Word script, Word language, Word dialect, Text text, Integer row, String body, Integer rank, Integer root, Types type) {
+    public ExampleContent add(Word word, Word script, Word language, Word dialect, Text text, Integer row, String body, Integer rank, Integer root) {
 
         try {
             ExampleContent content = fetchByOrdinalScriptAndLanguage(text.getOrdinal(),script.getOrdinal(),language.getOrdinal())
@@ -37,7 +37,7 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
                             .word(word)
                             .build()));
 
-           ExamplePayload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank,root,type);
+           ExamplePayload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
             content.getPayloads().add(payload);
             return content;
         } catch (PersistenceException e) {

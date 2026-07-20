@@ -30,7 +30,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
 
     @Override
-    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload, Integer root, Types type) {
+    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload, Integer root) {
         try {
             log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, rank, payload);
 
@@ -48,7 +48,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             example = repository.save(example);
 
            ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,
-                    languageEntity,dialectEntity,row,payload,rank,root,type);
+                    languageEntity,dialectEntity,row,payload,rank,root);
 
             example.getTexts().add(text);
             return example;

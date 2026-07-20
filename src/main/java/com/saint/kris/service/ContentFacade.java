@@ -20,7 +20,7 @@ public abstract class ContentFacade<C,V> {
 
     @Transactional
     abstract C add(Word word, Word script, Word language, Word dialect,
-                   Text text, Integer row, String body, Integer rank, Integer root, Types type);
+                   Text text, Integer row, String body, Integer rank, Integer root);
 
     public abstract Optional<C> fetchByOrdinalAndScript(Integer ordinal, Integer script);
     public abstract Optional<C> fetchEntity(UUID sku);

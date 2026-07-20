@@ -15,12 +15,12 @@ public abstract class TextFacade<T,V> {
     private final BaseService services;
 
     public abstract T add(Word word, Word script, Word language, Word dialect, Integer row,
-                          String payload, Integer rank, Integer root, Types type);
+                          String payload, Integer rank, Integer root);
 
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);
     public abstract Optional<T> fetchEntity(Integer ordinal);
     public abstract Optional<T> fetchEntity(UUID sku);
-    public abstract Optional<T> findByOrdinalAndScript(Integer ordinal, Integer script);
+    public abstract Optional<T> fetchByOrdinalAndScript(Integer ordinal, Integer script);
     public  abstract Collection<V> fetchAll();
 }

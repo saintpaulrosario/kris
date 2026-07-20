@@ -37,15 +37,15 @@ public class TextService extends TextFacade<Text,TextDao> {
     @Transactional
     @Override
     public Text add(Word word, Word script, Word language, Word dialect, Integer row,
-                    String payload, Integer rank, Integer root, Types type) {
+                    String payload, Integer rank, Integer root) {
 
-        Text text = fetchEntity(word.getOrdinal()).orElseGet(()-> repository.save(Text.builder()
+        Text text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElseGet(()-> repository.save(Text.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
                         .script(script)
                 .build()));
 
-       Content content =  getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
+       Content content =  getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root);
         text.getContents().add(content);
         return text;
     }
@@ -76,7 +76,7 @@ public class TextService extends TextFacade<Text,TextDao> {
     }
 
     @Override
-    public Optional<Text> findByOrdinalAndScript(Integer ordinal, Integer script) {
+    public Optional<Text> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
         return repository.findByOrdinalAndScriptAndType(ordinal,script,"WORD");
     }
 }

@@ -25,41 +25,9 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     @Override
     public Payload add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, @NonNull Text text,
-                       @NonNull Content content, Integer row, String value, Integer rank, Integer root, @NonNull Types type) {
-        Payload payload;
+                       @NonNull Content content, Integer row, String value, Integer rank, Integer root) {
 
-        switch (type){
-            case SCRIPT -> {
-                payload = repository.findByOrdinalRankAndScript(content.getOrdinal(),rank,script.getOrdinal())
-                        .orElseGet(()-> repository.save(Payload.builder()
-                                .ordinal(content.getOrdinal())
-                                .rank(rank)
-                                .row(row)
-                                .word(word)
-                                .script(script)
-                                .language(language)
-                                .dialect(dialect)
-                                .text(text)
-                                .content(content)
-                                .value(value)
-                                .build()));
-            }
-            case LANGUAGE -> {
-                payload = repository.findByOrdinalRankScriptAndLanguage(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal())
-                        .orElseGet(()-> Payload.builder()
-                                .ordinal(text.getOrdinal())
-                                .rank(rank)
-                                .word(word)
-                                .row(row)
-                                .text(text)
-                                .script(script)
-                                .language(language)
-                                .dialect(dialect)
-                                .content(content)
-                                .value(value)
-                                .build());
-            }
-            default -> payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal(),dialect.getOrdinal())
+        Payload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal(),dialect.getOrdinal())
                     .orElseGet(()-> Payload.builder()
                             .ordinal(text.getOrdinal())
                             .rank(rank)
@@ -73,7 +41,6 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
                             .value(value)
                             .build());
 
-        }
 
         return payload;
     }
@@ -107,6 +74,7 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
     public Collection<PayloadDao> fetchAll() {
         return repository.findAllProjectedByType("WORD");
     }
+
 
     @Override
     public Optional<Payload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect) {

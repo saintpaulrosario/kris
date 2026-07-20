@@ -25,27 +25,19 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
 
     @Override
     public Content add(@NonNull Word word, @NonNull Word script, Word language, Word dialect,
-                       Text text, Integer row, String body, Integer rank, Integer root, Types type) {
-        Content content;
-        if (Types.SCRIPT.equals(type)) {
-            content = fetchByOrdinalAndScript(text.getOrdinal(), script.getOrdinal()).orElseGet(() -> contentRepository.save(Content.builder()
-                    .ordinal(text.getOrdinal())
-                    .word(word)
-                            .text(text)
-                    .script(script)
-                    .build()));
-        } else {
-            content = fetchByOrdinalScriptAndLanguage(text.getOrdinal(), script.getOrdinal(), language.getOrdinal())
-                    .orElseGet(() -> contentRepository.save(Content.builder()
-                            .ordinal(text.getOrdinal())
-                            .word(word)
-                                    .text(text)
-                            .script(script)
-                            .language(language)
-                            .build()));
-        }
+                       Text text, Integer row, String body, Integer rank, Integer root) {
 
-       Payload payload =  getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root,type);
+        Content content =  fetchByOrdinalScriptAndLanguage(text.getOrdinal(), script.getOrdinal(), language.getOrdinal())
+                .orElseGet(() -> contentRepository.save(Content.builder()
+                        .ordinal(text.getOrdinal())
+                        .word(word)
+                        .text(text)
+                        .script(script)
+                        .language(language)
+                        .build()));
+
+
+       Payload payload =  getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
         content.getPayloads().add(payload);
         return content;
     }

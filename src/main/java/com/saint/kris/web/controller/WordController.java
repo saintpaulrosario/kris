@@ -65,7 +65,8 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
                     Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
                     String text = getText(word, sheetCols.getWord().getText());
 
-                    Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root,Types.WORD);
+
+                    Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root);
                     results.add(result);
                 }
             }
@@ -104,7 +105,7 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
                         Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
                         String payload = getText(word,sheetCols.getWord().getText());
 
-                        Word result = wordService.add(row, ordinal,script,language,dialect,rank,payload,root,type);
+                        Word result = wordService.add(row, ordinal,script,language,dialect,rank,payload,root);
                         results.add(result);
                     }
                 }

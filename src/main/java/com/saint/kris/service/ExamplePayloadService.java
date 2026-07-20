@@ -26,7 +26,7 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
 
     @Override
-    public ExamplePayload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root, Types type) {
+    public ExamplePayload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root) {
 
         try {
             ExamplePayload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank, script.getOrdinal(), language.getOrdinal(),dialect.getOrdinal())
@@ -81,6 +81,8 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
     public Collection<ExamplePayloadDao> fetchAll() {
         return repository.findAllProjectedByType("EXAMPLE");
     }
+
+
 
     @Override
     public Optional<ExamplePayload> fetchByOrdinalRankLanguageAndDialect(Integer word, Integer wordRank, Integer language, Integer dialect) {

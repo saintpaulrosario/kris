@@ -95,7 +95,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
                     log.info("adding example row: {} ordinal: {}, payload: {} script: {}, language {} , dialect: {} for word: {} with rank: {}",
                             row,refOrdinal,examplePayload, script, language, dialect, wordOrdinal, wordRank);
 
-                    Example example = exampleService.add(rowNum, refOrdinal, script, language, dialect, refRank, examplePayload, null, Types.EXAMPLE);
+                    Example example = exampleService.add(rowNum, refOrdinal, script, language, dialect, refRank, examplePayload, null);
                     example = exampleService.update(example,wordOrdinal,script,language,dialect,wordRank,null);
                     results.add(example);
 

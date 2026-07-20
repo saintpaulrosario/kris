@@ -29,68 +29,40 @@ public class WordService extends WordFacade<Word,WordDao> {
 
     @Override
     public Word add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
-                    Integer rank, String payload, Integer root, Types type) {
+                    Integer rank, String payload, Integer root) {
         try {
             log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, script, language, dialect, row, payload);
 
-            Word scriptEntity;
-            Word languageEntity;
-            Word dialectEntity;
+            Word scriptEntity = fetchEntityByType(script, SCRIPT).orElse(Word.builder()
+                    .ordinal(script)
+                    .build());
 
+            scriptEntity.getMaya().add(SCRIPT);
+            scriptEntity = repository.save(scriptEntity);
 
-           switch (type){
-               case SCRIPT -> {
-                   scriptEntity = fetchEntityByType(ordinal, SCRIPT).orElseGet(()-> repository.save(Word.builder()
-                           .ordinal(ordinal)
-                                   .maya(Set.of(SCRIPT))
-                           .build()));
+            Word languageEntity = fetchEntityByType(language, Set.of(SCRIPT,LANGUAGE)).orElse(Word.builder()
+                    .ordinal(language)
+                    .build());
 
-                   getServices().getTextService().add(scriptEntity,scriptEntity,null,null,row,payload,rank,root,type);
-                   return scriptEntity;
-               }
-               case LANGUAGE -> {
-                   // find it as script or a language
-                   scriptEntity = fetchEntityByType(script, SCRIPT).orElseThrow(()-> new RuntimeException("script not found"));
+            languageEntity.getMaya().add(LANGUAGE);
+            languageEntity = repository.save(languageEntity);
 
+            Word dialectEntity = fetchEntityByType(dialect, Set.of(SCRIPT,LANGUAGE,DIALECT)).orElse(Word.builder()
+                    .ordinal(dialect)
+                    .build());
 
-                   languageEntity = fetchEntityByType(ordinal,Set.of(SCRIPT, LANGUAGE)).orElse(Word.builder()
-                           .ordinal(ordinal)
-                           .build());
+            dialectEntity.getMaya().add(DIALECT);
+            dialectEntity = repository.save(dialectEntity);
 
-                   languageEntity.getMaya().add(LANGUAGE);
-                   languageEntity = repository.save(languageEntity);
+            Word wordEntity = fetchEntity(ordinal).orElseGet(()-> repository.save(Word.builder()
+                    .ordinal(ordinal)
+                    .build()));
 
-                  Text text = getServices().getTextService().add(languageEntity,scriptEntity,languageEntity,null,row,payload,rank,root,type);
-                  languageEntity.getTexts().add(text);
-                  return languageEntity;
-               }
-               case DIALECT -> {
-                   scriptEntity = fetchEntityByType(script,SCRIPT).orElseThrow(()-> new RuntimeException("script not found"));
-                   languageEntity = fetchEntityByType(language, LANGUAGE).orElseThrow(()-> new RuntimeException("language not found"));
+            Text text = getServices().getTextService().add(wordEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root);
 
-                   dialectEntity = fetchEntityByType(ordinal,Set.of(SCRIPT,LANGUAGE,DIALECT)).orElse(Word.builder()
-                           .ordinal(ordinal)
-                           .build());
+            wordEntity.getTexts().add(text);
+            return wordEntity;
 
-                   dialectEntity.getMaya().add(DIALECT);
-                   dialectEntity = repository.save(dialectEntity);
-
-                   getServices().getTextService().add(dialectEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root,type);
-                   return  dialectEntity;
-               }
-               default -> {
-                   scriptEntity = fetchEntityByType(script, SCRIPT).orElseThrow(()-> new RuntimeException("script not found"));
-                   languageEntity = fetchEntityByType(language, LANGUAGE).orElseThrow(()-> new RuntimeException("language not found"));
-                   dialectEntity = fetchEntityByType(dialect, DIALECT).orElseThrow(()-> new RuntimeException("dialect not found"));
-
-                   Word wordEntity = fetchEntity(ordinal).orElseGet(()-> repository.save(Word.builder()
-                           .ordinal(ordinal)
-                           .build()));
-
-                   getServices().getTextService().add(wordEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root,type);
-                   return wordEntity;
-               }
-           }
 
         } catch (DataIntegrityViolationException e) {
             throw new RuntimeException(e);

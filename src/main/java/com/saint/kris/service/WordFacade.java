@@ -18,7 +18,7 @@ public abstract class WordFacade<T,V> {
 
     @Transactional
     public abstract T add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
-                          Integer rank, String payload, Integer root, Types type);
+                          Integer rank, String payload, Integer root);
 
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);

@@ -1,20 +1,13 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.dao.ExampleTextDao;
-import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExampleTextRepository;
-import com.saint.kris.repository.TextRepository;
-import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceException;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -29,15 +22,15 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
 
 
     @Override
-    public ExampleText add(Word word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root, Types type) {
+    public ExampleText add(Word word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
         try {
-            ExampleText text = findByOrdinalAndScript(word.getOrdinal(), script.getOrdinal()).orElse(ExampleText.builder()
+            ExampleText text = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal()).orElse(ExampleText.builder()
                             .ordinal(word.getOrdinal()).word(word).script(script)
                     .build());
 
 
             text = repository.save(text);
-           ExampleContent content =  getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank,root,type);
+           ExampleContent content =  getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank,root);
            text.getContents().add(content);
             return text;
         } catch (PersistenceException e) {
@@ -67,7 +60,7 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
     }
 
     @Override
-    public Optional<ExampleText> findByOrdinalAndScript(Integer ordinal, Integer script) {
+    public Optional<ExampleText> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
         return repository.findByOrdinalAndScript(ordinal,script);
     }
 
