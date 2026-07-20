@@ -30,8 +30,8 @@ jobs:
         uses: docker/login-action@v1
         with:
           registry: ghcr.io
-          username: moriatu  # GitHub username
-          password: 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  # Token for authentication
+          username: saintpaulrosario  # GitHub username
+          password: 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  # Token for authentication
       # Step 4: Build and push the Docker image
       - name: Build and push Docker image
         uses: docker/build-push-action@v2
