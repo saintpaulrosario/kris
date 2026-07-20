@@ -14,7 +14,7 @@ COPY pom.xml .
 COPY src ./src
 
 # Build application
-RUN mvn clean package -DskipTests -s settings.xml
+RUN mvn clean package -DskipTests
 
 # ---------- Runtime Stage ----------
 FROM eclipse-temurin:21-jre
