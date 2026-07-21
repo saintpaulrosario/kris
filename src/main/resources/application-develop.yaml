@@ -9,10 +9,11 @@ spring:
       max-request-size: 15MB
 
   datasource:
-    url: jdbc:postgresql://dpg-d9fb42taeets73blhvi0-a/kris_dev
+    url: jdbc:postgresql://dpg-d9fb42taeets73blhvi0-a:5432/kris_dev
     username: kris_dev_user
     password: 80veDnpS12ZscVbv46OqOqiu3YzrHYLc
     driver-class-name: org.postgresql.Driver
+
 
   jpa:
     hibernate:
