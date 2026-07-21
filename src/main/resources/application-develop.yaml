@@ -9,9 +9,9 @@ spring:
       max-request-size: 15MB
 
   datasource:
-    url: jdbc:postgresql://dpg-d9fb42taeets73blhvi0-a:5432/kris_dev
-    username: kris_dev_user
-    password: 80veDnpS12ZscVbv46OqOqiu3YzrHYLc
+    url: jdbc:postgresql://ep-dawn-bird-auagnl6c-pooler.c-10.us-east-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require
+    username: neondb_owner
+    password: npg_7NOLdnT8iXQe
     driver-class-name: org.postgresql.Driver
 
 
