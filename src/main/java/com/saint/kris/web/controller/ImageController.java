@@ -65,10 +65,10 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
                 //todo validate the existence of the word
 
 
-                File file = getFile(imageOrdinal, "image").orElseThrow();
+
 
                 //String description = getText(row, 5);
-                MediaRequest mediaRequest = getMediaRequest(file);
+                MediaRequest mediaRequest = getMediaRequest(imageOrdinal,"image");
                 mediaRequest.setOrdinal(imageOrdinal);
                 mediaRequest.setRank(imageRank);
                 mediaRequest.setWord(wordOrdinal);
@@ -101,7 +101,6 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
                 Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getExample().getOrdinal());
                 Integer exampleRank = getNumeric(row,request.getRefSheet().getColumns().getExample().getRank());
 
-                File file = getFile(imageOrdinal, "image").orElseThrow();
 //                String extension = getExtension(file);
 //
 //                if(!allowedExtensions.contains(extension)){
@@ -109,7 +108,7 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
 //                }
 
                 //String description = getText(row, 5);
-                MediaRequest mediaRequest = getMediaRequest(file);
+                MediaRequest mediaRequest = getMediaRequest(imageOrdinal,"image");
                 mediaRequest.setOrdinal(imageOrdinal);
                 mediaRequest.setRank(imageRank);
                 mediaRequest.setWord(exampleOrdinal);

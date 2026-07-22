@@ -12,7 +12,7 @@ public class MediaRequest {
     private Integer rank;
     private Integer ordinal;
     private Integer word;
-    private byte[] payload;
+    private String payload;
     private String fileName;
     private String contentType;
     private Long size;

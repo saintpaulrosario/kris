@@ -49,8 +49,7 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
                 int languageOrdinal = getNumeric(row, request.getRefSheet().getColumns().getLanguage().getOrdinal());
                 int dialectOrdinal = getNumeric(row, request.getRefSheet().getColumns().getDialect().getOrdinal());
 
-                File file = getFile(soundOrdinal, "sound").orElseThrow();
-                MediaRequest mediaRequest = getMediaRequest(file);
+                MediaRequest mediaRequest = getMediaRequest(soundOrdinal,"sound");
                 mediaRequest.setOrdinal(soundOrdinal);
                 mediaRequest.setDialect(dialectOrdinal);
                 mediaRequest.setLanguage(languageOrdinal);

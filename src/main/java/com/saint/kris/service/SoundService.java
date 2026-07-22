@@ -48,7 +48,6 @@ public class SoundService implements MediumFacade<Sound,SoundDao>{
 
         Sound sound = findByRankOrdinalOrCheckSum(mediaRequest.getOrdinal(),mediaRequest.getRank(), mediaRequest.getCheckSum())
                 .orElse(Sound.builder()
-                        .contentType(mediaRequest.getContentType())
                         .size(mediaRequest.getSize())
                         .ordinal(mediaRequest.getOrdinal())
                         .rank(rank)

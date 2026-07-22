@@ -50,7 +50,10 @@ logging:
 
 data:
   loader:
-    base-folder-path: /Users/saintmari/saint/asset
+    search-api: /Users/saintmari/saint/asset
+    secret: dsdsds
+
+
 
 image:
   example:

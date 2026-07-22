@@ -6,6 +6,8 @@ import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.request.ReferenceRequest;
+import com.saint.kris.web.response.ApiResult;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.io.FileUtils;
@@ -13,13 +15,19 @@ import org.apache.poi.ss.usermodel.*;
 import org.apache.tika.Tika;
 import org.apache.tika.exception.TikaException;
 import org.apache.tika.metadata.Metadata;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
@@ -28,15 +36,21 @@ import java.util.zip.GZIPOutputStream;
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
 public abstract class BaseLoader {
 
+    @Value("${data.loader.search-api}")
+    private String baseFolderPath;
+
+    @Value("${data.loader.secret}")
+    private String secret;
+
+    @Autowired
+    private RestTemplate restTemplate;
+
     public String getExtension(File file){
         String fileName =  FileUtils.getFile(file).getName();
         int index = fileName.lastIndexOf(".");
         String extension = fileName.substring(index);
         return extension;
     }
-
-    @Value("${data.loader.base-folder-path}")
-    private String baseFolderPath;
 
     public boolean isRowEmpty(Row row) {
         if (row == null || row.getRowNum() < 1 || row.getCell(0) == null || !row.getCell(0).getCellType().equals(CellType.NUMERIC)) {
@@ -56,59 +70,130 @@ public abstract class BaseLoader {
 
         return true;
     }
-    // //MultipartFile multipartFile = new FileMultipartFile(file, Files.probeContentType(file.toPath()));
-    public Optional<File> getFile(int ordinal, String folderName) {
-        log.info("Getting file for ordinal {} in folder {}",ordinal,folderName);
-        String path = baseFolderPath + ("sound".equals(folderName) ? "/sound" : "/image");
 
-        File folder = new File(path);
-        if (!folder.isDirectory() || !folder.canRead()) {
-            return null;
+    public String getFileFromGit(String identifier, String folder) {
+        try {
+            ResponseEntity<List> response =
+                    restTemplate.getForEntity(baseFolderPath, List.class);
+
+            List<Map<String, String>> folders = response.getBody();
+
+            String gitUrl = folders.stream()
+                    .filter(f -> f.get("name").equals(folder))
+                    .findFirst()
+                    .orElseThrow(() ->
+                            new RuntimeException("Folder not found: " + folder))
+                    .get("git_url");
+
+
+            String regex =
+                    "^" + Pattern.quote(identifier) + "\\..+$";
+
+
+            // Get git tree
+            ResponseEntity<Map> treeResponse =
+                    restTemplate.getForEntity(gitUrl, Map.class);
+
+            Map<String, Object> treeMap =
+                    treeResponse.getBody();
+
+
+            List<Map<String, String>> tree =
+                    (List<Map<String, String>>) treeMap.get("tree");
+
+
+            Map<String, String> fileMapping =
+                    tree.stream()
+                            .filter(f ->
+                                    f.get("path").matches(regex))
+                            .findFirst()
+                            .orElseThrow(() ->
+                                    new RuntimeException(
+                                            "File not found: " + identifier));
+
+
+            String blobUrl =
+                    fileMapping.get("url");
+
+
+            // Get blob
+            ResponseEntity<Map> blobResponse =
+                    restTemplate.getForEntity(
+                            blobUrl,
+                            Map.class
+                    );
+
+
+            String content =
+                    blobResponse.getBody()
+                            .get("content")
+                            .toString();
+
+
+           return content;
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
-
-        File[] files = folder.listFiles((dir, name) -> name.startsWith(ordinal + "."));
-
-        if (files == null || files.length == 0) {
-            return null;
-        }
-
-        File file = files[0];
-
-        if (!file.isFile() || !file.canRead()) {
-            return null;
-        }
-
-        return Optional.of(file);
     }
 
-    public MediaRequest getMediaRequest(File file) {
-        try {
-            //FileUtils.checksumCRC32(file);
-            MultipartFile multipartFile = new  FileMultipartFile(file, Files.probeContentType(file.toPath()));
-            String checkSum = DigestUtils.sha256Hex(multipartFile.getInputStream());
+    public MediaRequest getMediaRequest(int ordinal, String folderName) {
 
-//
-//            Metadata metadata = new Metadata();
-//
-//            Tika tika = new Tika();
-//
-//            String content = tika.parseToString(
-//                    multipartFile.getInputStream(),
-//                    metadata
-//            );
-//            Map<String, Object> mapping = new HashMap<>();
-//            for (String name : metadata.names()) {
-//                mapping.put(name, metadata.get(name));
-//            }
+        try {
+            log.info(
+                    "Getting file for ordinal {} in folder {}",
+                    ordinal,
+                    folderName
+            );
+
+            String data;
+
+            if (!secret.isBlank()) {
+
+                data = getFileFromGit(
+                        String.valueOf(ordinal),
+                        folderName
+                );
+
+            } else {
+
+                String path =
+                        baseFolderPath +
+                                ("sound".equals(folderName)
+                                        ? "/sound"
+                                        : "/image");
+
+                File folder = new File(path);
+
+                if (!folder.isDirectory() || !folder.canRead()) {
+                    return null;
+                }
+
+                File[] files =
+                        folder.listFiles(
+                                (dir, name) ->
+                                        name.startsWith(ordinal + ".")
+                        );
+
+                if (files == null || files.length == 0) {
+                    return null;
+                }
+                byte[] content = Files.readAllBytes(
+                        files[0].toPath());
+                data = Base64.getEncoder().encodeToString(content);
+
+            }
+
+            String checkSum =
+                    DigestUtils.sha256Hex(data);
 
 
             return MediaRequest.builder()
-                    .payload(multipartFile.getBytes())
-                    .contentType(multipartFile.getContentType())
-                    .size(multipartFile.getSize())
+                    .payload(data)
+                    .size((long) data.length())
                     .checkSum(checkSum)
-                    //.metadata(mapping)
                     .build();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -120,21 +205,48 @@ public abstract class BaseLoader {
     }
 
     public Sheet getByName(String name, String lang, int version) {
-        // fetch from git
         try {
-            String path = baseFolderPath + "/dictionary/" + lang + "_v" + version + ".xlsx";
+            name = lang + "_v" + version;
 
-            File file = new File(path);
+            Workbook workbook;
 
-            if (!file.exists()) {
-                throw new FileNotFoundException("File not found: " + file.getAbsolutePath());
+            if (!secret.isBlank()) {
+                String data =
+                        getFileFromGit(name, "dictionary");
+
+                byte[] content = Base64.getDecoder().decode(data);
+
+                try (InputStream inputStream =
+                             new ByteArrayInputStream(content)) {
+
+                    workbook = WorkbookFactory.create(inputStream);
+                }
+
+            } else {
+
+                String path =
+                        baseFolderPath +
+                                "/dictionary/" +
+                                name +
+                                ".xlsx";
+
+                File file = new File(path);
+
+                if (!file.exists()) {
+                    throw new FileNotFoundException(
+                            "File not found: " + file.getAbsolutePath()
+                    );
+                }
+
+                try (FileInputStream inputStream =
+                             new FileInputStream(file)) {
+
+                    workbook = WorkbookFactory.create(inputStream);
+                }
             }
 
-            try (FileInputStream inputStream = new FileInputStream(file);
-                 Workbook workbook = WorkbookFactory.create(inputStream)) {
+            return workbook.getSheet(name);
 
-                return workbook.getSheet(name);
-            }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -247,29 +359,5 @@ public abstract class BaseLoader {
 
         return output.toByteArray();
     }
-
-//    private Collection<Row> getReferenceRows(Sheet sheet, ColumRequest columns, Collection<ColumRequest> refCols) {
-//        int rowIndex = 1;
-//        Row row = sheet.getRow(rowIndex);
-//        Collection<Row> rows = new ArrayList<>();
-//
-//        while(!isRowEmpty(row)){
-//            for(ColumRequest refCol : refCols){
-//                refCol.ord
-//            }
-//
-//            int refOrdinal = getNumeric(row, refCol.getOrdinal());
-//            int rank = getNumeric(row, 12);
-//
-//            for(Integer[] reference : references){
-//                if(reference[0].equals(ordinal) && reference[1].equals(rank)){
-//                    rows.add(row);
-//                }
-//            }
-//            rowIndex++;
-//            row = sheet.getRow(rowIndex);
-//        }
-//        return rows;
-//    }
 
 }

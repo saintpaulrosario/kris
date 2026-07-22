@@ -51,9 +51,6 @@ logging:
     org.hibernate.type.descriptor.sql: info
     org.hibernate.type.descriptor.sql.BasicBinder: info
 
-data:
-  loader:
-    base-folder-path: /Users/saintmari/saint/asset
 
 image:
   example:
@@ -64,7 +61,9 @@ image:
         - webp
         - avif
 
-git:
-  asset:
-    url: https://github.com/saintpaulrosario/kris_asset
-    password: dfdfdfdf
+
+data:
+  loader:
+    #base-folder-path: https://github.com/saintpaulrosario/kris_asset/raw/mai
+    search-api: https://api.github.com/repos/saintpaulrosario/kris_asset/contents?ref=main
+    secret: dsdsds

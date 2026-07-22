@@ -28,11 +28,9 @@ import java.util.List;
 public class Medium extends Identifier {
 
     //@Column(name = "payload", columnDefinition = "LONGBLOB")
-    @Column(name = "payload", columnDefinition = "BYTEA")
-    private byte[] payload;
+    @Column(name = "payload")
+    private String payload;
 
-    @Column(name = "content_type")
-    private String contentType;
 
     @Column(name = "file_name")
     private String fileName;
@@ -56,10 +54,4 @@ public class Medium extends Identifier {
 
     @Column(name = "check_sum",nullable = false,unique = true)
     private String checkSum;
-
-
-    public String getPayloadAsString() {
-        String encoding = Base64.getEncoder().encodeToString(this.payload);
-        return encoding;
-    }
 }
