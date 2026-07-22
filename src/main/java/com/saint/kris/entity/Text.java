@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 @Entity
-@Table(name = "Text", uniqueConstraints = {
+@Table(name = "Text", schema = "public",uniqueConstraints = {
         @UniqueConstraint(name = "uc_text_script_word", columnNames = {"script_id", "word_id"}),
         @UniqueConstraint(name = "uc_text_ordinal_script_type", columnNames = {"ordinal", "script_id","type"})
 })

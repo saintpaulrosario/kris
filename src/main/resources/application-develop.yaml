@@ -9,7 +9,7 @@ spring:
       max-request-size: 15MB
 
   datasource:
-    url: jdbc:postgresql://ep-dawn-bird-auagnl6c-pooler.c-10.us-east-1.aws.neon.tech/neondb?sslmode=require&channelBinding=require
+    url: jdbc:postgresql://ep-dawn-bird-auagnl6c-pooler.c-10.us-east-1.aws.neon.tech/jesus?sslmode=require&channelBinding=require
     username: neondb_owner
     password: npg_7NOLdnT8iXQe
     driver-class-name: org.postgresql.Driver
@@ -63,3 +63,8 @@ image:
         - apgn
         - webp
         - avif
+
+git:
+  asset:
+    url: https://github.com/saintpaulrosario/kris_asset
+    password: dfdfdfdf

@@ -120,6 +120,7 @@ public abstract class BaseLoader {
     }
 
     public Sheet getByName(String name, String lang, int version) {
+        // fetch from git
         try {
             String path = baseFolderPath + "/dictionary/" + lang + "_v" + version + ".xlsx";
 

@@ -24,24 +24,31 @@ import java.util.List;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "type",discriminatorType = DiscriminatorType.STRING)
 @DiscriminatorValue("MEDIUM")
+
 public class Medium extends Identifier {
-    @Lob
-    @Column(name = "payload", columnDefinition = "LONGBLOB")
+
+    //@Column(name = "payload", columnDefinition = "LONGBLOB")
+    @Column(name = "payload", columnDefinition = "BYTEA")
     private byte[] payload;
 
+    @Column(name = "content_type")
     private String contentType;
 
+    @Column(name = "file_name")
     private String fileName;
 
     private String description;
 
+    @Column(name = "rank")
     private Integer rank;
 
     @Column(name = "type", insertable=false, updatable=false)
     private String type;
 
-    @Builder.Default
-    private List<String> tags = new ArrayList<>();
+//    @ElementCollection
+//    @Builder.Default
+//    @Column(name = "tags")
+//    private List<String> tags = new ArrayList<>();
 
     private long size;
 

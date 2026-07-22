@@ -7,7 +7,7 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@Table(name = "content", uniqueConstraints = {
+@Table(name = "content", schema = "public", uniqueConstraints = {
         @UniqueConstraint(name = "uc_content_ordinal_script_language_type", columnNames = {"ordinal", "script_id", "language_id","type"})
 })
 @Entity

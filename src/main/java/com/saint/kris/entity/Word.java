@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "word", indexes = {
+@Table(name = "word", schema = "public", indexes = {
         @Index(name = "idx_word_sku", columnList = "sku"),
         @Index(name = "idx_word_ordinal", columnList = "ordinal")
 }, uniqueConstraints = {

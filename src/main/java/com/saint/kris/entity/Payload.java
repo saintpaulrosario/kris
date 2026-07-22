@@ -13,7 +13,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @Entity
-@Table(name = "payload", indexes = {
+@Table(name = "payload", schema = "public", indexes = {
         @Index(name = "idx_payload_sku_row_rank_script_id", columnList = "sku, row, rank, script_id, value, ordinal, text_id, dialect_id, language_id, content_id, word_id"),
         @Index(name = "idx_payload_rank", columnList = "rank"),
         @Index(name = "idx_payload_ordinal", columnList = "ordinal"),
