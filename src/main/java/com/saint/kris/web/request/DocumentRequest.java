@@ -13,7 +13,9 @@ import java.util.Set;
 public class DocumentRequest {
     private String language;
     private String script;
-    private int version;
+    private String name;
+    private Integer index;
+    private Integer version;
     private ReferenceRequest sheet;
     private ReferenceRequest refSheet;
 }

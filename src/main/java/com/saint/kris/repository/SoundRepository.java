@@ -20,4 +20,6 @@ public interface SoundRepository extends JpaRepository<Sound, UUID> {
     boolean existsByCheckSum(String checkSum);
 
     Optional<SoundDao> findProjectedBySkuAndType(UUID sku, String sound);
+
+    Optional<Sound> findByOrdinalAndRankAndType(Integer ordinal, Integer rank, String sound);
 }

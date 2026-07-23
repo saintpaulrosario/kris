@@ -27,9 +27,10 @@ import java.util.List;
 
 public class Medium extends Identifier {
 
-    //@Column(name = "payload", columnDefinition = "LONGBLOB")
-    @Column(name = "payload")
-    private String payload;
+    @Column(name = "payload", columnDefinition = "LONGBLOB")
+
+    //@Column(name = "payload")
+    private byte[] payload;
 
 
     @Column(name = "file_name")
@@ -48,10 +49,17 @@ public class Medium extends Identifier {
 //    @Column(name = "tags")
 //    private List<String> tags = new ArrayList<>();
 
-    private long size;
-
-    private long duration;
+    @Column(name = "size")
+    private Long size;
 
     @Column(name = "check_sum",nullable = false,unique = true)
     private String checkSum;
+
+    private Integer row;
+
+
+    public String getPayloadAsString() {
+        String encoding = Base64.getEncoder().encodeToString(this.payload);
+        return encoding;
+    }
 }

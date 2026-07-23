@@ -43,4 +43,8 @@ public interface ExamplePayloadRepository extends  JpaRepository<ExamplePayload,
             where e.ordinal = ?1 and e.rank = ?2 and e.language.ordinal = ?3 and e.dialect.ordinal = ?4 and e.type = ?5""")
     Optional<ExamplePayload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect, String type);
 
+    @Query("""
+            select e from ExamplePayload e
+            where e.ordinal = ?1 and e.rank = ?2 and e.dialect.ordinal = ?3 and e.type = ?4""")
+    Optional<ExamplePayload> fetchByOrdinalRankDialectAndType(Integer ordinal, Integer rank, Integer dialect, String type);
 }

@@ -29,4 +29,5 @@ public interface ExampleRepository extends JpaRepository<Example, UUID> {
     @Query("select e from Example e inner join e.examplePayloads payload where e.type = ?1 and payload.word.sku = ?2")
     Collection<ExampleDao> findByWordSku(String type, UUID sku);
 
+
 }

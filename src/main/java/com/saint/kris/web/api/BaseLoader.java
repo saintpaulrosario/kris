@@ -24,6 +24,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -41,6 +42,9 @@ public abstract class BaseLoader {
 
     @Value("${data.loader.secret}")
     private String secret;
+
+    @Value("${data.loader.git}")
+    private boolean git;
 
     @Autowired
     private RestTemplate restTemplate;
@@ -146,15 +150,15 @@ public abstract class BaseLoader {
                     folderName
             );
 
-            String data;
+            byte[] content;
 
-            if (!secret.isBlank()) {
+            if (git) {
 
-                data = getFileFromGit(
+                String data = getFileFromGit(
                         String.valueOf(ordinal),
                         folderName
                 );
-
+               content = data.getBytes(StandardCharsets.UTF_8);
             } else {
 
                 String path =
@@ -178,19 +182,18 @@ public abstract class BaseLoader {
                 if (files == null || files.length == 0) {
                     return null;
                 }
-                byte[] content = Files.readAllBytes(
+                 content = Files.readAllBytes(
                         files[0].toPath());
-                data = Base64.getEncoder().encodeToString(content);
 
             }
 
             String checkSum =
-                    DigestUtils.sha256Hex(data);
+                    DigestUtils.sha256Hex(content);
 
 
             return MediaRequest.builder()
-                    .payload(data)
-                    .size((long) data.length())
+                    .payload(content)
+                    .size((long) content.length)
                     .checkSum(checkSum)
                     .build();
 
@@ -204,30 +207,28 @@ public abstract class BaseLoader {
         return cell == null || cell.getCellType() == CellType.BLANK;
     }
 
-    public Sheet getByName(String name, String lang, int version) {
+    public Sheet getByName(String name, String language, int version) {
         try {
-            name = lang + "_v" + version;
-
-            Workbook workbook;
-
-            if (!secret.isBlank()) {
+            String path = language + "_v" + version;
+            if (git) {
                 String data =
-                        getFileFromGit(name, "dictionary");
+                        getFileFromGit(path, "dictionary");
 
                 byte[] content = Base64.getDecoder().decode(data);
 
                 try (InputStream inputStream =
                              new ByteArrayInputStream(content)) {
 
-                    workbook = WorkbookFactory.create(inputStream);
+                   Workbook workbook = WorkbookFactory.create(inputStream);
+                   return workbook.getSheet(name);
                 }
 
             } else {
 
-                String path =
+                 path =
                         baseFolderPath +
                                 "/dictionary/" +
-                                name +
+                                path +
                                 ".xlsx";
 
                 File file = new File(path);
@@ -241,12 +242,10 @@ public abstract class BaseLoader {
                 try (FileInputStream inputStream =
                              new FileInputStream(file)) {
 
-                    workbook = WorkbookFactory.create(inputStream);
+                  Workbook  workbook = WorkbookFactory.create(inputStream);
+                  return workbook.getSheet(name);
                 }
             }
-
-            return workbook.getSheet(name);
-
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

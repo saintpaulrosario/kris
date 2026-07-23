@@ -7,4 +7,5 @@ import java.util.UUID;
 
 public interface MediumRepository extends JpaRepository<Medium, UUID> {
 
+    boolean existsByCheckSum(String checkSum);
 }

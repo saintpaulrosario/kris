@@ -11,8 +11,9 @@ import java.util.Map;
 public class MediaRequest {
     private Integer rank;
     private Integer ordinal;
+    private Integer row;
     private Integer word;
-    private String payload;
+    private byte[] payload;
     private String fileName;
     private String contentType;
     private Long size;

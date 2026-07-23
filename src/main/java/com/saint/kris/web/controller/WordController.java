@@ -3,9 +3,11 @@ package com.saint.kris.web.controller;
 import com.saint.kris.annotation.ValidDocument;
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.dao.ExamplePayloadDao;
+import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Example;
 import com.saint.kris.entity.ExamplePayload;
+import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Word;
 import com.saint.kris.event.WordEvent;
 import com.saint.kris.event.WordEventType;
@@ -39,6 +41,7 @@ import java.util.*;
 public class WordController extends BaseLoader implements WordApi<Word,WordDao> {
     private final ModelMapper modelMapper;
     private final WordFacade<Word,WordDao> wordService;
+    private final MediumFacade<Image, ImageDao> imageService;
     private final ApplicationEventPublisher eventPublisher;
 
     @PostMapping
@@ -97,7 +100,8 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     }
 
     @GetMapping("{identifier}")
-    public ResponseEntity<ApiResult<WordDao>> retrieveByIdentifier(
+    @Override
+    public ResponseEntity<ApiResult<WordDao>> fetch(
             @PathVariable UUID identifier
     ) {
         WordDao payload = wordService.fetch(identifier).orElseThrow();
@@ -113,5 +117,33 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
+
+    @Override
+    @PutMapping("image")
+    public ResponseEntity<ApiResult<Collection<List<WordDao>>>> addImage(DocumentRequest request) {
+        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+
+        Collection<Word> results = new ArrayList<>();
+
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
+                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
+
+                Word word =  wordService.add(exampleOrdinal,imageOrdinal,imageRank);
+                results.add(word);
+            }
+        }
+
+        Collection<List<WordDao>> payload = modelMapper.map(results, Collection.class);
+
+        ApiResult<Collection<List<WordDao>>> apiResult = ApiResult.<Collection<List<WordDao>>>builder()
+                .payload(payload)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
 
 }

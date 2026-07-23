@@ -47,31 +47,20 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
     @Override
     public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Image> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
-                Integer wordOrdinal = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
-
-                ColumRequest rowSearch = ColumRequest.builder()
-                        .word(KeyValuePair.builder()
-                                .ordinal(wordOrdinal)
-                                .build())
-                        .build();
-                //todo validate the existence of the word
-
-
-
-
+                Integer imageOrdinal = getNumeric(row,request.getSheet().getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getSheet().getColumns().getImage().getRank());
+                Integer rowNum = getNumeric(row,request.getSheet().getColumns().getImage().getRow());
                 //String description = getText(row, 5);
                 MediaRequest mediaRequest = getMediaRequest(imageOrdinal,"image");
                 mediaRequest.setOrdinal(imageOrdinal);
                 mediaRequest.setRank(imageRank);
-                mediaRequest.setWord(wordOrdinal);
+                mediaRequest.setRow(rowNum);
                 Image image = imageService.add(mediaRequest);
                 results.add(image);
             }
@@ -87,52 +76,12 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
         }
 
 
-    @PostMapping("example")
-    public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> addExample(@RequestBody @Valid DocumentRequest request) {
-        // get the script sheet
-        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
-
-        Collection<Image> results = new ArrayList<>();
-
-        for(Row row: sheet){
-            if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
-                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getExample().getOrdinal());
-                Integer exampleRank = getNumeric(row,request.getRefSheet().getColumns().getExample().getRank());
-
-//                String extension = getExtension(file);
-//
-//                if(!allowedExtensions.contains(extension)){
-//                    throw new RuntimeException("not an allowed extension for an example");
-//                }
-
-                //String description = getText(row, 5);
-                MediaRequest mediaRequest = getMediaRequest(imageOrdinal,"image");
-                mediaRequest.setOrdinal(imageOrdinal);
-                mediaRequest.setRank(imageRank);
-                mediaRequest.setWord(exampleOrdinal);
-                mediaRequest.setWordRank(exampleRank);
-                Image image = imageService.addExample(mediaRequest);
-                results.add(image);
-                // validate that image is animated
-            }
-        }
-
-        Collection<List<ImageDao>> payload = modelMapper.map(results, Collection.class);
-
-        ApiResult<Collection<List<ImageDao>>> apiResult = ApiResult.<Collection<List<ImageDao>>>builder()
-                .payload(payload)
-                .build();
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
-    }
 
 
     @GetMapping("{identifier}")
     public ResponseEntity<ApiResult<ImageDao>> fetchBySku(
             @PathVariable(name = "identifier") UUID sku) {
-        ImageDao result = imageService.fetch(sku).orElse(null);
+        ImageDao result = imageService.fetch(sku).orElseThrow();
 
         ApiResult<ImageDao> apiResult = ApiResult.<ImageDao>builder()
                 .payload(result)

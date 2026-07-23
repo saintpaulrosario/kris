@@ -92,27 +92,46 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
+
+
+
+    @PutMapping("image")
+    public ResponseEntity<ApiResult<Collection<List<ExampleDao>>>> addImage(@RequestBody @Valid DocumentRequest request) {
+        // get the script sheet
+        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+
+        Collection<Example> results = new ArrayList<>();
+
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
+                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getExample().getOrdinal());
+
+                Example example =  service.add(exampleOrdinal,imageOrdinal,imageRank);
+                results.add(example);
+            }
+        }
+
+        Collection<List<ExampleDao>> payload = modelMapper.map(results, Collection.class);
+
+        ApiResult<Collection<List<ExampleDao>>> apiResult = ApiResult.<Collection<List<ExampleDao>>>builder()
+                .payload(payload)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+
     @GetMapping("{identifier}")
     @Override
-    public ResponseEntity<ApiResult<ExampleDao>> retrieveByIdentifier(
+    public ResponseEntity<ApiResult<ExampleDao>> fetch(
             @PathVariable UUID identifier
     ) {
         ExampleDao payload = service.fetch(identifier).orElseThrow();
 
 
         var apiResult = ApiResult.<ExampleDao>builder()
-                .payload(payload)
-                .build();
-        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
-    }
-
-    @GetMapping("{identifier}/word")
-    public ResponseEntity<ApiResult<Collection<ExampleDao>>> retrieveByWordIdentifier(
-            @PathVariable UUID identifier
-    ) {
-        Collection<ExampleDao> payload = service.fetchByWord(identifier);
-
-        var apiResult = ApiResult.<Collection<ExampleDao>>builder()
                 .payload(payload)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);

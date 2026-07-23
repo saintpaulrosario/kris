@@ -19,4 +19,5 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
     Optional<Image> findByOrdinalAndRankAndTypeOrCheckSum(Integer ordinal, Integer rank, String type, String checkSum);
 
 
+   Optional<Image> findByOrdinalAndRankAndType(Integer ordinal, Integer rank, String image);
 }

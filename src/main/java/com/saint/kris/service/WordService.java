@@ -140,4 +140,19 @@ public class WordService extends WordFacade<Word,WordDao> {
         return null;
     }
 
+    @Override
+    public Word add(Integer ordinal, Integer mediumOrdinal, Integer mediumRank) {
+        Word word = fetchEntity(ordinal).orElseThrow();
+        Image image = getServices().getImageService().findByRankOrdinalOrCheckSum(mediumOrdinal,mediumRank,null)
+                .orElseThrow();
+
+        word.getImages().add(image);
+        return repository.save(word);
+    }
+
+    @Override
+    public Word fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
+        throw new RuntimeException("operation not available");
+    }
+
 }

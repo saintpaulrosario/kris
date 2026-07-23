@@ -1,11 +1,13 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ExamplePayloadDao;
+import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExamplePayloadRepository;
 import jakarta.persistence.PersistenceException;
 import jakarta.validation.constraints.Positive;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -16,13 +18,11 @@ import java.util.UUID;
 
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, ExamplePayloadDao>{
     private final ExamplePayloadRepository repository;
+    private final MediumFacade<Sound, SoundDao> soundService;
 
-    public ExamplePayloadService(BaseService services,ExamplePayloadRepository examplePayloadRepository) {
-        super(services);
-        this.repository = examplePayloadRepository;
-    }
 
 
 
@@ -82,10 +82,23 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
         return repository.findAllProjectedByType("EXAMPLE");
     }
 
+    @Override
+    public Optional<ExamplePayload> fetchByOrdinalRankLanguageAndDialect(Integer word, Integer wordRank, Integer language, Integer dialect) {
+        return Optional.empty();
+    }
 
 
     @Override
-    public Optional<ExamplePayload> fetchByOrdinalRankLanguageAndDialect(Integer word, Integer wordRank, Integer language, Integer dialect) {
-        return null;
+    public ExamplePayload add(Integer ordinal, Integer rank, Integer soundOrdinal, Integer soundRank, Integer dialect) {
+        ExamplePayload payload = fetchByOrdinalRankAndDialect(ordinal,rank,dialect).orElseThrow();
+       Sound sound = soundService.fetchByOrdinalRankAndDialect(ordinal,rank,dialect).orElseThrow();
+
+       payload.getSounds().add(sound);
+        return repository.save(payload);
+    }
+
+    @Override
+    public Optional<ExamplePayload> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
+        return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"EXAMPLE");
     }
 }

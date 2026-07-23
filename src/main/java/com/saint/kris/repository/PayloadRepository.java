@@ -57,4 +57,9 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
             select e from Payload e
             where e.ordinal = ?1 and e.rank = ?2 and e.content.ordinal = ?3  and e.type = ?4""")
     Optional<Payload> findByOrdinalRankAndContent(Integer ordinal, Integer rank, Integer content, String type);
+
+    @Query("""
+            select e from Payload e
+            where e.ordinal = ?1 and e.rank = ?2 and e.dialect.ordinal = ?3 and e.type = ?4""")
+    Optional<Payload> fetchByOrdinalRankDialectAndType(Integer ordinal, Integer rank, Integer dialect, String type);
 }

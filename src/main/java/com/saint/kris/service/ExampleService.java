@@ -102,14 +102,6 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     }
 
 
-//    public Example add(Example example, int script, int language, int dialect, int ordinal, int rank) {
-//        example = repository.save(example);
-//        Payload payload = getServices().getPayloadService().update(example,script,language,dialect,ordinal,rank);
-//        example.getPayloads().add(payload);
-//
-//        return repository.save(example);
-//    }
-
     @Override
     public Example update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root) {
 
@@ -135,5 +127,19 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
         example.getWords().add(payload.getWord());
          example = repository.save(example);
         return example;
+    }
+
+    @Override
+    public Example add(Integer wordOrdinal,Integer mediumOrdinal, Integer mediumRank) {
+        Example example = fetchEntity(wordOrdinal).orElseThrow();
+        Image image =  getServices().getImageService().findByRankOrdinalOrCheckSum(mediumOrdinal,mediumRank,null).orElseThrow();
+
+        example.getImages().add(image);
+        return repository.save(example);
+    }
+
+    @Override
+    public Example fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
+        return null;
     }
 }

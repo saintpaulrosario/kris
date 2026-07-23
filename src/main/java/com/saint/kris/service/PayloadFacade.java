@@ -13,7 +13,7 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public  abstract class PayloadFacade<P,V> {
-    private final BaseService services;
+
 
     @Transactional
     public abstract P add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, Text text,
@@ -27,4 +27,8 @@ public  abstract class PayloadFacade<P,V> {
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Collection<V> fetchAll();
     public abstract Optional<P> fetchByOrdinalRankLanguageAndDialect(Integer word, Integer wordRank, Integer language, Integer dialect);
+
+    @Transactional
+    public abstract P add(Integer ordinal, Integer rank, Integer soundOrdinal, Integer soundRank, Integer dialect);
+    public  abstract Optional<P> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect);
 }

@@ -18,12 +18,6 @@ import java.util.Collection;
 @RequiredArgsConstructor
 @DiscriminatorValue("SOUND")
 public class Sound extends Medium {
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "sound_payload",
-            joinColumns = @JoinColumn(name = "sound_id"),
-            inverseJoinColumns = @JoinColumn(name = "payload_id"))
-    @Builder.Default
-    private Collection<Payload> payloads = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "sound_dialect",
@@ -32,11 +26,12 @@ public class Sound extends Medium {
     @Builder.Default
     private Collection<Word> dialects = new ArrayList<>();
 
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "sound_dialect",
+    @JoinTable(name = "sound_payload",
             joinColumns = @JoinColumn(name = "sound_id"),
-            inverseJoinColumns = @JoinColumn(name = "dialect_id"))
+            inverseJoinColumns = @JoinColumn(name = "payload_id"))
     @Builder.Default
-    private Collection<Word> languages = new ArrayList<>();
+    private Collection<Payload> payloads = new ArrayList<>();
 
 }

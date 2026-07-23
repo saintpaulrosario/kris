@@ -67,3 +67,4 @@ data:
     #base-folder-path: https://github.com/saintpaulrosario/kris_asset/raw/mai
     search-api: https://api.github.com/repos/saintpaulrosario/kris_asset/contents?ref=main
     secret: dsdsds
+    git: true

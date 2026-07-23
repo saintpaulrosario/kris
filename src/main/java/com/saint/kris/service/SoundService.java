@@ -8,6 +8,7 @@ import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.MediaRequest;
+import com.saint.kris.repository.MediumRepository;
 import com.saint.kris.repository.SoundRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,45 +20,41 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
-public class SoundService implements MediumFacade<Sound,SoundDao>{
+public class SoundService extends MediumFacade<Sound,SoundDao>{
     private final SoundRepository soundRepository;
-    private final PayloadFacade<Payload, PayloadDao> payloadFacade;
     private final WordFacade<Word, WordDao> wordFacade;
+
+    public SoundService(SoundRepository soundRepository, WordFacade<Word, WordDao> wordFacade, MediumRepository mediumRepository) {
+        super(mediumRepository);
+        this.soundRepository = soundRepository;
+        this.wordFacade = wordFacade;
+    }
 
     @Override
     public Sound add(MediaRequest mediaRequest) {
 
         Integer ordinal = mediaRequest.getOrdinal();
         Integer rank = mediaRequest.getRank();
-        Integer language = mediaRequest.getLanguage();
         Integer dialect = mediaRequest.getDialect();
-        Integer word = mediaRequest.getWord();
-        Integer wordRank = mediaRequest.getWordRank();
+//
+//        log.info("add sound request ordinal {} rank {} language {} dialect {} for word {} with rank {} ",
+//                ordinal,rank,
+//                language, dialect,word,wordRank);
 
-        log.info("add sound request ordinal {} rank {} language {} dialect {} for word {} with rank {} ",
-                ordinal,rank,
-                language, dialect,word,wordRank);
-
-
-        Payload payload = payloadFacade.fetchByOrdinalRankLanguageAndDialect(word,wordRank,language,dialect).orElseThrow();
-        Word dialectEntity = wordFacade.fetchEntity(dialect).orElseThrow();
-        Word languageEntity = wordFacade.fetchEntity(language).orElseThrow();
-
+//        Payload payload = payloadFacade.fetchByOrdinalRankLanguageAndDialect(word,wordRank,language,dialect).orElseThrow();
+            Word dialectEntity = wordFacade.fetchEntity(dialect).orElseThrow();
 
         Sound sound = findByRankOrdinalOrCheckSum(mediaRequest.getOrdinal(),mediaRequest.getRank(), mediaRequest.getCheckSum())
                 .orElse(Sound.builder()
                         .size(mediaRequest.getSize())
-                        .ordinal(mediaRequest.getOrdinal())
+                        .ordinal(ordinal)
                         .rank(rank)
                         .payload(mediaRequest.getPayload())
                         .checkSum(mediaRequest.getCheckSum())
                         .build());
 
         sound.getDialects().add(dialectEntity);
-        sound.getLanguages().add(languageEntity);
-        sound.getPayloads().add(payload);
         return soundRepository.save(sound);
     }
 
@@ -72,9 +69,13 @@ public class SoundService implements MediumFacade<Sound,SoundDao>{
     }
 
     @Override
-    public Sound addExample(MediaRequest mediaRequest) {
-        return null;
+    public Optional<Sound> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
+        return Optional.empty();
     }
 
+    @Override
+    public Optional<Sound> fetchByOrdinalAndRank(Integer ordinal, Integer rank) {
+        return soundRepository.findByOrdinalAndRankAndType(ordinal,rank,"SOUND");
+    }
 
 }
