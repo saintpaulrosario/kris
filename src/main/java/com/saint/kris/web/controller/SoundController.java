@@ -1,8 +1,8 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.Sound;
-import com.saint.kris.model.MediaRequest;
 import com.saint.kris.service.MediumFacade;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.MediumApi;
@@ -28,35 +28,29 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<List<SoundDao>>>> add(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+    public ResponseEntity<ApiResult<Collection<List<MediumDao>>>> add(@RequestBody @Valid DocumentRequest request) {
+        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
 
         for (Row row : sheet) {
             if (!isRowEmpty(row)) {
-                int soundOrdinal = getNumeric(row, request.getRefSheet().getColumns().getSound().getOrdinal());
-                Integer soundRank = getNumeric(row, request.getRefSheet().getColumns().getSound().getRank());
-                int wordRank = getNumeric(row, request.getRefSheet().getColumns().getWord().getRank());
-                int languageOrdinal = getNumeric(row, request.getRefSheet().getColumns().getLanguage().getOrdinal());
-                int dialectOrdinal = getNumeric(row, request.getRefSheet().getColumns().getDialect().getOrdinal());
+                Integer rowNum = getNumeric(row, request.getSheet().getColumns().getSound().getRow());
+                Integer ordinal = getNumeric(row, request.getSheet().getColumns().getSound().getOrdinal());
+                Integer rank = getNumeric(row, request.getSheet().getColumns().getSound().getRank());
 
-                MediaRequest mediaRequest = getMediaRequest(soundOrdinal,"sound");
-                mediaRequest.setOrdinal(soundOrdinal);
-                mediaRequest.setDialect(dialectOrdinal);
-                mediaRequest.setRank(soundRank);
-                mediaRequest.setWordRank(wordRank);
+                byte[] payload = getPayload(ordinal,"sound");
 
-                Sound sound = service.add(mediaRequest);
+                Sound sound = service.add(rowNum,ordinal,rank,payload);
 
                 results.add(sound);
             }
         }
 
 
-        Collection<List<SoundDao>> payload = modelMapper.map(results, Collection.class);
+        Collection<List<MediumDao>> payload = modelMapper.map(results, Collection.class);
 
-        ApiResult<Collection<List<SoundDao>>> apiResult = ApiResult.<Collection<List<SoundDao>>>builder()
+        ApiResult<Collection<List<MediumDao>>> apiResult = ApiResult.<Collection<List<MediumDao>>>builder()
                 .payload(payload)
                 .build();
 

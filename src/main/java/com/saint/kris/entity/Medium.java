@@ -18,6 +18,7 @@ import java.util.List;
         @UniqueConstraint(name = "uc_medium_ordinal_rank", columnNames = {"ordinal", "rank", "check_sum"}),
         @UniqueConstraint(name = "uc_medium_check_sum", columnNames = {"check_sum"}),
         @UniqueConstraint(name = "uc_medium_ordinal_type", columnNames = {"ordinal", "type"})
+
 })
 @SuperBuilder
 @RequiredArgsConstructor
@@ -32,22 +33,12 @@ public class Medium extends Identifier {
     //@Column(name = "payload")
     private byte[] payload;
 
-
-    @Column(name = "file_name")
-    private String fileName;
-
-    private String description;
-
     @Column(name = "rank")
     private Integer rank;
 
     @Column(name = "type", insertable=false, updatable=false)
     private String type;
 
-//    @ElementCollection
-//    @Builder.Default
-//    @Column(name = "tags")
-//    private List<String> tags = new ArrayList<>();
 
     @Column(name = "size")
     private Long size;

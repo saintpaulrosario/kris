@@ -1,16 +1,12 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ImageDao;
+import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Image;
-import com.saint.kris.model.MediaRequest;
-import com.saint.kris.service.ImageService;
 import com.saint.kris.service.MediumFacade;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.MediumApi;
-import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
-import com.saint.kris.web.request.KeyValuePair;
-import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,17 +14,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 
-import java.io.File;
-import java.io.IOException;
 import java.util.*;
 
 @RestController
@@ -45,7 +35,7 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<List<ImageDao>>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<List<MediumDao>>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
@@ -53,22 +43,19 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getSheet().getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getSheet().getColumns().getImage().getRank());
+                Integer ordinal = getNumeric(row,request.getSheet().getColumns().getImage().getOrdinal());
+                Integer rank = getNumeric(row,request.getSheet().getColumns().getImage().getRank());
                 Integer rowNum = getNumeric(row,request.getSheet().getColumns().getImage().getRow());
-                //String description = getText(row, 5);
-                MediaRequest mediaRequest = getMediaRequest(imageOrdinal,"image");
-                mediaRequest.setOrdinal(imageOrdinal);
-                mediaRequest.setRank(imageRank);
-                mediaRequest.setRow(rowNum);
-                Image image = imageService.add(mediaRequest);
+                byte[] payload = getPayload(ordinal,"image");
+
+                Image image = imageService.add(rowNum,ordinal,rank,payload);
                 results.add(image);
             }
         }
 
-            Collection<List<ImageDao>> payload = modelMapper.map(results, Collection.class);
+            Collection<List<MediumDao>> payload = modelMapper.map(results, Collection.class);
 
-            ApiResult<Collection<List<ImageDao>>> apiResult = ApiResult.<Collection<List<ImageDao>>>builder()
+            ApiResult<Collection<List<MediumDao>>> apiResult = ApiResult.<Collection<List<MediumDao>>>builder()
                     .payload(payload)
                     .build();
 

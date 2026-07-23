@@ -5,6 +5,7 @@ import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Example;
 import com.saint.kris.entity.Image;
+import com.saint.kris.entity.Sound;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.ImageRepository;
@@ -12,6 +13,7 @@ import com.saint.kris.repository.MediumRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.util.DigestUtils;
 
 import java.util.*;
 
@@ -31,38 +33,12 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
         this.exampleService = exampleService;
     }
 
-    //todo fix duplicate images
-    @Override
-    public Image add(MediaRequest request) {
-        log.info("add media request for word {} with image {}",request.getWord(),request.getOrdinal());
-        boolean exist = existByCheckSum(request.getCheckSum());
-
-        if(exist){
-            Image image = fetchByOrdinalAndRank(request.getOrdinal(),request.getRank()).orElseThrow();
-            return image;
-        }
-        Image image = fetchByOrdinalAndRank(request.getOrdinal(),request.getRank())
-                .orElseGet(()-> repository.save(Image.builder()
-                        .ordinal(request.getOrdinal())
-                                .row(request.getRow())
-                        .size(request.getSize())
-                        .checkSum(request.getCheckSum())
-                        .payload(request.getPayload())
-                        .build()));
-
-        return image;
-    }
 
     @Override
     public Optional<ImageDao> fetch(UUID sku) {
         return repository.findBySkuAndType(sku,"IMAGE");
     }
 
-
-    @Override
-    public Optional<Image> findByRankOrdinalOrCheckSum(Integer ordinal, Integer rank, String checkSum) {
-        return repository.findByOrdinalAndRankAndTypeOrCheckSum(ordinal,rank,"IMAGE",checkSum);
-    }
 
     @Override
     public Optional<Image> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
@@ -72,6 +48,25 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
     @Override
     public Optional<Image> fetchByOrdinalAndRank(Integer ordinal, Integer rank) {
         return repository.findByOrdinalAndRankAndType(ordinal,rank,"IMAGE");
+    }
+
+    @Override
+    public Image add(Integer row, Integer ordinal, Integer rank, byte[] payload) {
+        String checkSum = DigestUtils.md5DigestAsHex(payload);
+
+        if(existByCheckSum(checkSum)){
+            Image image = fetchByOrdinalAndRank(ordinal,rank).orElseThrow();
+            return image;
+        }
+        Long size = (long) payload.length;
+        return fetchByOrdinalAndRank(ordinal,rank)
+                .orElseGet(()-> repository.save(Image.builder()
+                        .ordinal(ordinal)
+                        .row(row)
+                        .size(size)
+                        .checkSum(checkSum)
+                        .payload(payload)
+                        .build()));
     }
 
 }

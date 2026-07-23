@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.DigestUtils;
 import org.springframework.util.ObjectUtils;
 
 import java.util.*;
@@ -23,39 +24,32 @@ import java.util.stream.Collectors;
 @Slf4j
 public class SoundService extends MediumFacade<Sound,SoundDao>{
     private final SoundRepository soundRepository;
-    private final WordFacade<Word, WordDao> wordFacade;
+    //private final WordFacade<Word, WordDao> wordFacade;
 
     public SoundService(SoundRepository soundRepository, WordFacade<Word, WordDao> wordFacade, MediumRepository mediumRepository) {
         super(mediumRepository);
         this.soundRepository = soundRepository;
-        this.wordFacade = wordFacade;
     }
 
     @Override
-    public Sound add(MediaRequest mediaRequest) {
+    public Sound add(Integer row,Integer ordinal,Integer rank, byte[] payload) {
 
-        Integer ordinal = mediaRequest.getOrdinal();
-        Integer rank = mediaRequest.getRank();
-        Integer dialect = mediaRequest.getDialect();
-//
-//        log.info("add sound request ordinal {} rank {} language {} dialect {} for word {} with rank {} ",
-//                ordinal,rank,
-//                language, dialect,word,wordRank);
+        String checkSum = DigestUtils.md5DigestAsHex(payload);
+        Long size = (long) payload.length;
+        if(existByCheckSum(checkSum)){
+             return fetchByOrdinalAndRank(ordinal,rank).orElseThrow();
+        }else {
+             return fetchByOrdinalAndRank(ordinal,rank)
+                    .orElse(soundRepository.save(Sound.builder()
+                            .size(size)
+                            .ordinal(ordinal)
+                            .rank(rank)
+                            .payload(payload)
+                            .size(size)
+                            .checkSum(checkSum)
+                            .build()));
+        }
 
-//        Payload payload = payloadFacade.fetchByOrdinalRankLanguageAndDialect(word,wordRank,language,dialect).orElseThrow();
-            Word dialectEntity = wordFacade.fetchEntity(dialect).orElseThrow();
-
-        Sound sound = findByRankOrdinalOrCheckSum(mediaRequest.getOrdinal(),mediaRequest.getRank(), mediaRequest.getCheckSum())
-                .orElse(Sound.builder()
-                        .size(mediaRequest.getSize())
-                        .ordinal(ordinal)
-                        .rank(rank)
-                        .payload(mediaRequest.getPayload())
-                        .checkSum(mediaRequest.getCheckSum())
-                        .build());
-
-        sound.getDialects().add(dialectEntity);
-        return soundRepository.save(sound);
     }
 
     @Override
@@ -64,13 +58,8 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
     }
 
     @Override
-    public Optional<Sound> findByRankOrdinalOrCheckSum(Integer ordinal, Integer rank, String checkSum) {
-        return soundRepository.findByOrdinalAndRankAndTypeOrCheckSum(ordinal,rank,"SOUND",checkSum);
-    }
-
-    @Override
     public Optional<Sound> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        return Optional.empty();
+        return soundRepository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"SOUND");
     }
 
     @Override

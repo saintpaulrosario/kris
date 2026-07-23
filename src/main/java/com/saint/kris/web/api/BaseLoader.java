@@ -1,35 +1,18 @@
 package com.saint.kris.web.api;
 
-import com.saint.kris.model.FileMultipartFile;
-import com.saint.kris.model.MediaRequest;
-import com.saint.kris.web.request.ColumRequest;
-import com.saint.kris.web.request.DocumentRequest;
-import com.saint.kris.web.request.KeyValuePair;
-import com.saint.kris.web.request.ReferenceRequest;
-import com.saint.kris.web.response.ApiResult;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.poi.ss.usermodel.*;
-import org.apache.tika.Tika;
-import org.apache.tika.exception.TikaException;
-import org.apache.tika.metadata.Metadata;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
-import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestTemplate;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
@@ -141,7 +124,7 @@ public abstract class BaseLoader {
         }
     }
 
-    public MediaRequest getMediaRequest(int ordinal, String folderName) {
+    public byte[] getPayload(int ordinal, String folderName) {
 
         try {
             log.info(
@@ -150,15 +133,13 @@ public abstract class BaseLoader {
                     folderName
             );
 
-            byte[] content;
-
             if (git) {
 
                 String data = getFileFromGit(
                         String.valueOf(ordinal),
                         folderName
                 );
-               content = data.getBytes(StandardCharsets.UTF_8);
+               return data.getBytes(StandardCharsets.UTF_8);
             } else {
 
                 String path =
@@ -182,20 +163,10 @@ public abstract class BaseLoader {
                 if (files == null || files.length == 0) {
                     return null;
                 }
-                 content = Files.readAllBytes(
+                return Files.readAllBytes(
                         files[0].toPath());
 
             }
-
-            String checkSum =
-                    DigestUtils.sha256Hex(content);
-
-
-            return MediaRequest.builder()
-                    .payload(content)
-                    .size((long) content.length)
-                    .checkSum(checkSum)
-                    .build();
 
         } catch (IOException e) {
             throw new RuntimeException(e);

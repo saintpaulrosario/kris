@@ -143,7 +143,7 @@ public class WordService extends WordFacade<Word,WordDao> {
     @Override
     public Word add(Integer ordinal, Integer mediumOrdinal, Integer mediumRank) {
         Word word = fetchEntity(ordinal).orElseThrow();
-        Image image = getServices().getImageService().findByRankOrdinalOrCheckSum(mediumOrdinal,mediumRank,null)
+        Image image = getServices().getImageService().fetchByOrdinalAndRank(mediumOrdinal,mediumRank)
                 .orElseThrow();
 
         word.getImages().add(image);
