@@ -32,10 +32,10 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
-        ColumRequest columns = request.getSheet().getColumns();
+        ColumRequest columns = request.getColumns();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
@@ -63,10 +63,10 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
 
     @PutMapping("word")
     public ResponseEntity<ApiResult<Collection<ExampleDao>>> addWord(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
-        ColumRequest sheetColumns = request.getSheet().getColumns();
+        ColumRequest sheetColumns = request.getColumns();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
@@ -98,15 +98,15 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     @PutMapping("image")
     public ResponseEntity<ApiResult<Collection<List<ExampleDao>>>> addImage(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
-                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getExample().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getColumns().getImage().getRank());
+                Integer exampleOrdinal = getNumeric(row,request.getColumns().getExample().getOrdinal());
 
                 Example example =  service.add(exampleOrdinal,imageOrdinal,imageRank);
                 results.add(example);
@@ -137,55 +137,4 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    private ColumRequest fetchRow(Sheet sheet, ColumRequest refColumnsValues, DocumentRequest request) {
-        ColumRequest exampleSheet = request.getSheet().getColumns();
-        for(Row sheetRow: sheet){
-            if(!isRowEmpty(sheetRow)){
-                int ordinal = getNumeric(sheetRow,exampleSheet.getExample().getOrdinal());
-                int rank = getNumeric(sheetRow,exampleSheet.getExample().getRank());
-                int script = getNumeric(sheetRow,exampleSheet.getScript().getOrdinal());
-                String payload = getText(sheetRow,exampleSheet.getExample().getText());
-
-                int refOrdinal = refColumnsValues.getExample().getOrdinal();
-                int refScript = refColumnsValues.getScript().getOrdinal();
-                int refRank = refColumnsValues.getExample().getRank();
-
-                if(ObjectUtils.nullSafeEquals(ordinal,refOrdinal)
-                        && ObjectUtils.nullSafeEquals(rank,refRank)
-                        && ObjectUtils.nullSafeEquals(script,refScript)
-                ){{
-                    refColumnsValues.getExample().setPayload(payload);
-                    return refColumnsValues;
-                }}
-            }
-        }
-        log.info(refColumnsValues.toString());
-        throw new RuntimeException("not a valid example");
-    }
-
-    private boolean isValidWord(ColumRequest col,DocumentRequest request) {
-        Sheet sheet = getByName(request.getRefSheet().getColumns().getWord().getSheet().getName(),
-                request.getLanguage(), request.getVersion());
-
-        for (Row row : sheet) {
-            if (!isRowEmpty(row)) {
-                int ordinal = getNumeric(row, 1);
-                int script = getNumeric(row, 2);
-                int rank = getNumeric(row, 6);
-                int language = getNumeric(row, 3);
-                int dialect = getNumeric(row, 4);
-
-                if (ObjectUtils.nullSafeEquals(script, col.getScript().getOrdinal())
-                        && ObjectUtils.nullSafeEquals(ordinal, col.getWord().getOrdinal())
-                        && ObjectUtils.nullSafeEquals(rank, col.getWord().getRank())
-                        && ObjectUtils.nullSafeEquals(language, col.getLanguage().getOrdinal())
-                        && ObjectUtils.nullSafeEquals(dialect, col.getDialect().getOrdinal())
-                ) {
-
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
 }

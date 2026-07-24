@@ -7,11 +7,20 @@ import jakarta.validation.Payload;
 
 import java.lang.annotation.*;
 
+import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
+
+import java.lang.annotation.*;
+
 @Documented
-@Target({ElementType.PARAMETER,ElementType.FIELD})
+@Constraint(validatedBy = DocumentRequestValidator.class)
+@Target(ElementType.PARAMETER)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ValidDocument {
-    String message() default "Invalid";
-    Class<?>[] groups() default {DocumentRequest.class};
+
+    String message() default "Invalid document";
+
+    Class<?>[] groups() default {};
+
     Class<? extends Payload>[] payload() default {};
 }

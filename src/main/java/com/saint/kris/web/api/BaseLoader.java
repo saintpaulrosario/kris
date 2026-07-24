@@ -6,6 +6,7 @@ import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.*;
@@ -40,7 +41,7 @@ public abstract class BaseLoader {
     }
 
     public boolean isRowEmpty(Row row) {
-        if (row == null || row.getRowNum() < 1 || row.getCell(0) == null || !row.getCell(0).getCellType().equals(CellType.NUMERIC)) {
+        if (row == null || row.getRowNum() < 1 || row.getCell(0) == null) {
             return true;
         }
 
@@ -198,7 +199,7 @@ public abstract class BaseLoader {
 
                  path =
                         baseFolderPath +
-                                "/dictionary/" +
+                                "/dictionary/local/" +
                                 path +
                                 ".xlsx";
 
@@ -227,9 +228,33 @@ public abstract class BaseLoader {
         return (int) cell.getNumericCellValue();
     }
 
-    public Integer getOptionalNumeric(Row row, Integer column){
+    public Integer getNumeric(Row row, Integer column,Map<Character,Integer> converter) {
+        Cell cell = row.getCell(column);
+        if(!ObjectUtils.isEmpty(converter)){
+            String value = cell.getStringCellValue();
+            return convert(converter,value);
+        }
+        return (int) cell.getNumericCellValue();
+    }
+
+    public Integer convert(Map<Character,Integer> converter, String number){
         try {
-            return getNumeric(row,column);
+            StringBuilder sb = new StringBuilder();
+            char[] elements = number.toCharArray();
+            for (char element : elements) {
+                Integer item = converter.get(element);
+                sb.append(item);
+            }
+            String value = sb.toString();
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Integer getOptionalNumeric(Row row, Integer column,Map<Character,Integer> converter){
+        try {
+            return getNumeric(row,column,converter);
         } catch (Exception e) {
             return null;
         }

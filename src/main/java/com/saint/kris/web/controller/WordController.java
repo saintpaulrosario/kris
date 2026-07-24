@@ -46,23 +46,23 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody @ValidDocument DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody DocumentRequest request) {
         // get the script sheet
 
-        Sheet words = getByName(request.getSheet().getName(), request.getLanguage(), request.getVersion());
-        ColumRequest sheetCols = request.getSheet().getColumns();
+        Sheet words = getByName(request.getName(), request.getLanguage(), request.getVersion());
         Collection<Word> results = new ArrayList<>();
+        ColumRequest columRequest = request.getColumns();
+        Map<Character,Integer> converter = request.getConverter();
             for(Row word : words){
                 if(!isRowEmpty(word)){
-                    Integer row = getNumeric(word, sheetCols.getWord().getRow());
-                    Integer ordinal = getNumeric(word, sheetCols.getWord().getOrdinal());
-                    Integer script = getNumeric(word, sheetCols.getScript().getOrdinal());
-                    Integer language = getNumeric(word, sheetCols.getLanguage().getOrdinal());
-                    Integer dialect = getNumeric(word, sheetCols.getDialect().getOrdinal());
-                    Integer rank = getNumeric(word, sheetCols.getWord().getRank());
-                    Integer root = getOptionalNumeric(word,sheetCols.getWord().getRoot());
-                    String text = getText(word, sheetCols.getWord().getText());
-
+                    Integer row = getNumeric(word, columRequest.getWord().getRow(),converter);
+                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),converter);
+                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),converter);
+                    Integer language = getNumeric(word, columRequest.getLanguage().getOrdinal(),converter);
+                    Integer dialect = getNumeric(word, columRequest.getDialect().getOrdinal(),converter);
+                    Integer rank = getNumeric(word, columRequest.getWord().getRank(),converter);
+                    Integer root = getOptionalNumeric(word,columRequest.getWord().getRoot(),converter);
+                    String text = getText(word, columRequest.getWord().getText());
 
                     Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root);
                     results.add(result);
@@ -124,12 +124,11 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Word> results = new ArrayList<>();
-
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getSheet().getColumns().getWord().getOrdinal());
-                Integer imageOrdinal = getNumeric(row,request.getSheet().getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getSheet().getColumns().getImage().getRank());
+                Integer ordinal = getNumeric(row,request.getColumns().getWord().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getColumns().getImage().getRank());
 
 
                 Word word =  wordService.add(ordinal,imageOrdinal,imageRank);

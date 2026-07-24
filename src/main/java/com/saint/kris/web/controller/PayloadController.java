@@ -56,17 +56,17 @@ public class PayloadController extends BaseLoader implements PayloadApi<Payload,
     @PutMapping
     @Override
     public ResponseEntity<ApiResult<Collection<List<PayloadDao>>>> addSound(DocumentRequest request) {
-        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Payload> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getSound().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getSound().getRank());
-                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getExample().getOrdinal());
-                Integer exampleRank = getNumeric(row,request.getRefSheet().getColumns().getExample().getRank());
-                Integer dialect = getNumeric(row,request.getRefSheet().getColumns().getDialect().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getColumns().getSound().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getColumns().getSound().getRank());
+                Integer exampleOrdinal = getNumeric(row,request.getColumns().getExample().getOrdinal());
+                Integer exampleRank = getNumeric(row,request.getColumns().getExample().getRank());
+                Integer dialect = getNumeric(row,request.getColumns().getDialect().getOrdinal());
 
                 Payload payload =  payloadService.add(exampleOrdinal, exampleRank, imageOrdinal,imageRank,dialect);
                 results.add(payload);

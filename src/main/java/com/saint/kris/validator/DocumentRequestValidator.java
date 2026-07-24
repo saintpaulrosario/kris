@@ -26,38 +26,55 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
+import org.springframework.stereotype.Component;
+
 @Component
-@RequiredArgsConstructor
-@Slf4j
-public class DocumentRequestValidator implements Validator {
-    private final HttpServletRequest servletRequest;
+public class DocumentRequestValidator
+        implements ConstraintValidator<ValidDocument, DocumentRequest> {
+
+
+
 
     @Override
-    public boolean supports(Class<?> clazz) {
-       return clazz.isAnnotationPresent(ValidDocument.class);
+    public boolean isValid(
+            DocumentRequest request,
+            ConstraintValidatorContext context) {
 
-    }
-
-    @Override
-    public void validate(Object target, Errors errors) {
-        DocumentRequest request = (DocumentRequest) target;
-        String type = servletRequest.getParameter("type");
-        ReferenceRequest reference = request.getRefSheet();
-        String refSheetName = reference.getName();
-        Collection<Errors> errorsList = new HashSet<>();
-        if(StringUtils.hasText(type) && !ObjectUtils.nullSafeEquals(type,refSheetName)){
-            FieldError err = new FieldError("refSheet","name","sheet name does not match type");
-            errors.addAllErrors(errors);
-            ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,"FSILED");
-            ErrorResponse response = ErrorResponse.builder(null,detail).property("script",err).build();
-            throw new AppException("provide validate type",response);
+        if (request == null) {
+            return true;
         }
 
-    }
+        if (!request.getIsLatin()) {
 
-    @Override
-    public Errors validateObject(Object target) {
-        return Validator.super.validateObject(target);
-    }
+            if (request.getConverter() == null) {
+                context.disableDefaultConstraintViolation();
 
+                context.buildConstraintViolationWithTemplate(
+                                "Latin converter not provided")
+                        .addPropertyNode("converter")
+                        .addConstraintViolation();
+
+                return false;
+            }
+
+
+            for (int i = 0; i < 10; i++) {
+                if (!request.getConverter().containsKey(i)) {
+
+                    context.disableDefaultConstraintViolation();
+
+                    context.buildConstraintViolationWithTemplate(
+                                    "Missing converter for digit " + i)
+                            .addPropertyNode("converter")
+                            .addConstraintViolation();
+
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
 }

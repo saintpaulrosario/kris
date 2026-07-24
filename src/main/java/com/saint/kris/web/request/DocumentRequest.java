@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Collection;
+import java.util.Map;
 import java.util.Set;
 
 @Data
@@ -16,6 +17,7 @@ public class DocumentRequest {
     private String name;
     private Integer index;
     private Integer version;
-    private ReferenceRequest sheet;
-    private ReferenceRequest refSheet;
+    private Boolean isLatin;
+    private Map<Character,Integer> converter;
+    private ColumRequest columns;
 }
