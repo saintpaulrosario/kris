@@ -13,11 +13,13 @@ import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/sound")
@@ -28,7 +30,7 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<List<MediumDao>>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
@@ -47,12 +49,13 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
             }
         }
 
+        Collection<MediumDao> payload = modelMapper.map(results,List.class);
 
-        Collection<List<MediumDao>> payload = modelMapper.map(results, Collection.class);
 
-        ApiResult<Collection<List<MediumDao>>> apiResult = ApiResult.<Collection<List<MediumDao>>>builder()
-                .payload(payload)
-                .build();
+        ApiResult<Collection<MediumDao>> apiResult =
+                ApiResult.<Collection<MediumDao>>builder()
+                        .payload(payload)
+                        .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }

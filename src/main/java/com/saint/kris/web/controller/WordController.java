@@ -120,18 +120,19 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
     @Override
     @PutMapping("image")
-    public ResponseEntity<ApiResult<Collection<List<WordDao>>>> addImage(DocumentRequest request) {
-        Sheet sheet = getByName(request.getRefSheet().getName(), request.getLanguage(), request.getVersion());
+    public ResponseEntity<ApiResult<Collection<List<WordDao>>>> addImage(@RequestBody DocumentRequest request) {
+        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Word> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getRefSheet().getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getRefSheet().getColumns().getImage().getRank());
-                Integer exampleOrdinal = getNumeric(row,request.getRefSheet().getColumns().getWord().getOrdinal());
+                Integer ordinal = getNumeric(row,request.getSheet().getColumns().getWord().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getSheet().getColumns().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getSheet().getColumns().getImage().getRank());
 
-                Word word =  wordService.add(exampleOrdinal,imageOrdinal,imageRank);
+
+                Word word =  wordService.add(ordinal,imageOrdinal,imageRank);
                 results.add(word);
             }
         }

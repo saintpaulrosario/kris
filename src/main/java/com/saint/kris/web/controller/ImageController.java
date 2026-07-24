@@ -14,12 +14,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("image")
@@ -35,7 +37,7 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<List<MediumDao>>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
@@ -53,9 +55,9 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
             }
         }
 
-            Collection<List<MediumDao>> payload = modelMapper.map(results, Collection.class);
+            Collection<MediumDao> payload = modelMapper.map(results, Collection.class);
 
-            ApiResult<Collection<List<MediumDao>>> apiResult = ApiResult.<Collection<List<MediumDao>>>builder()
+            ApiResult<Collection<MediumDao>> apiResult = ApiResult.<Collection<MediumDao>>builder()
                     .payload(payload)
                     .build();
 

@@ -14,11 +14,11 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Table(name = "medium", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_medium_ordinal_rank", columnNames = {"ordinal", "rank", "check_sum"}),
+@Table(name = "medium", indexes = {
+        @Index(name = "idx_medium_ordinal_rank", columnList = "ordinal, rank")
+}, uniqueConstraints = {
         @UniqueConstraint(name = "uc_medium_check_sum", columnNames = {"check_sum"}),
-        @UniqueConstraint(name = "uc_medium_ordinal_type", columnNames = {"ordinal", "type"})
-
+        @UniqueConstraint(name = "uc_medium_ordinal_rank_type", columnNames = {"ordinal", "type", "rank"})
 })
 @SuperBuilder
 @RequiredArgsConstructor

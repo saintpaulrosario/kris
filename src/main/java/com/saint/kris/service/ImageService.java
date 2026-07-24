@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -47,22 +48,25 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
 
     @Override
     public Optional<Image> fetchByOrdinalAndRank(Integer ordinal, Integer rank) {
-        return repository.findByOrdinalAndRankAndType(ordinal,rank,"IMAGE");
+        return repository.findByOrdinalAndRank(ordinal,rank);
     }
 
     @Override
     public Image add(Integer row, Integer ordinal, Integer rank, byte[] payload) {
+        if(ObjectUtils.isEmpty(payload)){
+            throw new RuntimeException("image payload is empty");
+        }
         String checkSum = DigestUtils.md5DigestAsHex(payload);
 
         if(existByCheckSum(checkSum)){
-            Image image = fetchByOrdinalAndRank(ordinal,rank).orElseThrow();
-            return image;
+            return fetchByOrdinalAndRank(ordinal,rank).orElseThrow();
         }
         Long size = (long) payload.length;
         return fetchByOrdinalAndRank(ordinal,rank)
                 .orElseGet(()-> repository.save(Image.builder()
                         .ordinal(ordinal)
                         .row(row)
+                        .rank(rank)
                         .size(size)
                         .checkSum(checkSum)
                         .payload(payload)

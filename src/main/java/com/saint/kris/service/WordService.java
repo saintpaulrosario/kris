@@ -141,9 +141,10 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     @Override
-    public Word add(Integer ordinal, Integer mediumOrdinal, Integer mediumRank) {
+    public Word add(Integer ordinal, Integer imageOrdinal, Integer imageRank) {
+        log.info("adding image ordinal {} rank {} for word with ordinal {}",imageOrdinal,imageRank,ordinal);
         Word word = fetchEntity(ordinal).orElseThrow();
-        Image image = getServices().getImageService().fetchByOrdinalAndRank(mediumOrdinal,mediumRank)
+        Image image = getServices().getImageService().fetchByOrdinalAndRank(imageOrdinal,imageRank)
                 .orElseThrow();
 
         word.getImages().add(image);
@@ -154,5 +155,4 @@ public class WordService extends WordFacade<Word,WordDao> {
     public Word fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
         throw new RuntimeException("operation not available");
     }
-
 }
