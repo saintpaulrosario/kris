@@ -39,10 +39,6 @@ public class Word extends Identifier {
     @Builder.Default
     private Collection<Content> contents = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private Collection<Image> images = new ArrayList<>();
-
     @Column(insertable=false, updatable=false)
     @EqualsAndHashCode.Include
     private String type;
@@ -59,4 +55,12 @@ public class Word extends Identifier {
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
+
+    @ManyToMany
+    @JoinTable(name = "word_images",
+            joinColumns = @JoinColumn(name = "word_id"),
+            inverseJoinColumns = @JoinColumn(name = "image_id"))
+    @Builder.Default
+    private Collection<Image> images = new ArrayList<>();
+
 }

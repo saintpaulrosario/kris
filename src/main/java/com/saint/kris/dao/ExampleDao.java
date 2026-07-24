@@ -8,8 +8,8 @@ import java.util.Collection;
 
 public interface ExampleDao extends WordDao{
     Collection<IdentifierDao> getWords();
-    //Collection<IdentifierDao> getVideos();
-//
+    Collection<IdentifierDao> getVideos();
+
     @Value("#{target.exampleImages}")
     Collection<IdentifierDao> getImages();
 

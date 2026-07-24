@@ -2,7 +2,10 @@ package com.saint.kris.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
-import lombok.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
@@ -22,8 +25,7 @@ import java.util.Collection;
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
         @Index(name = "idx_payload_value_unq", columnList = "value")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_ordinal_rank_script_language_dialect_type",
-                columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id","type"})
+        @UniqueConstraint(name = "uc_payload_ordinal_rank_script_language_dialect_type", columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id", "type"})
 })
 
 @DiscriminatorColumn(
@@ -47,40 +49,41 @@ public class Payload extends Identifier {
     private String value;
 
     @ManyToOne(cascade = CascadeType.ALL,optional = false)
-    @JoinColumn(name = "script_id",nullable = false)
     private Word script;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "language_id")
+    @ManyToOne(cascade = {CascadeType.ALL})
     private Word language;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "dialect_id")
+    @ManyToOne(cascade = {CascadeType.ALL})
     private Word dialect;
 
     @ManyToOne(cascade = CascadeType.ALL,optional = false)
-    @JoinColumn(name = "text_id")
     private Text text;
 
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "root_id")
+    @ManyToOne(cascade = {CascadeType.ALL})
     private Payload root;
 
     @ManyToOne(cascade = CascadeType.ALL,optional = false)
-    @JoinColumn(name = "content_id")
     private Content content;
 
-    @ManyToMany(mappedBy = "payloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    private Word word;
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "payload_sounds",
+            joinColumns = @JoinColumn(name = "payload_id"),
+            inverseJoinColumns = @JoinColumn(name = "sound_id"))
     @Builder.Default
     private Collection<Sound> sounds = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "examplePayloads", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "payload_examples",
+            joinColumns = @JoinColumn(name = "payload_id"),
+            inverseJoinColumns = @JoinColumn(name = "example_id"))
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
-
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "word_id", nullable = false)
-    private Word word;
 
 }

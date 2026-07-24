@@ -24,4 +24,7 @@ public class Video extends Medium{
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "videos", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<ExamplePayload> examplePayloads = new ArrayList<>();
+
 }

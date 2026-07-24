@@ -17,4 +17,18 @@ import java.util.Collection;
 @NoArgsConstructor
 @DiscriminatorValue("EXAMPLE")
 public class ExamplePayload extends Payload {
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "example_payload_sound",
+            joinColumns = @JoinColumn(name = "example_Payload_id"),
+            inverseJoinColumns = @JoinColumn(name = "sound_id"))
+    @Builder.Default
+    private Collection<Sound> exampleSounds = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "payload_videos",
+            joinColumns = @JoinColumn(name = "example_payload_id"),
+            inverseJoinColumns = @JoinColumn(name = "video_id"))
+    @Builder.Default
+    private Collection<Video> videos = new ArrayList<>();
+
 }
