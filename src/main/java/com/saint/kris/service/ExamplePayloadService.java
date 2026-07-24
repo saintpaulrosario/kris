@@ -91,10 +91,19 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
     @Override
     public ExamplePayload add(Integer ordinal, Integer rank, Integer soundOrdinal, Integer soundRank, Integer dialect) {
         ExamplePayload payload = fetchByOrdinalRankAndDialect(ordinal,rank,dialect).orElseThrow();
-       Sound sound = soundService.fetchByOrdinalRankAndDialect(ordinal,rank,dialect).orElseThrow();
+        Optional<Sound> payloadSound = payload.getSounds().stream()
+                .filter(sound -> soundOrdinal.equals(sound.getOrdinal())&&
+                        soundRank.equals(soundOrdinal) &&
+                        sound.getDialects().stream()
+                                .map(Identifier::getOrdinal).toList().contains(dialect)).findAny();
 
-       payload.getSounds().add(sound);
-        return repository.save(payload);
+        if(payloadSound.isEmpty()){
+            Sound sound = soundService.fetchByOrdinalRankAndDialect(ordinal,rank,dialect).orElseThrow();
+
+            payload.getSounds().add(sound);
+            return repository.save(payload);
+        }
+        return payload;
     }
 
     @Override

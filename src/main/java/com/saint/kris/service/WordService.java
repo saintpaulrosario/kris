@@ -144,11 +144,16 @@ public class WordService extends WordFacade<Word,WordDao> {
     public Word add(Integer ordinal, Integer imageOrdinal, Integer imageRank) {
         log.info("adding image ordinal {} rank {} for word with ordinal {}",imageOrdinal,imageRank,ordinal);
         Word word = fetchEntity(ordinal).orElseThrow();
-        Image image = getServices().getImageService().fetchByOrdinalAndRank(imageOrdinal,imageRank)
-                .orElseThrow();
+       Optional<Image> wordImage =   word.getImages().stream()
+               .filter(image -> image.getOrdinal().equals(imageOrdinal) && image.getRank().equals(imageRank)).findAny();
+       if(wordImage.isEmpty()){
+           Image image = getServices().getImageService().fetchByOrdinalAndRank(imageOrdinal,imageRank)
+                   .orElseThrow();
+           word.getImages().add(image);
 
-        word.getImages().add(image);
-        return repository.save(word);
+           return repository.save(word);
+       }
+        return word;
     }
 
     @Override

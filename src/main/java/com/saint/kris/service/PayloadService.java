@@ -85,9 +85,19 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
     public Payload add(Integer ordinal, Integer rank, Integer soundOrdinal, Integer soundRank, Integer dialect) {
         log.info("add sound ordinal {} rank {} for word with ordinal {} and rank {}",soundOrdinal,soundRank,ordinal,rank);
         Payload payload = fetchByOrdinalRankAndDialect(ordinal,rank,dialect).orElseThrow();
-        Sound sound = soundService.fetchByOrdinalRankAndDialect(soundOrdinal,soundRank,dialect).orElseThrow();
-        payload.getSounds().add(sound);
-        return repository.save(payload);
+        Optional<Sound> payloadSound = payload.getSounds().stream()
+                .filter(sound -> soundOrdinal.equals(sound.getOrdinal())&&
+                soundRank.equals(soundOrdinal) &&
+                sound.getDialects().stream()
+                        .map(Identifier::getOrdinal).toList().contains(dialect)).findAny();
+
+        if(payloadSound.isEmpty()){
+            Sound sound = soundService.fetchByOrdinalRankAndDialect(soundOrdinal,soundRank,dialect).orElseThrow();
+            payload.getSounds().add(sound);
+            return repository.save(payload);
+        }
+
+        return payload;
     }
 
     @Override
