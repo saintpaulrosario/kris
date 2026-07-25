@@ -60,24 +60,24 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(code).body(apiResult);
     }
 
-    @ExceptionHandler(ConstraintViolationException.class)
-    public Map<String, Object> handleConstraintViolationException(
-            ConstraintViolationException ex) {
-
-        Map<String, String> errors = new LinkedHashMap<>();
-
-        for (ConstraintViolation<?> violation : ex.getConstraintViolations()) {
-            errors.put(
-                    violation.getPropertyPath().toString(),
-                    violation.getMessage()
-            );
-        }
-
-        return Map.of(
-                "status", HttpStatus.BAD_REQUEST.value(),
-                "errors", errors
-        );
-    }
+//    @ExceptionHandler(ConstraintViolationException.class)
+//    public Map<String, Object> handleConstraintViolationException(
+//            ConstraintViolationException ex) {
+//
+//        Map<String, String> errors = new LinkedHashMap<>();
+//
+//        for (ConstraintViolation<?> violation : ex.getConstraintViolations()) {
+//            errors.put(
+//                    violation.getPropertyPath().toString(),
+//                    violation.getMessage()
+//            );
+//        }
+//
+//        return Map.of(
+//                "status", HttpStatus.BAD_REQUEST.value(),
+//                "errors", errors
+//        );
+//    }
 
 
 //    private ErrorResponse getErrorResponse(ErrorCodes errorCode, String message) {

@@ -91,7 +91,7 @@ public class WordService extends WordFacade<Word,WordDao> {
                 size,
                 Sort.by("createdDate").descending()
         );
-        return repository.findAllProjectedByTypeAndMaya(pageable,"WORD",maya);
+        return repository.findAllProjectedByTypeAndMaya(pageable,"WORD",Set.of(maya));
     }
 
 

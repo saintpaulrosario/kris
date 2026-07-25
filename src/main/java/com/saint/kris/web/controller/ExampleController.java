@@ -2,6 +2,7 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.Example;
+import com.saint.kris.model.Types;
 import com.saint.kris.service.WordFacade;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
@@ -14,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
@@ -120,6 +122,13 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @Override
+    @GetMapping
+    public ResponseEntity<ApiResult<Page<ExampleDao>>> fetchAll(
+            double page, double size, Types maya) {
+        throw new RuntimeException("not implemented");
     }
 
 

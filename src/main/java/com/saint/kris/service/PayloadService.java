@@ -105,6 +105,16 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
         return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"WORD");
     }
 
+    @Override
+    public Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal) {
+        return repository.fetchByScriptOrdinalAndType(script, ordinal,"WORD");
+    }
+
+    @Override
+    public Optional<Payload> fetchByScriptAndValue(Integer script, String value) {
+        return repository.fetchByScriptValueAndType(script, value,"WORD");
+    }
+
 
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
         try {

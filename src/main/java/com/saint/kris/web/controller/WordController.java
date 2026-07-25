@@ -1,25 +1,17 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.annotation.ValidDocument;
-import com.saint.kris.dao.ExampleDao;
-import com.saint.kris.dao.ExamplePayloadDao;
+import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Example;
-import com.saint.kris.entity.ExamplePayload;
 import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Word;
-import com.saint.kris.event.WordEvent;
-import com.saint.kris.event.WordEventType;
 import com.saint.kris.model.Types;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
-import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.response.ApiResult;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
@@ -43,6 +35,7 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     private final WordFacade<Word,WordDao> wordService;
     private final MediumFacade<Image, ImageDao> imageService;
     private final ApplicationEventPublisher eventPublisher;
+    private final NumericalConverter numericalConverter;
 
     @PostMapping
     @Override
@@ -52,16 +45,16 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
         Sheet words = getByName(request.getName(), request.getLanguage(), request.getVersion());
         Collection<Word> results = new ArrayList<>();
         ColumRequest columRequest = request.getColumns();
-        Map<Character,Integer> converter = request.getConverter();
+        Map<String,Integer> conversion = numericalConverter.convert(request.getConverter());
             for(Row word : words){
                 if(!isRowEmpty(word)){
-                    Integer row = getNumeric(word, columRequest.getWord().getRow(),converter);
-                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),converter);
-                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),converter);
-                    Integer language = getNumeric(word, columRequest.getLanguage().getOrdinal(),converter);
-                    Integer dialect = getNumeric(word, columRequest.getDialect().getOrdinal(),converter);
-                    Integer rank = getNumeric(word, columRequest.getWord().getRank(),converter);
-                    Integer root = getOptionalNumeric(word,columRequest.getWord().getRoot(),converter);
+                    Integer row = getNumeric(word, columRequest.getWord().getRow(),conversion);
+                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),conversion);
+                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),conversion);
+                    Integer language = getNumeric(word, columRequest.getLanguage().getOrdinal(),conversion);
+                    Integer dialect = getNumeric(word, columRequest.getDialect().getOrdinal(),conversion);
+                    Integer rank = getNumeric(word, columRequest.getWord().getRank(),conversion);
+                    Integer root = getOptionalNumeric(word,columRequest.getWord().getRoot(),conversion);
                     String text = getText(word, columRequest.getWord().getText());
 
                     Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root);
@@ -81,9 +74,10 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
 
     @GetMapping
-    public ResponseEntity<ApiResult<Page<WordDao>>> retrieveAll(
+    @Override
+    public ResponseEntity<ApiResult<Page<WordDao>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") double page,
-            @RequestParam(defaultValue = "10",name = "size") double size,
+            @RequestParam(defaultValue = "10") double size,
             @RequestParam(name = "maya",required = false) Types maya
     ) {
         Page<WordDao>  payloads;

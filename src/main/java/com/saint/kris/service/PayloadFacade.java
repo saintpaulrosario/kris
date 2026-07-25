@@ -31,4 +31,8 @@ public  abstract class PayloadFacade<P,V> {
     @Transactional
     public abstract P add(Integer ordinal, Integer rank, Integer soundOrdinal, Integer soundRank, Integer dialect);
     public  abstract Optional<P> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect);
+
+    public abstract Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal);
+
+    public abstract Optional<Payload> fetchByScriptAndValue(Integer script, String value);
 }

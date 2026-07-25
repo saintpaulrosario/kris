@@ -228,7 +228,7 @@ public abstract class BaseLoader {
         return (int) cell.getNumericCellValue();
     }
 
-    public Integer getNumeric(Row row, Integer column,Map<Character,Integer> converter) {
+    public Integer getNumeric(Row row, Integer column,Map<String,Integer> converter) {
         Cell cell = row.getCell(column);
         if(!ObjectUtils.isEmpty(converter)){
             String value = cell.getStringCellValue();
@@ -237,12 +237,13 @@ public abstract class BaseLoader {
         return (int) cell.getNumericCellValue();
     }
 
-    public Integer convert(Map<Character,Integer> converter, String number){
+    public Integer convert(Map<String,Integer> converter, String number){
         try {
             StringBuilder sb = new StringBuilder();
             char[] elements = number.toCharArray();
             for (char element : elements) {
-                Integer item = converter.get(element);
+                String val = String.valueOf(element);
+                Integer item = converter.get(val);
                 sb.append(item);
             }
             String value = sb.toString();
@@ -252,7 +253,7 @@ public abstract class BaseLoader {
         }
     }
 
-    public Integer getOptionalNumeric(Row row, Integer column,Map<Character,Integer> converter){
+    public Integer getOptionalNumeric(Row row, Integer column,Map<String,Integer> converter){
         try {
             return getNumeric(row,column,converter);
         } catch (Exception e) {

@@ -110,4 +110,14 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
     public Optional<ExamplePayload> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
         return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"EXAMPLE");
     }
+
+    @Override
+    public Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Payload> fetchByScriptAndValue(Integer script, String value) {
+        return Optional.empty();
+    }
 }
