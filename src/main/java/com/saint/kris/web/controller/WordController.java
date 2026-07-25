@@ -5,6 +5,7 @@ import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Word;
+import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.BaseLoader;
@@ -46,15 +47,16 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
         Collection<Word> results = new ArrayList<>();
         ColumRequest columRequest = request.getColumns();
         Map<String,Integer> conversion = numericalConverter.convert(request.getConverter());
+        NumberSystem system = request.getConverter().getNumberSystem();
             for(Row word : words){
                 if(!isRowEmpty(word)){
-                    Integer row = getNumeric(word, columRequest.getWord().getRow(),conversion);
-                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),conversion);
-                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),conversion);
-                    Integer language = getNumeric(word, columRequest.getLanguage().getOrdinal(),conversion);
-                    Integer dialect = getNumeric(word, columRequest.getDialect().getOrdinal(),conversion);
-                    Integer rank = getNumeric(word, columRequest.getWord().getRank(),conversion);
-                    Integer root = getOptionalNumeric(word,columRequest.getWord().getRoot(),conversion);
+                    Integer row = getNumeric(word, columRequest.getWord().getRow(),conversion,system);
+                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),conversion,system);
+                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),conversion,system);
+                    Integer language = getNumeric(word, columRequest.getLanguage().getOrdinal(),conversion,system);
+                    Integer dialect = getNumeric(word, columRequest.getDialect().getOrdinal(),conversion,system);
+                    Integer rank = getNumeric(word, columRequest.getWord().getRank(),conversion,system);
+                    Integer root = getOptionalNumeric(word,columRequest.getWord().getRoot(),conversion,system);
                     String text = getText(word, columRequest.getWord().getText());
 
                     Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root);

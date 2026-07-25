@@ -1,5 +1,6 @@
 package com.saint.kris.web.api;
 
+import com.saint.kris.model.NumberSystem;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.apache.poi.ss.usermodel.*;
@@ -55,7 +56,6 @@ public abstract class BaseLoader {
                 }
             }
         }
-
         return true;
     }
 
@@ -228,34 +228,38 @@ public abstract class BaseLoader {
         return (int) cell.getNumericCellValue();
     }
 
-    public Integer getNumeric(Row row, Integer column,Map<String,Integer> converter) {
+    public Integer getNumeric(Row row, Integer column,Map<String,Integer> converter,NumberSystem numberSystem) {
         Cell cell = row.getCell(column);
         if(!ObjectUtils.isEmpty(converter)){
             String value = cell.getStringCellValue();
-            return convert(converter,value);
+            return convert(converter,value,numberSystem);
         }
         return (int) cell.getNumericCellValue();
     }
 
-    public Integer convert(Map<String,Integer> converter, String number){
-        try {
-            StringBuilder sb = new StringBuilder();
-            char[] elements = number.toCharArray();
-            for (char element : elements) {
-                String val = String.valueOf(element);
-                Integer item = converter.get(val);
-                sb.append(item);
+    public Integer convert(
+            Map<String, Integer> converter,
+            String number,
+            NumberSystem type
+    ) {
+        int result = 0;
+
+        for (char element : number.toCharArray()) {
+            int value = converter.get(String.valueOf(element));
+
+            if (type == NumberSystem.POSITIONAL) {
+                result = result * 10 + value;
+            } else {
+                result += value;
             }
-            String value = sb.toString();
-            return Integer.parseInt(value);
-        } catch (NumberFormatException e) {
-            throw new RuntimeException(e);
         }
+
+        return result;
     }
 
-    public Integer getOptionalNumeric(Row row, Integer column,Map<String,Integer> converter){
+    public Integer getOptionalNumeric(Row row, Integer column,Map<String,Integer> converter, NumberSystem numberSystem){
         try {
-            return getNumeric(row,column,converter);
+            return getNumeric(row,column,converter,numberSystem);
         } catch (Exception e) {
             return null;
         }

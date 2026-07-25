@@ -9,47 +9,56 @@ import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
 public class NumericalConverter implements Converter<String, Integer> {
     private final PayloadFacade<Payload, PayloadDao> payloadFacade;
 
-    public Map<String, Integer> convert(Mapping mapping){
-        //String random =
+    public Map<String, Integer> convert(Mapping mapping) {
+
         boolean isNumber = isNumber(mapping.getPairs().values());
 
-        if(isNumber){
-            Map<String,Integer> result = new HashMap<>();
+        if (isNumber) {
+
+            Map<String, Integer> result = new HashMap<>();
+
             for (Map.Entry<String, String> entry : mapping.getPairs().entrySet()) {
-                String key = entry.getKey();
-                String value = entry.getValue();
-                Integer conversion = convert(value);
-
-                result.put(key, conversion);
+                Integer conversion = convert(entry.getValue());
+                result.put(entry.getKey(), conversion);
             }
-            return result;
-        }else{
-            return convert(mapping.getPairs(), mapping.getTargetScript(),mapping.isValueOrdinal());
-        }
 
+            return result;
+
+        } else {
+            return convert(
+                    mapping.getPairs(),
+                    mapping.getTargetScript(),
+                    mapping.isValueOrdinal()
+            );
+        }
     }
 
-    private Map<String,Integer> convert(Map<String,String> map, Integer targetScript,boolean ordinal){
-        Map<String,Integer> result = new HashMap<>();
+    private Map<String, Integer> convert(
+            Map<String, String> map,
+            Integer targetScript,
+            boolean ordinal
+    ) {
+        Map<String, Integer> result = new HashMap<>();
 
         for (Map.Entry<String, String> entry : map.entrySet()) {
-            String key = entry.getKey();
-            String value = entry.getValue();
-            String dbConversion;
-            if(ordinal){
-                dbConversion = fetchByScriptAndValue(targetScript,value);
-            }else {
-                dbConversion = fetchByScriptAndValue(targetScript,value);
+            String conversion;
+            if (ordinal) {
+                Integer parseInt = convert(entry.getValue());
+                conversion = fetchByScriptAndOrdinal(targetScript, parseInt);
+            } else {
+                conversion = fetchByScriptAndValue(targetScript, entry.getValue());
             }
-            Integer conversion = convert(dbConversion);
-            result.put(key,conversion);
+            Integer intVal = convert(conversion);
+            result.put(entry.getKey(), intVal);
         }
+
         return result;
     }
 
@@ -73,17 +82,8 @@ public class NumericalConverter implements Converter<String, Integer> {
        return payload.getValue();
     }
 
-//    private boolean isNumber(String value){
-//        try {
-//             Integer.parseInt(value);
-//             return true;
-//        } catch (NumberFormatException e) {
-//            return false;
-//        }
-//    }
-
     private boolean isNumber(Collection<String> numbers){
-        for(int i = 0 ; i < 10 ; i ++){
+        for(int i = 1 ; i < 10 ; i ++){
             String test = String.valueOf(i);
             if(!numbers.contains(test)){
                 return false;

@@ -1,8 +1,10 @@
 package com.saint.kris.web.request;
 
+import com.saint.kris.model.NumberSystem;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.List;
 import java.util.Map;
 
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -14,6 +16,7 @@ import lombok.NoArgsConstructor;
 public class Mapping {
     private boolean isKeyOrdinal;
     private boolean isValueOrdinal;
+    private NumberSystem numberSystem;
 
     @Schema(
             description = "Source script identifier (script used as the key)",
