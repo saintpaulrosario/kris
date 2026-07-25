@@ -76,8 +76,8 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<Page<WordDao>>> fetchAll(
-            @RequestParam(defaultValue = "0",name = "page") double page,
-            @RequestParam(defaultValue = "10") double size,
+            @RequestParam(defaultValue = "0",name = "page") Integer page,
+            @RequestParam(defaultValue = "10") Integer size,
             @RequestParam(name = "maya",required = false) Types maya
     ) {
         Page<WordDao>  payloads;

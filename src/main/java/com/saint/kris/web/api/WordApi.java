@@ -47,8 +47,8 @@ public interface WordApi<T, O> {
     ResponseEntity<ApiResult<Collection<List<O>>>> addImage(@Parameter DocumentRequest request);
 
     ResponseEntity<ApiResult<Page<O>>> fetchAll(
-            double page,
-            double size,
+            Integer page,
+            Integer size,
             Types maya
     );
 }

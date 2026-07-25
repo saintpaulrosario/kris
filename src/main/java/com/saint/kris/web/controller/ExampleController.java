@@ -127,7 +127,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     @Override
     @GetMapping
     public ResponseEntity<ApiResult<Page<ExampleDao>>> fetchAll(
-            double page, double size, Types maya) {
+            Integer page, Integer size, Types maya) {
         throw new RuntimeException("not implemented");
     }
 
