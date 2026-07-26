@@ -74,12 +74,14 @@ public class NumericalConverter implements Converter<String, Integer> {
 
     private String fetchByScriptAndOrdinal(Integer script, Integer ordinal){
         Payload payload =  payloadFacade.fetchByScriptandOrdinal(script,ordinal).orElseThrow();
-        return payload.getValue();
+        //return payload.getValue();
+        return "";
     }
 
     private String fetchByScriptAndValue(Integer script, String value){
-       Payload payload =  payloadFacade.fetchByScriptAndValue(script,value).orElseThrow();
-       return payload.getValue();
+      // Payload payload =  payloadFacade.fetchByScriptAndValue(script,value).orElseThrow();
+      // return payload.getValue();
+        return "";
     }
 
     private boolean isNumber(Collection<String> numbers){

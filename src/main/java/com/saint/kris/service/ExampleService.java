@@ -30,22 +30,20 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
 
 
     @Override
-    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload, Integer root) {
+    public Example add(Integer row, Integer ordinal, Integer script, String payload) {
         try {
-            log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, rank, payload);
+            log.info("Adding example with row={}, ordinal={}, script={}, payload={}", row, ordinal, script, payload);
 
             Word scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
 
             Example example = fetchEntity(ordinal)
                     .orElseGet(()-> repository.save(Example.builder()
                             .ordinal(ordinal)
-                            //.type("EXAMPLE")
                             .build()));
 
 
 
-           ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,
-                    null,null,row,payload,rank,root);
+           ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,payload);
 
             example.getTexts().add(text);
             return example;

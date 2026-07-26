@@ -34,9 +34,6 @@ import java.util.Collection;
 )
 @DiscriminatorValue("WORD")
 public class Payload extends Identifier {
-    @Column(name = "row",nullable = false)
-    @Positive
-    private  Integer row;
 
     @Column(name = "rank", nullable = false)
     @Positive
@@ -45,8 +42,6 @@ public class Payload extends Identifier {
     @Column(insertable=false, updatable=false)
     private String type;
 
-    @Column(name = "value", nullable = false)
-    private String value;
 
     @ManyToOne(cascade = CascadeType.ALL,optional = false)
     private Word script;
@@ -60,14 +55,8 @@ public class Payload extends Identifier {
     @ManyToOne(cascade = CascadeType.ALL,optional = false)
     private Text text;
 
-
-    @ManyToOne(cascade = {CascadeType.ALL})
-    private Payload root;
-
     @ManyToOne(cascade = CascadeType.ALL,optional = false)
     private Content content;
-
-
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     private Word word;

@@ -26,27 +26,22 @@ public class TextService extends TextFacade<Text,TextDao> {
      * add a text for a word
      * @param word persisted {@link Word}
      * @param script persisted {@link Word}
-     * @param language persisted {@link Word}
-     * @param dialect persisted {@link Word}
-     * @param row of the word's payload
      * @param payload of the word
-     * @param rank of the payload
-     * @param root of the payload
      * @return instance of persisted word's text {@link Text}
      */
     @Transactional
     @Override
-    public Text add(Word word, Word script, Word language, Word dialect, Integer row,
-                    String payload, Integer rank, Integer root) {
+    public Text add(Word word, Word script, String payload) {
 
         Text text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElseGet(()-> repository.save(Text.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
+                        .text(payload)
                         .script(script)
                 .build()));
 
-       Content content =  getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root);
-        text.getContents().add(content);
+       //Content content =  getServices().getContentService().add(word,script,text,row,payload);
+        //text.getContents().add(content);
         return text;
     }
 

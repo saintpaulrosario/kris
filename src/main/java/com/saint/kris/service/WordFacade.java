@@ -17,8 +17,7 @@ public abstract class WordFacade<T,V> {
     private final BaseService services;
 
     @Transactional
-    public abstract T add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
-                          Integer rank, String payload, Integer root);
+    public abstract T add(Integer row, Integer ordinal, Integer script, String payload);
 
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);

@@ -16,8 +16,7 @@ public  abstract class PayloadFacade<P,V> {
 
 
     @Transactional
-    public abstract P add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, Text text,
-                                Content content, Integer row, String value, Integer rank, Integer root);
+    public abstract P add(Word word,Word script, Word language,Word dialect, Text text, Content content, Integer rank);
 
     public abstract Optional<P> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
 
@@ -34,5 +33,4 @@ public  abstract class PayloadFacade<P,V> {
 
     public abstract Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal);
 
-    public abstract Optional<Payload> fetchByScriptAndValue(Integer script, String value);
 }

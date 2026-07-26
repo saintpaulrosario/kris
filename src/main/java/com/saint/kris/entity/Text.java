@@ -40,4 +40,7 @@ public class Text extends Identifier {
     @Builder.Default
     private Collection<Content> contents = new ArrayList<>();
 
+    @Column(name = "text",unique = true,nullable = false)
+    private String text;
+
 }

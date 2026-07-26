@@ -53,13 +53,9 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
                     Integer row = getNumeric(word, columRequest.getWord().getRow(),conversion,system);
                     Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),conversion,system);
                     Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),conversion,system);
-                    Integer language = getNumeric(word, columRequest.getLanguage().getOrdinal(),conversion,system);
-                    Integer dialect = getNumeric(word, columRequest.getDialect().getOrdinal(),conversion,system);
-                    Integer rank = getNumeric(word, columRequest.getWord().getRank(),conversion,system);
-                    Integer root = getOptionalNumeric(word,columRequest.getWord().getRoot(),conversion,system);
                     String text = getText(word, columRequest.getWord().getText());
 
-                    Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root);
+                    Word result = wordService.add(row, ordinal, script,text);
                     results.add(result);
                 }
             }

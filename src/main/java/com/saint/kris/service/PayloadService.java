@@ -24,21 +24,19 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
 
     @Override
-    public Payload add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, @NonNull Text text,
-                       @NonNull Content content, Integer row, String value, Integer rank, Integer root) {
+    public Payload add(Word word, Word script, Word language, Word dialect,Text text,
+                       Content content,Integer rank) {
 
         Payload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal(),dialect.getOrdinal())
                     .orElseGet(()-> Payload.builder()
                             .ordinal(text.getOrdinal())
                             .rank(rank)
-                            .row(row)
                             .word(word)
                             .text(text)
                             .script(script)
                             .language(language)
                             .dialect(dialect)
                             .content(content)
-                            .value(value)
                             .build());
 
 
@@ -109,12 +107,6 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
     public Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal) {
         return repository.fetchByScriptOrdinalAndType(script, ordinal,"WORD");
     }
-
-    @Override
-    public Optional<Payload> fetchByScriptAndValue(Integer script, String value) {
-        return repository.fetchByScriptValueAndType(script, value,"WORD");
-    }
-
 
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
         try {

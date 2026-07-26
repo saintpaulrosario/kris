@@ -54,4 +54,9 @@ public class Content extends Identifier {
     @Builder.Default
     private Collection<Type> types = new ArrayList<>();
 
+    @Column(name = "value", nullable = false)
+    private String value;
+
+    @ManyToOne(cascade = {CascadeType.ALL})
+    private Word root;
 }

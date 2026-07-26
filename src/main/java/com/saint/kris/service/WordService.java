@@ -28,10 +28,9 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     @Override
-    public Word add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
-                    Integer rank, String payload, Integer root) {
+    public Word add(Integer row, Integer ordinal, Integer script,String payload) {
         try {
-            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, script, language, dialect, row, payload);
+            log.info("Adding word with ordinal={}, scriptOrdinal={}, rowNum={}, payload={}", ordinal, script, row, payload);
 
             Word scriptEntity = fetchEntity(script).orElse(Word.builder()
                     .ordinal(script)
@@ -40,25 +39,11 @@ public class WordService extends WordFacade<Word,WordDao> {
             scriptEntity.getMaya().add(SCRIPT);
             scriptEntity = repository.save(scriptEntity);
 
-            Word languageEntity = fetchEntity(language).orElse(Word.builder()
-                    .ordinal(language)
-                    .build());
-
-            languageEntity.getMaya().add(LANGUAGE);
-            languageEntity = repository.save(languageEntity);
-
-            Word dialectEntity = fetchEntity(dialect).orElse(Word.builder()
-                    .ordinal(dialect)
-                    .build());
-
-            dialectEntity.getMaya().add(DIALECT);
-            dialectEntity = repository.save(dialectEntity);
-
             Word wordEntity = fetchEntity(ordinal).orElseGet(()-> repository.save(Word.builder()
                     .ordinal(ordinal)
                     .build()));
 
-            Text text = getServices().getTextService().add(wordEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root);
+            Text text = getServices().getTextService().add(wordEntity,scriptEntity,payload);
 
             wordEntity.getTexts().add(text);
             return wordEntity;

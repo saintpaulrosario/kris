@@ -19,8 +19,8 @@ public abstract class ContentFacade<C,V> {
     abstract Optional<C> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language);
 
     @Transactional
-    abstract C add(Word word, Word script, Word language, Word dialect,
-                   Text text, Integer row, String body, Integer rank, Integer root);
+    abstract C add(Word word, Word script,
+                   Text text, Integer row, String body);
 
     public abstract Optional<C> fetchByOrdinalAndScript(Integer ordinal, Integer script);
     public abstract Optional<C> fetchEntity(UUID sku);

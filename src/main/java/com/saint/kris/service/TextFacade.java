@@ -14,8 +14,7 @@ import java.util.UUID;
 public abstract class TextFacade<T,V> {
     private final BaseService services;
 
-    public abstract T add(Word word, Word script, Word language, Word dialect, Integer row,
-                          String payload, Integer rank, Integer root);
+    public abstract T add(Word word, Word script,String payload);
 
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);

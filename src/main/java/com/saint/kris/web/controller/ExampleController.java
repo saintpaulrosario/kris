@@ -51,7 +51,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
                 log.info("adding example row: {} ordinal: {},  rank {} payload: {} script: {}",
                         row,ordinal,rank,text, script);
 
-                Example example = service.add(rowNum, ordinal, script, null, null, rank, text, null);
+                Example example = service.add(rowNum, ordinal, script, text);
                 results.add(example);
 
             }

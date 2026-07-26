@@ -3,16 +3,13 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExamplePayloadRepository;
 import jakarta.persistence.PersistenceException;
-import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -27,19 +24,17 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
 
     @Override
-    public ExamplePayload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root) {
+    public ExamplePayload add(Word word, Word script,Word language,Word dialect, Text text, Content content, Integer rank) {
 
         try {
-            ExamplePayload payload = fetchByOrdinalRankScript(word.getOrdinal(),rank, script.getOrdinal())
+            ExamplePayload payload = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal())
                     .orElseGet(()-> repository.save(ExamplePayload.builder()
                             .ordinal(word.getOrdinal())
-                            .rank(rank)
+                                    .rank(rank)
                             .word(word)
                             .script(script)
                             .text(text)
                             .content(content)
-                                    .value(value)
-                                    .row(row)
                             .build()));
 
             return payload;
@@ -50,6 +45,10 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
     private Optional<ExamplePayload> fetchByOrdinalRankScript(Integer ordinal, Integer rank, Integer script) {
         return repository.findByOrdinalRankScriptAndType(ordinal,rank,script,"EXAMPLE");
+    }
+
+    private Optional<ExamplePayload> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+        return repository.findByOrdinalScriptAndType(ordinal,script,"EXAMPLE");
     }
 
     @Override
@@ -116,8 +115,4 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
         return Optional.empty();
     }
 
-    @Override
-    public Optional<Payload> fetchByScriptAndValue(Integer script, String value) {
-        return Optional.empty();
-    }
 }

@@ -26,21 +26,17 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
 
 
     @Override
-    public ExampleContent add(Word word, Word script, Word language, Word dialect, Text text, Integer row, String body, Integer rank, Integer root) {
+    public ExampleContent add(Word word, Word script, Text text, Integer row, String body) {
 
         try {
-            ExampleContent content = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
+           return  fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
                     .orElseGet(()-> repository.save(ExampleContent.builder()
                             .ordinal(text.getOrdinal())
-                            .language(language)
                             .text(text)
                             .script(script)
                             .word(word)
                             .build()));
 
-           ExamplePayload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
-            content.getPayloads().add(payload);
-            return content;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }
