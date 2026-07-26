@@ -1,6 +1,7 @@
 package com.saint.kris.web.api;
 
 import com.saint.kris.model.NumberSystem;
+import com.saint.kris.web.request.Converter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.apache.poi.ss.usermodel.*;
@@ -228,26 +229,25 @@ public abstract class BaseLoader {
         return (int) cell.getNumericCellValue();
     }
 
-    public Integer getNumeric(Row row, Integer column,Map<String,Integer> converter,NumberSystem numberSystem) {
+    public Integer getNumeric(Row row, Integer column,Map<String,Integer> converter,NumberSystem system) {
         Cell cell = row.getCell(column);
         if(!ObjectUtils.isEmpty(converter)){
             String value = cell.getStringCellValue();
-            return convert(converter,value,numberSystem);
+            return convert(converter,value,system);
         }
         return (int) cell.getNumericCellValue();
     }
 
     public Integer convert(
-            Map<String, Integer> converter,
-            String number,
-            NumberSystem type
+            Map<String,Integer> converter,
+            String number, NumberSystem numberSystem
     ) {
         int result = 0;
-
         for (char element : number.toCharArray()) {
             int value = converter.get(String.valueOf(element));
 
-            if (type == NumberSystem.POSITIONAL) {
+
+            if (numberSystem == NumberSystem.POSITIONAL) {
                 result = result * 10 + value;
             } else {
                 result += value;
@@ -256,15 +256,6 @@ public abstract class BaseLoader {
 
         return result;
     }
-
-    public Integer getOptionalNumeric(Row row, Integer column,Map<String,Integer> converter, NumberSystem numberSystem){
-        try {
-            return getNumeric(row,column,converter,numberSystem);
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
 
     public String getText(Row row,int column) {
        row.getCell(column).setCellType(CellType.STRING);

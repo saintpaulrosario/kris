@@ -11,6 +11,7 @@ import com.saint.kris.service.*;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.request.Converter;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import lombok.RequiredArgsConstructor;
@@ -46,13 +47,13 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
         Sheet words = getByName(request.getName(), request.getLanguage(), request.getVersion());
         Collection<Word> results = new ArrayList<>();
         ColumRequest columRequest = request.getColumns();
-        Map<String,Integer> conversion = numericalConverter.convert(request.getConverter());
-        NumberSystem system = request.getConverter().getNumberSystem();
+
+        Map<String,Integer> converter = numericalConverter.convert(request.getConverter());
             for(Row word : words){
                 if(!isRowEmpty(word)){
-                    Integer row = getNumeric(word, columRequest.getWord().getRow(),conversion,system);
-                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),conversion,system);
-                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),conversion,system);
+                    Integer row = getNumeric(word, columRequest.getWord().getRow(),converter,null);
+                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),converter,null);
+                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),converter,null);
                     String text = getText(word, columRequest.getWord().getText());
 
                     Word result = wordService.add(row, ordinal, script,text);

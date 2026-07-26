@@ -8,6 +8,7 @@ import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.ExampleContentRepository;
 import jakarta.persistence.PersistenceException;
 import jakarta.validation.constraints.Positive;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -72,6 +73,11 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
     @Override
     public Collection<ExampleContentDao> fetchAll() {
         return repository.findAllProjectedByType("EXAMPLE");
+    }
+
+    @Override
+    public Page<ExampleContentDao> fetchAll(Integer page, Integer size) {
+        return null;
     }
 
     @Override

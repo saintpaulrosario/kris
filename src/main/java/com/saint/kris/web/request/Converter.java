@@ -1,10 +1,8 @@
 package com.saint.kris.web.request;
 
 import com.saint.kris.model.NumberSystem;
-import lombok.Builder;
 import lombok.Data;
 
-import java.util.List;
 import java.util.Map;
 
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -13,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @Schema(description = "Script conversion mapping between two scripts")
-public class Mapping {
+public class Converter {
     private boolean isKeyOrdinal;
     private boolean isValueOrdinal;
     private NumberSystem numberSystem;

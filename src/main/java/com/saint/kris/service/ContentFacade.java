@@ -4,6 +4,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
@@ -28,4 +29,6 @@ public abstract class ContentFacade<C,V> {
     public abstract Optional<V> fetch(UUID sku);
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Collection<V> fetchAll();
+
+    public abstract Page<V> fetchAll(Integer page, Integer size);
 }

@@ -7,6 +7,7 @@ import com.saint.kris.service.TextFacade;
 import com.saint.kris.web.api.TextApi;
 import com.saint.kris.web.response.ApiResult;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,5 +37,10 @@ public class ExampleTextController  implements TextApi<ExampleText, ExampleTextD
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Page<ExampleTextDao>>> fetchAll(Integer page, Integer size) {
+        return null;
     }
 }

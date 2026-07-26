@@ -7,6 +7,10 @@ import com.saint.kris.repository.ContentRepository;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
@@ -64,7 +68,18 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
 
     @Override
     public Collection<ContentDao> fetchAll() {
-        return contentRepository.findAllProjectedByType("WORD");
+       // return contentRepository.findAllProjectedByType("WORD");
+        return null;
+    }
+
+    @Override
+    public Page<ContentDao> fetchAll(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return contentRepository.findAllProjectedByType(pageable,"WORD");
     }
 
     @Override

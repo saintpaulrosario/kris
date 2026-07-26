@@ -5,6 +5,10 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.repository.TextRepository;
 import lombok.Getter;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,15 +37,12 @@ public class TextService extends TextFacade<Text,TextDao> {
     @Override
     public Text add(Word word, Word script, String payload) {
 
-        Text text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElseGet(()-> repository.save(Text.builder()
+        Text text = fetchEntityAndText(word.getOrdinal(),payload).orElseGet(()-> repository.save(Text.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
                         .text(payload)
                         .script(script)
                 .build()));
-
-       //Content content =  getServices().getContentService().add(word,script,text,row,payload);
-        //text.getContents().add(content);
         return text;
     }
 
@@ -53,6 +54,21 @@ public class TextService extends TextFacade<Text,TextDao> {
     @Override
     public Collection<TextDao> fetchAll() {
         return repository.findAllProjectedByType("WORD");
+    }
+
+    @Override
+    public Optional<Text> fetchEntityAndText(Integer ordinal, String text) {
+        return repository.findByOrdinalTextAndType(ordinal,text,"WORD");
+    }
+
+    @Override
+    public Page<TextDao> fetchAll(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return repository.findAllProjectedByType(pageable,"WORD");
     }
 
     @Override

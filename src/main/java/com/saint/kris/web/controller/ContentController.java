@@ -1,19 +1,19 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ContentDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.exception.AppException;
-import com.saint.kris.service.ContentService;
+import com.saint.kris.service.ContentFacade;
 import com.saint.kris.web.api.ContentApi;
 import com.saint.kris.web.response.ApiResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collection;
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -21,17 +21,22 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class ContentController implements ContentApi<Content,ContentDao> {
-    private final ContentService contentService;
+    private final ContentFacade<Content,ContentDao> contentService;
 
     @GetMapping
-    public ResponseEntity<ApiResult<Collection<ContentDao>>> retrieveAll() {
-        var payload = contentService.fetchAll();
+    @Override
+    public ResponseEntity<ApiResult<Page<ContentDao>>> fetchAll(
+            @RequestParam(defaultValue = "0",name = "page") Integer page,
+            @RequestParam(defaultValue = "10") Integer size
+    ) {
 
-        var apiResult = ApiResult.<Collection<ContentDao>>builder()
-                .payload(payload)
+        Page<ContentDao>  payloads = payloads = contentService.fetchAll(page,size);
+
+        ApiResult<Page<ContentDao>> apiResult = ApiResult.<Page<ContentDao>>builder()
+                .payload(payloads)
                 .build();
 
-        return ResponseEntity.ok(apiResult);
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
 

@@ -13,6 +13,6 @@ public class DocumentRequest {
     private String name;
     private Integer index;
     private Integer version;
-    private Mapping converter;
+    private Converter converter;
     private ColumRequest columns;
 }

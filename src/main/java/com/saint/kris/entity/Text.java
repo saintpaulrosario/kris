@@ -8,9 +8,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 @Entity
-@Table(name = "Text", schema = "public",uniqueConstraints = {
-        @UniqueConstraint(name = "uc_text_script_word", columnNames = {"script_id", "word_id"}),
-        @UniqueConstraint(name = "uc_text_ordinal_script_type", columnNames = {"ordinal", "script_id","type"})
+@Table(name = "Text", schema = "public", indexes = {
+        @Index(name = "idx_text_ordinal_text", columnList = "ordinal, text"),
+        @Index(name = "idx_text_ordinal_type_text", columnList = "ordinal, type, text")
+}, uniqueConstraints = {
+        @UniqueConstraint(name = "uc_text_ordinal_script_id", columnNames = {"ordinal", "script_id", "text"})
 })
 @Getter
 @Setter

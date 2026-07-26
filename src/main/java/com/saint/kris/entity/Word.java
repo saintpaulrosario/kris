@@ -5,10 +5,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "word", schema = "public", indexes = {
@@ -21,7 +19,6 @@ import java.util.Set;
 })
 
 @Getter
-@Setter
 @SuperBuilder
 @RequiredArgsConstructor
 @DiscriminatorColumn(
@@ -31,9 +28,6 @@ import java.util.Set;
 @DiscriminatorValue("WORD")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class Word extends Identifier {
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Collection<Text> texts = new ArrayList<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
@@ -50,6 +44,7 @@ public class Word extends Identifier {
     @Column(name = "maya")
     @Enumerated(EnumType.STRING)
     @Builder.Default
+    @Setter
     private Set<Types> maya = new HashSet<>();
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
@@ -62,5 +57,13 @@ public class Word extends Identifier {
             inverseJoinColumns = @JoinColumn(name = "image_id"))
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Collection<Text> texts = new ArrayList<>();
+
+    public Set<String> getMayaAsString(){
+        return maya.stream().map(Types::getValue).collect(Collectors.toSet());
+    }
 
 }
