@@ -8,6 +8,7 @@ import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.IdentifierResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
@@ -30,7 +31,7 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
@@ -46,11 +47,11 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
             }
         }
 
-        Collection<MediumDao> payload = modelMapper.map(results,List.class);
+        Collection<IdentifierResponse> payload = modelMapper.map(results,List.class);
 
 
-        ApiResult<Collection<MediumDao>> apiResult =
-                ApiResult.<Collection<MediumDao>>builder()
+        ApiResult<Collection<IdentifierResponse>> apiResult =
+                ApiResult.<Collection<IdentifierResponse>>builder()
                         .payload(payload)
                         .build();
 

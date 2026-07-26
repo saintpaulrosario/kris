@@ -3,6 +3,7 @@ package com.saint.kris.web.api;
 import com.saint.kris.model.Types;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.IdentifierResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -29,7 +30,7 @@ public interface WordApi<T, O> {
                     schema = @Schema(implementation = ApiResult.class))})})
 
     @Schema
-    ResponseEntity<ApiResult<Collection<O>>> add(DocumentRequest request);
+    ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(DocumentRequest request);
 
 
     @Tag(name = "word", description = "word")
@@ -44,7 +45,7 @@ public interface WordApi<T, O> {
             UUID identifier
     );
 
-    ResponseEntity<ApiResult<Collection<List<O>>>> addImage(@Parameter DocumentRequest request);
+    ResponseEntity<ApiResult<Collection<IdentifierResponse>>> addImage(@Parameter DocumentRequest request);
 
     ResponseEntity<ApiResult<Page<O>>> fetchAll(
             Integer page,

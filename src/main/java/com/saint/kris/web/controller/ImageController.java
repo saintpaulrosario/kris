@@ -8,6 +8,8 @@ import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.IdentifierResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,8 +20,12 @@ import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.web.util.DefaultUriBuilderFactory;
+import org.springframework.web.util.UriBuilder;
 
 
+import java.lang.reflect.Type;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -30,6 +36,7 @@ import java.util.stream.Collectors;
 public class ImageController extends BaseLoader implements MediumApi<Image,ImageDao> {
     private final ModelMapper modelMapper;
     private final MediumFacade<Image,ImageDao> imageService;
+    private final HttpServletRequest httpServletRequest;
 
 //    @Value("${image.example.extension.anime}")
 //    private List<String> allowedExtensions;
@@ -37,7 +44,7 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
@@ -53,9 +60,20 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
             }
         }
 
-            Collection<MediumDao> payload = modelMapper.map(results, Collection.class);
+        Type targetType = new TypeToken<Collection<IdentifierResponse>>() {}.getType();
 
-            ApiResult<Collection<MediumDao>> apiResult = ApiResult.<Collection<MediumDao>>builder()
+        Collection<IdentifierResponse> payload = modelMapper.map(results, targetType);
+
+
+        for (IdentifierResponse item : payload) {
+            String url = ServletUriComponentsBuilder.fromCurrentContextPath()
+                    .path("/image/{sku}")
+                    .buildAndExpand(item.getSku())
+                    .toUriString();
+
+            item.setUrl(url);
+        }
+         ApiResult<Collection<IdentifierResponse>> apiResult = ApiResult.<Collection<IdentifierResponse>>builder()
                     .payload(payload)
                     .build();
 

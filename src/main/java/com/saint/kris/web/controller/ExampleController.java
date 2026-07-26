@@ -9,6 +9,7 @@ import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.IdentifierResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,6 +21,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.*;
 
@@ -33,7 +35,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<ExampleDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
@@ -58,7 +60,8 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
         }
         Collection<ExampleDao> payloads = modelMapper.map(results,Collection.class);
         ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
-        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+        return null;
+        //return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
 
@@ -98,7 +101,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
 
 
     @PutMapping("image")
-    public ResponseEntity<ApiResult<Collection<List<ExampleDao>>>> addImage(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> addImage(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
@@ -114,9 +117,18 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
             }
         }
 
-        Collection<List<ExampleDao>> payload = modelMapper.map(results, Collection.class);
+        Collection<IdentifierResponse> payload = modelMapper.map(results, Collection.class);
 
-        ApiResult<Collection<List<ExampleDao>>> apiResult = ApiResult.<Collection<List<ExampleDao>>>builder()
+        for (IdentifierResponse item : payload) {
+            String url = ServletUriComponentsBuilder.fromCurrentContextPath()
+                    .path("/image/{sku}")
+                    .buildAndExpand(item.getSku())
+                    .toUriString();
+
+            item.setUrl(url);
+        }
+
+        ApiResult<Collection<IdentifierResponse>> apiResult = ApiResult.<Collection<IdentifierResponse>>builder()
                 .payload(payload)
                 .build();
 

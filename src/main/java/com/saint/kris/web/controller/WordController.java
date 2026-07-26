@@ -14,18 +14,22 @@ import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.Converter;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.IdentifierResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.lang.reflect.Type;
 import java.util.*;
 
 @RestController
@@ -41,7 +45,7 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody DocumentRequest request) {
         // get the script sheet
 
         Sheet words = getByName(request.getName(), request.getLanguage(), request.getVersion());
@@ -61,9 +65,22 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
                 }
             }
 
-        Collection<WordDao> payloads = modelMapper.map(results, List.class);
+        Type targetType = new TypeToken<Collection<IdentifierResponse>>() {}.getType();
 
-        ApiResult<Collection<WordDao>> apiResult = ApiResult.<Collection<WordDao>>builder()
+        Collection<IdentifierResponse> payloads = modelMapper.map(results, targetType);
+
+        for (IdentifierResponse item : payloads) {
+            String url = ServletUriComponentsBuilder.fromCurrentContextPath()
+                    .path("/word/{sku}")
+                    .buildAndExpand(item.getSku())
+                    .toUriString();
+
+            item.setUrl(url);
+        }
+
+
+
+        ApiResult<Collection<IdentifierResponse>> apiResult = ApiResult.<Collection<IdentifierResponse>>builder()
                 .success(true)
                 .payload(payloads)
                 .build();
@@ -115,7 +132,7 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
 
     @Override
     @PutMapping("image")
-    public ResponseEntity<ApiResult<Collection<List<WordDao>>>> addImage(@RequestBody DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> addImage(@RequestBody DocumentRequest request) {
         Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
 
         Collection<Word> results = new ArrayList<>();
@@ -129,9 +146,20 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
             }
         }
 
-        Collection<List<WordDao>> payload = modelMapper.map(results, Collection.class);
+        Type targetType = new TypeToken<Collection<IdentifierResponse>>() {}.getType();
 
-        ApiResult<Collection<List<WordDao>>> apiResult = ApiResult.<Collection<List<WordDao>>>builder()
+        Collection<IdentifierResponse> payload = modelMapper.map(results, targetType);
+
+        for (IdentifierResponse item : payload) {
+            String url = ServletUriComponentsBuilder.fromCurrentContextPath()
+                    .path("/image/{sku}")
+                    .buildAndExpand(item.getSku())
+                    .toUriString();
+
+            item.setUrl(url);
+        }
+
+        ApiResult<Collection<IdentifierResponse>> apiResult = ApiResult.<Collection<IdentifierResponse>>builder()
                 .payload(payload)
                 .build();
 
