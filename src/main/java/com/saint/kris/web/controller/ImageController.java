@@ -46,11 +46,9 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
-                Integer rank = getNumeric(row,request.getColumns().getImage().getRank());
-                Integer rowNum = getNumeric(row,request.getColumns().getImage().getRow());
                 byte[] payload = getPayload(ordinal,"image");
 
-                Image image = imageService.add(rowNum,ordinal,rank,payload);
+                Image image = imageService.add(ordinal,payload);
                 results.add(image);
             }
         }

@@ -15,10 +15,10 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "medium", indexes = {
-        @Index(name = "idx_medium_ordinal_rank", columnList = "ordinal, rank")
+        @Index(name = "idx_medium_ordinal", columnList = "ordinal")
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_medium_check_sum", columnNames = {"check_sum"}),
-        @UniqueConstraint(name = "uc_medium_ordinal_rank_type", columnNames = {"ordinal", "type", "rank"})
+        @UniqueConstraint(name = "uc_medium_ordinal_type", columnNames = {"ordinal", "type"})
 })
 @SuperBuilder
 @RequiredArgsConstructor
@@ -27,13 +27,8 @@ import java.util.List;
 @DiscriminatorValue("MEDIUM")
 public class Medium extends Identifier {
     @Lob
-    @Column(name = "payload")
-
-    //@Column(name = "payload")
+    @Column(name = "payload", columnDefinition = "LONGBLOB")
     private byte[] payload;
-
-    @Column(name = "rank")
-    private Integer rank;
 
     @Column(name = "type", insertable=false, updatable=false)
     private String type;
@@ -44,9 +39,6 @@ public class Medium extends Identifier {
 
     @Column(name = "check_sum",nullable = false,unique = true)
     private String checkSum;
-
-    private Integer row;
-
 
     public String getPayloadAsString() {
         String encoding = Base64.getEncoder().encodeToString(this.payload);

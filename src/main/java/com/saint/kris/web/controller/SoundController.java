@@ -37,13 +37,10 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
 
         for (Row row : sheet) {
             if (!isRowEmpty(row)) {
-                Integer rowNum = getNumeric(row, request.getColumns().getSound().getRow());
                 Integer ordinal = getNumeric(row, request.getColumns().getSound().getOrdinal());
-                Integer rank = getNumeric(row, request.getColumns().getSound().getRank());
-
                 byte[] payload = getPayload(ordinal,"sound");
 
-                Sound sound = service.add(rowNum,ordinal,rank,payload);
+                Sound sound = service.add(ordinal,payload);
 
                 results.add(sound);
             }

@@ -37,6 +37,6 @@ public abstract class WordFacade<T,V> {
 
     public  abstract T update(int ordinal, int rank, int wordOrdinal, int wordRank, int script, int language, int dialect);
 
-    public  abstract T add(Integer ordinal,Integer mediumOrdinal, Integer mediumRank);
+    public  abstract T add(Integer ordinal,Integer mediumOrdinal);
     public abstract T fetchByOrdinalRankAndDialect(Integer ordinal,Integer rank, Integer dialect);
 }

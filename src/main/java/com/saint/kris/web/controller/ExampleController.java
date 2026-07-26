@@ -107,10 +107,9 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer imageOrdinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getColumns().getImage().getRank());
                 Integer exampleOrdinal = getNumeric(row,request.getColumns().getExample().getOrdinal());
 
-                Example example =  service.add(exampleOrdinal,imageOrdinal,imageRank);
+                Example example =  service.add(exampleOrdinal,imageOrdinal);
                 results.add(example);
             }
         }

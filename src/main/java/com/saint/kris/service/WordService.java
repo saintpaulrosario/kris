@@ -126,19 +126,19 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     @Override
-    public Word add(Integer ordinal, Integer imageOrdinal, Integer imageRank) {
-        log.info("adding image ordinal {} rank {} for word with ordinal {}",imageOrdinal,imageRank,ordinal);
+    public Word add(Integer ordinal, Integer imageOrdinal) {
+        log.info("adding image ordinal {}  for word with ordinal {}",imageOrdinal,ordinal);
         Word word = fetchEntity(ordinal).orElseThrow();
        Optional<Image> wordImage =   word.getImages().stream()
-               .filter(image -> image.getOrdinal().equals(imageOrdinal) && image.getRank().equals(imageRank)).findAny();
+               .filter(image -> image.getOrdinal().equals(imageOrdinal)).findAny();
        if(wordImage.isEmpty()){
-           Image image = getServices().getImageService().fetchByOrdinalAndRank(imageOrdinal,imageRank)
+           Image image = getServices().getImageService().fetchEntity(imageOrdinal)
                    .orElseThrow();
            word.getImages().add(image);
 
            return repository.save(word);
        }
-        return word;
+       return word;
     }
 
     @Override

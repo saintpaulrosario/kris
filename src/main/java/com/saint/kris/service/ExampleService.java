@@ -128,11 +128,11 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     }
 
     @Override
-    public Example add(Integer wordOrdinal,Integer mediumOrdinal, Integer mediumRank) {
+    public Example add(Integer wordOrdinal,Integer mediumOrdinal) {
         Example example = fetchEntity(wordOrdinal).orElseThrow();
-        Optional<Image> exampleImages = example.getExampleImages().stream().filter(image -> mediumOrdinal.equals(image.getOrdinal()) && mediumRank.equals(image.getRank())).findAny();
+        Optional<Image> exampleImages = example.getExampleImages().stream().filter(image -> mediumOrdinal.equals(image.getOrdinal())).findAny();
         if(exampleImages.isEmpty()){
-            Image image =  getServices().getImageService().fetchByOrdinalAndRank(mediumOrdinal,mediumRank).orElseThrow();
+            Image image =  getServices().getImageService().fetchEntity(mediumOrdinal).orElseThrow();
             example.getImages().add(image);
             return repository.save(example);
         }

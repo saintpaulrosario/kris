@@ -123,10 +123,8 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getColumns().getWord().getOrdinal());
                 Integer imageOrdinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getColumns().getImage().getRank());
 
-
-                Word word =  wordService.add(ordinal,imageOrdinal,imageRank);
+                Word word =  wordService.add(ordinal,imageOrdinal);
                 results.add(word);
             }
         }

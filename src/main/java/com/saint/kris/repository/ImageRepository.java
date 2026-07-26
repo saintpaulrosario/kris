@@ -14,6 +14,4 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
     Optional<ImageDao> findBySkuAndType(UUID sku, String type);
 
     Optional<Image> findByCheckSum(String checkSum);
-
-   Optional<Image> findByOrdinalAndRank(Integer ordinal, Integer rank);
 }

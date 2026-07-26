@@ -8,6 +8,7 @@ public interface MediumDao extends IdentifierDao {
     @Value("#{target.getPayloadAsString()}")
     String getPayload();
     long getSize();
+
     @Value("'base64'")
     String getEncoding();
 }
