@@ -35,4 +35,9 @@ public class ExampleTextService extends TextServiceFacade<ExampleText, ExampleTe
         contentService.add(text,payload);
         return text;
     }
+
+    @Override
+    public Optional<ExampleText> fetchByOrdinalTextAndScript(Integer ordinal, String text,Integer script) {
+        return Optional.empty();
+    }
 }
