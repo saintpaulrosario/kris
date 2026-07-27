@@ -41,8 +41,4 @@ public class Text extends Identifier {
     @OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private Collection<Content> contents = new ArrayList<>();
-
-    @Column(name = "text",unique = true,nullable = false)
-    private String text;
-
 }

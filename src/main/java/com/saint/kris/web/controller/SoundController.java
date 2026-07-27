@@ -1,6 +1,5 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.service.MediumFacade;
@@ -14,13 +13,11 @@ import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/sound")
@@ -32,13 +29,13 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
 
         for (Row row : sheet) {
             if (!isRowEmpty(row)) {
-                Integer ordinal = getNumeric(row, request.getColumns().getSound().getOrdinal());
+                Integer ordinal = getNumeric(row, request.getSheet().getSound().getOrdinal());
                 byte[] payload = getPayload(ordinal,"sound");
 
                 Sound sound = service.add(ordinal,payload);

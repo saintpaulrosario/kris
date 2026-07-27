@@ -1,23 +1,18 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ExampleContentDao;
-import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.Types;
-import com.saint.kris.repository.ContentRepository;
 import com.saint.kris.repository.ExampleContentRepository;
 import jakarta.persistence.PersistenceException;
-import jakarta.validation.constraints.Positive;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class ExampleContentService extends ContentFacade<ExampleContent, ExampleContentDao> {
+public class ExampleContentService extends ContentFacade<ExampleContent, ExampleContentDao,ExampleText> {
     private final ExampleContentRepository repository;
 
     public ExampleContentService(BaseService services, ExampleContentRepository repository) {
@@ -27,28 +22,26 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
 
 
     @Override
-    public ExampleContent add(Word word, Word script, Text text, Integer row, String body) {
-
+    public ExampleContent add(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect,String text) {
         try {
-           return  fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
-                    .orElseGet(()-> repository.save(ExampleContent.builder()
-                            .ordinal(text.getOrdinal())
-                            .text(text)
-                            .script(script)
-                            .word(word)
-                            .build()));
-
+//            return  fetchByOrdinalAndScript(word.getOrdinal(),script)
+//                    .orElseGet(()-> repository.save(ExampleContent.builder()
+//                            .ordinal(text.getOrdinal())
+//                            .text(text)
+//                            .script(script)
+//                            .word(word)
+//                            .build()));
+            return null;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }
-
     }
-
 
     @Override
-    public Optional<ExampleContent> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return repository.findByOrdinalScriptAndType(ordinal,script,"EXAMPLE");
+    public Optional<ExampleContent> fetchByOrdinalTextAndLanguage(Integer ordinal, ExampleText text, Word language) {
+        return Optional.empty();
     }
+
 
     @Override
     public Optional<ExampleContent> fetchEntity(UUID sku) {
@@ -77,6 +70,11 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
 
     @Override
     public Page<ExampleContentDao> fetchAll(Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public ExampleContent add(Word word, Word script, Text textEntity, String text) {
         return null;
     }
 

@@ -76,4 +76,9 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
     public Page<ExampleTextDao> fetchAll(Integer page, Integer size) {
         return null;
     }
+
+    @Override
+    public Optional<ExampleText> fetchByOrdinalTextAndScript(Integer ordinal, String text,Integer script) {
+        return Optional.empty();
+    }
 }

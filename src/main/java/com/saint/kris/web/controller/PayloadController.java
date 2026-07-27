@@ -1,12 +1,8 @@
 package com.saint.kris.web.controller;
 
-import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.dao.PayloadDao;
-import com.saint.kris.entity.ExamplePayload;
 import com.saint.kris.entity.Payload;
-import com.saint.kris.model.Types;
 import com.saint.kris.service.PayloadFacade;
-import com.saint.kris.service.PayloadService;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.PayloadApi;
 import com.saint.kris.web.request.DocumentRequest;
@@ -17,7 +13,6 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -56,17 +51,17 @@ public class PayloadController extends BaseLoader implements PayloadApi<Payload,
     @PutMapping
     @Override
     public ResponseEntity<ApiResult<Collection<List<PayloadDao>>>> addSound(DocumentRequest request) {
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Payload> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getColumns().getSound().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getColumns().getSound().getRank());
-                Integer exampleOrdinal = getNumeric(row,request.getColumns().getExample().getOrdinal());
-                Integer exampleRank = getNumeric(row,request.getColumns().getExample().getRank());
-                Integer dialect = getNumeric(row,request.getColumns().getDialect().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getSheet().getSound().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getSheet().getSound().getRank());
+                Integer exampleOrdinal = getNumeric(row,request.getSheet().getExample().getOrdinal());
+                Integer exampleRank = getNumeric(row,request.getSheet().getExample().getRank());
+                Integer dialect = getNumeric(row,request.getSheet().getDialect().getOrdinal());
 
                 Payload payload =  payloadService.add(exampleOrdinal, exampleRank, imageOrdinal,imageRank,dialect);
                 results.add(payload);

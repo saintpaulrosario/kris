@@ -3,11 +3,10 @@ package com.saint.kris.dao;
 import java.util.Collection;
 
 public interface PayloadDao extends IdentifierDao {
-    Integer getRow();
     String getValue();
     Integer getRank();
     IdentifierDao getWord();
-    IdentifierDao getRoot();
+    //IdentifierDao getRoot();
     IdentifierDao getScript();
     IdentifierDao getLanguage();
     IdentifierDao getDialect();

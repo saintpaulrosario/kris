@@ -14,16 +14,15 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @Getter
-public abstract class ContentFacade<C,V> {
+public abstract class ContentFacade<C,V,T> {
     private final BaseService services;
 
     abstract Optional<C> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language);
 
     @Transactional
-    abstract C add(Word word, Word script,
-                   Text text, Integer row, String body);
+    public abstract C add(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect,String text);
 
-    public abstract Optional<C> fetchByOrdinalAndScript(Integer ordinal, Integer script);
+    public abstract Optional<C> fetchByOrdinalTextAndLanguage(Integer ordinal,T text,Word language);
     public abstract Optional<C> fetchEntity(UUID sku);
     public abstract Optional<C> fetchEntity(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);
@@ -31,4 +30,7 @@ public abstract class ContentFacade<C,V> {
     public abstract Collection<V> fetchAll();
 
     public abstract Page<V> fetchAll(Integer page, Integer size);
+
+    public abstract C add(Word word, Word script, Text textEntity, String text);
+
 }

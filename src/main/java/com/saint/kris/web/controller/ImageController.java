@@ -1,7 +1,6 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ImageDao;
-import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Image;
 import com.saint.kris.service.MediumFacade;
 import com.saint.kris.web.api.BaseLoader;
@@ -21,13 +20,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import org.springframework.web.util.DefaultUriBuilderFactory;
-import org.springframework.web.util.UriBuilder;
 
 
 import java.lang.reflect.Type;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("image")
@@ -46,13 +42,13 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Image> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
+                Integer ordinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
                 byte[] payload = getPayload(ordinal,"image");
 
                 Image image = imageService.add(ordinal,payload);

@@ -29,7 +29,7 @@ public interface TextRepository extends JpaRepository<Text, UUID> {
 
     Page<TextDao> findAllProjectedByType(Pageable pageable, String type);
 
-    @Query("select t from Text t where t.ordinal = ?1 and t.text = ?2 and t.type = ?3")
-    Optional<Text> findByOrdinalTextAndType(Integer ordinal, String text, String type);
-    //Text findbyOrdinalAndTextAndType(Integer ordinal, String text, String word);
+    @Query("select t from Text t where t.ordinal = ?1  and t.script.ordinal = ?2")
+    Optional<Text> findByOrdinalAndScript(Integer ordinal, Integer script);
+
 }

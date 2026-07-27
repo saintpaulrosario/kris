@@ -2,6 +2,8 @@ package com.saint.kris.repository;
 
 import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.Content;
+import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import jakarta.validation.constraints.Positive;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -42,4 +44,8 @@ public interface ContentRepository extends JpaRepository<Content, UUID> {
     Optional<ContentDao> findProjectedByOrdinalAndType(Integer ordinal, String word);
 
     Page<ContentDao> findAllProjectedByType(Pageable pageable, String type);
+
+    @Query("select c from Content c where c.ordinal= ?1 and c.text = ?2 and c.language = ?3")
+    Optional<Content> fetchByOrdinalTextAndLanguage(Integer ordinal, Text text, Word language);
+
 }

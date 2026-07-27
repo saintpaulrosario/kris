@@ -15,29 +15,33 @@ import java.util.UUID;
 
 @Service
 @Slf4j
-@RequiredArgsConstructor
 public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, ExamplePayloadDao>{
     private final ExamplePayloadRepository repository;
     private final MediumFacade<Sound, SoundDao> soundService;
 
-
+    public ExamplePayloadService(BaseService services, ExamplePayloadRepository repository, MediumFacade<Sound, SoundDao> soundService) {
+        super(services);
+        this.repository = repository;
+        this.soundService = soundService;
+    }
 
 
     @Override
-    public ExamplePayload add(Word word, Word script,Word language,Word dialect, Text text, Content content, Integer rank) {
+    public ExamplePayload add(Word word,Word script, Text text, Content content, String payload) {
 
         try {
-            ExamplePayload payload = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal())
-                    .orElseGet(()-> repository.save(ExamplePayload.builder()
-                            .ordinal(word.getOrdinal())
-                                    .rank(rank)
-                            .word(word)
-                            .script(script)
-                            .text(text)
-                            .content(content)
-                            .build()));
-
-            return payload;
+//            ExamplePayload payload = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal())
+//                    .orElseGet(()-> repository.save(ExamplePayload.builder()
+//                            .ordinal(word.getOrdinal())
+//                                    .rank(rank)
+//                            .word(word)
+//                            .script(script)
+//                            .text(text)
+//                            .content(content)
+//                            .build()));
+//
+//            return payload;
+            return null;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }
@@ -112,6 +116,16 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
     @Override
     public Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal) {
+        return Optional.empty();
+    }
+
+    @Override
+    public ExamplePayload add(Word word, Word script, Text textEntity, String text) {
+        return null;
+    }
+
+    @Override
+    public Optional<ExamplePayload> fetchByOrdinalRankAndScript(Integer ordinal, Integer rank, Integer script) {
         return Optional.empty();
     }
 

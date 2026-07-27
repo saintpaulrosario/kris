@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ColumRequest {
+    private String name;
+    private Integer index;
     private KeyValuePair script;
     private KeyValuePair dialect;
     private KeyValuePair language;

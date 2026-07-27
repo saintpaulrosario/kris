@@ -8,11 +8,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DocumentRequest {
-    private String language;
     private String script;
-    private String name;
     private Integer index;
     private Integer version;
     private Converter converter;
-    private ColumRequest columns;
+    private ColumRequest sheet;
+    private ColumRequest reference;
 }

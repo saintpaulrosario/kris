@@ -1,7 +1,6 @@
 package com.saint.kris.service;
 
 import com.saint.kris.entity.*;
-import com.saint.kris.model.Types;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -25,4 +24,6 @@ public abstract class TextFacade<T,V> {
     public  abstract Collection<V> fetchAll();
     public abstract Optional<T> fetchEntityAndText(Integer ordinal, String text);
     public abstract Page<V> fetchAll(Integer page, Integer size);
+
+    public abstract Optional<T> fetchByOrdinalTextAndScript(Integer ordinal,String text,Integer script);
 }

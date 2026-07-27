@@ -16,16 +16,19 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @Entity
-@Table(name = "payload", schema = "public", indexes = {
+@Table(name = "payload", indexes = {
         @Index(name = "idx_payload_sku_row_rank_script_id", columnList = "sku, row, rank, script_id, value, ordinal, text_id, dialect_id, language_id, content_id, word_id"),
         @Index(name = "idx_payload_rank", columnList = "rank"),
         @Index(name = "idx_payload_ordinal", columnList = "ordinal"),
         @Index(name = "idx_payload_row", columnList = "row"),
         @Index(name = "idx_payload_content_id", columnList = "content_id"),
         @Index(name = "idx_payload_text_id", columnList = "text_id"),
-        @Index(name = "idx_payload_value_unq", columnList = "value")
+        @Index(name = "idx_payload_value_unq", columnList = "value"),
+        @Index(name = "idx_payload_ordinal_value", columnList = "ordinal, value, script_id")
 }, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_ordinal_rank_script_language_dialect_type", columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id", "type"})
+        @UniqueConstraint(name = "uc_payload_ordinal_rank_script_language_dialect_type", columnNames = {"ordinal", "rank", "script_id", "language_id", "dialect_id", "type"}),
+        @UniqueConstraint(name = "uc_payload_ordinal_script_id_value", columnNames = {"ordinal", "script_id", "value"}),
+        @UniqueConstraint(name = "uc_payload_value", columnNames = {"value"})
 })
 
 @DiscriminatorColumn(
@@ -35,12 +38,15 @@ import java.util.Collection;
 @DiscriminatorValue("WORD")
 public class Payload extends Identifier {
 
-    @Column(name = "rank", nullable = false)
+    @Column(name = "rank")
     @Positive
     private Integer rank;
 
     @Column(insertable=false, updatable=false)
     private String type;
+
+    @Column(name = "value", nullable = false)
+    private String value;
 
 
     @ManyToOne(cascade = CascadeType.ALL,optional = false)

@@ -11,7 +11,6 @@ import com.saint.kris.service.*;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
-import com.saint.kris.web.request.Converter;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.IdentifierResponse;
@@ -48,16 +47,18 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody DocumentRequest request) {
         // get the script sheet
 
-        Sheet words = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet words = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
         Collection<Word> results = new ArrayList<>();
-        ColumRequest columRequest = request.getColumns();
+        ColumRequest columRequest = request.getSheet();
 
         Map<String,Integer> converter = numericalConverter.convert(request.getConverter());
+        NumberSystem system = request.getConverter() == null
+                ? null: request.getConverter().getNumberSystem();
             for(Row word : words){
                 if(!isRowEmpty(word)){
-                    Integer row = getNumeric(word, columRequest.getWord().getRow(),converter,null);
-                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),converter,null);
-                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),converter,null);
+                    Integer row = getNumeric(word, columRequest.getWord().getRow(),converter,system);
+                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),converter,system);
+                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),converter,system);
                     String text = getText(word, columRequest.getWord().getText());
 
                     Word result = wordService.add(row, ordinal, script,text);
@@ -97,12 +98,10 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
             @RequestParam(name = "maya",required = false) Types maya
     ) {
         Page<WordDao>  payloads;
-        Integer intPage = (int) page;
-        Integer intSize = (int) size;
        if(!ObjectUtils.isEmpty(maya)){
-            payloads = wordService.fetchAllByMaya(maya,intPage,intSize);
+            payloads = wordService.fetchAllByMaya(maya,page,size);
        }else{
-           payloads = wordService.fetchAll(intPage,intSize);
+           payloads = wordService.fetchAll(page,size);
        }
         ApiResult<Page<WordDao>> apiResult = ApiResult.<Page<WordDao>>builder()
                 .payload(payloads)
@@ -133,13 +132,13 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     @Override
     @PutMapping("image")
     public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> addImage(@RequestBody DocumentRequest request) {
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Word> results = new ArrayList<>();
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getColumns().getWord().getOrdinal());
-                Integer imageOrdinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
+                Integer ordinal = getNumeric(row,request.getSheet().getWord().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
 
                 Word word =  wordService.add(ordinal,imageOrdinal);
                 results.add(word);

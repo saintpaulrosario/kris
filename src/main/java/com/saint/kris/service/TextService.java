@@ -2,7 +2,6 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.Types;
 import com.saint.kris.repository.TextRepository;
 import lombok.Getter;
 import org.springframework.data.domain.Page;
@@ -30,20 +29,21 @@ public class TextService extends TextFacade<Text,TextDao> {
      * add a text for a word
      * @param word persisted {@link Word}
      * @param script persisted {@link Word}
-     * @param payload of the word
+     * @param text of the word
      * @return instance of persisted word's text {@link Text}
      */
     @Transactional
     @Override
-    public Text add(Word word, Word script, String payload) {
+    public Text add(Word word, Word script, String text) {
 
-        Text text = fetchEntityAndText(word.getOrdinal(),payload).orElseGet(()-> repository.save(Text.builder()
+       Text textEntity = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal()).orElseGet(()-> repository.save(Text.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
-                        .text(payload)
                         .script(script)
                 .build()));
-        return text;
+        getServices().getContentService().add(word,script,textEntity,text);
+        //getServices().getPayloadService().add(word,script,textEntity,text);
+        return textEntity;
     }
 
     @Override
@@ -58,7 +58,8 @@ public class TextService extends TextFacade<Text,TextDao> {
 
     @Override
     public Optional<Text> fetchEntityAndText(Integer ordinal, String text) {
-        return repository.findByOrdinalTextAndType(ordinal,text,"WORD");
+        //return repository.findByOrdinalTextAndType(ordinal,text);
+        return null;
     }
 
     @Override
@@ -69,6 +70,11 @@ public class TextService extends TextFacade<Text,TextDao> {
                 Sort.by("createdDate").descending()
         );
         return repository.findAllProjectedByType(pageable,"WORD");
+    }
+
+    @Override
+    public Optional<Text> fetchByOrdinalTextAndScript(Integer ordinal, String text,Integer script) {
+        return null;
     }
 
     @Override
@@ -88,6 +94,6 @@ public class TextService extends TextFacade<Text,TextDao> {
 
     @Override
     public Optional<Text> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return repository.findByOrdinalAndScriptAndType(ordinal,script,"WORD");
+        return repository.findByOrdinalAndScript(ordinal,script);
     }
 }

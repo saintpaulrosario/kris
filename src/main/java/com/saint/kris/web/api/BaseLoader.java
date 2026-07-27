@@ -1,7 +1,7 @@
 package com.saint.kris.web.api;
 
 import com.saint.kris.model.NumberSystem;
-import com.saint.kris.web.request.Converter;
+import com.saint.kris.web.request.ColumRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.apache.poi.ss.usermodel.*;
@@ -41,6 +41,19 @@ public abstract class BaseLoader {
         String extension = fileName.substring(index);
         return extension;
     }
+
+    public Row fetchRow(Integer rowNum, Sheet sheet, ColumRequest reference) {
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                int ref = getNumeric(row,reference.getWord().getRow());
+                if (rowNum.equals(ref)){
+                    return row;
+                }
+            }
+        }
+        throw new RuntimeException("row not found");
+    }
+
 
     public boolean isRowEmpty(Row row) {
         if (row == null || row.getRowNum() < 1 || row.getCell(0) == null) {

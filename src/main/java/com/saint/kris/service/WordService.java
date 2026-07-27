@@ -43,9 +43,8 @@ public class WordService extends WordFacade<Word,WordDao> {
                     .ordinal(ordinal)
                     .build()));
 
-            Text text = getServices().getTextService().add(wordEntity,scriptEntity,payload);
+            getServices().getTextService().add(wordEntity,scriptEntity,payload);
 
-            wordEntity.getTexts().add(text);
             return wordEntity;
 
 

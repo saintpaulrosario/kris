@@ -8,5 +8,4 @@ public interface TextDao extends IdentifierDao {
     List<IdentifierDao> getContents();
     //List<BaseIdentifierDao> getElements();
     IdentifierDao getScript();
-     String getText();
 }

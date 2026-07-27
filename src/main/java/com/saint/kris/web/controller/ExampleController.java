@@ -19,7 +19,6 @@ import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -36,10 +35,10 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
-        ColumRequest columns = request.getColumns();
+        ColumRequest columns = request.getSheet();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
@@ -68,10 +67,10 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
 
     @PutMapping("word")
     public ResponseEntity<ApiResult<Collection<ExampleDao>>> addWord(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
-        ColumRequest sheetColumns = request.getColumns();
+        ColumRequest sheetColumns = request.getSheet();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
@@ -103,14 +102,14 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
     @PutMapping("image")
     public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> addImage(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Example> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer imageOrdinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
-                Integer exampleOrdinal = getNumeric(row,request.getColumns().getExample().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer exampleOrdinal = getNumeric(row,request.getSheet().getExample().getOrdinal());
 
                 Example example =  service.add(exampleOrdinal,imageOrdinal);
                 results.add(example);
