@@ -30,8 +30,8 @@ public class DefinitionPayloadService extends PayloadFacade<Definition,Definitio
                         .text(text)
                         .build());
 
-        payload.getLanguages().add(language);
-        payload.getDialects().add(dialect);
+        //payload.getLanguages().add(language);
+        //payload.getDialects().add(dialect);
         payload = repository.save(payload);
         return payload;
     }

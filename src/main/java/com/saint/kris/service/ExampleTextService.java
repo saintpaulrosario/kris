@@ -22,7 +22,7 @@ public class ExampleTextService extends TextFacade<Example,ExampleText, ExampleT
 
 
     @Override
-    public ExampleText add(Example example, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
+    public ExampleText add(Example example, Script script, Language language, Dialect dialect, Integer row, String payload, Integer rank, Integer root) {
         try {
             ExampleText text = fetchByOrdinalAndScript(example.getOrdinal(), script.getOrdinal())
                     .orElseGet(()-> repository.save(ExampleText.builder()

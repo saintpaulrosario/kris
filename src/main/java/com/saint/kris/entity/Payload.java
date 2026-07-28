@@ -81,13 +81,13 @@ public class Payload extends Identifier {
             joinColumns = @JoinColumn(name = "payload_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
-    private Collection<Word> languages = new ArrayList<>();
+    private Collection<Language> languages = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "payload_dialects",
             joinColumns = @JoinColumn(name = "payload_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
-    private Collection<Word> dialects = new ArrayList<>();
+    private Collection<Dialect> dialects = new ArrayList<>();
 
 }

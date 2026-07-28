@@ -31,14 +31,6 @@ public class Content extends Identifier {
     private Text text;
 
 
-    @ManyToOne(cascade = {CascadeType.ALL})
-    @JoinColumn(name = "script_id",nullable = false)
-    private Word script;
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "language_id")
-    private Word language;
-
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
@@ -46,7 +38,14 @@ public class Content extends Identifier {
     @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
     private Collection<Payload> payloads = new ArrayList<>();
 
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "script_id", nullable = false)
+    private Script script;
 
-    @ManyToOne(cascade = {CascadeType.ALL})
-    private Word root;
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "content_language",
+            joinColumns = @JoinColumn(name = "content_id"),
+            inverseJoinColumns = @JoinColumn(name = "language_id"))
+    private Collection<Language> languages = new ArrayList<>();
+
 }
