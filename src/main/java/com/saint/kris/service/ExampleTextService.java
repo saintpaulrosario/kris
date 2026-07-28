@@ -5,7 +5,6 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.repository.ExampleTextRepository;
 import jakarta.persistence.PersistenceException;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -13,7 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> {
+public class ExampleTextService extends TextFacade<Example,ExampleText, ExampleTextDao> {
     private final ExampleTextRepository repository;
 
     public ExampleTextService(BaseService services,ExampleTextRepository repository) {
@@ -23,14 +22,17 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
 
 
     @Override
-    public ExampleText add(Word word, Word script,String payload) {
+    public ExampleText add(Example example, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
         try {
-//            ExampleText text = fetch(word.getOrdinal()).orElseGet(()-> repository.save(ExampleText.builder()
-//                            .ordinal(word.getOrdinal()).word(word).script(script)
-//                    .build()));
-//
-//            return text;
-            return null;
+            ExampleText text = fetchByOrdinalAndScript(example.getOrdinal(), script.getOrdinal())
+                    .orElseGet(()-> repository.save(ExampleText.builder()
+                            .ordinal(example.getOrdinal())
+                            .script(script)
+                                    .word(example)
+                    .build()));
+
+          getServices().getExampleContentService().add(example,script,language,dialect,text,row,payload,rank,root);
+            return text;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }
@@ -65,20 +67,5 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
     @Override
     public Collection<ExampleTextDao> fetchAll() {
         return repository.findAllProjectedBy();
-    }
-
-    @Override
-    public Optional<ExampleText> fetchEntityAndText(Integer ordinal, String text) {
-        return null;
-    }
-
-    @Override
-    public Page<ExampleTextDao> fetchAll(Integer page, Integer size) {
-        return null;
-    }
-
-    @Override
-    public Optional<ExampleText> fetchByOrdinalTextAndScript(Integer ordinal, String text,Integer script) {
-        return Optional.empty();
     }
 }

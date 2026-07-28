@@ -1,6 +1,7 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ExamplePayloadDao;
+import com.saint.kris.entity.Example;
 import com.saint.kris.entity.ExamplePayload;
 import com.saint.kris.service.PayloadFacade;
 import com.saint.kris.web.api.BaseLoader;
@@ -25,7 +26,7 @@ import java.util.UUID;
 @RequestMapping("payload/example")
 @RequiredArgsConstructor
 public class ExamplePayloadController extends BaseLoader implements PayloadApi<ExamplePayload, ExamplePayloadDao>  {
-    private final PayloadFacade<ExamplePayload,ExamplePayloadDao> service;
+    private final PayloadFacade<Example,ExamplePayload,ExamplePayloadDao> service;
     private final ModelMapper modelMapper;
 
     @GetMapping("{identifier}")

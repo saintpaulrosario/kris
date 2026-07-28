@@ -1,28 +1,24 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ImageDao;
+import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Image;
 import com.saint.kris.service.MediumFacade;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.IdentifierResponse;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 @RestController
@@ -32,7 +28,6 @@ import java.util.*;
 public class ImageController extends BaseLoader implements MediumApi<Image,ImageDao> {
     private final ModelMapper modelMapper;
     private final MediumFacade<Image,ImageDao> imageService;
-    private final HttpServletRequest httpServletRequest;
 
 //    @Value("${image.example.extension.anime}")
 //    private List<String> allowedExtensions;
@@ -40,7 +35,7 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
@@ -49,27 +44,18 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer rank = getNumeric(row,request.getSheet().getImage().getRank());
+                Integer rowNum = getNumeric(row,request.getSheet().getImage().getRow());
                 byte[] payload = getPayload(ordinal,"image");
 
-                Image image = imageService.add(ordinal,payload);
+                Image image = imageService.add(rowNum,ordinal,rank,payload);
                 results.add(image);
             }
         }
 
-        Type targetType = new TypeToken<Collection<IdentifierResponse>>() {}.getType();
+            Collection<MediumDao> payload = modelMapper.map(results, Collection.class);
 
-        Collection<IdentifierResponse> payload = modelMapper.map(results, targetType);
-
-
-        for (IdentifierResponse item : payload) {
-            String url = ServletUriComponentsBuilder.fromCurrentContextPath()
-                    .path("/image/{sku}")
-                    .buildAndExpand(item.getSku())
-                    .toUriString();
-
-            item.setUrl(url);
-        }
-         ApiResult<Collection<IdentifierResponse>> apiResult = ApiResult.<Collection<IdentifierResponse>>builder()
+            ApiResult<Collection<MediumDao>> apiResult = ApiResult.<Collection<MediumDao>>builder()
                     .payload(payload)
                     .build();
 

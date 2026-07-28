@@ -1,26 +1,50 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ContentDao;
-import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.ContentRepository;
 import lombok.Getter;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
 @Service
 @Getter
-public class ContentService extends ContentFacade<Content,ContentDao, Text> {
+public class ContentService extends ContentFacade<Word,Content,ContentDao> {
     private final ContentRepository contentRepository;
 
     public ContentService(BaseService services,ContentRepository contentRepository) {
         super(services);
         this.contentRepository = contentRepository;
+    }
+
+    @Transactional
+    @Override
+    public Content add(@NonNull Word word, @NonNull Word script, Word language, Word dialect,
+                       Text text, Integer row, String body, Integer rank, Integer root) {
+
+        Content content =  fetchByOrdinalScriptAndLanguage(text.getOrdinal(), script.getOrdinal(), language.getOrdinal())
+                .orElseGet(() -> contentRepository.save(Content.builder()
+                        .ordinal(text.getOrdinal())
+                        .word(word)
+                        .text(text)
+                        .script(script)
+                        .language(language)
+                        .build()));
+
+
+       getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
+        return content;
+    }
+
+    @Override
+    public Optional<Content> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+        return contentRepository.findByOrdinalAndScriptAndType(ordinal,script,"WORD");
     }
 
     @Override
@@ -45,63 +69,12 @@ public class ContentService extends ContentFacade<Content,ContentDao, Text> {
 
     @Override
     public Collection<ContentDao> fetchAll() {
-       // return contentRepository.findAllProjectedByType("WORD");
-        return null;
+        return contentRepository.findAllProjectedByType("WORD");
     }
-
-    @Override
-    public Page<ContentDao> fetchAll(Integer page, Integer size) {
-        Pageable pageable = PageRequest.of(
-                page,
-                size,
-                Sort.by("createdDate").descending()
-        );
-        return contentRepository.findAllProjectedByType(pageable,"WORD");
-    }
-
 
     @Override
     public Optional<Content> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
         return contentRepository.findByOrdinalScriptLanguageAndType(ordinal,script,language,"WORD");
-    }
-
-    @Override
-    public Content add(Word word, Word script, Text text, String payload) {
-        Content content =  fetchEntity(text.getOrdinal())
-                .orElseGet(() -> contentRepository.save(Content.builder()
-                        .ordinal(text.getOrdinal())
-                        .word(word)
-                        .text(text)
-                        .script(script)
-                        .build()));
-
-        getServices().getPayloadService().add(word,script ,text,content, payload);
-        return content;
-    }
-
-    @Override
-    public Content add(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect,String text) {
-        Word word = getServices().getWordService().fetchEntity(ordinal).orElseThrow();
-        Word languageEntity = getServices().getWordService().fetchEntity(language).orElseThrow();
-        Word scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
-        Text textEntity = getServices().getTextService().fetchByOrdinalTextAndScript(ordinal,text,script).orElseThrow();
-
-        Content content =  fetchByOrdinalTextAndLanguage(ordinal,textEntity,languageEntity)
-                .orElseGet(() -> contentRepository.save(Content.builder()
-                        .ordinal(ordinal)
-                        .word(word)
-                        .text(textEntity)
-                        .language(languageEntity)
-                        .script(scriptEntity)
-                        .build()));
-
-        getServices().getPayloadService().add(word,scriptEntity ,textEntity,content, text);
-        return content;
-    }
-
-    @Override
-    public Optional<Content> fetchByOrdinalTextAndLanguage(Integer ordinal, Text text, Word language) {
-        return contentRepository.fetchByOrdinalTextAndLanguage(ordinal,text,language);
     }
 
 }

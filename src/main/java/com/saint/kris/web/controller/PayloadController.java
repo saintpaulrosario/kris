@@ -2,6 +2,7 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.Payload;
+import com.saint.kris.entity.Word;
 import com.saint.kris.service.PayloadFacade;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.PayloadApi;
@@ -24,7 +25,7 @@ import java.util.UUID;
 @RequestMapping("payload")
 @RequiredArgsConstructor
 public class PayloadController extends BaseLoader implements PayloadApi<Payload,PayloadDao> {
-    private final PayloadFacade<Payload,PayloadDao> payloadService;
+    private final PayloadFacade<Word,Payload,PayloadDao> payloadService;
     private final ModelMapper modelMapper;
 
 

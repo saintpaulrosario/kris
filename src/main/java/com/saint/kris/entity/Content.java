@@ -39,20 +39,12 @@ public class Content extends Identifier {
     @JoinColumn(name = "language_id")
     private Word language;
 
-    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Collection<Payload> payloads = new ArrayList<>();
-
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
-    @ManyToMany
-    @JoinTable(name = "content_type",
-            joinColumns = @JoinColumn(name = "content_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
-    private Collection<Type> types = new ArrayList<>();
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<Payload> payloads = new ArrayList<>();
 
 
     @ManyToOne(cascade = {CascadeType.ALL})

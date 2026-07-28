@@ -4,7 +4,6 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
@@ -14,23 +13,19 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @Getter
-public abstract class ContentFacade<C,V,T> {
+public abstract class ContentFacade<W,C,V> {
     private final BaseService services;
 
     abstract Optional<C> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language);
 
-    @Transactional
-    public abstract C add(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect,String text);
+    //@Transactional
+    abstract C add(W word, Word script, Word language, Word dialect,
+                   Text text, Integer row, String body, Integer rank, Integer root);
 
-    public abstract Optional<C> fetchByOrdinalTextAndLanguage(Integer ordinal,T text,Word language);
+    public abstract Optional<C> fetchByOrdinalAndScript(Integer ordinal, Integer script);
     public abstract Optional<C> fetchEntity(UUID sku);
     public abstract Optional<C> fetchEntity(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Collection<V> fetchAll();
-
-    public abstract Page<V> fetchAll(Integer page, Integer size);
-
-    public abstract C add(Word word, Word script, Text textEntity, String text);
-
 }

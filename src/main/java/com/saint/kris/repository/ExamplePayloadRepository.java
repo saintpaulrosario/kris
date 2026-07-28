@@ -19,14 +19,14 @@ public interface ExamplePayloadRepository extends  JpaRepository<ExamplePayload,
     <S extends ExamplePayload> S save(S entity);
 
 
-    @Query("""
-            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal= ?5 and p.type= ?6""")
-    Optional<ExamplePayload> findByOrdinalRankScriptLanguageDialectAndType(Integer ordinal, int rank, Integer script,
-                                                                           Integer language, Integer dialect, String type);
+//    @Query("""
+//            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal= ?5 and p.type= ?6""")
+//    Optional<ExamplePayload> findByOrdinalRankScriptLanguageDialectAndType(Integer ordinal, int rank, Integer script,
+//                                                                           Integer language, Integer dialect, String type);
 
-    @Query("""
-            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.type= ?4""")
-    Optional<ExamplePayload> findByOrdinalRankScriptAndType(Integer ordinal, Integer rank, Integer script, String type);
+//    @Query("""
+//            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.type= ?4""")
+//    Optional<ExamplePayload> findByOrdinalRankScriptAndType(Integer ordinal, Integer rank, Integer script, String type);
 
     @Query("""
             select p from ExamplePayload p where p.ordinal = ?1 and p.script.ordinal = ?2 and p.type= ?3""")
@@ -44,11 +44,10 @@ public interface ExamplePayloadRepository extends  JpaRepository<ExamplePayload,
 
     @Query("""
             select e from ExamplePayload e
-            where e.ordinal = ?1 and e.rank = ?2 and e.language.ordinal = ?3 and e.dialect.ordinal = ?4 and e.type = ?5""")
-    Optional<ExamplePayload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect, String type);
+            where e.ordinal = ?1 and e.rank = ?2 and e.type = ?3 and e.script.ordinal = ?4 and e.content.language.ordinal = ?5""")
+    Optional<ExamplePayload> fetchByOrdinalRankTypeScriptAndLanguage(Integer ordinal, Integer rank, String type, Integer script, Integer language);
 
-    @Query("""
-            select e from ExamplePayload e
-            where e.ordinal = ?1 and e.rank = ?2 and e.dialect.ordinal = ?3 and e.type = ?4""")
-    Optional<ExamplePayload> fetchByOrdinalRankDialectAndType(Integer ordinal, Integer rank, Integer dialect, String type);
+//        @Query("""
+//            select p from ExamplePayload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.dialects and p.type= ?4""")
+//    Optional<ExamplePayload> fetchByOrdinalRankScriptAndDialect(Integer ordinal, Integer script, Integer language, String word);
 }

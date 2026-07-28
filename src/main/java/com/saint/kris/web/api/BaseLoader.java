@@ -42,10 +42,10 @@ public abstract class BaseLoader {
         return extension;
     }
 
-    public Row fetchRow(Integer rowNum, Sheet sheet, ColumRequest reference) {
+    public Row fetchRow(Integer rowNum, Sheet sheet, ColumRequest reference,Map<String,Integer> converter, NumberSystem system) {
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                int ref = getNumeric(row,reference.getWord().getRow());
+                int ref = getNumeric(row,reference.getWord().getRow(),converter,system);
                 if (rowNum.equals(ref)){
                     return row;
                 }
@@ -242,25 +242,26 @@ public abstract class BaseLoader {
         return (int) cell.getNumericCellValue();
     }
 
-    public Integer getNumeric(Row row, Integer column,Map<String,Integer> converter,NumberSystem system) {
+    public Integer getNumeric(Row row, Integer column,Map<String,Integer> converter,NumberSystem numberSystem) {
         Cell cell = row.getCell(column);
         if(!ObjectUtils.isEmpty(converter)){
             String value = cell.getStringCellValue();
-            return convert(converter,value,system);
+            return convert(converter,value,numberSystem);
         }
         return (int) cell.getNumericCellValue();
     }
 
     public Integer convert(
-            Map<String,Integer> converter,
-            String number, NumberSystem numberSystem
+            Map<String, Integer> converter,
+            String number,
+            NumberSystem type
     ) {
         int result = 0;
+
         for (char element : number.toCharArray()) {
             int value = converter.get(String.valueOf(element));
 
-
-            if (numberSystem == NumberSystem.POSITIONAL) {
+            if (type == NumberSystem.POSITIONAL) {
                 result = result * 10 + value;
             } else {
                 result += value;
@@ -269,6 +270,15 @@ public abstract class BaseLoader {
 
         return result;
     }
+
+    public Integer getOptionalNumeric(Row row, Integer column,Map<String,Integer> converter, NumberSystem numberSystem){
+        try {
+            return getNumeric(row,column,converter,numberSystem);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
 
     public String getText(Row row,int column) {
        row.getCell(column).setCellType(CellType.STRING);

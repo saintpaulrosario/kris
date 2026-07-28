@@ -5,8 +5,10 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "word", schema = "public", indexes = {
@@ -15,10 +17,11 @@ import java.util.stream.Collectors;
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
         @UniqueConstraint(name = "uc_word_ordinal_type_maya", columnNames = {"ordinal", "type","maya"}),
-//        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
+        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
 })
 
 @Getter
+@Setter
 @SuperBuilder
 @RequiredArgsConstructor
 @DiscriminatorColumn(
@@ -28,6 +31,9 @@ import java.util.stream.Collectors;
 @DiscriminatorValue("WORD")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public class Word extends Identifier {
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Collection<Text> texts = new ArrayList<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
@@ -44,7 +50,6 @@ public class Word extends Identifier {
     @Column(name = "maya")
     @Enumerated(EnumType.STRING)
     @Builder.Default
-    @Setter
     private Set<Types> maya = new HashSet<>();
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
@@ -59,11 +64,6 @@ public class Word extends Identifier {
     private Collection<Image> images = new ArrayList<>();
 
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Collection<Text> texts = new ArrayList<>();
-
-    public Set<String> getMayaAsString(){
-        return maya.stream().map(Types::getValue).collect(Collectors.toSet());
-    }
+    private Collection<Definition> definitions = new ArrayList<>();
 
 }

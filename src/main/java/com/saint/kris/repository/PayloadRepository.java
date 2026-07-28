@@ -17,22 +17,12 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
 
     Collection<PayloadDao> findAllProjectedBy();
 
-    Collection<PayloadDao> findProjectedByExamplesNotEmpty();
 
-    @Query("""
-            select p from Payload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4 and p.dialect.ordinal = ?5 and p.type = ?6""")
-    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect,String type);
-
-    @Query("""
-            select p from Payload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.language.ordinal = ?4""")
-    Optional<Payload> findByOrdinalRankScriptAndLanguage(Integer ordinal, Integer rank, Integer script,Integer language);
-
-    @Query("""
-            select p from Payload p
-            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3""")
-    Optional<Payload> findByOrdinalRankAndScript(Integer ordinal, Integer rank,Integer script);
+//    @Query("""
+//            select p from Payload p
+//            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and p.languages.ordinal = ?4 and p.dialects.ordinal = ?5""")
+//    Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
+//
 
     Optional<Payload> findBySkuAndType(UUID sku, String word);
 
@@ -44,10 +34,10 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
 
     Collection<PayloadDao> findAllProjectedByType(String word);
 
-    @Query("""
-            select e from Payload e
-            where e.ordinal = ?1 and e.rank = ?2 and e.language.ordinal = ?3 and e.dialect.ordinal = ?4 and e.type = ?5""")
-    Optional<Payload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect, String type);
+//    @Query("""
+//            select e from Payload e
+//            where e.ordinal = ?1 and e.rank = ?2 and e.language.ordinal = ?3 and e.dialect.ordinal = ?4 and e.type = ?5""")
+//    Optional<Payload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect, String type);
 
     Optional<Payload> findByOrdinal(@Positive Integer ordinal);
 
@@ -58,20 +48,19 @@ public interface PayloadRepository extends JpaRepository<Payload, UUID> {
             where e.ordinal = ?1 and e.rank = ?2 and e.content.ordinal = ?3  and e.type = ?4""")
     Optional<Payload> findByOrdinalRankAndContent(Integer ordinal, Integer rank, Integer content, String type);
 
-    @Query("""
-            select e from Payload e
-            where e.ordinal = ?1 and e.rank = ?2 and e.dialect.ordinal = ?3 and e.type = ?4""")
-    Optional<Payload> fetchByOrdinalRankDialectAndType(Integer ordinal, Integer rank, Integer dialect, String type);
 
     @Query("""
             select e from Payload e
             where e.ordinal = ?2 and e.script.ordinal = ?1 and e.type = ?3""")
     Optional<Payload> fetchByScriptOrdinalAndType(Integer script, Integer ordinal, String word);
 
-    @Query("select p from Payload p where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3")
-    Optional<Payload> fetchByOrdinalRankAndScript(Integer ordinal, Integer rank, Integer ordinal1);
+    @Query("""
+            select e from Payload e
+            where e.value = ?2 and e.script.ordinal = ?1 and e.type = ?3""")
+    Optional<Payload> fetchByScriptValueAndType(Integer script, String value, String word);
 
-
-    @Query("select p from Payload p where p.ordinal = ?1 and p.value = ?2 and p.script.ordinal = ?3")
-    Optional<Payload> fetchByOrdinalValueAndScript(Integer ordinal, String payload, Integer script);
+    @Query("""
+            select p from Payload p inner join p.languages languages inner join p.dialects dialects
+            where p.ordinal = ?1 and p.rank = ?2 and p.script.ordinal = ?3 and languages.ordinal = ?4 and dialects.ordinal = ?5""")
+    Optional<Payload> fetchByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
 }

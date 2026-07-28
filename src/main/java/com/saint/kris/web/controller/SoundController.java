@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.service.MediumFacade;
@@ -7,7 +8,6 @@ import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.IdentifierResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
@@ -28,27 +28,30 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
 
         for (Row row : sheet) {
             if (!isRowEmpty(row)) {
+                Integer rowNum = getNumeric(row, request.getSheet().getSound().getRow());
                 Integer ordinal = getNumeric(row, request.getSheet().getSound().getOrdinal());
+                Integer rank = getNumeric(row, request.getSheet().getSound().getRank());
+
                 byte[] payload = getPayload(ordinal,"sound");
 
-                Sound sound = service.add(ordinal,payload);
+                Sound sound = service.add(rowNum,ordinal,rank,payload);
 
                 results.add(sound);
             }
         }
 
-        Collection<IdentifierResponse> payload = modelMapper.map(results,List.class);
+        Collection<MediumDao> payload = modelMapper.map(results,List.class);
 
 
-        ApiResult<Collection<IdentifierResponse>> apiResult =
-                ApiResult.<Collection<IdentifierResponse>>builder()
+        ApiResult<Collection<MediumDao>> apiResult =
+                ApiResult.<Collection<MediumDao>>builder()
                         .payload(payload)
                         .build();
 

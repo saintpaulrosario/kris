@@ -2,24 +2,20 @@ package com.saint.kris.converter;
 
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.Payload;
+import com.saint.kris.entity.Word;
 import com.saint.kris.service.PayloadFacade;
 import com.saint.kris.web.request.Converter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
 @Component
 @RequiredArgsConstructor
 public class NumericalConverter implements org.springframework.core.convert.converter.Converter<String, Integer> {
-    private final PayloadFacade<Payload, PayloadDao> payloadFacade;
+    private final PayloadFacade<Word,Payload, PayloadDao> payloadFacade;
 
     public Map<String, Integer> convert(Converter converter) {
-
-        if(ObjectUtils.isEmpty(converter) ||ObjectUtils.isEmpty(converter.getPairs())){
-            return new HashMap<>();
-        }
 
         boolean isNumber = isNumber(converter.getPairs().values());
 
@@ -77,14 +73,12 @@ public class NumericalConverter implements org.springframework.core.convert.conv
 
     private String fetchByScriptAndOrdinal(Integer script, Integer ordinal){
         Payload payload =  payloadFacade.fetchByScriptandOrdinal(script,ordinal).orElseThrow();
-        //return payload.getValue();
-        return "";
+        return payload.getValue();
     }
 
     private String fetchByScriptAndValue(Integer script, String value){
-      // Payload payload =  payloadFacade.fetchByScriptAndValue(script,value).orElseThrow();
-      // return payload.getValue();
-        return "";
+       Payload payload =  payloadFacade.fetchByScriptAndValue(script,value).orElseThrow();
+       return payload.getValue();
     }
 
     private boolean isNumber(Collection<String> numbers){

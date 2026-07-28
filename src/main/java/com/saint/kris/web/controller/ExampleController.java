@@ -1,8 +1,12 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.Example;
+import com.saint.kris.entity.Word;
+import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
+import com.saint.kris.model.WordModel;
 import com.saint.kris.service.WordFacade;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
@@ -19,50 +23,36 @@ import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.*;
 
 @RestController
 @RequestMapping("example")
-@RequiredArgsConstructor
 @Slf4j
-public class ExampleController extends BaseLoader implements WordApi<Example, ExampleDao> {
+public class ExampleController extends WordApi<Example, ExampleDao> {
     private final WordFacade<Example,ExampleDao> service;
-    private final ModelMapper modelMapper;
+
+    public ExampleController(NumericalConverter numericalConverter, ModelMapper modelMapper, WordFacade<Example, ExampleDao> service) {
+        super(numericalConverter, modelMapper);
+        this.service = service;
+    }
+
 
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
-
-        Collection<Example> results = new ArrayList<>();
-        ColumRequest columns = request.getSheet();
-
-        for(Row row: sheet){
-            if(!isRowEmpty(row)){
-                int rowNum = getNumeric(row, columns.getExample().getRow());
-                int rank = getNumeric(row, columns.getExample().getRank());
-                int ordinal = getNumeric(row, columns.getExample().getOrdinal());
-                int script = getNumeric(row,columns.getScript().getOrdinal());
-                String text = getText(row,columns.getExample().getText());
-
-
-                log.info("adding example row: {} ordinal: {},  rank {} payload: {} script: {}",
-                        row,ordinal,rank,text, script);
-
-                Example example = service.add(rowNum, ordinal, script, text);
-                results.add(example);
-
-            }
+        Collection<WordModel> words = getModels(request);
+        Collection<Word> examples = new ArrayList<>();
+        for (WordModel model : words){
+           Word example =  service.add(model);
+           examples.add(example);
         }
-        Collection<ExampleDao> payloads = modelMapper.map(results,Collection.class);
-        ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
-        return null;
-        //return ResponseEntity.status(HttpStatus.OK).body(apiResult);
-    }
+        var apiResult = getApiResult(examples);
 
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
 
 
     @PutMapping("word")
@@ -91,7 +81,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
                 results.add(example);
             }
         }
-        Collection<ExampleDao> payloads = modelMapper.map(results,Collection.class);
+        Collection<ExampleDao> payloads = getModelMapper().map(results,Collection.class);
         ApiResult<Collection<ExampleDao>> apiResult = ApiResult.<Collection<ExampleDao>>builder().payload(payloads).build();
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
@@ -100,7 +90,7 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
 
 
     @PutMapping("image")
-    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> addImage(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<List<ExampleDao>>>> addImage(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
@@ -109,25 +99,17 @@ public class ExampleController extends BaseLoader implements WordApi<Example, Ex
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer imageOrdinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getSheet().getImage().getRank());
                 Integer exampleOrdinal = getNumeric(row,request.getSheet().getExample().getOrdinal());
 
-                Example example =  service.add(exampleOrdinal,imageOrdinal);
+                Example example =  service.add(exampleOrdinal,imageOrdinal,imageRank);
                 results.add(example);
             }
         }
 
-        Collection<IdentifierResponse> payload = modelMapper.map(results, Collection.class);
+        Collection<List<ExampleDao>> payload = getModelMapper().map(results, Collection.class);
 
-        for (IdentifierResponse item : payload) {
-            String url = ServletUriComponentsBuilder.fromCurrentContextPath()
-                    .path("/image/{sku}")
-                    .buildAndExpand(item.getSku())
-                    .toUriString();
-
-            item.setUrl(url);
-        }
-
-        ApiResult<Collection<IdentifierResponse>> apiResult = ApiResult.<Collection<IdentifierResponse>>builder()
+        ApiResult<Collection<List<ExampleDao>>> apiResult = ApiResult.<Collection<List<ExampleDao>>>builder()
                 .payload(payload)
                 .build();
 

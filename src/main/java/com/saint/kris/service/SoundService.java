@@ -32,17 +32,18 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
     }
 
     @Override
-    public Sound add(Integer ordinal,byte[] payload) {
+    public Sound add(Integer row,Integer ordinal,Integer rank, byte[] payload) {
 
         String checkSum = DigestUtils.md5DigestAsHex(payload);
         Long size = (long) payload.length;
         if(existByCheckSum(checkSum)){
-             return fetchEntity(ordinal).orElseThrow();
+             return fetchByOrdinalAndRank(ordinal,rank).orElseThrow();
         }else {
-             return fetchEntity(ordinal)
+             return fetchByOrdinalAndRank(ordinal,rank)
                     .orElse(soundRepository.save(Sound.builder()
                             .size(size)
                             .ordinal(ordinal)
+                            .rank(rank)
                             .payload(payload)
                             .size(size)
                             .checkSum(checkSum)
@@ -57,18 +58,14 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
     }
 
     @Override
-    public Optional<SoundDao> fetch(Integer ordinal) {
-        return soundRepository.findProjectedByOrdinal(ordinal);
-    }
-
-    @Override
-    public Optional<Sound> fetchEntity(Integer ordinal) {
-        return soundRepository.findByOrdinal(ordinal);
-    }
-
-    @Override
     public Optional<Sound> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        return soundRepository.fetchByOrdinalDialectAndType(ordinal,rank,dialect,"SOUND");
+        //return soundRepository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"SOUND");
+        return null;
+    }
+
+    @Override
+    public Optional<Sound> fetchByOrdinalAndRank(Integer ordinal, Integer rank) {
+        return soundRepository.findByOrdinalAndRankAndType(ordinal,rank,"SOUND");
     }
 
 }

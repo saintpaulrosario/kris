@@ -2,7 +2,6 @@ package com.saint.kris.service;
 
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
-import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,13 +11,13 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-@Getter
 @RequiredArgsConstructor
-public  abstract class PayloadFacade<P,V> {
-    private final BaseService services;
+public  abstract class PayloadFacade<W,P,V> {
+
 
     @Transactional
-    public abstract P add(Word word,Word script, Text text, Content content, String payload);
+    public abstract P add(@NonNull W word, @NonNull Word script, Word language, Word dialect, Text text,
+                                Content content, Integer row, String value, Integer rank, Integer root);
 
     public abstract Optional<P> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
 
@@ -35,6 +34,5 @@ public  abstract class PayloadFacade<P,V> {
 
     public abstract Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal);
 
-    public abstract P add(Word word, Word script, Text textEntity, String text);
-    public abstract Optional<P> fetchByOrdinalRankAndScript(Integer ordinal, Integer rank, Integer script);
+    public abstract Optional<Payload> fetchByScriptAndValue(Integer script, String value);
 }

@@ -3,49 +3,50 @@ package com.saint.kris.service;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.Types;
 import com.saint.kris.repository.PayloadRepository;
-import jakarta.validation.constraints.Positive;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @Slf4j
-public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
+@RequiredArgsConstructor
+public class PayloadService extends PayloadFacade<Word,Payload,PayloadDao> {
     private final PayloadRepository repository;
     private final MediumFacade<Sound, SoundDao> soundService;
 
-    public PayloadService(PayloadRepository repository, MediumFacade<Sound, SoundDao> soundService, BaseService service) {
-        super(service);
-        this.repository = repository;
-        this.soundService = soundService;
-    }
-
-
 
     @Override
-    public Payload add(Word word,Word script, Text text, Content content, String value) {
-        return fetchByOrdinalValueAndScript(content.getOrdinal(), value, script.getOrdinal())
-                    .orElseGet(()-> repository.save(Payload.builder()
+    public Payload add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, @NonNull Text text,
+                       @NonNull Content content, Integer row, String value, Integer rank, Integer root) {
+
+        Payload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal(),dialect.getOrdinal())
+                    .orElse(Payload.builder()
                             .ordinal(text.getOrdinal())
+                            .rank(rank)
                             .word(word)
                             .text(text)
-                                    .value(value)
                             .script(script)
                             .content(content)
-                            .build()));
-    }
+                            .value(value)
+                            .build());
 
-    private Optional<Payload> fetchByOrdinalValueAndScript(Integer ordinal, String value,Integer script) {
-        return repository.fetchByOrdinalValueAndScript(ordinal,value,script);
+        payload.getDialects().add(dialect);
+        payload.getLanguages().add(language);
+        payload = repository.save(payload);
+        return payload;
     }
 
     @Override
     public Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
-        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect,"WORD");
+        return repository.fetchByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect);
     }
 
     @Override
@@ -76,7 +77,8 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     @Override
     public Optional<Payload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect) {
-        return  repository.fetchByOrdinalRankLanguageAndDialect(ordinal,rank,language,dialect,"WORD");
+        //return  repository.fetchByOrdinalRankLanguageAndDialect(ordinal,rank,language,dialect,"WORD");
+        return null;
     }
 
     @Override
@@ -100,7 +102,8 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     @Override
     public Optional<Payload> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"WORD");
+        //return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"WORD");
+        return null;
     }
 
     @Override
@@ -109,14 +112,10 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
     }
 
     @Override
-    public Payload add(Word word, Word script, Text textEntity, String text) {
-        return null;
+    public Optional<Payload> fetchByScriptAndValue(Integer script, String value) {
+        return repository.fetchByScriptValueAndType(script, value,"WORD");
     }
 
-    @Override
-    public Optional<Payload> fetchByOrdinalRankAndScript(Integer ordinal, Integer rank, Integer script) {
-        return repository.fetchByOrdinalRankAndScript(ordinal,rank,script);
-    }
 
     public Payload update(Example example, int script, int language, int dialect, int ordinal, int rank) {
         try {

@@ -9,6 +9,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 
 @Entity
@@ -31,7 +32,7 @@ public class Example extends Word {
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
     @Setter
-    private Collection<Word> words = new ArrayList<>();
+    private Collection<Word> words = new HashSet<>();
 
     @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private Collection<Payload> examplePayloads = new ArrayList<>();
