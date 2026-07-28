@@ -33,7 +33,7 @@ public class BaseAudit {
     private LocalDateTime  lastModifiedDate;
 
     @CreatedBy
-    private LocalDateTime  createdBy;
+    private String createdBy;
 
     @LastModifiedBy
     private String lastModifiedBy;

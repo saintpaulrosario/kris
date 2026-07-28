@@ -2,6 +2,7 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ExampleTextDao;
 import com.saint.kris.dao.TextDao;
+import com.saint.kris.entity.Example;
 import com.saint.kris.entity.ExampleText;
 import com.saint.kris.service.TextFacade;
 import com.saint.kris.web.api.TextApi;
@@ -20,7 +21,7 @@ import java.util.UUID;
 @RequestMapping("text/example")
 @RequiredArgsConstructor
 public class ExampleTextController  implements TextApi<ExampleText, ExampleTextDao> {
-    private final TextFacade<ExampleText,ExampleTextDao> service;
+    private final TextFacade<Example,ExampleText,ExampleTextDao> service;
 
     @GetMapping("{identifier}")
     @Override

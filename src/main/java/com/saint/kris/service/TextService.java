@@ -12,7 +12,7 @@ import java.util.*;
 
 @Service
 @Getter
-public class TextService extends TextFacade<Text,TextDao> {
+public class TextService extends TextFacade<Word,Text,TextDao> {
    private final TextRepository repository;
 
 
@@ -45,8 +45,7 @@ public class TextService extends TextFacade<Text,TextDao> {
                         .script(script)
                 .build()));
 
-       Content content =  getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root);
-        text.getContents().add(content);
+       getServices().getContentService().add(word,script,language,dialect,text,row,payload,rank,root);
         return text;
     }
 

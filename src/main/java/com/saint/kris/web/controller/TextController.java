@@ -2,6 +2,7 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.exception.AppException;
 import com.saint.kris.service.TextFacade;
 import com.saint.kris.service.TextService;
@@ -21,7 +22,7 @@ import java.util.UUID;
 @RequestMapping("text")
 @RequiredArgsConstructor
 public class TextController implements TextApi<Text,TextDao> {
-    private final TextFacade<Text,TextDao> service;
+    private final TextFacade<Word,Text,TextDao> service;
 
     @GetMapping
     public ResponseEntity<ApiResult<Collection<TextDao>>> retrieveAll() {

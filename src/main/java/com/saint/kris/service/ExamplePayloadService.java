@@ -9,6 +9,7 @@ import jakarta.persistence.PersistenceException;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -19,7 +20,7 @@ import java.util.UUID;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, ExamplePayloadDao>{
+public class ExamplePayloadService extends  PayloadFacade<Example,ExamplePayload, ExamplePayloadDao>{
     private final ExamplePayloadRepository repository;
     private final MediumFacade<Sound, SoundDao> soundService;
 
@@ -27,34 +28,43 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
 
     @Override
-    public ExamplePayload add(Word word, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root) {
+    public ExamplePayload add(Example example, Word script, Word language, Word dialect, Text text, Content content, Integer row, String value, Integer rank, Integer root) {
 
         try {
-            ExamplePayload payload = fetchByOrdinalRankScript(word.getOrdinal(),rank, script.getOrdinal())
-                    .orElseGet(()-> repository.save(ExamplePayload.builder()
-                            .ordinal(word.getOrdinal())
+            ExamplePayload payload = fetchByOrdinalRankTypeScriptAndLanguage(example.getOrdinal(),rank, script.getOrdinal(),language.getOrdinal())
+                    .orElse(ExamplePayload.builder()
+                            .ordinal(example.getOrdinal())
                             .rank(rank)
-                            .word(word)
+                            .word(example)
                             .script(script)
                             .text(text)
                             .content(content)
-                                    .value(value)
-                                    .row(row)
-                            .build()));
+                            .value(value)
+                            .build());
 
+            payload.getLanguages().add(language);
+            payload.getDialects().add(dialect);
+            payload = repository.save(payload);
             return payload;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }
     }
 
-    private Optional<ExamplePayload> fetchByOrdinalRankScript(Integer ordinal, Integer rank, Integer script) {
-        return repository.findByOrdinalRankScriptAndType(ordinal,rank,script,"EXAMPLE");
+    private Optional<ExamplePayload> fetchByOrdinalRankTypeScriptAndLanguage(Integer ordinal, Integer rank, Integer script,Integer language) {
+        return repository.fetchByOrdinalRankTypeScriptAndLanguage(ordinal,rank,"WORD",script,language);
     }
+
+    private Optional<ExamplePayload> fetchByOrdinalRankScript(Integer ordinal, Integer rank, Integer script) {
+        //return repository.findByOrdinalRankScriptAndType(ordinal,rank,script,"EXAMPLE");
+        return null;
+    }
+
 
     @Override
     public Optional<ExamplePayload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
-        return repository.findByOrdinalRankScriptLanguageDialectAndType(ordinal,rank,script,language,dialect,"EXAMPLE");
+        //return repository.findByOrdinalRankScriptLanguageDialectAndType(ordinal,rank,script,language,dialect,"EXAMPLE");
+        return null;
     }
 
     @Override
@@ -108,7 +118,8 @@ public class ExamplePayloadService extends  PayloadFacade<ExamplePayload, Exampl
 
     @Override
     public Optional<ExamplePayload> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"EXAMPLE");
+        //return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"EXAMPLE");
+        return null;
     }
 
     @Override

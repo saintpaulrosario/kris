@@ -1,16 +1,16 @@
 package com.saint.kris.dao;
 
 import java.util.Collection;
+import java.util.List;
 
 public interface PayloadDao extends IdentifierDao {
-    Integer getRow();
     String getValue();
     Integer getRank();
     IdentifierDao getWord();
-    IdentifierDao getRoot();
+    //IdentifierDao getRoot();
     IdentifierDao getScript();
-    IdentifierDao getLanguage();
-    IdentifierDao getDialect();
+    Collection<IdentifierDao> getLanguages();
+    Collection<IdentifierDao> getDialects();
     IdentifierDao getText();
     IdentifierDao getContent();
     Collection<IdentifierDao> getSounds();

@@ -18,7 +18,7 @@ import java.util.UUID;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
+public class PayloadService extends PayloadFacade<Word,Payload,PayloadDao> {
     private final PayloadRepository repository;
     private final MediumFacade<Sound, SoundDao> soundService;
 
@@ -28,26 +28,25 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
                        @NonNull Content content, Integer row, String value, Integer rank, Integer root) {
 
         Payload payload = findByOrdinalRankScriptLanguageAndDialect(content.getOrdinal(),rank,script.getOrdinal(),language.getOrdinal(),dialect.getOrdinal())
-                    .orElseGet(()-> Payload.builder()
+                    .orElse(Payload.builder()
                             .ordinal(text.getOrdinal())
                             .rank(rank)
-                            .row(row)
                             .word(word)
                             .text(text)
                             .script(script)
-                            .language(language)
-                            .dialect(dialect)
                             .content(content)
                             .value(value)
                             .build());
 
-
+        payload.getDialects().add(dialect);
+        payload.getLanguages().add(language);
+        payload = repository.save(payload);
         return payload;
     }
 
     @Override
     public Optional<Payload> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
-        return repository.findByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect,"WORD");
+        return repository.fetchByOrdinalRankScriptLanguageAndDialect(ordinal, rank, script, language, dialect);
     }
 
     @Override
@@ -78,7 +77,8 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     @Override
     public Optional<Payload> fetchByOrdinalRankLanguageAndDialect(Integer ordinal, Integer rank, Integer language, Integer dialect) {
-        return  repository.fetchByOrdinalRankLanguageAndDialect(ordinal,rank,language,dialect,"WORD");
+        //return  repository.fetchByOrdinalRankLanguageAndDialect(ordinal,rank,language,dialect,"WORD");
+        return null;
     }
 
     @Override
@@ -102,7 +102,8 @@ public class PayloadService extends PayloadFacade<Payload,PayloadDao> {
 
     @Override
     public Optional<Payload> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"WORD");
+        //return repository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"WORD");
+        return null;
     }
 
     @Override

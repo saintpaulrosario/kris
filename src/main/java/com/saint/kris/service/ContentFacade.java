@@ -13,13 +13,13 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @Getter
-public abstract class ContentFacade<C,V> {
+public abstract class ContentFacade<W,C,V> {
     private final BaseService services;
 
     abstract Optional<C> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language);
 
-    @Transactional
-    abstract C add(Word word, Word script, Word language, Word dialect,
+    //@Transactional
+    abstract C add(W word, Word script, Word language, Word dialect,
                    Text text, Integer row, String body, Integer rank, Integer root);
 
     public abstract Optional<C> fetchByOrdinalAndScript(Integer ordinal, Integer script);

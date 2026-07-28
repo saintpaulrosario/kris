@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> {
+public class ExampleTextService extends TextFacade<Example,ExampleText, ExampleTextDao> {
     private final ExampleTextRepository repository;
 
     public ExampleTextService(BaseService services,ExampleTextRepository repository) {
@@ -22,14 +22,16 @@ public class ExampleTextService extends TextFacade<ExampleText, ExampleTextDao> 
 
 
     @Override
-    public ExampleText add(Word word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
+    public ExampleText add(Example example, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
         try {
-            ExampleText text = fetchByOrdinalAndScript(word.getOrdinal(), script.getOrdinal()).orElseGet(()-> repository.save(ExampleText.builder()
-                            .ordinal(word.getOrdinal()).word(word).script(script)
+            ExampleText text = fetchByOrdinalAndScript(example.getOrdinal(), script.getOrdinal())
+                    .orElseGet(()-> repository.save(ExampleText.builder()
+                            .ordinal(example.getOrdinal())
+                            .script(script)
+                                    .word(example)
                     .build()));
 
-           ExampleContent content =  getServices().getExampleContentService().add(word,script,language,dialect,text,row,payload,rank,root);
-           text.getContents().add(content);
+          getServices().getExampleContentService().add(example,script,language,dialect,text,row,payload,rank,root);
             return text;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);

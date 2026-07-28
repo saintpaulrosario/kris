@@ -4,6 +4,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -11,10 +12,11 @@ import java.util.UUID;
 
 @Getter
 @RequiredArgsConstructor
-public abstract class TextFacade<T,V> {
+public abstract class TextFacade<W,T,V> {
     private final BaseService services;
 
-    public abstract T add(Word word, Word script, Word language, Word dialect, Integer row,
+    @Transactional
+    public abstract T add(W word, Word script, Word language, Word dialect, Integer row,
                           String payload, Integer rank, Integer root);
 
     public abstract Optional<V> fetch(Integer ordinal);

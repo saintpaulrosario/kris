@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
+import com.saint.kris.model.WordModel;
 import com.saint.kris.repository.ExampleRepository;
 import jakarta.persistence.PersistenceException;
 import lombok.extern.slf4j.Slf4j;
@@ -28,24 +29,24 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
         this.repository = repository;
     }
 
-
     @Override
-    public Example add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect, Integer rank, String payload, Integer root) {
+    public Example add(WordModel model) {
         try {
-            log.info("Adding example with row={}, ordinal={}, script={}, language={}, dialect={}, rank={}, payload={}", row, ordinal, script, language, dialect, rank, payload);
+            Word wordEntity = getServices().getWordService().fetchEntity(model.getOrdinal()).orElseThrow();
+            Word scriptEntity = getServices().getWordService().fetchEntity(model.getScript()).orElseThrow();
+            Word languageEntity = getServices().getWordService().fetchEntity(model.getLanguage()).orElseThrow();
+            Word dialectEntity = getServices().getWordService().fetchEntity(model.getDialect()).orElseThrow();
 
-            Word scriptEntity = getServices().getWordService().fetchEntity(script).orElseThrow();
-
-            Example example = fetchEntity(ordinal)
+            Example example = fetchEntity(model.getOrdinal())
                     .orElseGet(()-> repository.save(Example.builder()
-                            .ordinal(ordinal)
-                            //.type("EXAMPLE")
+                            .ordinal(model.getOrdinal())
                             .build()));
 
+            example.getWords().add(wordEntity);
+            example = repository.save(example);
 
-
-           ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,
-                    null,null,row,payload,rank,root);
+            ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,
+                    languageEntity,dialectEntity, model.getRow(), model.getText(), model.getRank(), null);
 
             example.getTexts().add(text);
             return example;
@@ -145,4 +146,5 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     public Example fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
         return null;
     }
+
 }

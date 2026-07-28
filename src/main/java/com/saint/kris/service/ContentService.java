@@ -15,7 +15,7 @@ import java.util.*;
 
 @Service
 @Getter
-public class ContentService extends ContentFacade<Content,ContentDao> {
+public class ContentService extends ContentFacade<Word,Content,ContentDao> {
     private final ContentRepository contentRepository;
 
     public ContentService(BaseService services,ContentRepository contentRepository) {
@@ -23,6 +23,7 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
         this.contentRepository = contentRepository;
     }
 
+    @Transactional
     @Override
     public Content add(@NonNull Word word, @NonNull Word script, Word language, Word dialect,
                        Text text, Integer row, String body, Integer rank, Integer root) {
@@ -37,8 +38,7 @@ public class ContentService extends ContentFacade<Content,ContentDao> {
                         .build()));
 
 
-       Payload payload =  getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
-        content.getPayloads().add(payload);
+       getServices().getPayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
         return content;
     }
 

@@ -25,8 +25,9 @@ public interface SoundRepository extends JpaRepository<Sound, UUID> {
 
     Optional<Sound> findByOrdinalAndRankAndType(Integer ordinal, Integer rank, String sound);
 
-    @Query("""
-            select e from ExamplePayload e
-            where e.ordinal = ?1 and e.rank = ?2 and e.dialect.ordinal = ?3 and e.type = ?4""")
-    Optional<Sound> fetchByOrdinalRankDialectAndType(Integer ordinal, Integer rank, Integer dialect, String type);
+//    @Query("""
+//            select e from ExamplePayload e
+//            where e.ordinal = ?1 and e.rank = ?2 and e.dialect.ordinal = ?3 and e.type = ?4""")
+//    Optional<Sound> fetchByOrdinalRankDialectAndType(Integer ordinal, Integer rank, Integer dialect, String type);
+//}
 }

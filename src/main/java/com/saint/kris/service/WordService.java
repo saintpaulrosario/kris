@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
+import com.saint.kris.model.WordModel;
 import com.saint.kris.repository.WordRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -11,6 +12,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 
 import java.util.*;
@@ -28,41 +30,41 @@ public class WordService extends WordFacade<Word,WordDao> {
     }
 
     @Override
-    public Word add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
-                    Integer rank, String payload, Integer root) {
+    @Transactional
+    public Word add(WordModel model) {
         try {
-            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}", ordinal, script, language, dialect, row, payload);
+            log.info("Adding word with ordinal={}, scriptOrdinal={}, languageOrdinal={}, dialectOrdinal={}, rowNum={}, payload={}",
+                    model.getOrdinal(), model.getScript(), model.getLanguage(), model.getDialect(), model.getRow(), model.getText());
 
-            Word scriptEntity = fetchEntity(script).orElse(Word.builder()
-                    .ordinal(script)
+            Word scriptEntity = fetchEntity(model.getScript()).orElse(Word.builder()
+                    .ordinal(model.getScript())
                     .build());
 
             scriptEntity.getMaya().add(SCRIPT);
             scriptEntity = repository.save(scriptEntity);
 
-            Word languageEntity = fetchEntity(language).orElse(Word.builder()
-                    .ordinal(language)
+            Word languageEntity = fetchEntity(model.getLanguage()).orElse(Word.builder()
+                    .ordinal(model.getLanguage())
                     .build());
 
             languageEntity.getMaya().add(LANGUAGE);
             languageEntity = repository.save(languageEntity);
 
-            Word dialectEntity = fetchEntity(dialect).orElse(Word.builder()
-                    .ordinal(dialect)
+            Word dialectEntity = fetchEntity(model.getDialect()).orElse(Word.builder()
+                    .ordinal(model.getDialect())
                     .build());
 
             dialectEntity.getMaya().add(DIALECT);
             dialectEntity = repository.save(dialectEntity);
 
-            Word wordEntity = fetchEntity(ordinal).orElseGet(()-> repository.save(Word.builder()
-                    .ordinal(ordinal)
+            Word wordEntity = fetchEntity(model.getOrdinal()).orElseGet(()-> repository.save(Word.builder()
+                    .ordinal(model.getOrdinal())
                     .build()));
 
-            Text text = getServices().getTextService().add(wordEntity,scriptEntity,languageEntity,dialectEntity,row,payload,rank,root);
+            getServices().getTextService()
+                    .add(wordEntity,scriptEntity,languageEntity,dialectEntity, model.getRow(), model.getText(), model.getRank(), null);
 
-            wordEntity.getTexts().add(text);
             return wordEntity;
-
 
         } catch (DataIntegrityViolationException e) {
             throw new RuntimeException(e);
@@ -160,4 +162,5 @@ public class WordService extends WordFacade<Word,WordDao> {
     public Word fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
         throw new RuntimeException("operation not available");
     }
+
 }

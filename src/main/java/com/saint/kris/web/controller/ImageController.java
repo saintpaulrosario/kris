@@ -14,14 +14,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("image")
@@ -39,15 +37,15 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
     @Override
     public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Image> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
-                Integer rank = getNumeric(row,request.getColumns().getImage().getRank());
-                Integer rowNum = getNumeric(row,request.getColumns().getImage().getRow());
+                Integer ordinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer rank = getNumeric(row,request.getSheet().getImage().getRank());
+                Integer rowNum = getNumeric(row,request.getSheet().getImage().getRow());
                 byte[] payload = getPayload(ordinal,"image");
 
                 Image image = imageService.add(rowNum,ordinal,rank,payload);

@@ -12,11 +12,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 @RequiredArgsConstructor
-public  abstract class PayloadFacade<P,V> {
+public  abstract class PayloadFacade<W,P,V> {
 
 
     @Transactional
-    public abstract P add(@NonNull Word word, @NonNull Word script, Word language, Word dialect, Text text,
+    public abstract P add(@NonNull W word, @NonNull Word script, Word language, Word dialect, Text text,
                                 Content content, Integer row, String value, Integer rank, Integer root);
 
     public abstract Optional<P> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);

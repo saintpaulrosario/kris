@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class ExampleContentService extends ContentFacade<ExampleContent, ExampleContentDao> {
+public class ExampleContentService extends ContentFacade<Example,ExampleContent, ExampleContentDao> {
     private final ExampleContentRepository repository;
 
     public ExampleContentService(BaseService services, ExampleContentRepository repository) {
@@ -26,8 +26,7 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
 
 
     @Override
-    public ExampleContent add(Word word, Word script, Word language, Word dialect, Text text, Integer row, String body, Integer rank, Integer root) {
-
+   public ExampleContent add(Example word, Word script, Word language, Word dialect, Text text, Integer row, String body, Integer rank, Integer root) {
         try {
             ExampleContent content = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
                     .orElseGet(()-> repository.save(ExampleContent.builder()
@@ -38,13 +37,11 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
                             .word(word)
                             .build()));
 
-           ExamplePayload payload = getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
-            content.getPayloads().add(payload);
+             getServices().getExamplePayloadService().add(word,script,language,dialect,text,content,row,body,rank,root);
             return content;
         } catch (PersistenceException e) {
             throw new RuntimeException(e);
         }
-
     }
 
 
@@ -82,4 +79,5 @@ public class ExampleContentService extends ContentFacade<ExampleContent, Example
     public Optional<ExampleContent> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
         return repository.findByOrdinalScriptLanguageAndType(ordinal,script,language,"EXAMPLE");
     }
+
 }

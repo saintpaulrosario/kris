@@ -1,0 +1,16 @@
+package com.saint.kris.model;
+
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+public class WordModel {
+    private Integer row;
+    private Integer ordinal;
+    private Integer rank;
+    private Integer script;
+    private Integer language;
+    private Integer dialect;
+    private String text;
+}

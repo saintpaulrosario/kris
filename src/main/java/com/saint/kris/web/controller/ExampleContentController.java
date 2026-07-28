@@ -1,6 +1,7 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.ExampleContentDao;
+import com.saint.kris.entity.Example;
 import com.saint.kris.entity.ExampleContent;
 import com.saint.kris.service.ContentFacade;
 import com.saint.kris.web.api.ContentApi;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @RequestMapping("content/example")
 @RequiredArgsConstructor
 public class ExampleContentController implements ContentApi<ExampleContent, ExampleContentDao> {
-    private final ContentFacade<ExampleContent, ExampleContentDao> service;
+    private final ContentFacade<Example,ExampleContent, ExampleContentDao> service;
 
     @GetMapping("{identifier}")
     @Override

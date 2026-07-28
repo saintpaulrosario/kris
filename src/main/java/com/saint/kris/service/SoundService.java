@@ -59,7 +59,8 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
 
     @Override
     public Optional<Sound> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        return soundRepository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"SOUND");
+        //return soundRepository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"SOUND");
+        return null;
     }
 
     @Override

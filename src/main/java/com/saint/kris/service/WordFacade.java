@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.entity.Example;
 import com.saint.kris.model.Types;
+import com.saint.kris.model.WordModel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -15,10 +16,6 @@ import java.util.UUID;
 @Getter
 public abstract class WordFacade<T,V> {
     private final BaseService services;
-
-    @Transactional
-    public abstract T add(Integer row, Integer ordinal, Integer script, Integer language, Integer dialect,
-                          Integer rank, String payload, Integer root);
 
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);
@@ -40,4 +37,6 @@ public abstract class WordFacade<T,V> {
 
     public  abstract T add(Integer ordinal,Integer mediumOrdinal, Integer mediumRank);
     public abstract T fetchByOrdinalRankAndDialect(Integer ordinal,Integer rank, Integer dialect);
+
+    public abstract T add(WordModel model);
 }

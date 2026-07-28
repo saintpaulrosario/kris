@@ -7,12 +7,14 @@ import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
+import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.BaseLoader;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.IdentifierResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
@@ -30,46 +32,28 @@ import java.util.*;
 @RestController
 @RequestMapping("word")
 @Slf4j
-@RequiredArgsConstructor
-public class WordController extends BaseLoader implements WordApi<Word,WordDao> {
-    private final ModelMapper modelMapper;
+public class WordController extends WordApi<Word,WordDao> {
     private final WordFacade<Word,WordDao> wordService;
     private final MediumFacade<Image, ImageDao> imageService;
-    private final ApplicationEventPublisher eventPublisher;
-    private final NumericalConverter numericalConverter;
+
+    public WordController(NumericalConverter numericalConverter, ModelMapper modelMapper, WordFacade<Word, WordDao> wordService, MediumFacade<Image, ImageDao> imageService) {
+        super(numericalConverter, modelMapper);
+        this.wordService = wordService;
+        this.imageService = imageService;
+    }
+
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<WordDao>>> add(@RequestBody DocumentRequest request) {
-        // get the script sheet
-
-        Sheet words = getByName(request.getName(), request.getLanguage(), request.getVersion());
+    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getModels(request);
         Collection<Word> results = new ArrayList<>();
-        ColumRequest columRequest = request.getColumns();
-        Map<String,Integer> conversion = numericalConverter.convert(request.getConverter());
-        NumberSystem system = request.getConverter().getNumberSystem();
-            for(Row word : words){
-                if(!isRowEmpty(word)){
-                    Integer row = getNumeric(word, columRequest.getWord().getRow(),conversion,system);
-                    Integer ordinal = getNumeric(word, columRequest.getWord().getOrdinal(),conversion,system);
-                    Integer script = getNumeric(word, columRequest.getScript().getOrdinal(),conversion,system);
-                    Integer language = getNumeric(word, columRequest.getLanguage().getOrdinal(),conversion,system);
-                    Integer dialect = getNumeric(word, columRequest.getDialect().getOrdinal(),conversion,system);
-                    Integer rank = getNumeric(word, columRequest.getWord().getRank(),conversion,system);
-                    Integer root = getOptionalNumeric(word,columRequest.getWord().getRoot(),conversion,system);
-                    String text = getText(word, columRequest.getWord().getText());
+        for(WordModel model: models){
+           Word word =  wordService.add(model);
+           results.add(word);
+        }
 
-                    Word result = wordService.add(row, ordinal, script, language, dialect, rank, text,root);
-                    results.add(result);
-                }
-            }
-
-        Collection<WordDao> payloads = modelMapper.map(results, List.class);
-
-        ApiResult<Collection<WordDao>> apiResult = ApiResult.<Collection<WordDao>>builder()
-                .success(true)
-                .payload(payloads)
-                .build();
+        var apiResult = getApiResult(results);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
@@ -119,22 +103,21 @@ public class WordController extends BaseLoader implements WordApi<Word,WordDao> 
     @Override
     @PutMapping("image")
     public ResponseEntity<ApiResult<Collection<List<WordDao>>>> addImage(@RequestBody DocumentRequest request) {
-        Sheet sheet = getByName(request.getName(), request.getLanguage(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Word> results = new ArrayList<>();
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getColumns().getWord().getOrdinal());
-                Integer imageOrdinal = getNumeric(row,request.getColumns().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getColumns().getImage().getRank());
-
+                Integer ordinal = getNumeric(row,request.getSheet().getWord().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer imageRank = getNumeric(row,request.getSheet().getImage().getRank());
 
                 Word word =  wordService.add(ordinal,imageOrdinal,imageRank);
                 results.add(word);
             }
         }
 
-        Collection<List<WordDao>> payload = modelMapper.map(results, Collection.class);
+        Collection<List<WordDao>> payload = getModelMapper().map(results, Collection.class);
 
         ApiResult<Collection<List<WordDao>>> apiResult = ApiResult.<Collection<List<WordDao>>>builder()
                 .payload(payload)

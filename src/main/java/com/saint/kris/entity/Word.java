@@ -17,7 +17,7 @@ import java.util.Set;
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
         @UniqueConstraint(name = "uc_word_ordinal_type_maya", columnNames = {"ordinal", "type","maya"}),
-//        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
+        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
 })
 
 @Getter
@@ -62,5 +62,8 @@ public class Word extends Identifier {
             inverseJoinColumns = @JoinColumn(name = "image_id"))
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<Definition> definitions = new ArrayList<>();
 
 }
