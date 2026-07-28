@@ -2,24 +2,18 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.Types;
-import com.saint.kris.repository.TextRepository;
+import com.saint.kris.repository.facade.TextRepositoryFacade;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
-@Service
-@Getter
+
+@RequiredArgsConstructor
 public class TextService extends TextFacade<Word,Text,TextDao> {
-   private final TextRepository repository;
-
-
-    public TextService(BaseService services,TextRepository repository) {
-        super(services);
-        this.repository = repository;
-    }
+   private final TextRepositoryFacade<Text,TextDao> repository;
 
 
     /***
@@ -36,7 +30,7 @@ public class TextService extends TextFacade<Word,Text,TextDao> {
      */
     @Transactional
     @Override
-    public Text add(Word word, Word script, Word language, Word dialect, Integer row,
+    public Text add(Word word, Script script, Language language, Dialect dialect, Integer row,
                     String payload, Integer rank, Integer root) {
 
         Text text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElseGet(()-> repository.save(Text.builder()

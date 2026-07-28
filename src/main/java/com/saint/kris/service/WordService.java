@@ -4,30 +4,26 @@ import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.repository.WordRepository;
+import com.saint.kris.repository.facade.WordRepositoryFacade;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
+import org.springframework.data.web.PagedModel;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
 import static com.saint.kris.model.Types.*;
 
-@Service
 @Slf4j
+@RequiredArgsConstructor
 public class WordService extends WordFacade<Word,WordDao> {
-    private final WordRepository repository;
+    private final WordRepositoryFacade<Word,WordDao> repository;
 
-    public WordService(BaseService services, WordRepository wordRepository) {
-        super(services);
-        this.repository = wordRepository;
-    }
 
     @Override
     @Transactional
@@ -81,21 +77,6 @@ public class WordService extends WordFacade<Word,WordDao> {
         return repository.findProjectedBySkuAndType(sku,"WORD");
     }
 
-    @Override
-    public Collection<WordDao> fetchAll() {
-        return repository.findAllProjectedByType("WORD");
-    }
-
-    @Override
-    public Page<WordDao> fetchAllByMaya(Types maya,Integer page, Integer size) {
-        Pageable pageable = PageRequest.of(
-                page,
-                size,
-                Sort.by("createdDate").descending()
-        );
-        return repository.findAllProjectedByTypeAndMaya(pageable,"WORD",Set.of(maya));
-    }
-
 
     @Override
     public Optional<Word> fetchEntity(Integer ordinal) {
@@ -107,17 +88,10 @@ public class WordService extends WordFacade<Word,WordDao> {
         return repository.findBySkuAndType(sku,"WORD");
     }
 
-    public Optional<Word> fetchEntityByType(Integer ordinal, Collection<Types> types) {
-        return repository.findByOrdinalAndMaya(ordinal,types);
-    }
-
-    public Optional<Word> fetchEntityByType(Integer ordinal, Types type) {
-        return repository.findByOrdinalAndMaya(ordinal,Set.of(type));
-    }
 
 
     @Override
-    public Page<WordDao> fetchAll(Integer page, Integer size) {
+    public PagedModel<WordDao> fetchAll(Integer page, Integer size) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,

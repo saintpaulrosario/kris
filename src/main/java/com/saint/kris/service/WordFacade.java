@@ -6,22 +6,20 @@ import com.saint.kris.model.WordModel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.web.PagedModel;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
+@Service
 @RequiredArgsConstructor
-@Getter
 public abstract class WordFacade<T,V> {
-    private final BaseService services;
 
     public abstract Optional<V> fetch(Integer ordinal);
     public abstract Optional<V> fetch(UUID sku);
-    public abstract Collection<V> fetchAll();
-
-    public abstract Page<V> fetchAllByMaya(Types maya,Integer page, Integer size);
 
    public abstract Optional<T> fetchEntity(Integer ordinal);
    public abstract Optional<T> fetchEntity(UUID sku);

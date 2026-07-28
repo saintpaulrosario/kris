@@ -1,41 +1,39 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.ExampleDao;
+import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.repository.ExampleRepository;
+import com.saint.kris.repository.facade.WordRepositoryFacade;
 import jakarta.persistence.PersistenceException;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.dialect.Dialect;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
-import static com.saint.kris.model.Types.EXAMPLE;
-
-@Service
-@Slf4j
+@RequiredArgsConstructor
 public class ExampleService extends WordFacade<Example,ExampleDao> {
-    private final ExampleRepository repository;
+    private final WordRepositoryFacade<Example,ExampleDao> repository;
+    private final WordFacade<Word,Text> wordService;
+    private final WordFacade<Script, ScriptDao> scriptService;
+    private final WordFacade<Language, LanguageDao> languageService;
+    private final WordFacade<Dialect, DialectDao> dialectService;
+    private final TextFacade<Example,ExampleText, ExampleTextDao> textService;
 
-    public ExampleService(BaseService services, ExampleRepository repository) {
-        super(services);
-        this.repository = repository;
-    }
+
 
     @Override
     public Example add(WordModel model) {
         try {
-            Word wordEntity = getServices().getWordService().fetchEntity(model.getOrdinal()).orElseThrow();
-            Word scriptEntity = getServices().getWordService().fetchEntity(model.getScript()).orElseThrow();
-            Word languageEntity = getServices().getWordService().fetchEntity(model.getLanguage()).orElseThrow();
-            Word dialectEntity = getServices().getWordService().fetchEntity(model.getDialect()).orElseThrow();
+            Word wordEntity = wordService.fetchEntity(model.getOrdinal()).orElseThrow();
+            Script scriptEntity = scriptService.fetchEntity(model.getScript()).orElseThrow();
+            Language languageEntity = languageService.fetchEntity(model.getLanguage()).orElseThrow();
+            Word dialectEntity = dialectService.fetchEntity(model.getDialect()).orElseThrow();
 
             Example example = fetchEntity(model.getOrdinal())
                     .orElseGet(()-> repository.save(Example.builder()
@@ -45,7 +43,7 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
             example.getWords().add(wordEntity);
             example = repository.save(example);
 
-            ExampleText text = getServices().getExampleTextService().add(example,scriptEntity,
+            ExampleText text = textService.add(example,scriptEntity,
                     languageEntity,dialectEntity, model.getRow(), model.getText(), model.getRank(), null);
 
             example.getTexts().add(text);

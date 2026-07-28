@@ -13,10 +13,9 @@ import java.util.UUID;
 @Getter
 @RequiredArgsConstructor
 public abstract class TextFacade<W,T,V> {
-    private final BaseService services;
 
     @Transactional
-    public abstract T add(W word, Word script, Word language, Word dialect, Integer row,
+    public abstract T add(W word, Script script, Language language, Dialect dialect, Integer row,
                           String payload, Integer rank, Integer root);
 
     public abstract Optional<V> fetch(Integer ordinal);

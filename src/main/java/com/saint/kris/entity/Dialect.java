@@ -1,0 +1,25 @@
+package com.saint.kris.entity;
+
+import jakarta.persistence.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+
+import java.util.ArrayList;
+import java.util.Collection;
+
+
+@Entity
+@Getter
+@SuperBuilder
+@NoArgsConstructor
+@DiscriminatorValue("DIALECT")
+public class Dialect extends Word {
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "dialect_languages",
+            joinColumns = @JoinColumn(name = "dialect_id"),
+            inverseJoinColumns = @JoinColumn(name = "language_id"))
+    @Builder.Default
+    private Collection<Language> languages = new ArrayList<>();
+}

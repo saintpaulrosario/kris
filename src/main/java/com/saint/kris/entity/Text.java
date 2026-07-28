@@ -28,9 +28,6 @@ public class Text extends Identifier {
     @EqualsAndHashCode.Include
     private String type;
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "script_id", nullable = false)
-    private Word script;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
@@ -40,4 +37,7 @@ public class Text extends Identifier {
     @Builder.Default
     private Collection<Content> contents = new ArrayList<>();
 
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "script_id", nullable = false)
+    private Script script;
 }

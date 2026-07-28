@@ -3,10 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.DefinitionContentDao;
 import com.saint.kris.dao.DefinitionDao;
 import com.saint.kris.dao.DefinitionTextDao;
-import com.saint.kris.entity.Definition;
-import com.saint.kris.entity.DefinitionContent;
-import com.saint.kris.entity.DefinitionText;
-import com.saint.kris.entity.Word;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.DefinitionTextRepository;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +23,7 @@ public class DefinitionTextService extends TextFacade<Definition,DefinitionText,
     }
 
     @Override
-    public DefinitionText add(Definition word, Word script, Word language, Word dialect, Integer row, String payload, Integer rank, Integer root) {
+    public DefinitionText add(Definition word, Script script, Language language, Dialect dialect, Integer row, String payload, Integer rank, Integer root) {
         DefinitionText text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
                 .orElseGet(()-> repository.save(DefinitionText.builder()
                                 .ordinal(word.getOrdinal())
