@@ -3,6 +3,7 @@ package com.saint.kris.web.controller;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
@@ -16,6 +17,7 @@ import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.IdentifierResponse;
+import com.saint.kris.web.response.WordResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
@@ -29,6 +31,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.*;
 
@@ -38,11 +41,13 @@ import java.util.*;
 public class WordController extends WordApi<Word,WordDao> {
     private final WordFacade<Word,WordDao> wordService;
     private final MediumFacade<Image, ImageDao> imageService;
+    private final ModelMapper modelMapper;
 
-    public WordController(NumericalConverter numericalConverter, ModelMapper modelMapper, WordFacade<Word, WordDao> wordService, MediumFacade<Image, ImageDao> imageService) {
-        super(numericalConverter, modelMapper);
+    public WordController(NumericalConverter numericalConverter, WordFacade<Word, WordDao> wordService, MediumFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
+        super(numericalConverter);
         this.wordService = wordService;
         this.imageService = imageService;
+        this.modelMapper = modelMapper;
     }
 
 
@@ -56,7 +61,30 @@ public class WordController extends WordApi<Word,WordDao> {
            results.add(word);
         }
 
-        var apiResult = getApiResult(results);
+        Collection<IdentifierResponse> responses =  modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierResponse>>() {}.getType()
+        );
+
+
+        for(IdentifierResponse response: responses){
+
+            String uri = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{sku}")
+                    .buildAndExpand(response.getSku())
+                    .toUriString();
+//            String uri = ServletUriComponentsBuilder
+//                    .fromCurrentContextPath()
+//                    .path("/api/words")
+//                    .path(response.getSku().toString())
+//                    .toUriString();
+        }
+
+        var apiResult =  ApiResult.<Collection<IdentifierResponse>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
@@ -70,6 +98,7 @@ public class WordController extends WordApi<Word,WordDao> {
             @RequestParam(name = "maya",required = false) Types maya
     ) {
         PagedModel<WordDao>  payloads = wordService.fetchAll(page,size);
+
 
         ApiResult<PagedModel<WordDao>> apiResult = ApiResult.<PagedModel<WordDao>>builder()
                 .payload(payloads)
@@ -115,7 +144,7 @@ public class WordController extends WordApi<Word,WordDao> {
             }
         }
 
-        Collection<List<WordDao>> payload = getModelMapper().map(results, Collection.class);
+        Collection<List<WordDao>> payload = modelMapper.map(results, Collection.class);
 
         ApiResult<Collection<List<WordDao>>> apiResult = ApiResult.<Collection<List<WordDao>>>builder()
                 .payload(payload)

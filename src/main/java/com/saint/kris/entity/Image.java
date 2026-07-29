@@ -21,7 +21,7 @@ public class Image extends Medium {
     @ManyToMany(mappedBy = "images", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private Collection<Word> words = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "exampleImages", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(mappedBy = "images", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private Collection<Example> examples = new ArrayList<>();
 
 }

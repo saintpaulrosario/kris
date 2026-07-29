@@ -14,15 +14,15 @@ import java.util.UUID;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class PayloadService extends PayloadFacade<Word,Payload,PayloadDao> {
-    private final PayloadRepositoryFacade<Payload,PayloadDao> repository;
+public class PayloadService extends PayloadFacade<Word, WordPayload,PayloadDao> {
+    private final PayloadRepositoryFacade<WordPayload,PayloadDao> repository;
     private final MediumFacade<Sound, SoundDao> soundService;
 
 
     @Override
-    public Payload add(Word word,Script script, Text text, Content content, String value) {
-        Payload payload = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
-                .orElse(Payload.builder()
+    public WordPayload add(Word word, Script script, Text text, Content content, String value) {
+        WordPayload wordPayload = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
+                .orElse(WordPayload.builder()
                         .ordinal(word.getOrdinal())
                         .word(word)
                         .text(text)
@@ -31,18 +31,18 @@ public class PayloadService extends PayloadFacade<Word,Payload,PayloadDao> {
                         .value(value)
                         .build());
 
-        payload = repository.save(payload);
-        return payload;
+        wordPayload = repository.save(wordPayload);
+        return wordPayload;
     }
 
 
     @Override
-    public Optional<Payload> fetchEntity(UUID sku) {
+    public Optional<WordPayload> fetchEntity(UUID sku) {
         return Optional.empty();
     }
 
     @Override
-    public Optional<Payload> fetchEntity(Integer ordinal) {
+    public Optional<WordPayload> fetchEntity(Integer ordinal) {
         return Optional.empty();
     }
 
@@ -57,7 +57,7 @@ public class PayloadService extends PayloadFacade<Word,Payload,PayloadDao> {
     }
 
     @Override
-    public Optional<Payload> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+    public Optional<WordPayload> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
         return Optional.empty();
     }
 

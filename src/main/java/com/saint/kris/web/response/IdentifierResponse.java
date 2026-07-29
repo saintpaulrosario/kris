@@ -13,4 +13,5 @@ public class IdentifierResponse {
     private Integer ordinal;
     private LocalDateTime createdDate;
     private LocalDateTime  lastModifiedDate;
+    private String url;
 }
