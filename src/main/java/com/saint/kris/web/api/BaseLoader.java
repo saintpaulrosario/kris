@@ -1,10 +1,16 @@
 package com.saint.kris.web.api;
 
+import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.web.request.ColumRequest;
+import com.saint.kris.web.response.ApiResult;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.apache.poi.ss.usermodel.*;
+import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +26,7 @@ import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
 @Slf4j
+@Getter
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
 public abstract class BaseLoader {
 
@@ -53,6 +60,20 @@ public abstract class BaseLoader {
         }
         throw new RuntimeException("row not found");
     }
+
+//    public
+//
+//    public ApiResult<Object> getApiResult(Object dto) {
+//        Object payload =  modelMapper.map(
+//                dto,
+//                new TypeToken<Object>() {}.getType()
+//        );
+//
+//        return ApiResult.<Object>builder()
+//                .success(true)
+//                .payload(payload)
+//                .build();
+//    }
 
 
     public boolean isRowEmpty(Row row) {

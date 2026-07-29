@@ -7,29 +7,14 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
+import java.util.*;
 
 @Entity
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-public class Example extends Word {
+public class Example extends Instruction {
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
-            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "example_word",
-            joinColumns = @JoinColumn(name = "example_id"),
-            inverseJoinColumns = @JoinColumn(name = "word_id"))
-    @Builder.Default
-    @Setter
-    private Collection<Word> words = new HashSet<>();
-
-    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST,
-            CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    private Collection<Payload> examplePayloads = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
@@ -37,6 +22,18 @@ public class Example extends Word {
             joinColumns = @JoinColumn(name = "example_id"),
             inverseJoinColumns = @JoinColumn(name = "image_id"))
     @Setter
-    private Collection<Image> exampleImages = new ArrayList<>();
+    private Collection<Image> images = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "Example_word",
+            joinColumns = @JoinColumn(name = "example_id"),
+            inverseJoinColumns = @JoinColumn(name = "words_id"))
+    private Collection<Word> words = new ArrayList<>();
+
+    @OneToMany(mappedBy = "example", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<ExamplePayload> payloads = new ArrayList<>();
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "trait_id")
+    private Trait trait;
 }

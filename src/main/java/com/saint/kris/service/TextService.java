@@ -38,31 +38,31 @@ public class TextService extends TextFacade<Word,Text,TextDao> {
 
     @Override
     public Optional<TextDao> fetch(Integer ordinal){
-        return repository.findProjectedByOrdinalAndType(ordinal,"WORD");
+        return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
     public Collection<TextDao> fetchAll() {
-        return repository.findAllProjectedByType("WORD");
+        return repository.findAllProjectedBy();
     }
 
     @Override
     public Optional<TextDao> fetch(UUID sku) {
-        return repository.findProjectedBySkuAndType(sku,"WORD");
+        return repository.findProjectedBySku(sku);
     }
 
     @Override
     public Optional<Text> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinalAndType(ordinal,"WORD");
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override
     public Optional<Text> fetchEntity(UUID sku) {
-        return repository.findBySkuAndType(sku,"WORD");
+        return repository.findBySku(sku);
     }
 
     @Override
     public Optional<Text> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return repository.findByOrdinalAndScriptAndType(ordinal,script,"WORD");
+        return repository.findByOrdinalAndScript(ordinal,script);
     }
 }

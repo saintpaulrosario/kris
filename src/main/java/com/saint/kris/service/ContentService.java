@@ -15,7 +15,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class ContentService extends ContentFacade<Word,Content,ContentDao> {
     private final ContentRepositoryFacade<Content,ContentDao> repository;
-    private final PayloadFacade<Word,Payload, PayloadDao> payloadService;
+    private final PayloadFacade<Word, WordPayload, PayloadDao> payloadService;
 
 
     @Transactional

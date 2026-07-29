@@ -34,7 +34,7 @@ public class Content extends Identifier {
     private Script script;
 
     @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    private Collection<Payload> payloads = new ArrayList<>();
+    private Collection<WordPayload> wordPayloads = new ArrayList<>();
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)

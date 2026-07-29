@@ -34,9 +34,8 @@ import java.util.*;
 
 @Getter
 @RequiredArgsConstructor
-public abstract class WordApi<E, D> extends BaseLoader {
+public abstract class WordApi<E, D> extends  BaseLoader {
     private final NumericalConverter numericalConverter;
-    private final ModelMapper modelMapper;
 
     @Tag(name = "word", description = "add new word or example")
     @Operation(summary = "add",
@@ -77,7 +76,7 @@ public abstract class WordApi<E, D> extends BaseLoader {
        Map<String,Integer> conversion = null;
        NumberSystem system = null;
        if(!ObjectUtils.isEmpty(request.getConverter())){
-           conversion = numericalConverter.convert(request.getConverter());
+           conversion = getNumericalConverter().convert(request.getConverter());
            system = request.getConverter().getNumberSystem();
        }
        for(Row row : sheet){
@@ -98,18 +97,5 @@ public abstract class WordApi<E, D> extends BaseLoader {
        }
        return results;
    }
-
-
-    public ApiResult<Collection<IdentifierResponse>> getApiResult(Collection<Word> words) {
-        Collection<IdentifierResponse> payload =  modelMapper.map(
-                words,
-                new TypeToken<Collection<IdentifierResponse>>() {}.getType()
-        );
-
-        return ApiResult.<Collection<IdentifierResponse>>builder()
-                .success(true)
-                .payload(payload)
-                .build();
-    }
 
 }

@@ -13,7 +13,7 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-public abstract class TextFacade<W extends Word,E extends Text ,D extends TextDao> {
+public abstract class TextFacade<W extends Instruction,E extends Text ,D extends TextDao> {
 
     //@Transactional
     public abstract E add(W word, Script script, String payload);

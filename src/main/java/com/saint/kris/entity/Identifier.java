@@ -31,6 +31,9 @@ public class Identifier extends BaseAudit{
     @EqualsAndHashCode.Include
     private Integer ordinal;
 
+    @Transient
+    private String url;
+
     @PrePersist
     public  void prePersist(){
         this.sku = UUID.randomUUID();
