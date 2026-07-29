@@ -13,5 +13,4 @@ public class DocumentRequest {
     private Integer version;
     private Converter converter;
     private ColumRequest sheet;
-    private ColumRequest reference;
 }

@@ -20,29 +20,30 @@ import java.util.Collection;
         name = "type",
         discriminatorType = DiscriminatorType.STRING
 )
-@DiscriminatorValue("WORD")
 public class Content extends Identifier {
 
     @Column(insertable=false, updatable=false)
     private String type;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "text_id",nullable = false)
     private Text text;
 
+    @ManyToOne(cascade = {CascadeType.ALL},fetch = FetchType.LAZY)
+    @JoinColumn(name = "script_id",nullable = false)
+    private Script script;
+
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    private Collection<Payload> payloads = new ArrayList<>();
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
-    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Collection<Payload> payloads = new ArrayList<>();
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "script_id", nullable = false)
-    private Script script;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST,
+            CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "content_language",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))

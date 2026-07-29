@@ -11,28 +11,15 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-@RequiredArgsConstructor
-public  abstract class PayloadFacade<W,P,V> {
+
+public  abstract class PayloadFacade<W,E,D> {
 
 
     @Transactional
-    public abstract P add(@NonNull W word, @NonNull Word script, Word language, Word dialect, Text text,
-                                Content content, Integer row, String value, Integer rank, Integer root);
-
-    public abstract Optional<P> findByOrdinalRankScriptLanguageAndDialect(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
-
-    public abstract Optional<P> fetchEntity(UUID sku);
-    public abstract Optional<P> fetchEntity(Integer ordinal);
-    public abstract Optional<V> fetch(UUID sku);
-    public abstract Optional<V> fetch(Integer ordinal);
-    public abstract Collection<V> fetchAll();
-    public abstract Optional<P> fetchByOrdinalRankLanguageAndDialect(Integer word, Integer wordRank, Integer language, Integer dialect);
-
-    @Transactional
-    public abstract P add(Integer ordinal, Integer rank, Integer soundOrdinal, Integer soundRank, Integer dialect);
-    public  abstract Optional<P> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect);
-
-    public abstract Optional<Payload> fetchByScriptandOrdinal(Integer script, Integer ordinal);
-
-    public abstract Optional<Payload> fetchByScriptAndValue(Integer script, String value);
+    public abstract E add(W word,Script script, Text text, Content content, String value);
+    public abstract Optional<E> fetchEntity(UUID sku);
+    public abstract Optional<E> fetchEntity(Integer ordinal);
+    public abstract Optional<D> fetch(UUID sku);
+    public abstract Optional<D> fetch(Integer ordinal);
+    public abstract Optional<Payload> fetchByOrdinalAndScript(Integer ordinal, Integer script);
 }

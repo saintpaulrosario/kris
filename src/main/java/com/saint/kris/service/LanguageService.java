@@ -1,24 +1,33 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguageDao;
-import com.saint.kris.entity.Example;
-import com.saint.kris.entity.Language;
-import com.saint.kris.model.Types;
-import com.saint.kris.model.WordModel;
+import com.saint.kris.dao.ScriptDao;
+import com.saint.kris.dao.TextDao;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.LanguageRepository;
-import org.springframework.data.domain.Page;
+import com.saint.kris.repository.facade.WordRepositoryFacade;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.web.PagedModel;
+import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Service
+@RequiredArgsConstructor
 public class LanguageService extends WordFacade<Language, LanguageDao>{
     private final LanguageRepository repository;
+    private final WordFacade<Script, ScriptDao> scriptService;
+    private final TextFacade<Word, Text, TextDao> textService;
 
-    public LanguageService(BaseService services, LanguageRepository repository) {
-        super(services);
-        this.repository = repository;
+    @Override
+    public Language add(Integer ordinal, Integer script, String payload) {
+        Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
+        Language entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Language.builder()
+                        .ordinal(ordinal)
+                .build()));
+        textService.add(entity,scriptEntity,payload);
+        return entity;
     }
 
     @Override
@@ -28,18 +37,9 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
 
     @Override
     public Optional<LanguageDao> fetch(UUID sku) {
-        return Optional.empty();
+        return repository.findProjectedBySku(sku);
     }
 
-    @Override
-    public Collection<LanguageDao> fetchAll() {
-        return List.of();
-    }
-
-    @Override
-    public Page<LanguageDao> fetchAllByMaya(Types maya, Integer page, Integer size) {
-        return null;
-    }
 
     @Override
     public Optional<Language> fetchEntity(Integer ordinal) {
@@ -52,37 +52,8 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
     }
 
     @Override
-    public Page<LanguageDao> fetchAll(Integer page, Integer size) {
+    public PagedModel<LanguageDao> fetchAll(Integer page, Integer size) {
         return null;
     }
 
-    @Override
-    public Collection<LanguageDao> fetchByWord(UUID sku) {
-        return List.of();
-    }
-
-    @Override
-    public Language update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root) {
-        return null;
-    }
-
-    @Override
-    public Language update(int ordinal, int rank, int wordOrdinal, int wordRank, int script, int language, int dialect) {
-        return null;
-    }
-
-    @Override
-    public Language add(Integer ordinal, Integer mediumOrdinal, Integer mediumRank) {
-        return null;
-    }
-
-    @Override
-    public Language fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        return null;
-    }
-
-    @Override
-    public Language add(WordModel model) {
-        return null;
-    }
 }

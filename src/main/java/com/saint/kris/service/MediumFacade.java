@@ -14,7 +14,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public abstract class MediumFacade<O,P> {
-    private final MediumRepository repository;
+
 
   public abstract Optional<P> fetch(UUID sku);
 
@@ -22,9 +22,7 @@ public abstract class MediumFacade<O,P> {
 
     public abstract Optional<O> fetchByOrdinalAndRank(Integer ordinal, Integer rank);
 
-    public boolean existByCheckSum(String checkSum){
-        return repository.existsByCheckSum(checkSum);
-    }
+    public abstract boolean existByCheckSum(String checkSum);
 
     public abstract O add(Integer row, Integer ordinal, Integer rank, byte[] payload);
 }

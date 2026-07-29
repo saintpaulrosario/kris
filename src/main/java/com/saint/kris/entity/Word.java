@@ -4,6 +4,7 @@ import com.saint.kris.model.Types;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+import org.apache.poi.ss.formula.functions.T;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -16,54 +17,31 @@ import java.util.Set;
         @Index(name = "idx_word_ordinal", columnList = "ordinal")
 }, uniqueConstraints = {
         @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_word_ordinal_type_maya", columnNames = {"ordinal", "type","maya"}),
-        @UniqueConstraint(name = "uc_word_ordinal_maya", columnNames = {"ordinal", "maya"})
+        @UniqueConstraint(name = "uc_word_ordinal", columnNames = {"ordinal"}),
 })
 
 @Getter
 @Setter
 @SuperBuilder
-@RequiredArgsConstructor
+@NoArgsConstructor
 @DiscriminatorColumn(
         name = "type",
         discriminatorType = DiscriminatorType.STRING
 )
-@DiscriminatorValue("WORD")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Word extends Identifier {
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     private Collection<Text> texts = new ArrayList<>();
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Collection<Content> contents = new ArrayList<>();
-
-    @Column(insertable=false, updatable=false)
-    @EqualsAndHashCode.Include
-    private String type;
-
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Collection<Payload> payloads = new ArrayList<>();
-
-    @Column(name = "maya")
-    @Enumerated(EnumType.STRING)
-    @Builder.Default
-    private Set<Types> maya = new HashSet<>();
-
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    private Collection<Example> examples = new ArrayList<>();
-
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "word_images",
             joinColumns = @JoinColumn(name = "word_id"),
             inverseJoinColumns = @JoinColumn(name = "image_id"))
-    @Builder.Default
-    private Collection<Image> images = new ArrayList<>();
+    private  Collection<Image> images = new ArrayList<>();
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Collection<Definition> definitions = new ArrayList<>();
+    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL,
+            orphanRemoval = true,fetch = FetchType.LAZY)
+    private Collection<Content> contents = new ArrayList<>();
 
 }

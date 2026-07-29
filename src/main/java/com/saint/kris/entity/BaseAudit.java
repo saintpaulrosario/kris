@@ -21,7 +21,7 @@ import java.time.ZonedDateTime;
 @Setter
 @ToString
 @RequiredArgsConstructor
-@SuperBuilder
+@SuperBuilder(builderMethodName = "baseAuditBuilder")
 @MappedSuperclass
 @Getter
 public class BaseAudit {

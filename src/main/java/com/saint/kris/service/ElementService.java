@@ -1,6 +1,5 @@
 package com.saint.kris.service;
 
-import com.saint.kris.repository.ElementRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -9,8 +8,8 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @RequiredArgsConstructor
 public class ElementService{
-    private final ElementRepository elementRepository;
-    private final BaseService services;
+    //private final ElementRepository elementRepository;
+    //private final BaseService services;
 
 
 //    public Type add(int scriptOrdinal, int languageOrdinal, int dialectOrdinal, int rowNum, int ordinal, int rank, String payload) {

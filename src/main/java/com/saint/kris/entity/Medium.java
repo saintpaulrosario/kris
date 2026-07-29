@@ -20,7 +20,7 @@ import java.util.List;
         @UniqueConstraint(name = "uc_medium_check_sum", columnNames = {"check_sum"}),
         @UniqueConstraint(name = "uc_medium_ordinal_rank_type", columnNames = {"ordinal", "type", "rank"})
 })
-@SuperBuilder
+@SuperBuilder(builderMethodName = "mediumBuilder")
 @RequiredArgsConstructor
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "type",discriminatorType = DiscriminatorType.STRING)

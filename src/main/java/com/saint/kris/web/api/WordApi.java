@@ -25,6 +25,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.data.domain.Page;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
@@ -33,7 +34,7 @@ import java.util.*;
 
 @Getter
 @RequiredArgsConstructor
-public abstract class WordApi<T, O> extends BaseLoader {
+public abstract class WordApi<E, D> extends BaseLoader {
     private final NumericalConverter numericalConverter;
     private final ModelMapper modelMapper;
 
@@ -57,13 +58,13 @@ public abstract class WordApi<T, O> extends BaseLoader {
     @ApiResponses({
             @ApiResponse(responseCode = "200", content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = ApiResult.class))})})
-   public abstract ResponseEntity<ApiResult<O>> fetch(
+   public abstract ResponseEntity<ApiResult<D>> fetch(
             UUID identifier
     );
 
-   public abstract ResponseEntity<ApiResult<Collection<List<O>>>> addImage(@Parameter DocumentRequest request);
+   public abstract ResponseEntity<ApiResult<Collection<D>>> addImage(@Parameter DocumentRequest request);
 
-   public abstract ResponseEntity<ApiResult<Page<O>>> fetchAll(
+   public abstract ResponseEntity<ApiResult<PagedModel<D>>> fetchAll(
             Integer page,
             Integer size,
             Types maya
@@ -71,43 +72,25 @@ public abstract class WordApi<T, O> extends BaseLoader {
 
    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
-       Sheet reference = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
        Collection<WordModel> results = new ArrayList<>();
-       ColumRequest refCols = request.getReference();
-       ColumRequest sheetCols = request.getSheet();
+       ColumRequest columns = request.getSheet();
        Map<String,Integer> conversion = null;
        NumberSystem system = null;
        if(!ObjectUtils.isEmpty(request.getConverter())){
            conversion = numericalConverter.convert(request.getConverter());
            system = request.getConverter().getNumberSystem();
        }
-       for(Row refRow : reference){
-           if(!isRowEmpty(refRow)){
-               Integer row = getNumeric(refRow, refCols.getWord().getRow(),conversion,system);
-               Integer ordinal = getNumeric(refRow, refCols.getWord().getOrdinal(),conversion,system);
-               Integer language = getNumeric(refRow, refCols.getLanguage().getOrdinal(),conversion,system);
-               Integer dialect = getNumeric(refRow, refCols.getDialect().getOrdinal(),conversion,system);
-               Integer rank = getNumeric(refRow, refCols.getWord().getRank(),conversion,system);
-
-
-               Row sheetRow = fetchRow(row,sheet,sheetCols,conversion,system);
-               Integer script = getNumeric(sheetRow, sheetCols.getScript().getOrdinal(),conversion,system);
-               //Integer root = getOptionalNumeric(sheetRow,sheetCols.getWord().getRoot(),conversion,system);
-               String text;
-               if(!ObjectUtils.isEmpty(refCols) && !ObjectUtils.isEmpty(refCols.getWord())
-                       && !ObjectUtils.isEmpty(refCols.getWord().getText())){
-                   text = getText(refRow, refCols.getWord().getText());
-               }else{
-                  text = getText(sheetRow, sheetCols.getWord().getText());
-               }
+       for(Row row : sheet){
+           if(!isRowEmpty(row)){
+               Integer rowNum = getNumeric(row, columns.getWord().getRow(),conversion,system);
+               Integer ordinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
+               Integer script = getNumeric(row, columns.getScript().getOrdinal(),conversion,system);
+               String text =  getText(row, columns.getWord().getText());
 
                WordModel model = WordModel.builder()
-                       .row(row)
+                       .row(rowNum)
                        .ordinal(ordinal)
-                       .language(language)
-                       .dialect(dialect)
                        .script(script)
-                       .rank(rank)
                        .text(text)
                        .build();
                results.add(model);

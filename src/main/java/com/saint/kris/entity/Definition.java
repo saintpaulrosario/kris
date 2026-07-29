@@ -9,10 +9,12 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-@DiscriminatorValue("DEFINITION")
 public class Definition extends Word {
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "definition_word_id")
+    @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
+    @JoinColumn(name = "word_id")
     private Word word;
 
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    @JoinColumn(name = "trait_id")
+    private Trait trait;
 }

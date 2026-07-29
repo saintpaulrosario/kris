@@ -20,19 +20,12 @@ import java.util.*;
 
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class ImageService extends MediumFacade<Image,ImageDao> {
     private final ImageRepository repository;
-    private final WordFacade<Word, WordDao> wordService;
-    private final WordFacade<Example, ExampleDao> exampleService;
+    //private final WordFacade<Word, WordDao> wordService;
+    //private final WordFacade<Example, ExampleDao> exampleService;
 
-    public ImageService(ImageRepository repository, WordFacade<Word, WordDao> wordService,
-                        MediumRepository mediumRepository,
-                        WordFacade<Example, ExampleDao> exampleService) {
-        super(mediumRepository);
-        this.repository = repository;
-        this.wordService = wordService;
-        this.exampleService = exampleService;
-    }
 
 
     @Override
@@ -49,6 +42,11 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
     @Override
     public Optional<Image> fetchByOrdinalAndRank(Integer ordinal, Integer rank) {
         return repository.findByOrdinalAndRank(ordinal,rank);
+    }
+
+    @Override
+    public boolean existByCheckSum(String checkSum) {
+        return false;
     }
 
     @Override

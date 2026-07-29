@@ -4,6 +4,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Image;
+import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
@@ -20,8 +21,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
@@ -49,7 +52,7 @@ public class WordController extends WordApi<Word,WordDao> {
         Collection<WordModel> models = getModels(request);
         Collection<Word> results = new ArrayList<>();
         for(WordModel model: models){
-           Word word =  wordService.add(model);
+           Word word =  wordService.add(model.getOrdinal(), model.getScript(), model.getText());
            results.add(word);
         }
 
@@ -61,24 +64,19 @@ public class WordController extends WordApi<Word,WordDao> {
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<Page<WordDao>>> fetchAll(
+    public ResponseEntity<ApiResult<PagedModel<WordDao>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
             @RequestParam(name = "maya",required = false) Types maya
     ) {
-        Page<WordDao>  payloads;
-        Integer intPage = (int) page;
-        Integer intSize = (int) size;
-       if(!ObjectUtils.isEmpty(maya)){
-            payloads = wordService.fetchAllByMaya(maya,intPage,intSize);
-       }else{
-           payloads = wordService.fetchAll(intPage,intSize);
-       }
-        ApiResult<Page<WordDao>> apiResult = ApiResult.<Page<WordDao>>builder()
+        PagedModel<WordDao>  payloads = wordService.fetchAll(page,size);
+
+        ApiResult<PagedModel<WordDao>> apiResult = ApiResult.<PagedModel<WordDao>>builder()
                 .payload(payloads)
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+
     }
 
     @GetMapping("{identifier}")
@@ -102,7 +100,7 @@ public class WordController extends WordApi<Word,WordDao> {
 
     @Override
     @PutMapping("image")
-    public ResponseEntity<ApiResult<Collection<List<WordDao>>>> addImage(@RequestBody DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<WordDao>>> addImage(@RequestBody DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Word> results = new ArrayList<>();
@@ -112,8 +110,8 @@ public class WordController extends WordApi<Word,WordDao> {
                 Integer imageOrdinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
                 Integer imageRank = getNumeric(row,request.getSheet().getImage().getRank());
 
-                Word word =  wordService.add(ordinal,imageOrdinal,imageRank);
-                results.add(word);
+                //Word word =  wordService.add(ordinal,imageOrdinal,imageRank);
+                results.add(null);
             }
         }
 
@@ -123,7 +121,9 @@ public class WordController extends WordApi<Word,WordDao> {
                 .payload(payload)
                 .build();
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+        return null;
+
+        //return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
 
