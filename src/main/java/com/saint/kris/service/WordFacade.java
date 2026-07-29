@@ -1,6 +1,8 @@
 package com.saint.kris.service;
 
 import com.saint.kris.entity.Example;
+import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
 import lombok.Getter;
@@ -14,27 +16,22 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-@Service
-@RequiredArgsConstructor
-public abstract class WordFacade<T,V> {
 
-    public abstract Optional<V> fetch(Integer ordinal);
-    public abstract Optional<V> fetch(UUID sku);
+public abstract class WordFacade<E,D> {
 
-   public abstract Optional<T> fetchEntity(Integer ordinal);
-   public abstract Optional<T> fetchEntity(UUID sku);
+    public abstract Optional<D> fetch(Integer ordinal);
 
-    public abstract Page<V> fetchAll(Integer page, Integer size);
+    public abstract Optional<D> fetch(UUID sku);
 
-    public abstract Collection<V> fetchByWord(UUID sku);
+    public abstract Optional<E> fetchEntity(Integer ordinal);
 
-    @Transactional
-    public abstract T update(Example example, int ordinal, int script, int language, int dialect, int rank, Integer root);
+    public abstract Optional<E> fetchEntity(UUID sku);
 
-    public  abstract T update(int ordinal, int rank, int wordOrdinal, int wordRank, int script, int language, int dialect);
+    public abstract PagedModel<D> fetchAll(Integer page, Integer size);
 
-    public  abstract T add(Integer ordinal,Integer mediumOrdinal, Integer mediumRank);
-    public abstract T fetchByOrdinalRankAndDialect(Integer ordinal,Integer rank, Integer dialect);
-
-    public abstract T add(WordModel model);
+    public abstract E add(
+            Integer ordinal,
+            Integer script,
+            String payload
+    );
 }

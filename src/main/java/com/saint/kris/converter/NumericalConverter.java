@@ -72,13 +72,14 @@ public class NumericalConverter implements org.springframework.core.convert.conv
     }
 
     private String fetchByScriptAndOrdinal(Integer script, Integer ordinal){
-        Payload payload =  payloadFacade.fetchByScriptandOrdinal(script,ordinal).orElseThrow();
+        Payload payload =  payloadFacade.fetchByOrdinalAndScript(ordinal,script).orElseThrow();
         return payload.getValue();
     }
 
     private String fetchByScriptAndValue(Integer script, String value){
-       Payload payload =  payloadFacade.fetchByScriptAndValue(script,value).orElseThrow();
-       return payload.getValue();
+      // Payload payload =  payloadFacade.fetchByScriptAndValue(script,value).orElseThrow();
+       //return payload.getValue();
+        return null;
     }
 
     private boolean isNumber(Collection<String> numbers){

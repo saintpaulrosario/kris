@@ -22,14 +22,11 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class SoundService extends MediumFacade<Sound,SoundDao>{
     private final SoundRepository soundRepository;
     //private final WordFacade<Word, WordDao> wordFacade;
 
-    public SoundService(SoundRepository soundRepository, WordFacade<Word, WordDao> wordFacade, MediumRepository mediumRepository) {
-        super(mediumRepository);
-        this.soundRepository = soundRepository;
-    }
 
     @Override
     public Sound add(Integer row,Integer ordinal,Integer rank, byte[] payload) {
@@ -66,6 +63,11 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
     @Override
     public Optional<Sound> fetchByOrdinalAndRank(Integer ordinal, Integer rank) {
         return soundRepository.findByOrdinalAndRankAndType(ordinal,rank,"SOUND");
+    }
+
+    @Override
+    public boolean existByCheckSum(String checkSum) {
+        return false;
     }
 
 }

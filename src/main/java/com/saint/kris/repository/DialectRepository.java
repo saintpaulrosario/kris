@@ -1,8 +1,11 @@
 package com.saint.kris.repository;
 
+import com.saint.kris.dao.DialectDao;
 import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.Script;
+import com.saint.kris.repository.facade.WordRepositoryFacade;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface DialectRepository extends JpaRepository<Dialect, Script> {
+import java.util.UUID;
+
+public interface DialectRepository extends WordRepositoryFacade<Dialect, DialectDao>, JpaRepository<Dialect, UUID> {
 }

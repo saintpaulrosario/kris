@@ -55,24 +55,6 @@ public class AppConfiguration {
     }
 
     @Bean
-    public BaseService getServices(
-                                    @Lazy ContentService contentService,
-                                   @Lazy TextService textService, @Lazy WordService wordService,
-                                  @Lazy ImageService imageService,@Lazy SoundService soundService,
-                                  @Lazy PayloadService payloadService, @Lazy ElementService elementService,
-                                 @Lazy ExamplePayloadService examplePayloadService,
-                                 @Lazy  ExampleContentService exampleContentService,
-                                   @Lazy ExampleTextService exampleTextService
-    ) {
-
-        BaseService service = new BaseService(
-                 contentService, textService, wordService,
-                imageService, soundService, payloadService, elementService,examplePayloadService,exampleContentService,exampleTextService);
-
-        return service;
-    }
-
-    @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
             @Override

@@ -12,11 +12,11 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-@DiscriminatorValue("SCRIPT")
 public class Script extends Word {
-    @ManyToMany(mappedBy = "scripts")
+    @ManyToMany(mappedBy = "scripts",fetch = FetchType.LAZY)
     private Collection<Language> languages = new ArrayList<>();
 
-    @OneToMany(mappedBy = "scrip", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "scrip", cascade = CascadeType.ALL,
+            orphanRemoval = true,fetch = FetchType.LAZY)
     private Collection<Text> texts = new ArrayList<>();
 }

@@ -1,11 +1,8 @@
 package com.saint.kris.repository;
 
 import com.saint.kris.dao.SoundDao;
-import com.saint.kris.entity.ExamplePayload;
-import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Sound;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 import java.util.Optional;
 import java.util.UUID;

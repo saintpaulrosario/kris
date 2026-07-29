@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(builderMethodName = "identifierBuilder")
 @MappedSuperclass
 @RequiredArgsConstructor
 public class Identifier extends BaseAudit{

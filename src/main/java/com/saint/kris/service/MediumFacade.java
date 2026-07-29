@@ -14,16 +14,15 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public abstract class MediumFacade<O,P> {
-    private final MediumRepository repository;
+
 
   public abstract Optional<P> fetch(UUID sku);
-    public abstract Optional<P> fetch(Integer ordinal);
-    public abstract Optional<O> fetchEntity(Integer ordinal);
+
    public abstract Optional<O> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect);
 
-    public boolean existByCheckSum(String checkSum){
-        return repository.existsByCheckSum(checkSum);
-    }
+    public abstract Optional<O> fetchByOrdinalAndRank(Integer ordinal, Integer rank);
 
-    public abstract O add(Integer ordinal,byte[] payload);
+    public abstract boolean existByCheckSum(String checkSum);
+
+    public abstract O add(Integer row, Integer ordinal, Integer rank, byte[] payload);
 }
