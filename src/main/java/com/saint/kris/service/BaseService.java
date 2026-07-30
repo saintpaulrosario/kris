@@ -2,17 +2,19 @@ package com.saint.kris.service;
 
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
-@Component
-@Getter
-public class BaseService {
-
-  @Lazy private WordService wordService;
-  @Lazy private LanguageService languageService;
-  @Lazy private DialectService dialectService;
-   @Lazy private ScriptService scriptService;
-  @Lazy   private WordTextService wordTextService;
-  @Lazy private WordPayloadService wordPayloadService;
-}
+//@Component
+//@Getter
+//@RequiredArgsConstructor
+//public class BaseService {
+//
+//  @Lazy final private WordService wordService;
+//  @Lazy final private LanguageService languageService;
+//  @Lazy final private DialectService dialectService;
+//   @Lazy final private ScriptService scriptService;
+//  @Lazy final   private WordTextService wordTextService;
+//  @Lazy final private WordPayloadService wordPayloadService;
+//}

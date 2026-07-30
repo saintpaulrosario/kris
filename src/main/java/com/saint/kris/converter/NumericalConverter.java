@@ -76,8 +76,8 @@ public class NumericalConverter implements org.springframework.core.convert.conv
     }
 
     private String fetchByScriptAndOrdinal(Integer script, Integer ordinal){
-        WordPayload wordPayload =  payloadService.fetchByOrdinalAndScript(ordinal,script).orElseThrow();
-        return wordPayload.getValue();
+        //WordPayload wordPayload =  payloadService.fetchByOrdinalAndScript(ordinal,script).orElseThrow();
+        return null;
     }
 
     private String fetchByScriptAndValue(Integer script, String value){

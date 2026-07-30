@@ -13,5 +13,5 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-public class Translation extends Word {
+public class Translation extends Instruction {
 }

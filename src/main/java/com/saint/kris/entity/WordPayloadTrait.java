@@ -14,14 +14,12 @@ import java.util.Collection;
 @SuperBuilder
 @Entity
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @Getter
 @Setter
-public class WordTrait extends Trait{
-
-    @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
-    @JoinColumn(name = "payload_id", nullable = false)
-    private Payload payload;
+public class WordPayloadTrait extends Trait{
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "word_payload_id")
+    private WordPayload payload;
 
     @OneToMany(mappedBy = "trait", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default

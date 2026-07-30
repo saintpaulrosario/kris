@@ -1,10 +1,9 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.dao.WordContentDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.LanguageRepository;
 import com.saint.kris.repository.WordContentRepository;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
@@ -15,37 +14,34 @@ import java.util.*;
 @RequiredArgsConstructor
 public class WordContentService extends ContentFacade<Word, WordText, WordContent, WordContentDao> {
     private final WordContentRepository repository;
-    private final BaseService services;
-
-
-    @Override
-    public Optional<WordContent> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language) {
-        return Optional.empty();
-    }
-
+    private final WordPayloadService wordPayloadService;
+    private final LanguageService languageService;
 
     @Override
-    public WordContent add(Word word,Script script, WordText text, String payload) {
-       WordContent content = fetchByOrdinalScript(word.getOrdinal(),script.getOrdinal())
+    public WordContent add(WordText text, String payload) {
+       WordContent content = fetchByText(text)
                .orElseGet(()-> repository.save(WordContent.builder()
-                               .ordinal(word.getOrdinal())
-                               .word(word)
-                               .script(script)
+                               .ordinal(text.getOrdinal())
                                .text(text)
                        .build()));
 
-        services.getWordPayloadService().add(word,script,text,content,payload);
+        wordPayloadService.add(content,payload);
        return content;
     }
 
+    private Optional<WordContent> fetchByText(WordText text) {
+        return repository.findByText(text);
+    }
+
     @Override
-    public WordContent add(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect) {
-        WordContent content = fetchByOrdinalScript(ordinal,script).orElseThrow();
-        Language languageEntity = services.getLanguageService().fetchEntity(language).orElseThrow();
-        Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
-        content.getLanguages().add(languageEntity);
-        content = repository.save(content);
-        services.getWordPayloadService().add(content,rank,scriptEntity,languageEntity,dialect);
+    public WordContent update(WordText text, Integer rank, Integer language, Integer dialect) {
+        WordContent content = fetchByText(text).orElseThrow();
+        Language languageEntity = languageService.fetchEntity(language).orElseThrow();
+        if(content.getLanguages().contains(languageEntity)){
+            content.getLanguages().add(languageEntity);
+            content = repository.save(content);
+        }
+        wordPayloadService.update(content,rank,dialect);
         return content;
     }
 
@@ -74,8 +70,4 @@ public class WordContentService extends ContentFacade<Word, WordText, WordConten
         return null;
     }
 
-    @Override
-    public Optional<WordContent> fetchByOrdinalScript(Integer ordinal, Integer script) {
-        return repository.findByOrdinalScript(ordinal,script);
-    }
 }

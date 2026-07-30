@@ -17,8 +17,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 
+@Getter
 public abstract class WordFacade<E,D> {
-
     public abstract Optional<D> fetch(Integer ordinal);
 
     public abstract Optional<D> fetch(UUID sku);
@@ -29,6 +29,7 @@ public abstract class WordFacade<E,D> {
 
     public abstract PagedModel<D> fetchAll(Integer page, Integer size);
 
+    @Transactional
     public abstract E add(
             Integer ordinal,
             Integer script,

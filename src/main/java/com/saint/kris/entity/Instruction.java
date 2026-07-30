@@ -9,15 +9,6 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@Entity
-@Table(name = "instruction", schema = "public", indexes = {
-        @Index(name = "idx_instruction_sku", columnList = "sku"),
-        @Index(name = "idx_instruction_ordinal", columnList = "ordinal")
-}, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_instruction_sku", columnNames = {"sku"}),
-        @UniqueConstraint(name = "uc_instruction_ordinal", columnNames = {"ordinal"}),
-})
-
 @Getter
 @Setter
 @SuperBuilder
@@ -30,4 +21,5 @@ public class Instruction extends Identifier {
             joinColumns = @JoinColumn(name = "word_id"),
             inverseJoinColumns = @JoinColumn(name = "image_id"))
     private  Collection<Image> images = new ArrayList<>();
+
 }

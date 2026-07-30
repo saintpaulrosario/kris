@@ -1,15 +1,12 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.dao.WordPayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.WordPayloadRepository;
-import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ObjectUtils;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -17,64 +14,39 @@ import java.util.UUID;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class WordPayloadService extends PayloadFacade<Word, WordText, WordContent, WordPayload, WordPayloadDao> {
+public class WordPayloadService extends PayloadFacade<WordContent, WordPayload, WordPayloadDao> {
     private final WordPayloadRepository repository;
-    private final BaseService services;
+    private final DialectService dialectService;
     private final MediumFacade<Sound, SoundDao> soundService;
 
 
     @Override
-    public WordPayload add(Word word, Script script, WordText text, WordContent content, String value) {
-        WordPayload wordPayload = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal())
-                .orElse(WordPayload.builder()
-                        .ordinal(word.getOrdinal())
-                        .word(word)
-                        .text(text)
+    public WordPayload add(WordContent content, String value) {
+        WordPayload wordPayload = fetchByContent(content)
+                .orElseGet(()-> repository.save(WordPayload.builder()
+                        .ordinal(content.getOrdinal())
                         .content(content)
-                        .script(script)
                         .value(value)
-                        .build());
+                        .build()));
 
         wordPayload = repository.save(wordPayload);
         return wordPayload;
     }
 
     @Override
-    public WordPayload add(WordContent content, Integer rank, Script scriptEntity, Language language, Integer dialect) {
-        boolean existsByScript = existsByOrdinalAndScript(content.getOrdinal(),scriptEntity.getOrdinal());
-        boolean exist = existsByOrdinalScriptLanguageAndDialect(content.getOrdinal(),scriptEntity.getOrdinal(),language.getOrdinal(),dialect);
-        if(!existsByScript){
-           throw new RuntimeException();
+    public Optional<WordPayload> fetchByContent(WordContent content) {
+        return repository.findByContent(content);
+    }
+
+    @Override
+    public WordPayload update(WordContent content, Integer rank, Integer dialect) {
+        WordPayload entity = fetchByContent(content).orElseThrow();
+        Dialect dialectEntity = dialectService.fetchEntity(dialect).orElseThrow();
+        if (!entity.getDialects().contains(dialectEntity)){
+            entity.getDialects().add(dialectEntity);
+            entity = repository.save(entity);
         }
-       WordPayload wordPayload = fetchByOrdinalAndScript(content.getOrdinal(),scriptEntity.getOrdinal()).orElseThrow();
-        if (!exist){
-
-            Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
-            wordPayload.getLanguages().add(language);
-            wordPayload.getDialects().add(dialectEntity);
-            wordPayload = repository.save(wordPayload);
-        }
-       return wordPayload;
-    }
-
-    @Override
-    public Optional<WordPayload> fetchByOrdinalScriptLanguageAndDialect(Integer ordinal, Integer script, Integer language, Integer dialect) {
-        return repository.fetchEntityByOrdinalScriptDialectAndLanguage(ordinal, script, language,dialect);
-    }
-
-    @Override
-    public boolean existsByOrdinalScriptLanguageAndDialect(Integer ordinal, Integer script, Integer language, Integer dialect) {
-        return repository.existsByOrdinalScriptLanguageAndDialect(ordinal,script,language,dialect);
-    }
-
-    @Override
-    public Optional<WordContent> fetchBySkuLanguageAndDialect(String sku, String language, String dialect) {
-        return Optional.empty();
-    }
-
-    @Override
-    public boolean existsByOrdinalAndScript(Integer ordinal, Integer script) {
-        return repository.existsByOrdinalAndScript(ordinal,script);
+       return entity;
     }
 
 
@@ -95,11 +67,6 @@ public class WordPayloadService extends PayloadFacade<Word, WordText, WordConten
 
     @Override
     public Optional<WordPayloadDao> fetch(Integer ordinal) {
-        return Optional.empty();
-    }
-
-    @Override
-    public Optional<WordPayload> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
         return Optional.empty();
     }
 }
