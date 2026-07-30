@@ -17,6 +17,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class WordText extends Text {
+
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;

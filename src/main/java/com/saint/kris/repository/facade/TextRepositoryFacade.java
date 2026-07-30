@@ -11,8 +11,6 @@ import java.util.UUID;
 
 public interface TextRepositoryFacade<E extends Text,D extends WordTextDao> {
 
-    @Query("""
-        select e from Text e where e.ordinal = ?1 and e.script.ordinal = ?2""")
     Optional<E> findByOrdinalAndScript(Integer ordinal, Integer script);
 
     Optional<D> findProjectedByOrdinal(Integer ordinal);

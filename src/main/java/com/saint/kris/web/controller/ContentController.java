@@ -2,18 +2,16 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ContentDao;
-import com.saint.kris.dao.WordContentDao;
 import com.saint.kris.entity.Content;
-import com.saint.kris.entity.Word;
 import com.saint.kris.entity.WordContent;
 import com.saint.kris.entity.WordText;
 import com.saint.kris.exception.AppException;
-import com.saint.kris.service.ContentFacade;
+import com.saint.kris.service.WordContentService;
+import com.saint.kris.service.WordTextService;
 import com.saint.kris.web.api.ContentApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.IdentifierResponse;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
@@ -29,11 +27,14 @@ import java.util.UUID;
 @RequestMapping("word/content")
 @Slf4j
 public class ContentController extends ContentApi<Content, ContentDao> {
-    private final ContentFacade<Word, WordText, WordContent, WordContentDao> contentService;
+    private final WordContentService contentService;
+    private final WordTextService wordTextService;
 
-    public ContentController(NumericalConverter numericalConverter, ContentFacade<Word, WordText, WordContent, WordContentDao> contentService) {
+    public ContentController(NumericalConverter numericalConverter, WordContentService contentService1, WordTextService wordTextService) {
         super(numericalConverter);
-        this.contentService = contentService;
+
+        this.contentService = contentService1;
+        this.wordTextService = wordTextService;
     }
 
 
@@ -67,8 +68,8 @@ public class ContentController extends ContentApi<Content, ContentDao> {
         Collection<WordContent> results = new ArrayList<>();
 
         for (var model: models){
-            var result = contentService.add(model.getOrdinal(),model.getRank(),
-                    model.getScript(),model.getLanguage(),model.getDialect());
+            WordText text = wordTextService.fetchByOrdinalAndScript(model.getOrdinal(),model.getScript()).orElseThrow();
+            var result = contentService.update(text,model.getRank(),model.getLanguage(),model.getDialect());
             results.add(result);
         }
 

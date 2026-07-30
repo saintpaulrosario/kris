@@ -19,7 +19,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ScriptService extends WordFacade<Script, ScriptDao> {
     private final ScriptRepository repository;
-    private WordTextService textService;
+
 
     @Override
     public Script add(Integer ordinal, Integer script, String payload) {

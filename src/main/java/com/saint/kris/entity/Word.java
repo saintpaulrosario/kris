@@ -13,24 +13,21 @@ import java.util.Set;
 
 @Entity
 @Table(name = "word")
-
 @Getter
 @Setter
 @SuperBuilder
 @NoArgsConstructor
 public class Word extends Instruction {
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    private Collection<WordPayload> payloads = new ArrayList<>();
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "word_images",
+            joinColumns = @JoinColumn(name = "word_id"),
+            inverseJoinColumns = @JoinColumn(name = "image_id"))
+    private  Collection<Image> images = new ArrayList<>();
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     private Collection<Example> examples = new ArrayList<>();
 
-    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL,
-            orphanRemoval = true,fetch = FetchType.LAZY)
-    private Collection<WordContent> contents = new ArrayList<>();
-
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     private Collection<WordText> texts = new ArrayList<>();
-
 }

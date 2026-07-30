@@ -64,6 +64,7 @@ public class WordController extends WordApi<Word,WordDao> {
                     .path("/{sku}")
                     .buildAndExpand(response.getSku())
                     .toUriString();
+            response.setUrl(uri);
 //            String uri = ServletUriComponentsBuilder
 //                    .fromCurrentContextPath()
 //                    .path("/api/words")

@@ -26,13 +26,13 @@ public class WordTextService extends TextFacade<Word,WordText,WordTextDao> {
     @Transactional
     @Override
     public WordText add(Word word, Script script, String payload) {
-        WordText text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElse(WordText.builder()
+        WordText text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElseGet(()-> repository.save(WordText.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
                         .script(script)
-                .build());
+                .build()));
 
-        contentService.add(word,script,text,payload);
+        contentService.add(text,payload);
         return text;
     }
 

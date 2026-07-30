@@ -26,19 +26,8 @@ import java.util.Collection;
 })
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Payload extends Identifier {
-    @ManyToOne(cascade = CascadeType.ALL,optional = false)
-    private Script script;
-
     @Column(name = "value", nullable = false)
     private String value;
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
-            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "payload_language",
-            joinColumns = @JoinColumn(name = "payload_id"),
-            inverseJoinColumns = @JoinColumn(name = "word_id"))
-    @Builder.Default
-    private Collection<Language> languages = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
@@ -57,8 +46,4 @@ public class Payload extends Identifier {
             inverseJoinColumns = @JoinColumn(name = "sound_id"))
     @Builder.Default
     private Collection<Sound> sounds = new ArrayList<>();
-
-    @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    private Collection<Trait> traits = new ArrayList<>();
-
 }

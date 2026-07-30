@@ -8,9 +8,6 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@Table(name = "trait", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_trait_ordinal_rank", columnNames = {"ordinal", "rank", "language_id", "dialect_id"})
-})
 @SuperBuilder
 @Entity
 @NoArgsConstructor
@@ -35,9 +32,4 @@ public class Trait extends Identifier {
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "script_id", nullable = false)
     private Script script;
-
-    @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
-    @JoinColumn(name = "payload_id", nullable = false, unique = true)
-    private Payload payload;
-
 }

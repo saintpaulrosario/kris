@@ -17,8 +17,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class LanguageService extends WordFacade<Language, LanguageDao>{
     private final LanguageRepository repository;
-    private final WordFacade<Script, ScriptDao> scriptService;
-    private final WordTextService textService;
+    private final ScriptService scriptService;
+    private WordTextService wordTextService;
+
 
     @Override
     public Language add(Integer ordinal, Integer script, String payload) {
@@ -26,7 +27,7 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
         Language entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Language.builder()
                         .ordinal(ordinal)
                 .build()));
-        textService.add(entity,scriptEntity,payload);
+        wordTextService.add(entity,scriptEntity,payload);
         return entity;
     }
 
