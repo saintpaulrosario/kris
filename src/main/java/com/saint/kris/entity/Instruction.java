@@ -25,10 +25,9 @@ import java.util.Collection;
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Instruction extends Identifier {
 
-    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL,
-            orphanRemoval = true,fetch = FetchType.LAZY)
-    private Collection<Content> contents = new ArrayList<>();
-
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    private Collection<Text> texts = new ArrayList<>();
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "instruction_images",
+            joinColumns = @JoinColumn(name = "word_id"),
+            inverseJoinColumns = @JoinColumn(name = "image_id"))
+    private  Collection<Image> images = new ArrayList<>();
 }

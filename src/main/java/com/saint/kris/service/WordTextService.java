@@ -2,7 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.facade.TextRepositoryFacade;
+import com.saint.kris.repository.WordTextRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,9 +11,9 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class TextService extends TextFacade<Word,Text,TextDao> {
-   private final TextRepositoryFacade<Text,TextDao> repository;
-   private final ContentFacade<Word,Content,ContentDao> contentService;
+public class WordTextService extends TextFacade<Word,WordText,WordTextDao> {
+   private final WordTextRepository repository;
+   private final WordContentService contentService;
 
 
     /***
@@ -25,8 +25,8 @@ public class TextService extends TextFacade<Word,Text,TextDao> {
      */
     @Transactional
     @Override
-    public Text add(Word word, Script script, String payload) {
-        Text text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElse(Text.builder()
+    public WordText add(Word word, Script script, String payload) {
+        WordText text = fetchByOrdinalAndScript(word.getOrdinal(),script.getOrdinal()).orElse(WordText.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
                         .script(script)
@@ -37,32 +37,33 @@ public class TextService extends TextFacade<Word,Text,TextDao> {
     }
 
     @Override
-    public Optional<TextDao> fetch(Integer ordinal){
+    public Optional<WordTextDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public Collection<TextDao> fetchAll() {
-        return repository.findAllProjectedBy();
-    }
-
-    @Override
-    public Optional<TextDao> fetch(UUID sku) {
+    public Optional<WordTextDao> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
     @Override
-    public Optional<Text> fetchEntity(Integer ordinal) {
+    public Optional<WordText> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public Optional<Text> fetchEntity(UUID sku) {
+    public Optional<WordText> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
 
     @Override
-    public Optional<Text> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+    public Optional<WordText> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
         return repository.findByOrdinalAndScript(ordinal,script);
     }
+
+    @Override
+    public Collection<WordTextDao> fetchAll() {
+        return List.of();
+    }
+
 }

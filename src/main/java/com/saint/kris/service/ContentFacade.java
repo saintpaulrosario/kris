@@ -15,13 +15,13 @@ import java.util.UUID;
 
 
 @Service
-public abstract class ContentFacade<W extends Word,E extends Content,D extends ContentDao> {
+public abstract class ContentFacade<W extends Word, T extends Text, E extends Content,D extends ContentDao> {
 
 
     abstract Optional<E> fetchByOrdinalScriptAndLanguage(Integer ordinal, Integer script, Integer language);
 
     @Transactional
-    abstract E add(W word, Script script, Text text,String payload);
+    public abstract E add(W word, Script script, T text, String payload);
 
     public abstract Optional<E> fetchEntity(UUID sku);
     public abstract Optional<E> fetchEntity(Integer ordinal);
@@ -29,4 +29,7 @@ public abstract class ContentFacade<W extends Word,E extends Content,D extends C
     public abstract Optional<D> fetch(Integer ordinal);
     public abstract Page<D> fetchAll(Integer page, Integer size);
     public abstract Optional<E> fetchByOrdinalScript(Integer ordinal,Integer script);
+
+    @Transactional
+    public abstract E add(Integer ordinal, Integer rank, Integer script, Integer language, Integer dialect);
 }

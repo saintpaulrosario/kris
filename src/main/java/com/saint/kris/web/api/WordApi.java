@@ -1,9 +1,6 @@
 package com.saint.kris.web.api;
 
 import com.saint.kris.converter.NumericalConverter;
-import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Definition;
-import com.saint.kris.entity.Word;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
@@ -22,9 +19,6 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
-import org.modelmapper.ModelMapper;
-import org.modelmapper.TypeToken;
-import org.springframework.data.domain.Page;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -33,9 +27,11 @@ import org.springframework.util.ObjectUtils;
 import java.util.*;
 
 @Getter
-@RequiredArgsConstructor
-public abstract class WordApi<E, D> extends  BaseLoader {
-    private final NumericalConverter numericalConverter;
+public abstract class WordApi<E, D> extends BaseApi {
+
+    public WordApi(NumericalConverter numericalConverter) {
+        super(numericalConverter);
+    }
 
     @Tag(name = "word", description = "add new word or example")
     @Operation(summary = "add",

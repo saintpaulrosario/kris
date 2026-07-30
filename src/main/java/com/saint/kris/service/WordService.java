@@ -20,17 +20,17 @@ import java.util.*;
 @RequiredArgsConstructor
 public class WordService extends WordFacade<Word,WordDao> {
     private final WordRepository repository;
-    private final WordFacade<Script,ScriptDao> scriptService;
-    private final TextFacade<Word,Text, TextDao> textService;
+   private final BaseService services;
 
     @Override
     public Word add(Integer ordinal,Integer script, String payload) {
-        Script scriptEntity = scriptService.fetchEntity(script).orElseGet(()->scriptService.add(script,script,payload));
+        Script scriptEntity = services.getScriptService().fetchEntity(script)
+                .orElseGet(()->services.getScriptService().add(script,script,payload));
         Word entity = fetchEntity(ordinal).orElseGet(()-> Word.builder()
                 .ordinal(ordinal)
                 .build());
 
-        textService.add(entity,scriptEntity,payload);
+        services.getWordTextService().add(entity,scriptEntity,payload);
         return entity;
     }
 

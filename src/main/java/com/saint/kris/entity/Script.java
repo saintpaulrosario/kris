@@ -16,14 +16,10 @@ public class Script extends Instruction {
     @ManyToMany(mappedBy = "scripts",fetch = FetchType.LAZY)
     private Collection<Language> languages = new ArrayList<>();
 
-    @OneToMany(mappedBy = "scrip", cascade = CascadeType.ALL,
+    @OneToMany(mappedBy = "script", cascade = CascadeType.ALL,
             orphanRemoval = true,fetch = FetchType.LAZY)
     private Collection<Text> texts = new ArrayList<>();
 
     @OneToMany(mappedBy = "script", cascade = CascadeType.ALL, orphanRemoval = true)
     private Collection<Trait> traits = new ArrayList<>();
-
-    public void setTraits(Collection<Trait> traits) {
-        this.traits = traits;
-    }
 }

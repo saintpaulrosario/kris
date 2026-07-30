@@ -18,7 +18,7 @@ import java.util.UUID;
 public class LanguageService extends WordFacade<Language, LanguageDao>{
     private final LanguageRepository repository;
     private final WordFacade<Script, ScriptDao> scriptService;
-    private final TextFacade<Word, Text, TextDao> textService;
+    private final WordTextService textService;
 
     @Override
     public Language add(Integer ordinal, Integer script, String payload) {
