@@ -1,10 +1,11 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Image;
 import com.saint.kris.service.MediumFacade;
-import com.saint.kris.web.api.BaseLoader;
+import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -23,11 +24,14 @@ import java.util.*;
 
 @RestController
 @RequestMapping("image")
-@RequiredArgsConstructor
 @Slf4j
-public class ImageController extends BaseLoader implements MediumApi<Image,ImageDao> {
-    private final ModelMapper modelMapper;
+public class ImageController extends BaseApi implements MediumApi<Image,ImageDao> {
     private final MediumFacade<Image,ImageDao> imageService;
+
+    public ImageController(NumericalConverter numericalConverter, MediumFacade<Image, ImageDao> imageService) {
+        super(numericalConverter);
+        this.imageService = imageService;
+    }
 
 //    @Value("${image.example.extension.anime}")
 //    private List<String> allowedExtensions;
@@ -53,7 +57,7 @@ public class ImageController extends BaseLoader implements MediumApi<Image,Image
             }
         }
 
-            Collection<MediumDao> payload = modelMapper.map(results, Collection.class);
+            Collection<MediumDao> payload = getModelMapper().map(results, Collection.class);
 
             ApiResult<Collection<MediumDao>> apiResult = ApiResult.<Collection<MediumDao>>builder()
                     .payload(payload)

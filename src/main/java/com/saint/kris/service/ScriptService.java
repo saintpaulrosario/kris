@@ -1,12 +1,9 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
-import com.saint.kris.repository.facade.WordRepositoryFacade;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -22,7 +19,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ScriptService extends WordFacade<Script, ScriptDao> {
     private final ScriptRepository repository;
-    private final TextFacade<Word, Text, TextDao> textService;
+    private WordTextService textService;
 
     @Override
     public Script add(Integer ordinal, Integer script, String payload) {

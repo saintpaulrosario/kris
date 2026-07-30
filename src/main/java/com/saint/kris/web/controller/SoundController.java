@@ -1,10 +1,11 @@
 package com.saint.kris.web.controller;
 
+import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.service.MediumFacade;
-import com.saint.kris.web.api.BaseLoader;
+import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -21,10 +22,13 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/sound")
-@RequiredArgsConstructor
-public class SoundController extends BaseLoader implements MediumApi<Sound,SoundDao> {
+public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao> {
     private final MediumFacade<Sound,SoundDao> service;
-    private final ModelMapper modelMapper;
+
+    public SoundController(NumericalConverter numericalConverter, MediumFacade<Sound, SoundDao> service) {
+        super(numericalConverter);
+        this.service = service;
+    }
 
 
     @PostMapping
@@ -48,7 +52,7 @@ public class SoundController extends BaseLoader implements MediumApi<Sound,Sound
             }
         }
 
-        Collection<MediumDao> payload = modelMapper.map(results,List.class);
+        Collection<MediumDao> payload = getModelMapper().map(results,List.class);
 
 
         ApiResult<Collection<MediumDao>> apiResult =

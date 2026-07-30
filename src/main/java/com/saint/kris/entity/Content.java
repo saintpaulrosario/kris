@@ -15,19 +15,8 @@ import java.util.Collection;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "type",
-        discriminatorType = DiscriminatorType.STRING
-)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Content extends Identifier {
-
-    @Column(insertable=false, updatable=false)
-    private String type;
-
-    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "text_id",nullable = false)
-    private Text text;
 
     @ManyToOne(cascade = {CascadeType.ALL},fetch = FetchType.LAZY)
     @JoinColumn(name = "script_id",nullable = false)
@@ -40,13 +29,15 @@ public class Content extends Identifier {
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
 
-
-
     @ManyToMany(cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "content_language",
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
     private Collection<Language> languages = new ArrayList<>();
+
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    @JoinColumn(name = "text_id",nullable = false)
+    private Text text;
 
 }

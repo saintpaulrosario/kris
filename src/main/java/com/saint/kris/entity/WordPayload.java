@@ -20,16 +20,16 @@ public class WordPayload extends Payload {
 
 
     @ManyToOne(cascade = CascadeType.ALL,optional = false,fetch = FetchType.LAZY)
-    private Text text;
+    private WordText text;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "content_id", nullable = false)
-    private Content content;
+    private WordContent content;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "word_id", nullable = false)
     private Word word;
     @ManyToOne(cascade = {CascadeType.ALL},fetch = FetchType.LAZY)
-    private Content root;
+    private WordContent root;
 
 }
