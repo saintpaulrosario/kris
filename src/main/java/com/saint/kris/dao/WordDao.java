@@ -6,8 +6,7 @@ import org.springframework.data.web.ProjectedPayload;
 import java.util.Collection;
 
 @ProjectedPayload
-public interface WordDao extends IdentifierDao {
+public interface WordDao extends InstructionDao {
     Collection<IdentifierDao> getTexts();
-    Collection<IdentifierDao> getImages();
-    //Collection<IdentifierDao> getExamples();
+    Collection<IdentifierDao> getExamples();
 }

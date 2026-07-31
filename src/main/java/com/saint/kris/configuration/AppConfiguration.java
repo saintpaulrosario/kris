@@ -1,11 +1,11 @@
 package com.saint.kris.configuration;
 
+
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.service.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.JacksonJsonRedisSerializer;
@@ -13,9 +13,8 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
+
 
 @Configuration
 public class AppConfiguration {
@@ -44,14 +43,10 @@ public class AppConfiguration {
         return new ModelMapper();
     }
 
+
     @Bean
-    public ObjectMapper objectMapper(){
-        ObjectMapper mapper = JsonMapper.builder()
-                //.configure(SerializationFeature., false)
-                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-                .configure(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES, false)
-                .build();
-        return mapper;
+    public ObjectMapper objectMapper() {
+       return new ObjectMapper();
     }
 
     @Bean
