@@ -32,7 +32,8 @@ public class WordTextService extends TextFacade<Word,WordText,WordTextDao> {
                         .script(script)
                 .build()));
 
-        contentService.add(text,payload);
+       WordContent content =  contentService.add(text,payload);
+       text.getContents().add(content);
         return text;
     }
 

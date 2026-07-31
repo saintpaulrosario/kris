@@ -9,6 +9,7 @@ import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.IdentifierResponse;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,8 +22,8 @@ import java.util.UUID;
 public  abstract class ContentApi<U,V> extends BaseApi {
 
 
-    public ContentApi(NumericalConverter numericalConverter) {
-        super(numericalConverter);
+    public ContentApi(NumericalConverter numericalConverter, ModelMapper modelMapper) {
+        super(numericalConverter, modelMapper);
     }
 
     public abstract ResponseEntity<ApiResult<V>> retrieveByIdentifier(
@@ -50,7 +51,6 @@ public  abstract class ContentApi<U,V> extends BaseApi {
                 Integer script = getNumeric(row, columns.getScript().getOrdinal(),conversion,system);
                 Integer language = getNumeric(row, columns.getLanguage().getOrdinal(),conversion,system);
                 Integer dialect = getNumeric(row, columns.getDialect().getOrdinal(),conversion,system);
-                String text =  getText(row, columns.getWord().getText());
 
                 WordModel model = WordModel.builder()
                         .row(rowNum)

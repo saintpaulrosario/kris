@@ -29,7 +29,7 @@ import java.util.zip.GZIPOutputStream;
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
 public abstract class BaseApi {
     private final NumericalConverter numericalConverter;
-    private ModelMapper modelMapper;
+    private final ModelMapper modelMapper;
 
     @Value("${data.loader.search-api}")
     private String baseFolderPath;

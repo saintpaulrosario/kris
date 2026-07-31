@@ -25,7 +25,7 @@ import java.util.List;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "type",discriminatorType = DiscriminatorType.STRING)
 @DiscriminatorValue("MEDIUM")
-public class Medium extends Identifier {
+public abstract class Medium extends Identifier {
     @Lob
     @Column(name = "payload", columnDefinition = "LONGBLOB")
     private byte[] payload;

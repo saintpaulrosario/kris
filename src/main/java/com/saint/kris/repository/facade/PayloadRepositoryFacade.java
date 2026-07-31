@@ -17,5 +17,5 @@ public interface PayloadRepositoryFacade<E extends WordPayload,D>{
     Optional<D> findProjectedBySku(UUID sku, String type);
 
     Optional<D> findProjectedByOrdinal(Integer ordinal, String type);
-    Optional<E> findByContent(WordContent content);
+    Optional<E> findByContents(WordContent content);
 }

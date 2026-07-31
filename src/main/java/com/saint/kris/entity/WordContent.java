@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,6 +22,8 @@ public class WordContent extends Content {
     @JoinColumn(name = "text_id",nullable = false)
     private WordText text;
 
-    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    private Collection<WordPayload> wordPayloads = new ArrayList<>();
+    @OneToMany(mappedBy = "contents", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @Builder.Default
+    private Collection<WordPayload> payloads = new ArrayList<>();
+
 }

@@ -25,7 +25,8 @@ public class WordContentService extends ContentFacade<Word, WordText, WordConten
                                .text(text)
                        .build()));
 
-        wordPayloadService.add(content,payload);
+       WordPayload wordPayload =  wordPayloadService.add(content,payload);
+       content.getPayloads().add(wordPayload);
        return content;
     }
 
@@ -36,7 +37,7 @@ public class WordContentService extends ContentFacade<Word, WordText, WordConten
     @Override
     public WordContent update(WordText text, Integer rank, Integer language, Integer dialect) {
         WordContent content = fetchByText(text).orElseThrow();
-        Language languageEntity = languageService.fetchEntity(language).orElseThrow();
+        Language languageEntity = languageService.fetchEntity(language).orElseGet(()-> languageService.add(language,language,null));
         if(content.getLanguages().contains(languageEntity)){
             content.getLanguages().add(languageEntity);
             content = repository.save(content);
