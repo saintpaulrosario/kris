@@ -30,7 +30,8 @@ public class WordService extends WordFacade<Word,WordDao> {
         Word entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Word.builder()
                 .ordinal(ordinal).build()));
 
-        wordTextService.add(entity,scriptEntity,payload);
+        WordText text  = wordTextService.add(entity,scriptEntity,payload);
+        entity.getTexts().add(text);
         return entity;
     }
 

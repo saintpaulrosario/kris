@@ -23,11 +23,11 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
 
     @Override
     public Language add(Integer ordinal, Integer script, String payload) {
-        Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
+        //Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
         Language entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Language.builder()
                         .ordinal(ordinal)
                 .build()));
-        wordTextService.add(entity,scriptEntity,payload);
+       // wordTextService.add(entity,scriptEntity,payload);
         return entity;
     }
 

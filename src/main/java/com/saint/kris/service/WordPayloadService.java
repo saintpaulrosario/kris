@@ -23,25 +23,25 @@ public class WordPayloadService extends PayloadFacade<WordContent, WordPayload, 
     @Override
     public WordPayload add(WordContent content, String value) {
         WordPayload wordPayload = fetchByContent(content)
-                .orElseGet(()-> repository.save(WordPayload.builder()
+                .orElse(WordPayload.builder()
                         .ordinal(content.getOrdinal())
-                        .content(content)
                         .value(value)
-                        .build()));
+                        .build());
 
+        wordPayload.getContents().add(content);
         wordPayload = repository.save(wordPayload);
         return wordPayload;
     }
 
     @Override
     public Optional<WordPayload> fetchByContent(WordContent content) {
-        return repository.findByContent(content);
+        return repository.findByContents(content);
     }
 
     @Override
     public WordPayload update(WordContent content, Integer rank, Integer dialect) {
         WordPayload entity = fetchByContent(content).orElseThrow();
-        Dialect dialectEntity = dialectService.fetchEntity(dialect).orElseThrow();
+        Dialect dialectEntity = dialectService.fetchEntity(dialect).orElseGet(()-> dialectService.add(dialect,null,null));
         if (!entity.getDialects().contains(dialectEntity)){
             entity.getDialects().add(dialectEntity);
             entity = repository.save(entity);

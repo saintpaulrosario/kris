@@ -14,7 +14,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-public class Instruction extends Identifier {
+public abstract class Instruction extends Identifier {
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "instruction_images",

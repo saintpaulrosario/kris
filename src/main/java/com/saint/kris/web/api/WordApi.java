@@ -1,6 +1,9 @@
 package com.saint.kris.web.api;
 
 import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dto.IdentifierDto;
+import com.saint.kris.dto.WordContentDto;
+import com.saint.kris.dto.WordDto;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
@@ -19,18 +22,22 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.modelmapper.ModelMapper;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.*;
 
 @Getter
-public abstract class WordApi<E, D> extends BaseApi {
+public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
-    public WordApi(NumericalConverter numericalConverter) {
-        super(numericalConverter);
+
+    public WordApi(NumericalConverter numericalConverter, ModelMapper modelMapper) {
+        super(numericalConverter, modelMapper);
     }
 
     @Tag(name = "word", description = "add new word or example")
@@ -42,7 +49,7 @@ public abstract class WordApi<E, D> extends BaseApi {
                     schema = @Schema(implementation = ApiResult.class))})})
 
     @Schema
-    public  abstract ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(DocumentRequest request);
+    public  abstract ResponseEntity<ApiResult<Collection<W>>> add(DocumentRequest request);
 
 
     @Tag(name = "word", description = "word")
@@ -53,17 +60,23 @@ public abstract class WordApi<E, D> extends BaseApi {
     @ApiResponses({
             @ApiResponse(responseCode = "200", content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = ApiResult.class))})})
-   public abstract ResponseEntity<ApiResult<D>> fetch(
+   public abstract ResponseEntity<ApiResult<W>> fetch(
             UUID identifier
     );
 
-   public abstract ResponseEntity<ApiResult<Collection<D>>> addImage(@Parameter DocumentRequest request);
+   public abstract ResponseEntity<ApiResult<Collection<W>>> addImage(@Parameter DocumentRequest request);
 
-   public abstract ResponseEntity<ApiResult<PagedModel<D>>> fetchAll(
+   public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
             Integer size,
             Types maya
     );
+
+  public abstract   ResponseEntity<ApiResult<T>> fetchText(@PathVariable UUID sku);
+
+    public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
+
+    public abstract ResponseEntity<ApiResult<P>> fetchPayload(UUID sku);
 
    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
@@ -93,5 +106,48 @@ public abstract class WordApi<E, D> extends BaseApi {
        }
        return results;
    }
+
+
+
+    public String getWordUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+
+    public String getTextUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/text/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getContentUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/content/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getPayloadUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word//payload/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getScriptUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/script/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
 
 }

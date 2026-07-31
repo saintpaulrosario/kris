@@ -28,10 +28,11 @@ import java.util.*;
 public class ImageController extends BaseApi implements MediumApi<Image,ImageDao> {
     private final MediumFacade<Image,ImageDao> imageService;
 
-    public ImageController(NumericalConverter numericalConverter, MediumFacade<Image, ImageDao> imageService) {
-        super(numericalConverter);
+    public ImageController(NumericalConverter numericalConverter, ModelMapper modelMapper, MediumFacade<Image, ImageDao> imageService) {
+        super(numericalConverter, modelMapper);
         this.imageService = imageService;
     }
+
 
 //    @Value("${image.example.extension.anime}")
 //    private List<String> allowedExtensions;

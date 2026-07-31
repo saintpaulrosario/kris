@@ -25,8 +25,8 @@ import java.util.*;
 public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao> {
     private final MediumFacade<Sound,SoundDao> service;
 
-    public SoundController(NumericalConverter numericalConverter, MediumFacade<Sound, SoundDao> service) {
-        super(numericalConverter);
+    public SoundController(NumericalConverter numericalConverter, ModelMapper modelMapper, MediumFacade<Sound, SoundDao> service) {
+        super(numericalConverter, modelMapper);
         this.service = service;
     }
 
