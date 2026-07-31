@@ -1,5 +1,4 @@
 spring:
-  spring:
   application:
     name: Kris
   servlet:
@@ -8,7 +7,7 @@ spring:
       max-file-size: 15MB
       max-request-size: 15MB
   datasource:
-    url: jdbc:mariadb://localhost:3307/jira
+    url: jdbc:mariadb://localhost:3307/patel
     username: root
     password: SaintPaul&RosarioChurch
     driver-class-name: org.mariadb.jdbc.Driver

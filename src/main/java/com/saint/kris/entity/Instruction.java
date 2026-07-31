@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -16,10 +17,9 @@ import java.util.Collection;
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public abstract class Instruction extends Identifier {
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "instruction_images",
-            joinColumns = @JoinColumn(name = "word_id"),
-            inverseJoinColumns = @JoinColumn(name = "image_id"))
-    private  Collection<Image> images = new ArrayList<>();
+    @ManyToMany(mappedBy = "instructions", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<Image> images = new ArrayList<>();
+
 
 }

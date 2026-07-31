@@ -64,16 +64,10 @@ public class WordController extends WordApi<WordDto,WordTextDto, WordContentDto,
                 new TypeToken<Collection<WordDto>>() {}.getType()
         );
 
-
-        for(WordDto response: responses){
-
-            String uri = getWordUrl(response.getSku());
-            response.setUrl(uri);
-
-            response.getTexts().forEach(text->{
-                text.setUrl(getTextUrl(text.getSku()));
-            });
-        }
+        responses.forEach(dto ->{
+            dto.setUrl(getWordUrl(dto.getSku()));
+            dto.getTexts().forEach(text-> text.setUrl(getTextUrl(text.getSku())));
+        });
 
         var apiResult =  ApiResult.<Collection<WordDto>>builder()
                 .success(true)
@@ -108,8 +102,6 @@ public class WordController extends WordApi<WordDto,WordTextDto, WordContentDto,
                 text.setUrl(textUrl);
             });
         }
-
-
 
         Page<WordDto> pages = new PageImpl<>(dtos);
         PagedModel<WordDto> pagedModel = new PagedModel<>(pages);

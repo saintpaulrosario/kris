@@ -19,18 +19,12 @@ import java.util.Set;
 @NoArgsConstructor
 public class Word extends Instruction {
 
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "instruction_images",
-            joinColumns = @JoinColumn(name = "word_id"),
-            inverseJoinColumns = @JoinColumn(name = "image_id"))
-    private  Collection<Image> images = new ArrayList<>();
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @Builder.Default
+    private Collection<WordText> texts = new ArrayList<>();
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @Builder.Default
-    private Collection<WordText> texts = new ArrayList<>();
 }
