@@ -14,7 +14,7 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-public class Dialect extends Instruction {
+public class Dialect extends Word {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "dialect_languages",

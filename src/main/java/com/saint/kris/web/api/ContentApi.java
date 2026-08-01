@@ -1,5 +1,6 @@
 package com.saint.kris.web.api;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.WordModel;
@@ -22,8 +23,8 @@ import java.util.UUID;
 public  abstract class ContentApi<U,V> extends BaseApi {
 
 
-    public ContentApi(NumericalConverter numericalConverter, ModelMapper modelMapper) {
-        super(numericalConverter, modelMapper);
+    public ContentApi(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
+        super(numericalConverter, objectMapper);
     }
 
     public abstract ResponseEntity<ApiResult<V>> retrieveByIdentifier(

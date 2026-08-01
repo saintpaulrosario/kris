@@ -17,19 +17,19 @@ import java.util.Collection;
 @NoArgsConstructor
 @Entity
 @Table(name = "word_payload")
-public class WordPayload extends Payload {
+public class TranslationPayload extends Payload {
 
     @ManyToOne(cascade = {CascadeType.ALL},fetch = FetchType.LAZY)
-    private WordContent root;
+    private TranslationContent root;
 
     @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Collection<WordPayloadTrait> traits = new ArrayList<>();
+    private Collection<TranslationTrait> traits = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "payload_content",
             joinColumns = @JoinColumn(name = "payload_id"),
             inverseJoinColumns = @JoinColumn(name = "content_id"))
     @Builder.Default
-    private Collection<WordContent> contents = new ArrayList<>();
+    private Collection<TranslationContent> contents = new ArrayList<>();
 
 }

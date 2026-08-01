@@ -16,7 +16,7 @@ public abstract class PayloadFacade<C extends Content ,E,D> {
     public abstract Optional<E> fetchEntity(Integer ordinal);
     public abstract Optional<D> fetch(UUID sku);
     public abstract Optional<D> fetch(Integer ordinal);
-   public abstract Optional<WordPayload> fetchByContent(C content);
+   public abstract Optional<TranslationPayload> fetchByContent(C content);
     @Transactional
     public abstract E update(C content, Integer rank, Integer dialect);
 

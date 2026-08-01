@@ -1,16 +1,13 @@
 package com.saint.kris.web.api;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
-import com.saint.kris.dto.IdentifierDto;
-import com.saint.kris.dto.WordContentDto;
-import com.saint.kris.dto.WordDto;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.IdentifierResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -19,10 +16,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
-import org.modelmapper.ModelMapper;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -36,8 +31,8 @@ import java.util.*;
 public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
 
-    public WordApi(NumericalConverter numericalConverter, ModelMapper modelMapper) {
-        super(numericalConverter, modelMapper);
+    public WordApi(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
+        super(numericalConverter, objectMapper);
     }
 
     @Tag(name = "word", description = "add new word or example")
@@ -109,35 +104,35 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
 
 
-    public String getWordUrl(UUID sku){
+    public String getTranslationUrl(UUID sku){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
-                .path("/word/{sku}")
+                .path("/translation/{sku}")
                 .buildAndExpand(sku)
                 .toUriString();
     }
 
 
-    public String getTextUrl(UUID sku){
+    public String getTranslationTextUrl(UUID sku){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
-                .path("/word/text/{sku}")
+                .path("/translation/text/{sku}")
                 .buildAndExpand(sku)
                 .toUriString();
     }
 
-    public String getContentUrl(UUID sku){
+    public String getTranslationContentUrl(UUID sku){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
-                .path("/word/content/{sku}")
+                .path("/translation/content/{sku}")
                 .buildAndExpand(sku)
                 .toUriString();
     }
 
-    public String getPayloadUrl(UUID sku){
+    public String getTranslationPayloadUrl(UUID sku){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
-                .path("/word//payload/{sku}")
+                .path("/translation//payload/{sku}")
                 .buildAndExpand(sku)
                 .toUriString();
     }

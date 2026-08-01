@@ -1,11 +1,8 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguageDao;
-import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.LanguageRepository;
-import com.saint.kris.repository.facade.WordRepositoryFacade;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
@@ -18,7 +15,7 @@ import java.util.UUID;
 public class LanguageService extends WordFacade<Language, LanguageDao>{
     private final LanguageRepository repository;
     private final ScriptService scriptService;
-    private WordTextService wordTextService;
+    private TranslationTextService translationTextService;
 
 
     @Override

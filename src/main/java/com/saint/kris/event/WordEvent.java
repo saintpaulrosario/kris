@@ -1,7 +1,6 @@
 package com.saint.kris.event;
 
-import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Word;
+import com.saint.kris.dao.TranslationDao;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,7 +8,6 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
 import java.util.Collection;
-import java.util.List;
 
 
 @EqualsAndHashCode(callSuper = true)
@@ -17,7 +15,7 @@ import java.util.List;
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
-public class WordEvent extends BaseEvent<Collection<WordDao>,Object> {
+public class WordEvent extends BaseEvent<Collection<TranslationDao>,Object> {
     private WordEventType type;
-    private Collection<WordDao> payloads;
+    private Collection<TranslationDao> payloads;
 }

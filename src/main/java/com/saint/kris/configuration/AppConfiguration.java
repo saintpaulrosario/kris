@@ -1,8 +1,10 @@
 package com.saint.kris.configuration;
 
 
-import com.saint.kris.dao.WordDao;
-import com.saint.kris.service.*;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.saint.kris.dao.TranslationDao;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,22 +15,21 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import tools.jackson.databind.ObjectMapper;
 
 
 @Configuration
 public class AppConfiguration {
 
     @Bean
-    public RedisTemplate<String, WordDao> wordRedisTemplate(
+    public RedisTemplate<String, TranslationDao> wordRedisTemplate(
             RedisConnectionFactory connectionFactory) {
 
-        RedisTemplate<String, WordDao> template = new RedisTemplate<>();
+        RedisTemplate<String, TranslationDao> template = new RedisTemplate<>();
 
         template.setConnectionFactory(connectionFactory);
 
-        JacksonJsonRedisSerializer<WordDao> serializer =
-                new JacksonJsonRedisSerializer<>(WordDao.class);
+        JacksonJsonRedisSerializer<TranslationDao> serializer =
+                new JacksonJsonRedisSerializer<>(TranslationDao.class);
 
         template.setKeySerializer(new StringRedisSerializer());
         template.setValueSerializer(serializer);
@@ -46,7 +47,15 @@ public class AppConfiguration {
 
     @Bean
     public ObjectMapper objectMapper() {
-       return new ObjectMapper();
+        ObjectMapper mapper = new ObjectMapper();
+
+        mapper.registerModule(new JavaTimeModule());
+
+        mapper.configure(
+                DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,
+                false
+        );
+        return mapper;
     }
 
     @Bean

@@ -9,6 +9,7 @@ import java.util.Collection;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
-public class InstructionDto extends IdentifierDto{
-    private Collection<IdentifierDto> images;
+public class TranslationDto extends WordDto {
+    private Collection<IdentifierDto> texts;
+    private Collection<IdentifierDto> examples;
 }

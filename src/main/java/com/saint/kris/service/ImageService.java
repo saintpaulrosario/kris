@@ -1,15 +1,8 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.dao.ImageDao;
-import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Example;
 import com.saint.kris.entity.Image;
-import com.saint.kris.entity.Sound;
-import com.saint.kris.entity.Word;
-import com.saint.kris.model.MediaRequest;
 import com.saint.kris.repository.ImageRepository;
-import com.saint.kris.repository.MediumRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

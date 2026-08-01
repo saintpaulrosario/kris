@@ -1,18 +1,9 @@
 package com.saint.kris.service;
 
-import com.saint.kris.entity.Example;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Word;
-import com.saint.kris.model.Types;
-import com.saint.kris.model.WordModel;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.web.PagedModel;
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 

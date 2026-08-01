@@ -1,14 +1,12 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.entity.Script;
-import com.saint.kris.entity.WordPayload;
 import com.saint.kris.model.Types;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.IdentifierResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
@@ -25,8 +23,8 @@ import java.util.UUID;
 public class ScriptController extends WordApi<ScriptDao,ScriptDao,ScriptDao,ScriptDao,ScriptDao> {
 
 
-    public ScriptController(NumericalConverter numericalConverter, ModelMapper modelMapper) {
-        super(numericalConverter, modelMapper);
+    public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
+        super(numericalConverter, objectMapper);
     }
 
     @PostMapping

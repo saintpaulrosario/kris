@@ -1,4 +1,4 @@
 package com.saint.kris.dao;
 
-public interface DialectDao extends WordDao{
+public interface DialectDao extends TranslationDao {
 }

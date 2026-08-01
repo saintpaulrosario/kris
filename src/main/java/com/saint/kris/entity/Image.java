@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
@@ -22,10 +21,19 @@ public class Image extends Medium {
     private Collection<Example> examples = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "image_instruction",
+    @JoinTable(name = "image_translation",
             joinColumns = @JoinColumn(name = "image_id"),
-            inverseJoinColumns = @JoinColumn(name = "instruction_id"))
+            inverseJoinColumns = @JoinColumn(name = "translation_id"))
     @Builder.Default
-    private Collection<Word> instructions = new ArrayList<>();
+    private Collection<Translation> words = new ArrayList<>();
+
+//    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+//    @JoinTable(name = "image_word",
+//            joinColumns = @JoinColumn(name = "image_id"),
+//            inverseJoinColumns = @JoinColumn(name = "word_id"))
+//    @Builder.Default
+//    private Collection<Word> words = new ArrayList<>();
+
+
 
 }

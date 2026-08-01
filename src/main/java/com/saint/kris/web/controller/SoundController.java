@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
@@ -25,8 +26,8 @@ import java.util.*;
 public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao> {
     private final MediumFacade<Sound,SoundDao> service;
 
-    public SoundController(NumericalConverter numericalConverter, ModelMapper modelMapper, MediumFacade<Sound, SoundDao> service) {
-        super(numericalConverter, modelMapper);
+    public SoundController(NumericalConverter numericalConverter, ObjectMapper objectMapper, MediumFacade<Sound, SoundDao> service) {
+        super(numericalConverter, objectMapper);
         this.service = service;
     }
 
@@ -52,12 +53,12 @@ public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao
             }
         }
 
-        Collection<MediumDao> payload = getModelMapper().map(results,List.class);
+       // Collection<MediumDao> payload = getObjectMapper.(results,List.class);
 
 
         ApiResult<Collection<MediumDao>> apiResult =
                 ApiResult.<Collection<MediumDao>>builder()
-                        .payload(payload)
+                        .payload(null)
                         .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);

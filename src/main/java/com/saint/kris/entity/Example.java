@@ -1,7 +1,6 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -13,7 +12,7 @@ import java.util.*;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-public class Example extends Instruction {
+public class Example extends Word {
 
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
@@ -28,7 +27,7 @@ public class Example extends Instruction {
     @JoinTable(name = "Example_word",
             joinColumns = @JoinColumn(name = "example_id"),
             inverseJoinColumns = @JoinColumn(name = "words_id"))
-    private Collection<Word> words = new ArrayList<>();
+    private Collection<Translation> translations = new ArrayList<>();
 
     @OneToMany(mappedBy = "example", cascade = CascadeType.ALL, orphanRemoval = true)
     private Collection<ExamplePayload> payloads = new ArrayList<>();

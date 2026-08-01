@@ -5,13 +5,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
-import java.util.ArrayList;
-import java.util.Collection;
-
 @Table(name = "script")
 @Entity
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-public class Script extends Instruction {
+public class Script extends Word {
 }

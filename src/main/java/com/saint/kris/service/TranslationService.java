@@ -3,7 +3,6 @@ package com.saint.kris.service;
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.WordRepository;
-import com.saint.kris.repository.facade.WordRepositoryFacade;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -18,46 +17,46 @@ import java.util.*;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class WordService extends WordFacade<Word,WordDao> {
+public class TranslationService extends WordFacade<Translation, TranslationDao> {
     private final WordRepository repository;
-    private final WordTextService wordTextService;
+    private final TranslationTextService translationTextService;
     private final ScriptService scriptService;
 
     @Override
-    public Word add(Integer ordinal,Integer script, String payload) {
+    public Translation add(Integer ordinal, Integer script, String payload) {
         Script scriptEntity = scriptService.fetchEntity(script)
                 .orElseGet(()-> scriptService.add(script,script,payload));
-        Word entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Word.builder()
+        Translation entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Translation.builder()
                 .ordinal(ordinal).build()));
 
-        WordText text  = wordTextService.add(entity,scriptEntity,payload);
+        TranslationText text  = translationTextService.add(entity,scriptEntity,payload);
         entity.getTexts().add(text);
         return entity;
     }
 
     @Override
-    public Optional<WordDao> fetch(Integer ordinal) {
+    public Optional<TranslationDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
-    public Optional<WordDao> fetch(UUID sku) {
+    public Optional<TranslationDao> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
 
     @Override
-    public Optional<Word> fetchEntity(Integer ordinal) {
+    public Optional<Translation> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public Optional<Word> fetchEntity(UUID sku) {
+    public Optional<Translation> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
 
     @Override
-    public PagedModel<WordDao> fetchAll(Integer page, Integer size) {
+    public PagedModel<TranslationDao> fetchAll(Integer page, Integer size) {
 
         Pageable pageable = PageRequest.of(
                 page,
@@ -65,7 +64,7 @@ public class WordService extends WordFacade<Word,WordDao> {
                 Sort.by("createdDate").descending()
         );
 
-        Page<WordDao> result = repository.findAllProjectedBy(pageable);
+        Page<TranslationDao> result = repository.findAllProjectedBy(pageable);
         return new PagedModel<>(result);
     }
 
