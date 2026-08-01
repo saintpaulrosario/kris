@@ -1,15 +1,13 @@
 package com.saint.kris.repository.facade;
 
-import com.saint.kris.dao.WordTextDao;
+import com.saint.kris.dao.TranslationTextDao;
 import com.saint.kris.entity.Text;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface TextRepositoryFacade<E extends Text,D extends WordTextDao> {
+public interface TextRepositoryFacade<E extends Text,D extends TranslationTextDao> {
 
     Optional<E> findByOrdinalAndScript(Integer ordinal, Integer script);
 

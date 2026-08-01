@@ -12,7 +12,7 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-public class Language extends Word {
+public class Language extends Translation {
     @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     private Collection<Dialect> dialects = new ArrayList<>();

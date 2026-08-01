@@ -16,14 +16,14 @@ import java.util.Collection;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-public class WordText extends Text {
+public class TranslationText extends Text {
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "word_id", nullable = false)
-    private Word word;
+    private Translation translation;
 
     @OneToMany(mappedBy = "text", cascade = CascadeType.ALL,
             orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
-    private Collection<WordContent> contents = new ArrayList<>();
+    private Collection<TranslationContent> contents = new ArrayList<>();
 }

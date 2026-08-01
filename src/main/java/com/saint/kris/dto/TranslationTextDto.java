@@ -9,7 +9,7 @@ import java.util.Collection;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
-public class WordTextDto extends TextDto {
-    private IdentifierDto word;
+public class TranslationTextDto extends TextDto {
+    private IdentifierDto translation;
     private Collection<IdentifierDto> contents;
 }

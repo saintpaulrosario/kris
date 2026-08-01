@@ -1,12 +1,6 @@
 package com.saint.kris.converter;
 
-import com.saint.kris.dao.PayloadDao;
-import com.saint.kris.entity.WordContent;
-import com.saint.kris.entity.WordPayload;
-import com.saint.kris.entity.Word;
-import com.saint.kris.entity.WordText;
-import com.saint.kris.service.PayloadFacade;
-import com.saint.kris.service.WordPayloadService;
+import com.saint.kris.service.TranslationPayloadService;
 import com.saint.kris.web.request.Converter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -17,7 +11,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class NumericalConverter implements org.springframework.core.convert.converter.Converter<String, Integer> {
     //private final PayloadFacade<Word, WordText, WordContent, WordPayload, PayloadDao> payloadFacade;
-    private WordPayloadService payloadService;
+    private TranslationPayloadService payloadService;
 
     public Map<String, Integer> convert(Converter converter) {
 

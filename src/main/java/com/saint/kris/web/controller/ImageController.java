@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.MediumDao;
@@ -28,8 +29,8 @@ import java.util.*;
 public class ImageController extends BaseApi implements MediumApi<Image,ImageDao> {
     private final MediumFacade<Image,ImageDao> imageService;
 
-    public ImageController(NumericalConverter numericalConverter, ModelMapper modelMapper, MediumFacade<Image, ImageDao> imageService) {
-        super(numericalConverter, modelMapper);
+    public ImageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, MediumFacade<Image, ImageDao> imageService) {
+        super(numericalConverter, objectMapper);
         this.imageService = imageService;
     }
 
@@ -58,10 +59,10 @@ public class ImageController extends BaseApi implements MediumApi<Image,ImageDao
             }
         }
 
-            Collection<MediumDao> payload = getModelMapper().map(results, Collection.class);
+            //Collection<MediumDao> payload = getModelMapper().map(results, Collection.class);
 
             ApiResult<Collection<MediumDao>> apiResult = ApiResult.<Collection<MediumDao>>builder()
-                    .payload(payload)
+                    .payload(null)
                     .build();
 
             return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);

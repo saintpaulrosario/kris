@@ -1,5 +1,6 @@
 package com.saint.kris.web.api;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.web.request.ColumRequest;
@@ -29,7 +30,7 @@ import java.util.zip.GZIPOutputStream;
 //@ConditionalOnProperty(name = "data.loader.init", havingValue = "true")
 public abstract class BaseApi {
     private final NumericalConverter numericalConverter;
-    private final ModelMapper modelMapper;
+    private final ObjectMapper objectMapper;
 
     @Value("${data.loader.search-api}")
     private String baseFolderPath;

@@ -17,13 +17,13 @@ import java.util.Collection;
 @Setter
 @SuperBuilder
 @NoArgsConstructor
-public class WordContent extends Content {
+public class TranslationContent extends Content {
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "text_id",nullable = false)
-    private WordText text;
+    private TranslationText text;
 
     @OneToMany(mappedBy = "contents", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
-    private Collection<WordPayload> payloads = new ArrayList<>();
+    private Collection<TranslationPayload> payloads = new ArrayList<>();
 
 }

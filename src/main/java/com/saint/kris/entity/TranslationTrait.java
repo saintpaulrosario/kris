@@ -16,10 +16,10 @@ import java.util.Collection;
 @NoArgsConstructor
 @Getter
 @Setter
-public class WordPayloadTrait extends Trait{
+public class TranslationTrait extends Trait{
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "word_payload_id")
-    private WordPayload payload;
+    private TranslationPayload payload;
 
     @OneToMany(mappedBy = "trait", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default

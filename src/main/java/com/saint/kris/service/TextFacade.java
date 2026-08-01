@@ -2,18 +2,12 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.Types;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import org.apache.poi.ss.formula.functions.T;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-public abstract class TextFacade<W extends Instruction,E extends Text ,D extends TextDao> {
+public abstract class TextFacade<W extends Word,E extends Text ,D extends TextDao> {
 
     //@Transactional
     public abstract E add(W word, Script script, String payload);

@@ -1,12 +1,11 @@
 package com.saint.kris.dao;
 
-import com.saint.kris.model.Types;
+import com.saint.kris.dto.IdentifierDto;
 import org.springframework.data.web.ProjectedPayload;
 
 import java.util.Collection;
 
 @ProjectedPayload
-public interface WordDao extends InstructionDao {
-    Collection<IdentifierDao> getTexts();
-    Collection<IdentifierDao> getExamples();
+public interface WordDao extends IdentifierDao {
+     Collection<IdentifierDto> getImages();
 }

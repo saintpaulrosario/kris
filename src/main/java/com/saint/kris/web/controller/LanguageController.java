@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.LanguageDao;
 import com.saint.kris.entity.Language;
@@ -22,8 +23,8 @@ import java.util.UUID;
 public class LanguageController extends WordApi<LanguageDao,LanguageDao,LanguageDao,LanguageDao,LanguageDao> {
 
 
-    public LanguageController(NumericalConverter numericalConverter, ModelMapper modelMapper) {
-        super(numericalConverter, modelMapper);
+    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
+        super(numericalConverter, objectMapper);
     }
 
     @Override

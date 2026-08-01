@@ -2,7 +2,6 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
