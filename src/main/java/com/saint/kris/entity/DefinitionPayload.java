@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,5 +16,6 @@ import lombok.experimental.SuperBuilder;
 public class DefinitionPayload extends Payload{
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "definition_id", nullable = false)
+    @JsonBackReference
     private Definition definition;
 }

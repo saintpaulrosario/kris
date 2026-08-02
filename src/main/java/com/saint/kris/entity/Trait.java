@@ -1,5 +1,7 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
 import lombok.*;
@@ -22,14 +24,12 @@ public abstract class Trait extends Identifier {
     // likes
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "language_id")
-    private Language language;
-
-    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "dialect_id")
+    @JsonBackReference
     private Dialect dialect;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "script_id", nullable = false)
+    @JsonBackReference
     private Script script;
 }

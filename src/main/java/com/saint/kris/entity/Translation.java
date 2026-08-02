@@ -1,5 +1,7 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -11,16 +13,19 @@ import java.util.Collection;
 @Table(name = "translation")
 @Getter
 @Setter
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @SuperBuilder
 @NoArgsConstructor
 public class Translation extends Word {
 
     @OneToMany(mappedBy = "translation", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
+    @JsonManagedReference
     private Collection<TranslationText> texts = new ArrayList<>();
 
     @ManyToMany(mappedBy = "translations", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
+    @JsonBackReference
     private Collection<Example> examples = new ArrayList<>();
 
 }

@@ -1,5 +1,6 @@
 package com.saint.kris.dto;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.Sound;
 import lombok.Data;

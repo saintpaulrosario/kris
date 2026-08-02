@@ -4,10 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
-import com.saint.kris.dto.WordContentDto;
-import com.saint.kris.dto.TranslationDto;
-import com.saint.kris.dto.WordPayloadDto;
-import com.saint.kris.dto.TranslationTextDto;
+import com.saint.kris.dto.*;
 import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Translation;
 import com.saint.kris.model.Types;
@@ -49,7 +46,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationDto>>> add(@RequestBody DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getModels(request);
         Collection<Translation> results = new ArrayList<>();
         for(WordModel model: models){
@@ -58,7 +55,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         }
 
 
-        List<TranslationDto> responses = getObjectMapper().convertValue(
+        List<IdentifierDto> responses = getObjectMapper().convertValue(
                 results,
                 new TypeReference<>() {
                 }
@@ -66,10 +63,9 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
         responses.forEach(dto ->{
             dto.setUrl(getTranslationUrl(dto.getSku()));
-            dto.getTexts().forEach(text-> text.setUrl(getTranslationTextUrl(text.getSku())));
         });
 
-        var apiResult =  ApiResult.<Collection<TranslationDto>>builder()
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
                 .success(true)
                 .payload(responses)
                 .build();
@@ -168,6 +164,8 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         TranslationContentDao dao = translationContentService.fetch(sku).orElseThrow();
         WordContentDto dto = getObjectMapper().convertValue(dao, WordContentDto.class);
         dto.setUrl(getTranslationContentUrl(dto.getSku()));
+        dto.getPayloads().forEach(payload -> payload.setUrl(getTranslationPayloadUrl(payload.getSku())));
+
         ApiResult<WordContentDto> apiResult = ApiResult.<WordContentDto>builder().payload(dto).build();
 
         return ResponseEntity.ok(apiResult);
@@ -176,9 +174,13 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @GetMapping("/payload/{sku}")
     public ResponseEntity<ApiResult<WordPayloadDto>> fetchPayload(@PathVariable UUID sku) {
 
-        WordPayloadDao dao = translationPayloadService.fetch(sku).orElseThrow();
+        TranslationPayloadDao dao = translationPayloadService.fetch(sku).orElseThrow();
         WordPayloadDto dto = getObjectMapper().convertValue(dao, WordPayloadDto.class);
+
         dto.setUrl(getTranslationPayloadUrl(dto.getSku()));
+        dto.getContents().forEach(content-> getTranslationContentUrl(content.getSku()));
+        dto.getTraits().forEach(trait -> getTranslationTraitUrl(trait.getSku()));
+
         ApiResult<WordPayloadDto> apiResult = ApiResult.<WordPayloadDto>builder().payload(dto).build();
 
         return ResponseEntity.ok(apiResult);

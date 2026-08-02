@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,6 +20,7 @@ public class ExamplePayload extends Payload{
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "example_id", nullable = false)
+    @JsonBackReference
     private Example example;
 
 }

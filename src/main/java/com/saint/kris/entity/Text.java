@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -13,5 +14,6 @@ import lombok.experimental.SuperBuilder;
 public abstract class Text extends Identifier {
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "script_id", nullable = false)
+    @JsonBackReference
     private Script script;
 }

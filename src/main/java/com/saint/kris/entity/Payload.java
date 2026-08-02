@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
@@ -26,10 +27,11 @@ public abstract class Payload extends Identifier {
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "payload_dialects",
+    @JoinTable(name = "payload_dialect",
             joinColumns = @JoinColumn(name = "payload_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
+    @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
 
@@ -40,6 +42,18 @@ public abstract class Payload extends Identifier {
             joinColumns = @JoinColumn(name = "payload_id"),
             inverseJoinColumns = @JoinColumn(name = "sound_id"))
     @Builder.Default
+    @JsonManagedReference
     private Collection<Sound> sounds = new ArrayList<>();
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "script_id", nullable = false)
+    private Script script;
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "payload_language",
+            joinColumns = @JoinColumn(name = "payload_id"),
+            inverseJoinColumns = @JoinColumn(name = "language_id"))
+    @Builder.Default
+    private Collection<Language> languages = new ArrayList<>();
 
 }

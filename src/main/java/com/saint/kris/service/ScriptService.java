@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.repository.ScriptRepository;
+import com.saint.kris.repository.WordTextRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -18,6 +19,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ScriptService extends WordFacade<Script, ScriptDao> {
     private final ScriptRepository repository;
+    private final BaseService services;
 
 
     @Override
@@ -25,7 +27,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
         Script entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Script.builder()
                         .ordinal(script)
                 .build()));
-        //textService.add(entity,entity,payload);
+        services.getTranslationTextService().add(entity,script,payload);
         return entity;
     }
 

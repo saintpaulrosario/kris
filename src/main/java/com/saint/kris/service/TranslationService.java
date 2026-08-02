@@ -15,22 +15,19 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 
 @Service
-@Slf4j
 @RequiredArgsConstructor
+@Slf4j
 public class TranslationService extends WordFacade<Translation, TranslationDao> {
     private final WordRepository repository;
-    private final TranslationTextService translationTextService;
-    private final ScriptService scriptService;
+    private final BaseService services;
+
 
     @Override
     public Translation add(Integer ordinal, Integer script, String payload) {
-        Script scriptEntity = scriptService.fetchEntity(script)
-                .orElseGet(()-> scriptService.add(script,script,payload));
         Translation entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Translation.builder()
                 .ordinal(ordinal).build()));
 
-        TranslationText text  = translationTextService.add(entity,scriptEntity,payload);
-        entity.getTexts().add(text);
+        services.getTranslationTextService().add(entity,script,payload);
         return entity;
     }
 

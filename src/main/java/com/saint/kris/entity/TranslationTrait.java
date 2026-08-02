@@ -1,5 +1,7 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
@@ -10,7 +12,7 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@Table(name = "word_trait")
+@Table(name = "translation_trait")
 @SuperBuilder
 @Entity
 @NoArgsConstructor
@@ -19,9 +21,11 @@ import java.util.Collection;
 public class TranslationTrait extends Trait{
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "word_payload_id")
+    @JsonBackReference
     private TranslationPayload payload;
 
     @OneToMany(mappedBy = "trait", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
+    @JsonManagedReference
     private Collection<Example> examples = new ArrayList<>();
 }

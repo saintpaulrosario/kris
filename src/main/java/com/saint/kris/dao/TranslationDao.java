@@ -1,5 +1,6 @@
 package com.saint.kris.dao;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import org.springframework.data.web.ProjectedPayload;
 
 import java.util.Collection;

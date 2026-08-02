@@ -2,6 +2,7 @@ package com.saint.kris.web.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
@@ -44,7 +45,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                     schema = @Schema(implementation = ApiResult.class))})})
 
     @Schema
-    public  abstract ResponseEntity<ApiResult<Collection<W>>> add(DocumentRequest request);
+    public  abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(DocumentRequest request);
 
 
     @Tag(name = "word", description = "word")
@@ -102,6 +103,61 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
        return results;
    }
 
+    public Collection<WordModel> getModelsReferences(DocumentRequest request){
+        Sheet sheet = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
+        Collection<WordModel> results = new ArrayList<>();
+        ColumRequest columns = request.getReference();
+        Map<String,Integer> conversion = null;
+        NumberSystem system = null;
+        if(!ObjectUtils.isEmpty(request.getConverter())){
+            conversion = getNumericalConverter().convert(request.getConverter());
+            system = request.getConverter().getNumberSystem();
+        }
+        for(Row row : sheet){
+            if(!isRowEmpty(row)){
+                Integer rowNum = getNumeric(row, columns.getWord().getRow(),conversion,system);
+                Integer ordinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
+
+                Row sheetRow = getRow(rowNum,ordinal,request);
+                Integer script = getNumeric(sheetRow,request.getSheet().getWord().getOrdinal());
+                String text = getText(sheetRow,request.getSheet().getWord().getText());
+
+
+                WordModel model = WordModel.builder()
+                        .row(rowNum)
+                        .ordinal(ordinal)
+                        .script(script)
+                        .text(text)
+                        .build();
+                results.add(model);
+            }
+        }
+        return results;
+    }
+
+    public Row getRow(Integer rowNum, Integer ordinal, DocumentRequest request){
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+        ColumRequest columns = request.getSheet();
+        Map<String,Integer> conversion = null;
+        NumberSystem system = null;
+        if(!ObjectUtils.isEmpty(request.getConverter())){
+            conversion = getNumericalConverter().convert(request.getConverter());
+            system = request.getConverter().getNumberSystem();
+        }
+        for(Row row : sheet){
+            if(!isRowEmpty(row)){
+                Integer sheetRow = getNumeric(row, columns.getWord().getRow(),conversion,system);
+                Integer sheetOrdinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
+
+                if(sheetRow.equals(rowNum) && sheetOrdinal.equals(ordinal)){
+                    return row;
+                }
+
+            }
+        }
+        throw new RuntimeException("row not found");
+    }
+
 
 
     public String getTranslationUrl(UUID sku){
@@ -132,7 +188,15 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public String getTranslationPayloadUrl(UUID sku){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
-                .path("/translation//payload/{sku}")
+                .path("/translation/payload/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getTranslationTraitUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/translation/trait/{sku}")
                 .buildAndExpand(sku)
                 .toUriString();
     }

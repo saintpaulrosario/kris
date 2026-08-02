@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
@@ -23,6 +24,7 @@ public class Sound extends Medium {
             joinColumns = @JoinColumn(name = "sound_id"),
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
     @Builder.Default
+    @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
 //    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})

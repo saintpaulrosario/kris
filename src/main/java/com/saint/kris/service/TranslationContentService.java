@@ -15,17 +15,18 @@ public class TranslationContentService extends ContentFacade<Translation, Transl
     private final WordContentRepository repository;
     private final TranslationPayloadService translationPayloadService;
     private final LanguageService languageService;
+    private final DialectService dialectService;
 
     @Override
-    public TranslationContent add(TranslationText text, String payload) {
+    public TranslationContent add(Script script,TranslationText text, String payload) {
        TranslationContent content = fetchByText(text)
                .orElseGet(()-> repository.save(TranslationContent.builder()
                                .ordinal(text.getOrdinal())
                                .text(text)
+                               .script(script)
                        .build()));
 
-       TranslationPayload translationPayload =  translationPayloadService.add(content,payload);
-       content.getPayloads().add(translationPayload);
+         translationPayloadService.add(script,text,content,payload);
        return content;
     }
 
@@ -33,15 +34,17 @@ public class TranslationContentService extends ContentFacade<Translation, Transl
         return repository.findByText(text);
     }
 
+
     @Override
     public TranslationContent update(TranslationText text, Integer rank, Integer language, Integer dialect) {
-        TranslationContent content = fetchByText(text).orElseThrow();
-        Language languageEntity = languageService.fetchEntity(language).orElseGet(()-> languageService.add(language,language,null));
+        TranslationContent content = fetchOrdinalAndScript(text.getOrdinal(),text.getScript().getOrdinal()).orElseThrow();
+        Language languageEntity = languageService.fetchEntity(language).orElseThrow();
+        Dialect dialectEntity = dialectService.fetchEntity(dialect).orElseThrow();
         if(content.getLanguages().contains(languageEntity)){
             content.getLanguages().add(languageEntity);
             content = repository.save(content);
         }
-        translationPayloadService.update(content,rank,dialect);
+        translationPayloadService.update(text,content, languageEntity, dialectEntity,rank);
         return content;
     }
 
@@ -69,5 +72,11 @@ public class TranslationContentService extends ContentFacade<Translation, Transl
     public Page<TranslationContentDao> fetchAll(Integer page, Integer size) {
         return null;
     }
+
+    @Override
+    public Optional<TranslationContent> fetchOrdinalAndScript(Integer ordinal, Integer script) {
+        return repository.findByOrdinalAndScript(ordinal,script);
+    }
+
 
 }
