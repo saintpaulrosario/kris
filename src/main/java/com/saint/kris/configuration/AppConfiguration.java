@@ -5,9 +5,11 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.saint.kris.dao.TranslationDao;
+import com.saint.kris.service.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.JacksonJsonRedisSerializer;
@@ -19,6 +21,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class AppConfiguration {
+
+
+
+
+    @Bean
+    public BaseService services (@Lazy LanguageService languageService, @Lazy DialectService dialectService,
+                                 @Lazy ScriptService scriptService, @Lazy TranslationTextService translationTextService) {
+        return new BaseService(languageService,dialectService,scriptService,translationTextService);
+    }
 
     @Bean
     public RedisTemplate<String, TranslationDao> wordRedisTemplate(

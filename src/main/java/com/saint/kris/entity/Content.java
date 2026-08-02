@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -21,6 +22,10 @@ public abstract class Content extends Identifier {
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
     @Builder.Default
+    @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "script_id")
+    private Script script;
 }

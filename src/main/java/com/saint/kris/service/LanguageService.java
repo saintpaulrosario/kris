@@ -14,17 +14,15 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class LanguageService extends WordFacade<Language, LanguageDao>{
     private final LanguageRepository repository;
-    private final ScriptService scriptService;
-    private TranslationTextService translationTextService;
+    private final BaseService services;
 
 
     @Override
     public Language add(Integer ordinal, Integer script, String payload) {
-        //Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
         Language entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Language.builder()
                         .ordinal(ordinal)
                 .build()));
-       // wordTextService.add(entity,scriptEntity,payload);
+        services.getTranslationTextService().add(entity,script,payload);
         return entity;
     }
 

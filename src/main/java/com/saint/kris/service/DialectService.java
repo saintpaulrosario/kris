@@ -16,13 +16,15 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class DialectService extends WordFacade<Dialect, DialectDao> {
     private final DialectRepository repository;
-
+    private final BaseService services;
 
     @Override
     public Dialect add(Integer ordinal, Integer script, String payload) {
-        return fetchEntity(ordinal).orElseGet(()-> repository.save(Dialect.builder()
+        Dialect entity =  fetchEntity(ordinal).orElseGet(()-> repository.save(Dialect.builder()
                         .ordinal(ordinal)
                 .build()));
+        services.getTranslationTextService().add(entity,script,payload);
+        return entity;
     }
 
     @Override

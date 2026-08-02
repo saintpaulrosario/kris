@@ -1,6 +1,8 @@
 package com.saint.kris.service;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.web.PagedModel;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,6 +11,7 @@ import java.util.UUID;
 
 
 @Getter
+@RequiredArgsConstructor
 public abstract class WordFacade<E,D> {
     public abstract Optional<D> fetch(Integer ordinal);
 

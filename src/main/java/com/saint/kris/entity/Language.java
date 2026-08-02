@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,6 +16,7 @@ import java.util.Collection;
 public class Language extends Translation {
     @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+    @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
@@ -22,6 +24,7 @@ public class Language extends Translation {
     @JoinTable(name = "language_script",
             joinColumns = @JoinColumn(name = "language_id"),
             inverseJoinColumns = @JoinColumn(name = "script_id"))
+    @JsonManagedReference
     private Collection<Script> scripts = new ArrayList<>();
 
 }
