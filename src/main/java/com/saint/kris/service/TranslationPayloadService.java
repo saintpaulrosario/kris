@@ -30,18 +30,17 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
                 .builder()
                         .ordinal(content.getOrdinal())
                         .text(text)
+                        .content(content)
                         .script(script)
                         .value(value)
                 .build());
 
-
-       payload.getContents().add(content);
         payload = repository.save(payload);
         return payload;
     }
 
     private Optional<TranslationPayload> fetchByValueAndContent(String value,TranslationContent content) {
-        return repository.findByValueAndContents(value,List.of(content));
+        return repository.findByValueAndContent(value,content);
     }
 
 
@@ -79,7 +78,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
 
     @Override
     public Collection<TranslationPayload> fetchByContent(TranslationContent content) {
-        return repository.findByContentsIn(List.of(content));
+        return repository.findAllByContent(content);
     }
 
 

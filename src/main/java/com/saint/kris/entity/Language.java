@@ -19,9 +19,8 @@ public class Language extends Translation {
     @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
-            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "language_script",
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "Language_script",
             joinColumns = @JoinColumn(name = "language_id"),
             inverseJoinColumns = @JoinColumn(name = "script_id"))
     @JsonManagedReference

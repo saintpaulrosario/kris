@@ -30,16 +30,12 @@ public class TranslationPayload extends Payload {
     private Collection<TranslationTrait> traits = new ArrayList<>();
 
 
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "translation_payload_content",
-            joinColumns = @JoinColumn(name = "translation_payload_id"),
-            inverseJoinColumns = @JoinColumn(name = "translation_content_id"))
-    @Builder.Default
-    @JsonBackReference
-    private Collection<TranslationContent> contents = new ArrayList<>();
-
     @ManyToOne(cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "translation_text_id", nullable = false)
     private TranslationText text;
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "translation_content_id", nullable = false)
+    private TranslationContent content;
+
 }

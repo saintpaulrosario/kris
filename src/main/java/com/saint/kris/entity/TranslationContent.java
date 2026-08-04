@@ -25,8 +25,8 @@ public class TranslationContent extends Content {
     @JsonBackReference
     private TranslationText text;
 
-    @ManyToMany(mappedBy = "contents", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    @JsonManagedReference
     private Collection<TranslationPayload> payloads = new ArrayList<>();
+
 }

@@ -5,6 +5,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.repository.DialectRepository;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
 
@@ -48,7 +49,7 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public PagedModel<DialectDao> fetchAll(Integer page, Integer size) {
+    public Page<DialectDao> fetchAll(Integer page, Integer size) {
         return null;
     }
 }

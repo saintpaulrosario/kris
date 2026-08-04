@@ -64,8 +64,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
-            Integer size,
-            Types maya
+            Integer size
     );
 
   public abstract   ResponseEntity<ApiResult<T>> fetchText(@PathVariable UUID sku);
@@ -119,7 +118,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 Integer ordinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
 
                 Row sheetRow = getRow(rowNum,ordinal,request);
-                Integer script = getNumeric(sheetRow,request.getSheet().getWord().getOrdinal());
+                Integer script = getNumeric(sheetRow,request.getSheet().getScript().getOrdinal());
                 String text = getText(sheetRow,request.getSheet().getWord().getText());
 
 
@@ -149,7 +148,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 Integer sheetRow = getNumeric(row, columns.getWord().getRow(),conversion,system);
                 Integer sheetOrdinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
 
-                if(sheetRow.equals(rowNum) && sheetOrdinal.equals(ordinal)){
+                if(sheetRow.equals(sheetOrdinal) && sheetOrdinal.equals(ordinal)){
                     return row;
                 }
 
@@ -203,8 +202,24 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
     public String getScriptUrl(UUID uuid){
         return ServletUriComponentsBuilder
-                .fromCurrentRequest()
+                .fromCurrentContextPath()
                 .path("/script/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getLanguageUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/language/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDialectUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/dialect/{sku}")
                 .buildAndExpand(uuid)
                 .toUriString();
     }
