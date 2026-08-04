@@ -30,4 +30,7 @@ public abstract class WordFacade<E,D> {
             Integer script,
             String payload
     );
+
+    @Transactional
+   public abstract E update(Integer ordinal1, Integer ordinal2);
 }

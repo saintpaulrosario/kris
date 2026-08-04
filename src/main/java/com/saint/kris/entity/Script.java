@@ -13,10 +13,10 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
+@DiscriminatorValue("SCRIPT")
 public class Script extends Translation {
 
     @ManyToMany(mappedBy = "scripts", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Language> languages = new ArrayList<>();
-
 }

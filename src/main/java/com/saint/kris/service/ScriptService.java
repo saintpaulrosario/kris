@@ -31,6 +31,11 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
         return entity;
     }
 
+    @Override
+    public Script update(Integer ordinal1, Integer ordinal2) {
+        return null;
+    }
+
 
     @Override
     public Optional<ScriptDao> fetch(Integer ordinal) {

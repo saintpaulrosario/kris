@@ -13,6 +13,7 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
+@DiscriminatorValue("LANGUAGE")
 public class Language extends Translation {
     @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)

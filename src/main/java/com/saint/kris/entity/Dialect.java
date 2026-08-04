@@ -15,6 +15,7 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
+@DiscriminatorValue("DIALECT")
 public class Dialect extends Translation {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
