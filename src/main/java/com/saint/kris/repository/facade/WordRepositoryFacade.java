@@ -1,5 +1,6 @@
 package com.saint.kris.repository.facade;
 
+import com.saint.kris.entity.Translation;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,4 +18,6 @@ public interface WordRepositoryFacade<E,D> {
     Page<D> findAllProjectedBy(Example<D> example, Pageable pageable);
 
     Optional<D> findProjectedByOrdinal(Integer ordinal);
+
+    Optional<Translation> findByOrdinalAndType(Integer ordinal, String translation);
 }

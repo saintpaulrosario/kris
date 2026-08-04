@@ -53,4 +53,10 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
         return null;
     }
 
+    public Language update(Integer language, Integer script) {
+        Language languageEntity = services.getLanguageService().fetchEntity(language).orElseThrow();
+        Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
+        languageEntity.getScripts().add(scriptEntity);
+        return repository.save(languageEntity);
+    }
 }

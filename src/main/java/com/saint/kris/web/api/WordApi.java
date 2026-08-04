@@ -24,6 +24,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.*;
@@ -102,7 +103,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
        return results;
    }
 
-    public Collection<WordModel> getModelsReferences(DocumentRequest request){
+    public Collection<WordModel> getModelsReferences(@RequestBody DocumentRequest request){
         Sheet sheet = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
         Collection<WordModel> results = new ArrayList<>();
         ColumRequest columns = request.getReference();

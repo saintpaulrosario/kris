@@ -13,6 +13,10 @@ import java.util.Collection;
 
 @Getter
 @Setter
+@Entity
+@Table(indexes = {
+        @Index(name = "idx_word_sku_unq", columnList = "sku", unique = true)
+})
 @SuperBuilder
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)

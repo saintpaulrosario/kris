@@ -6,6 +6,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.LanguageDao;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Dialect;
+import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Language;
 import com.saint.kris.entity.TranslationText;
 import com.saint.kris.model.Types;
@@ -16,8 +17,11 @@ import com.saint.kris.service.TranslationPayloadService;
 import com.saint.kris.service.TranslationTextService;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
+import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.IdentifierResponse;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
 import org.hibernate.metamodel.mapping.ordering.TranslationContext;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
@@ -27,6 +31,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.KeyPair;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -117,6 +122,31 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     @Override
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
         return null;
+    }
+
+    @PutMapping("script")
+    public ResponseEntity<ApiResult<Collection<LanguageDto>>> update(@RequestBody DocumentRequest request){
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+        Collection<Language> results = new ArrayList<>();
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                Integer language = getNumeric(row,request.getSheet().getLanguage().getOrdinal());
+                Integer script = getNumeric(row,request.getSheet().getScript().getOrdinal());
+                Language entity = service.update(language,script);
+                results.add(entity);
+            }
+        }
+
+        Collection<LanguageDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<LanguageDto>>() {}.getType()
+        );
+        var apiResult =  ApiResult.<Collection<LanguageDto>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @Override

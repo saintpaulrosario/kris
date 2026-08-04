@@ -29,6 +29,14 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
+    public Dialect update(Integer dialect, Integer language) {
+        Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
+        Language languageEntity = services.getLanguageService().fetchEntity(language).orElseThrow();
+        dialectEntity.getLanguages().add(languageEntity);
+        return repository.save(dialectEntity);
+    }
+
+    @Override
     public Optional<DialectDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }

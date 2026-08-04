@@ -2,14 +2,13 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.WordRepository;
+import com.saint.kris.repository.TranslationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -18,7 +17,7 @@ import java.util.*;
 @RequiredArgsConstructor
 @Slf4j
 public class TranslationService extends WordFacade<Translation, TranslationDao> {
-    private final WordRepository repository;
+    private final TranslationRepository repository;
     private final BaseService services;
 
 
@@ -32,24 +31,29 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
     }
 
     @Override
+    public Translation update(Integer ordinal1, Integer ordinal2) {
+        return null;
+    }
+
+    @Override
     public Optional<TranslationDao> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinal(ordinal);
+        return repository.findProjectedByOrdinalAndType(ordinal,"TRANSLATION");
     }
 
     @Override
     public Optional<TranslationDao> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
+        return repository.findProjectedBySkuAndType(sku,"TRANSLATION");
     }
 
 
     @Override
     public Optional<Translation> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
+        return repository.findByOrdinalAndType(ordinal,"TRANSLATION");
     }
 
     @Override
     public Optional<Translation> fetchEntity(UUID sku) {
-        return repository.findBySku(sku);
+        return repository.findBySkuAndType(sku,"TRANSLATION");
     }
 
     @Override
@@ -61,7 +65,7 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
                 Sort.by("createdDate").descending()
         );
 
-        Page<TranslationDao> result = repository.findAllProjectedBy(pageable);
+        Page<TranslationDao> result = repository.findAllProjectedByType(pageable,"TRANSLATION");
         return result;
     }
 
