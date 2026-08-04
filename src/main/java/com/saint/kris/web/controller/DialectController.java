@@ -73,7 +73,7 @@ public class DialectController extends WordApi<DialectDao,DialectDao,DialectDao,
     }
 
     @Override
-    public ResponseEntity<ApiResult<PagedModel<DialectDao>>> fetchAll(Integer page, Integer size, Types maya) {
+    public ResponseEntity<ApiResult<PagedModel<DialectDao>>> fetchAll(Integer page, Integer size) {
         return null;
     }
 

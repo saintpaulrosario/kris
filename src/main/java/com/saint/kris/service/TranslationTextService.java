@@ -67,7 +67,7 @@ public class TranslationTextService extends TextFacade<Translation, TranslationT
 
     @Override
     public Collection<TranslationTextDao> fetchAll() {
-        return List.of();
+        return repository.findAllProjectedBy();
     }
 
 }

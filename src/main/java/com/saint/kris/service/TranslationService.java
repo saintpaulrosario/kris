@@ -53,7 +53,7 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
     }
 
     @Override
-    public PagedModel<TranslationDao> fetchAll(Integer page, Integer size) {
+    public Page<TranslationDao> fetchAll(Integer page, Integer size) {
 
         Pageable pageable = PageRequest.of(
                 page,
@@ -62,7 +62,7 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
         );
 
         Page<TranslationDao> result = repository.findAllProjectedBy(pageable);
-        return new PagedModel<>(result);
+        return result;
     }
 
 }

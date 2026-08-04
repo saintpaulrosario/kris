@@ -20,6 +20,4 @@ public interface PayloadRepositoryFacade<E extends TranslationPayload,D>{
     Optional<D> findProjectedByOrdinal(Integer ordinal);
     /// Optional<E> findByContents(TranslationContent content);
     ///
-
-    Collection<TranslationPayload> findByContentsIn(Collection<TranslationContent> contents);
 }

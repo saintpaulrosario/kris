@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.data.domain.Page;
 import org.springframework.data.web.PagedModel;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +22,7 @@ public abstract class WordFacade<E,D> {
 
     public abstract Optional<E> fetchEntity(UUID sku);
 
-    public abstract PagedModel<D> fetchAll(Integer page, Integer size);
+    public abstract Page<D> fetchAll(Integer page, Integer size);
 
     @Transactional
     public abstract E add(

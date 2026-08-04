@@ -15,8 +15,7 @@ import java.util.UUID;
 public interface WordPayloadRepository extends PayloadRepositoryFacade<TranslationPayload, TranslationPayloadDao>,
         JpaRepository<TranslationPayload, UUID> {
 
-    @Query("select t from TranslationPayload t left join t.contents contents where contents in :contents")
-    Collection<TranslationPayload> findByContentsIn(@Param("contents") Collection<TranslationContent> contents);
+    Optional<TranslationPayload> findByValueAndContent(String value, TranslationContent contents);
 
-    Optional<TranslationPayload> findByValueAndContents(String value, Collection<TranslationContent> contents);
+    Collection<TranslationPayload> findAllByContent(TranslationContent content);
 }

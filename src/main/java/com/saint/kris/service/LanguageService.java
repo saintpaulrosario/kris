@@ -4,6 +4,7 @@ import com.saint.kris.dao.LanguageDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.LanguageRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
 
@@ -48,7 +49,7 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
     }
 
     @Override
-    public PagedModel<LanguageDao> fetchAll(Integer page, Integer size) {
+    public Page<LanguageDao> fetchAll(Integer page, Integer size) {
         return null;
     }
 

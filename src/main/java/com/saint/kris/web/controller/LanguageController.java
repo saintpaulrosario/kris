@@ -4,22 +4,28 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.LanguageDao;
-import com.saint.kris.dto.IdentifierDto;
+import com.saint.kris.dto.*;
 import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.Language;
+import com.saint.kris.entity.TranslationText;
 import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.LanguageService;
+import com.saint.kris.service.TranslationContentService;
+import com.saint.kris.service.TranslationPayloadService;
+import com.saint.kris.service.TranslationTextService;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import com.saint.kris.web.response.IdentifierResponse;
+import org.hibernate.metamodel.mapping.ordering.TranslationContext;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
+import org.modelmapper.internal.bytebuddy.implementation.bind.annotation.Default;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -28,30 +34,41 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("language")
-public class LanguageController extends WordApi<LanguageDao,LanguageDao,LanguageDao,LanguageDao,LanguageDao> {
+public class LanguageController extends WordApi<LanguageDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto,LanguageDao> {
     private final LanguageService service;
+    private final TranslationTextService textService;
+    private final TranslationContentService contentService;
+    private final TranslationPayloadService translationPayloadService;
+    private final ModelMapper modelMapper;
 
-    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service) {
+    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, TranslationTextService textService, TranslationContentService contentService, TranslationPayloadService translationPayloadService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
+        this.textService = textService;
+        this.contentService = contentService;
+        this.translationPayloadService = translationPayloadService;
+        this.modelMapper = modelMapper;
     }
 
+
+    @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getModelsReferences(request);
         Collection<Language> results = new ArrayList<>();
         for(var model: models){
             Language language = service.add(model.getOrdinal(),model.getScript(),model.getText());
             results.add(language);
         }
-        List<IdentifierDto> responses = getObjectMapper().convertValue(
+
+
+        Collection<IdentifierDto> responses = modelMapper.map(
                 results,
-                new TypeReference<>() {
-                }
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
         responses.forEach(dto ->{
-            dto.setUrl(getTranslationUrl(dto.getSku()));
+            dto.setUrl(getLanguageUrl(dto.getSku()));
         });
 
         var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
@@ -62,33 +79,48 @@ public class LanguageController extends WordApi<LanguageDao,LanguageDao,Language
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
+    @GetMapping("{sku}")
     @Override
-    public ResponseEntity<ApiResult<LanguageDao>> fetch(UUID identifier) {
+    public ResponseEntity<ApiResult<LanguageDto>> fetch(@PathVariable UUID sku) {
+        LanguageDao dao = service.fetch(sku).orElseThrow();
+        LanguageDto dto = getObjectMapper().convertValue(dao,LanguageDto.class);
+        dto.setUrl(getLanguageUrl(dto.getSku()));
+
+        var apiResult =  ApiResult.<LanguageDto>builder()
+                .success(true)
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.ok(apiResult);
+    }
+
+    @GetMapping
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<LanguageDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
+                                                                      @RequestParam(defaultValue = "10") Integer size) {
+        return null;
+    }
+
+    @GetMapping("text/{sku}")
+    @Override
+    public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku) {
+        return null;
+    }
+
+    @GetMapping("content/{sku}")
+    @Override
+    public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
+        return null;
+    }
+
+    @GetMapping("payload/{sku}")
+    @Override
+    public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
         return null;
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<LanguageDao>>> addImage(DocumentRequest request) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<LanguageDao>>> fetchAll(Integer page, Integer size, Types maya) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<LanguageDao>> fetchText(UUID sku) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<LanguageDao>> fetchContent(UUID sku) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<LanguageDao>> fetchPayload(UUID sku) {
+    public ResponseEntity<ApiResult<Collection<LanguageDto>>> addImage(DocumentRequest request) {
         return null;
     }
 
