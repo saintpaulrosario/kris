@@ -16,7 +16,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @DiscriminatorValue("DIALECT")
-public class Dialect extends Translation {
+public class Dialect extends Word {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "dialect_languages",

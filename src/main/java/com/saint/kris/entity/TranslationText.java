@@ -19,12 +19,6 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class TranslationText extends Text {
-
-    @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
-    @JoinColumn(name = "translation_id", nullable = false)
-    @JsonBackReference
-    private Translation translation;
-
     @OneToMany(mappedBy = "text", cascade = CascadeType.ALL,
             orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default

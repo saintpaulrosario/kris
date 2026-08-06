@@ -11,5 +11,6 @@ import java.util.Collection;
 @Data
 @NoArgsConstructor
 public class WordDto extends IdentifierDto{
+    private Collection<IdentifierDto> texts;
     private Collection<IdentifierDto> images;
 }

@@ -12,6 +12,5 @@ import java.util.Collection;
 @Data
 @NoArgsConstructor
 public class TranslationTextDto extends TextDto {
-    private IdentifierDto translation;
     private Collection<IdentifierDto> contents;
 }

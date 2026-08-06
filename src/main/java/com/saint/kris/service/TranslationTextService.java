@@ -11,7 +11,7 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class TranslationTextService extends TextFacade<Translation, TranslationText, TranslationTextDao> {
+public class TranslationTextService extends TextFacade<Word, TranslationText, TranslationTextDao> {
    private final WordTextRepository repository;
    private final TranslationContentService contentService;
    private final ScriptService scriptService;
@@ -24,14 +24,13 @@ public class TranslationTextService extends TextFacade<Translation, TranslationT
      * @param payload of the word
      * @return instance of persisted word's text {@link Text}
      */
-    @Transactional
     @Override
-    public TranslationText add(Translation word, Integer script, String payload) {
+    public TranslationText add(Word word, Integer script, String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
         TranslationText text = fetchByOrdinalAndScript(word.getOrdinal(),script).orElseGet(()-> repository.save(TranslationText.builder()
                 .ordinal(word.getOrdinal())
-                        .translation(word)
+                        .word(word)
                         .script(scriptEntity)
                 .build()));
 

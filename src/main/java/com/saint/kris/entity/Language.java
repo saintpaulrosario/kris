@@ -14,7 +14,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @DiscriminatorValue("LANGUAGE")
-public class Language extends Translation {
+public class Language extends Word {
     @ManyToMany(mappedBy = "languages", cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JsonManagedReference

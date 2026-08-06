@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -9,7 +10,7 @@ import java.util.UUID;
 
 public abstract class TextFacade<W extends Word,E extends Text ,D extends TextDao> {
 
-    //@Transactional
+    @Transactional
     public abstract E add(W word, Integer script, String payload);
     public abstract Optional<D> fetch(Integer ordinal);
     public abstract Optional<D> fetch(UUID sku);

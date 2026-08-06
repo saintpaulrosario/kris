@@ -14,13 +14,15 @@ import java.util.Collection;
 @Getter
 @Setter
 @Entity
-@Table(indexes = {
-        @Index(name = "idx_word_sku_unq", columnList = "sku", unique = true)
-})
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @SuperBuilder
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public abstract class Word extends Identifier {
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @Builder.Default
+    @JsonManagedReference
+    private Collection<Text> texts = new ArrayList<>();
 
     @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default

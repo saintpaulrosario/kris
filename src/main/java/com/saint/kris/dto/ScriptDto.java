@@ -7,6 +7,6 @@ import java.util.Collection;
 
 @Data
 @RequiredArgsConstructor
-public class ScriptDto extends TranslationDto{
+public class ScriptDto extends WordDto{
     private Collection<IdentifierDto> languages;
 }

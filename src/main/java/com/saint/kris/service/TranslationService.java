@@ -37,23 +37,23 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
 
     @Override
     public Optional<TranslationDao> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinalAndType(ordinal,"TRANSLATION");
+        return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
     public Optional<TranslationDao> fetch(UUID sku) {
-        return repository.findProjectedBySkuAndType(sku,"TRANSLATION");
+        return repository.findProjectedBySku(sku);
     }
 
 
     @Override
     public Optional<Translation> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinalAndType(ordinal,"TRANSLATION");
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override
     public Optional<Translation> fetchEntity(UUID sku) {
-        return repository.findBySkuAndType(sku,"TRANSLATION");
+        return repository.findBySku(sku);
     }
 
     @Override
@@ -65,7 +65,7 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
                 Sort.by("createdDate").descending()
         );
 
-        Page<TranslationDao> result = repository.findAllProjectedByType(pageable,"TRANSLATION");
+        Page<TranslationDao> result = repository.findAllProjectedBy(pageable);
         return result;
     }
 

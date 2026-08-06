@@ -2,6 +2,7 @@ package com.saint.kris.web.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dto.DialectDto;
 import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.Types;
@@ -73,6 +74,8 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
 
     public abstract ResponseEntity<ApiResult<P>> fetchPayload(UUID sku);
+
+    public abstract ResponseEntity<ApiResult<Collection<W>>> update(DocumentRequest request);
 
    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
