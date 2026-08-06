@@ -11,11 +11,4 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface TranslationRepository extends WordRepositoryFacade<Translation, TranslationDao>, JpaRepository<Translation, UUID> {
-    Optional<TranslationDao> findProjectedByOrdinalAndType(Integer ordinal, String type);
-
-    Optional<TranslationDao> findProjectedBySkuAndType(UUID sku, String type);
-
-    Optional<Translation> findBySkuAndType(UUID sku, String type);
-
-    Page<TranslationDao> findAllProjectedByType(Pageable pageable, String type);
 }

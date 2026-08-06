@@ -3,35 +3,25 @@ package com.saint.kris.web.controller;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
-import com.saint.kris.dao.LanguageDao;
+import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Language;
-import com.saint.kris.entity.TranslationText;
-import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.service.LanguageService;
-import com.saint.kris.service.TranslationContentService;
-import com.saint.kris.service.TranslationPayloadService;
-import com.saint.kris.service.TranslationTextService;
+import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
-import com.saint.kris.web.request.KeyValuePair;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.IdentifierResponse;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
-import org.hibernate.metamodel.mapping.ordering.TranslationContext;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
-import org.modelmapper.internal.bytebuddy.implementation.bind.annotation.Default;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.KeyPair;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -43,18 +33,19 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     private final LanguageService service;
     private final TranslationTextService textService;
     private final TranslationContentService contentService;
-    private final TranslationPayloadService translationPayloadService;
+    private final TranslationPayloadService payloadService;
     private final ModelMapper modelMapper;
+    private final TranslationService translationService;
 
-    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, TranslationTextService textService, TranslationContentService contentService, TranslationPayloadService translationPayloadService, ModelMapper modelMapper) {
+    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, TranslationTextService textService, TranslationContentService contentService, TranslationPayloadService payloadService, ModelMapper modelMapper, TranslationService translationService) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
         this.contentService = contentService;
-        this.translationPayloadService = translationPayloadService;
+        this.payloadService = payloadService;
         this.modelMapper = modelMapper;
+        this.translationService = translationService;
     }
-
 
     @PostMapping
     @Override
@@ -65,7 +56,6 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
             Language language = service.add(model.getOrdinal(),model.getScript(),model.getText());
             results.add(language);
         }
-
 
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,
@@ -103,25 +93,88 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     @Override
     public ResponseEntity<ApiResult<PagedModel<LanguageDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                       @RequestParam(defaultValue = "10") Integer size) {
-        return null;
+        Page<LanguageDao> dao = service.fetchAll(page,size);
+
+
+        List<LanguageDto> dto = getObjectMapper().convertValue(
+                dao.getContent(),
+                new TypeReference<>() {
+                }
+        );
+
+        for(LanguageDto item: dto){
+            String url =  getTranslationUrl(item.getSku());
+            item.setUrl(url);
+
+            item.getDialects().forEach(y-> y.setUrl(getDialectUrl(y.getSku())));
+            item.getScripts().forEach(t -> t.setUrl(getScriptUrl(t.getSku())));
+            item.getTexts().forEach(text->{
+                String textUrl = getTranslationTextUrl(text.getSku());
+                text.setUrl(textUrl);
+            });
+        }
+
+        Page<LanguageDto> pages = new PageImpl<>(dto);
+        PagedModel<LanguageDto> pagedModel = new PagedModel<>(pages);
+
+
+
+        ApiResult<PagedModel<LanguageDto>> apiResult = ApiResult.<PagedModel<LanguageDto>>builder()
+                .payload(pagedModel)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping("text/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku) {
-        return null;
+        TranslationTextDao dao = textService.fetch(sku).orElseThrow();
+        TranslationTextDto dto = getObjectMapper().convertValue(dao,TranslationTextDto.class);
+
+        dto.setUrl(getLanguageUrl(dto.getSku()));
+        dto.getContents().forEach(c-> getTranslationContentUrl(c.getSku()));
+        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
+
+        ApiResult<TranslationTextDto> apiResult = ApiResult.<TranslationTextDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping("content/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
-        return null;
+        TranslationContentDao dao = contentService.fetch(sku).orElseThrow();
+        TranslationContentDto dto = getObjectMapper().convertValue(dao,TranslationContentDto.class);
+
+        dto.getLanguages().forEach(l-> getLanguageUrl(l.getSku()));
+        dto.getText().setUrl(getTranslationUrl(dto.getSku()));
+
+        ApiResult<TranslationContentDto> apiResult = ApiResult.<TranslationContentDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping("payload/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
-        return null;
+        TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
+        TranslationPayloadDto dto = getObjectMapper().convertValue(dao,TranslationPayloadDto.class);
+
+        dto.getLanguages().forEach(l-> getLanguageUrl(l.getSku()));
+        dto.getDialects().forEach(d-> getDialectUrl(d.getSku()));
+        dto.getContent().setUrl(getTranslationContentUrl(dto.getSku()));
+        dto.getTraits().forEach(x-> getTranslationTraitUrl(x.getSku()));
+
+        ApiResult<TranslationPayloadDto> apiResult = ApiResult.<TranslationPayloadDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @PutMapping("script")

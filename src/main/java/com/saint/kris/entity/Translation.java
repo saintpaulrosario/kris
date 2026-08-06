@@ -11,24 +11,18 @@ import java.util.Collection;
 
 @Entity
 @Table(name = "translation", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_translation_ordinal_type", columnNames = {"ordinal","type"})
+        @UniqueConstraint(name = "uc_translation_ordinal", columnNames = {"ordinal"})
 })
 @Getter
 @Setter
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "type")
-@DiscriminatorValue("TRANSLATION")
 @SuperBuilder
 @NoArgsConstructor
 public class Translation extends Word {
 
-    @Column(name = "type",updatable = false)
-    private String type;
-
-    @OneToMany(mappedBy = "translation", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<TranslationText> texts = new ArrayList<>();
+//    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+//    @Builder.Default
+//    @JsonManagedReference
+//    private Collection<TranslationText> texts = new ArrayList<>();
 
     @ManyToMany(mappedBy = "translations", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default

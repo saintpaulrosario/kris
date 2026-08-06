@@ -63,10 +63,9 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
             Dialect dialect = service.add(model.getOrdinal(),model.getScript(),model.getText());
             results.add(dialect);
         }
-        List<IdentifierDto> responses = getObjectMapper().convertValue(
+        Collection<IdentifierDto> responses = modelMapper.map(
                 results,
-                new TypeReference<>() {
-                }
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
         responses.forEach(dto ->{
@@ -129,8 +128,6 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         Page<DialectDto> pages = new PageImpl<>(dtos);
         PagedModel<DialectDto> pagedModel = new PagedModel<>(pages);
 
-
-
         ApiResult<PagedModel<DialectDto>> apiResult = ApiResult.<PagedModel<DialectDto>>builder()
                 .payload(pagedModel)
                 .build();
@@ -138,12 +135,24 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping("text/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku) {
-        return null;
+        TranslationTextDao dao =  textService.fetch(sku).orElseThrow();
+        TranslationTextDto dto = getObjectMapper().convertValue(dao,TranslationTextDto.class);
+
+        dto.setUrl(getTranslationTextUrl(dto.getSku()));
+        dto.getScript().setUrl(getScriptUrl(dto.getScript().getSku()));
+        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
+        var apiResult =  ApiResult.<TranslationTextDto>builder()
+                .success(true)
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.ok(apiResult);
     }
 
-    @GetMapping("text/{sku}")
+    @GetMapping("content/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
         TranslationContentDao dao = contentService.fetch(sku).orElseThrow();
@@ -171,6 +180,7 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return ResponseEntity.ok(apiResult);
     }
 
+    @Override
     @PutMapping("language")
     public ResponseEntity<ApiResult<Collection<DialectDto>>> update(@RequestBody DocumentRequest request){
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());

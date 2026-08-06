@@ -4,7 +4,7 @@ import com.saint.kris.dto.IdentifierDto;
 
 import java.util.Collection;
 
-public interface DialectDao extends TranslationDao {
+public interface DialectDao extends WordDao {
     Collection<IdentifierDto> getLanguages();
-    Collection<IdentifierDto> getScripts();
+    //Collection<IdentifierDto> getScripts();
 }

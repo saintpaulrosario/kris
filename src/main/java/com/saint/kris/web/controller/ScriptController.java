@@ -145,7 +145,7 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
         TranslationTextDto dto = getObjectMapper().convertValue(dao, TranslationTextDto.class);
 
         dto.setUrl(getTranslationTextUrl(dto.getSku()));
-        dto.getTranslation().setUrl(getTranslationUrl(dto.getSku()));
+        dto.getWord().setUrl(getTranslationUrl(dto.getSku()));
         dto.getContents().forEach(x-> getTranslationContentUrl(dto.getSku()));
 
         ApiResult<TranslationTextDto> apiResult = ApiResult.<TranslationTextDto>builder()
@@ -191,6 +191,11 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
                 .build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<ScriptDto>>> update(DocumentRequest request) {
+        return null;
     }
 
 

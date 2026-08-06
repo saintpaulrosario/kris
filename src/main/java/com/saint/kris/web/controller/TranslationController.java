@@ -154,8 +154,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         TranslationTextDto dto = getObjectMapper().convertValue(dao, TranslationTextDto.class);
         dto.setUrl(getTranslationTextUrl(dto.getSku()));
 
-        String wordUrl = getTranslationUrl(dto.getTranslation().getSku());
-        dto.getTranslation().setUrl(wordUrl);
+        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
 
         dto.getContents().forEach(content->{
             content.setUrl(getTranslationContentUrl(content.getSku()));
@@ -194,6 +193,11 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         ApiResult<TranslationPayloadDto> apiResult = ApiResult.<TranslationPayloadDto>builder().payload(dto).build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationDto>>> update(DocumentRequest request) {
+        return null;
     }
 
     @Override

@@ -16,4 +16,9 @@ public abstract class Text extends Identifier {
     @JoinColumn(name = "script_id", nullable = false)
     @JsonBackReference
     private Script script;
+
+    @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
+    @JoinColumn(name = "word_id", nullable = false)
+    @JsonBackReference
+    private Word word;
 }
