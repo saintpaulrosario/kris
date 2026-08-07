@@ -24,8 +24,4 @@ public abstract class Word extends Identifier {
     @JsonManagedReference
     private Collection<Text> texts = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "words", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<Image> images = new ArrayList<>();;
 }
