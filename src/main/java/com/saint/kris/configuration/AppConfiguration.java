@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.service.*;
+import io.jsonwebtoken.io.Serializer;
+import io.jsonwebtoken.jackson.io.JacksonSerializer;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,12 +20,18 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.util.Map;
+
 
 @Configuration
 public class AppConfiguration {
 
 
+    @Bean
+    public Serializer<Map<String, Object>> jacksonSerializer(){
 
+        return new JacksonSerializer<>(objectMapper());
+    }
 
     @Bean
     public BaseService services (@Lazy LanguageService languageService, @Lazy DialectService dialectService,
@@ -69,15 +77,6 @@ public class AppConfiguration {
         return mapper;
     }
 
-    @Bean
-    public WebMvcConfigurer corsConfigurer() {
-        return new WebMvcConfigurer() {
-            @Override
-            public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**").allowedOrigins("*");
-            }
-        };
-    }
 
     @Bean
     public RestTemplate restTemplate(){

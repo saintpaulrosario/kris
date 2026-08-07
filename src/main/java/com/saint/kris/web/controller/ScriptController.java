@@ -138,6 +138,40 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping("test")
+    public ResponseEntity<ApiResult<Collection<ScriptDto>>> fetchAll2(@RequestParam(defaultValue = "0") Integer page,
+                                                                     @RequestParam(defaultValue = "10") Integer size) {
+        Page<ScriptDao> dao = service.fetchAll(page,size);
+
+
+        List<ScriptDto> dto = getObjectMapper().convertValue(
+                dao.getContent(),
+                new TypeReference<>() {
+                }
+        );
+
+        for(ScriptDto item: dto){
+            String url =  getTranslationUrl(item.getSku());
+            item.setUrl(url);
+
+            item.getTexts().forEach(text->{
+                String textUrl = getTranslationTextUrl(text.getSku());
+                text.setUrl(textUrl);
+            });
+        }
+
+        Page<ScriptDto> pages = new PageImpl<>(dto);
+        PagedModel<ScriptDto> pagedModel = new PagedModel<>(pages);
+
+
+
+        ApiResult<Collection<ScriptDto>> apiResult = ApiResult.<Collection<ScriptDto>>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
     @GetMapping("text/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku) {

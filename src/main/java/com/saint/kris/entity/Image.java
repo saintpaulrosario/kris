@@ -28,15 +28,5 @@ public class Image extends Medium {
             inverseJoinColumns = @JoinColumn(name = "translation_id"))
     @Builder.Default
     @JsonManagedReference
-    private Collection<Translation> words = new ArrayList<>();
-
-//    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-//    @JoinTable(name = "image_word",
-//            joinColumns = @JoinColumn(name = "image_id"),
-//            inverseJoinColumns = @JoinColumn(name = "word_id"))
-//    @Builder.Default
-//    private Collection<Word> words = new ArrayList<>();
-
-
-
+    private Collection<Translation> translations = new ArrayList<>();
 }
