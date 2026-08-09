@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 @Entity
+@Table(name = "Language", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_language_ordinal", columnNames = {"ordinal"})
+})
 @Getter
 @SuperBuilder
 @NoArgsConstructor

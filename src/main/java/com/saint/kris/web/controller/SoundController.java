@@ -47,7 +47,7 @@ public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao
 
                 byte[] payload = getPayload(ordinal,"sound");
 
-                Sound sound = service.add(rowNum,ordinal,rank,payload);
+                Sound sound = service.add(rowNum,ordinal,payload);
 
                 results.add(sound);
             }

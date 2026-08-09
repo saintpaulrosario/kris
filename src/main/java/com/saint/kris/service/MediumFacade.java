@@ -13,16 +13,19 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public abstract class MediumFacade<O,P> {
+public abstract class MediumFacade<E,D> {
 
 
-  public abstract Optional<P> fetch(UUID sku);
+  public abstract Optional<D> fetch(UUID sku);
+    public abstract Optional<D> fetch(Integer ordinal);
 
-   public abstract Optional<O> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect);
+   public abstract Optional<E> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect);
 
-    public abstract Optional<O> fetchByOrdinalAndRank(Integer ordinal, Integer rank);
+    public abstract Optional<E> fetchEntity(Integer ordinal);
+    public abstract Optional<E> fetchEntity(UUID ordinal);
 
-    public abstract boolean existByCheckSum(String checkSum);
 
-    public abstract O add(Integer row, Integer ordinal, Integer rank, byte[] payload);
+    public abstract boolean existsByCheckSum(String checkSum);
+
+    public abstract E add(Integer row, Integer ordinal, byte[] payload);
 }

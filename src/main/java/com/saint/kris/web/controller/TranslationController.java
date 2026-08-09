@@ -7,6 +7,7 @@ import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Translation;
+import com.saint.kris.entity.Word;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
@@ -213,7 +214,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     }
 
     @Override
-    @PutMapping("image")
+    @PostMapping("image")
     public ResponseEntity<ApiResult<Collection<TranslationDto>>> addImage(@RequestBody DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
@@ -222,10 +223,9 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getSheet().getWord().getOrdinal());
                 Integer imageOrdinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
-                Integer imageRank = getNumeric(row,request.getSheet().getImage().getRank());
 
-                //Word word =  wordService.add(ordinal,imageOrdinal,imageRank);
-                results.add(null);
+                Translation word =  translationService.addImage(ordinal,imageOrdinal);
+                results.add(word);
             }
         }
 

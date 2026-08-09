@@ -36,6 +36,19 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
     }
 
     @Override
+    public Translation addImage(Integer ordinal, Integer imageOrdinal) {
+        Translation translation = fetchEntity(ordinal).orElseThrow();
+        Image image = services.getImageService().fetchEntity(imageOrdinal).orElseThrow();
+
+        if(!translation.getImages().contains(image)){
+            translation.getImages().add(image);
+            translation = repository.save(translation);
+        }
+
+        return translation;
+    }
+
+    @Override
     public Optional<TranslationDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }

@@ -9,7 +9,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.UUID;
 
-@Table(name = "script")
+@Table(name = "script", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_script_ordinal", columnNames = {"ordinal"})
+})
 @Entity
 @Getter
 @Setter

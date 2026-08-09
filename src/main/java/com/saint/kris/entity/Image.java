@@ -13,11 +13,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 
+@Table(name = "image", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_image_ordinal", columnNames = {"ordinal"})
+})
 @Entity
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-@DiscriminatorValue("IMAGE")
 public class Image extends Medium {
 
     @ManyToMany(mappedBy = "images", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})

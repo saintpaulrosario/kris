@@ -50,11 +50,10 @@ public class ImageController extends BaseApi implements MediumApi<Image,ImageDao
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
-                Integer rank = getNumeric(row,request.getSheet().getImage().getRank());
                 Integer rowNum = getNumeric(row,request.getSheet().getImage().getRow());
                 byte[] payload = getPayload(ordinal,"image");
 
-                Image image = imageService.add(rowNum,ordinal,rank,payload);
+                Image image = imageService.add(rowNum,ordinal,payload);
                 results.add(image);
             }
         }

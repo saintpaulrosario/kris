@@ -69,4 +69,9 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
         languageEntity.getScripts().add(scriptEntity);
         return repository.save(languageEntity);
     }
+
+    @Override
+    public Language addImage(Integer ordinal, Integer image) {
+        return null;
+    }
 }

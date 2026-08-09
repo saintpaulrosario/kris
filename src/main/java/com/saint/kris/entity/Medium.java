@@ -14,20 +14,14 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Table(name = "medium", indexes = {
-        @Index(name = "idx_medium_ordinal", columnList = "ordinal")
-}, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_medium_check_sum", columnNames = {"check_sum"}),
-        @UniqueConstraint(name = "uc_medium_ordinal_type", columnNames = {"ordinal", "type"})
-})
-@SuperBuilder(builderMethodName = "mediumBuilder")
+@SuperBuilder
 @RequiredArgsConstructor
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "type",discriminatorType = DiscriminatorType.STRING)
-@DiscriminatorValue("MEDIUM")
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public abstract class Medium extends Identifier {
     @Lob
-    @Column(name = "payload", columnDefinition = "LONGBLOB")
+    @Column(name = "payload",columnDefinition = "LONGBLOB")
+
+    //@Column(name = "payload")
     private byte[] payload;
 
     @Column(name = "type", insertable=false, updatable=false)
