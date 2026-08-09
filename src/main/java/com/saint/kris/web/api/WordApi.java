@@ -271,4 +271,12 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 .toUriString();
     }
 
+    public String getImageUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/image/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
 }
