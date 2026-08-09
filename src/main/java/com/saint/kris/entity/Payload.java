@@ -23,6 +23,10 @@ public abstract class Payload extends Identifier {
     @Column(name = "value", nullable = false)
     private String value;
 
+    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "content_id", nullable = false)
+    private Content content;
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "payload_dialect",
@@ -42,16 +46,5 @@ public abstract class Payload extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Sound> sounds = new ArrayList<>();
-
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "script_id", nullable = false)
-    private Script script;
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "payload_language",
-            joinColumns = @JoinColumn(name = "payload_id"),
-            inverseJoinColumns = @JoinColumn(name = "language_id"))
-    @Builder.Default
-    private Collection<Language> languages = new ArrayList<>();
 
 }

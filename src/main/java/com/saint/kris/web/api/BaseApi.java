@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -395,6 +396,129 @@ public abstract class BaseApi {
         }
 
         return output.toByteArray();
+    }
+
+
+    public String getWordUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getWordTextUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/text/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getWordContentUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/content/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getWordPayloadUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/payload/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+
+    public String getTranslationUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/translation/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+
+    public String getTranslationTextUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/translation/text/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getTranslationContentUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/translation/content/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getTranslationPayloadUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/translation/payload/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getTranslationTraitUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/translation/trait/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getScriptUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/script/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getLanguageUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/language/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDialectUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/dialect/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getImageUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/image/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getSoundUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/sound/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getMediumUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/medium/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
     }
 
 }

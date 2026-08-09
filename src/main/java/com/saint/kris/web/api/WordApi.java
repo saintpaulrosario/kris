@@ -60,7 +60,6 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
             UUID identifier
     );
 
-   public abstract ResponseEntity<ApiResult<Collection<W>>> addImage(@Parameter DocumentRequest request);
 
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
@@ -82,13 +81,17 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
             Integer size
     );
 
-  public abstract   ResponseEntity<ApiResult<T>> fetchText(@PathVariable UUID sku);
+  public abstract   ResponseEntity<ApiResult<T>> fetchText(UUID sku);
 
     public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
 
     public abstract ResponseEntity<ApiResult<P>> fetchPayload(UUID sku);
 
     public abstract ResponseEntity<ApiResult<Collection<W>>> update(DocumentRequest request);
+
+    public abstract ResponseEntity<ApiResult<Collection<W>>> addImage(@Parameter DocumentRequest request);
+
+    public abstract ResponseEntity<ApiResult<Collection<P>>> addSound(@Parameter DocumentRequest request);
 
    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
@@ -171,112 +174,4 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
         }
         return results;
     }
-
-
-    public String getWordUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/word/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-    public String getWordTextUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/word/text/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-    public String getWordContentUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/word/content/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-    public String getWordPayloadUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/word/payload/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-
-    public String getTranslationUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/translation/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-
-    public String getTranslationTextUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/translation/text/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-    public String getTranslationContentUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/translation/content/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-    public String getTranslationPayloadUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/translation/payload/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-    public String getTranslationTraitUrl(UUID sku){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/translation/trait/{sku}")
-                .buildAndExpand(sku)
-                .toUriString();
-    }
-
-    public String getScriptUrl(UUID uuid){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/script/{sku}")
-                .buildAndExpand(uuid)
-                .toUriString();
-    }
-
-    public String getLanguageUrl(UUID uuid){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/language/{sku}")
-                .buildAndExpand(uuid)
-                .toUriString();
-    }
-
-    public String getDialectUrl(UUID uuid){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/dialect/{sku}")
-                .buildAndExpand(uuid)
-                .toUriString();
-    }
-
-    public String getImageUrl(UUID uuid){
-        return ServletUriComponentsBuilder
-                .fromCurrentContextPath()
-                .path("/image/{sku}")
-                .buildAndExpand(uuid)
-                .toUriString();
-    }
-
 }

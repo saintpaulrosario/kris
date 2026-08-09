@@ -42,6 +42,8 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
         return null;
     }
 
+
+
     @Override
     public Optional<DialectDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);

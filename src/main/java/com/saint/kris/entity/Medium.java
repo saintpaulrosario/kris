@@ -1,15 +1,12 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-import java.util.ArrayList;
 import java.util.Base64;
-import java.util.List;
 
 @Getter
 @Setter
@@ -22,7 +19,7 @@ public abstract class Medium extends Identifier {
     @Column(name = "payload",columnDefinition = "LONGBLOB")
 
     //@Column(name = "payload")
-    private byte[] payload;
+    private byte[] content;
 
     @Column(name = "type", insertable=false, updatable=false)
     private String type;
@@ -34,8 +31,8 @@ public abstract class Medium extends Identifier {
     @Column(name = "check_sum",nullable = false,unique = true)
     private String checkSum;
 
-    public String getPayloadAsString() {
-        String encoding = Base64.getEncoder().encodeToString(this.payload);
+    public String getContentAsString() {
+        String encoding = Base64.getEncoder().encodeToString(this.content);
         return encoding;
     }
 }

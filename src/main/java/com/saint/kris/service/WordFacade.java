@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.entity.Identifier;
+import com.saint.kris.entity.Translation;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

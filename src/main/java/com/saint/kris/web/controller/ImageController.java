@@ -1,10 +1,15 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.MediumDao;
+import com.saint.kris.dto.IdentifierDto;
+import com.saint.kris.dto.ImageDto;
+import com.saint.kris.dto.WordDto;
 import com.saint.kris.entity.Image;
+import com.saint.kris.service.ImageService;
 import com.saint.kris.service.MediumFacade;
 import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
@@ -26,12 +31,12 @@ import java.util.*;
 @RestController
 @RequestMapping("image")
 @Slf4j
-public class ImageController extends BaseApi implements MediumApi<Image,ImageDao> {
-    private final MediumFacade<Image,ImageDao> imageService;
+public class ImageController extends BaseApi implements MediumApi<ImageDto> {
+    private final ImageService service;
 
-    public ImageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, MediumFacade<Image, ImageDao> imageService) {
+    public ImageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ImageService service) {
         super(numericalConverter, objectMapper);
-        this.imageService = imageService;
+        this.service = service;
     }
 
 
@@ -41,7 +46,7 @@ public class ImageController extends BaseApi implements MediumApi<Image,ImageDao
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
@@ -53,15 +58,16 @@ public class ImageController extends BaseApi implements MediumApi<Image,ImageDao
                 Integer rowNum = getNumeric(row,request.getSheet().getImage().getRow());
                 byte[] payload = getPayload(ordinal,"image");
 
-                Image image = imageService.add(rowNum,ordinal,payload);
+                Image image = service.add(rowNum,ordinal,payload);
                 results.add(image);
             }
         }
 
-            //Collection<MediumDao> payload = getModelMapper().map(results, Collection.class);
 
-            ApiResult<Collection<MediumDao>> apiResult = ApiResult.<Collection<MediumDao>>builder()
-                    .payload(null)
+        Collection<IdentifierDto> dto = getObjectMapper().convertValue(results, new TypeReference<>() {});
+
+            ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
+                    .payload(dto)
                     .build();
 
             return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
@@ -71,12 +77,17 @@ public class ImageController extends BaseApi implements MediumApi<Image,ImageDao
 
 
     @GetMapping("{identifier}")
-    public ResponseEntity<ApiResult<ImageDao>> fetchBySku(
+    public ResponseEntity<ApiResult<ImageDto>> fetchBySku(
             @PathVariable(name = "identifier") UUID sku) {
-        ImageDao result = imageService.fetch(sku).orElseThrow();
+        ImageDao dao = service.fetch(sku).orElseThrow();
+        ImageDto dto = getObjectMapper().convertValue(dao, ImageDto.class);
 
-        ApiResult<ImageDao> apiResult = ApiResult.<ImageDao>builder()
-                .payload(result)
+        dto.setUrl(getImageUrl(dto.getSku()));
+
+        dto.getWords().forEach(x-> x.setUrl(getWordUrl(x.getSku())));
+
+        ApiResult<ImageDto> apiResult = ApiResult.<ImageDto>builder()
+                .payload(dto)
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);

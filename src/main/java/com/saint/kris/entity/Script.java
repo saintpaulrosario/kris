@@ -22,9 +22,4 @@ public class Script extends Word {
     @ManyToMany(mappedBy = "scripts", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Language> languages = new ArrayList<>();
-
-    @Override
-    public void setOrdinal(Integer ordinal) {
-        super.setOrdinal(ordinal);
-    }
 }

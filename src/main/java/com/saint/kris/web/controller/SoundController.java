@@ -1,11 +1,15 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
+import com.saint.kris.dto.IdentifierDto;
+import com.saint.kris.dto.SoundDto;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.service.MediumFacade;
+import com.saint.kris.service.SoundService;
 import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
@@ -23,18 +27,20 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/sound")
-public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao> {
-    private final MediumFacade<Sound,SoundDao> service;
+public class SoundController extends BaseApi implements MediumApi<SoundDto> {
+    private final SoundService service;
 
-    public SoundController(NumericalConverter numericalConverter, ObjectMapper objectMapper, MediumFacade<Sound, SoundDao> service) {
+    public SoundController(NumericalConverter numericalConverter,
+                           ObjectMapper objectMapper, SoundService service) {
         super(numericalConverter, objectMapper);
+
         this.service = service;
     }
 
 
     @PostMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<MediumDao>>> add(@RequestBody @Valid DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody @Valid DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
@@ -43,7 +49,6 @@ public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao
             if (!isRowEmpty(row)) {
                 Integer rowNum = getNumeric(row, request.getSheet().getSound().getRow());
                 Integer ordinal = getNumeric(row, request.getSheet().getSound().getOrdinal());
-                Integer rank = getNumeric(row, request.getSheet().getSound().getRank());
 
                 byte[] payload = getPayload(ordinal,"sound");
 
@@ -53,27 +58,31 @@ public class SoundController extends BaseApi implements MediumApi<Sound,SoundDao
             }
         }
 
-       // Collection<MediumDao> payload = getObjectMapper.(results,List.class);
+        Collection<IdentifierDto> dto = getObjectMapper().convertValue(results, new TypeReference<>() {});
 
-
-        ApiResult<Collection<MediumDao>> apiResult =
-                ApiResult.<Collection<MediumDao>>builder()
-                        .payload(null)
-                        .build();
+        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
+                .payload(dto)
+                .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
 
-    @GetMapping("{identifier}")
+    @GetMapping("{sku}")
     @Override
-    public ResponseEntity<ApiResult<SoundDao>> fetchBySku(
-            @PathVariable UUID identifier) {
+    public ResponseEntity<ApiResult<SoundDto>> fetchBySku(
+            @PathVariable UUID sku) {
 
-        SoundDao result = service.fetch(identifier).orElseThrow();
+        SoundDao dao = service.fetch(sku).orElseThrow();
+        SoundDto dto = getObjectMapper().convertValue(dao, SoundDto.class);
 
-        ApiResult<SoundDao> apiResult = ApiResult.<SoundDao>builder()
-                .payload(result)
+        dto.setUrl(getSoundUrl(dto.getSku()));
+
+        dto.getDialects().forEach(x-> x.setUrl(getDialectUrl(x.getSku())));
+        dto.getPayloads().forEach(x-> x.setUrl(getWordPayloadUrl(x.getSku())));
+
+        ApiResult<SoundDto> apiResult = ApiResult.<SoundDto>builder()
+                .payload(dto)
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
