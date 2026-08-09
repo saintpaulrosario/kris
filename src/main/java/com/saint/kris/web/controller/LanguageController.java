@@ -222,4 +222,9 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> addSound(DocumentRequest request) {
+        return null;
+    }
+
 }

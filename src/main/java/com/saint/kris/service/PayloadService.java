@@ -26,7 +26,7 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     }
 
     @Override
-    public Optional<Payload> fetchEntity(Integer ordinal) {
+    public Collection<Payload> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
@@ -36,18 +36,29 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     }
 
     @Override
-    public Optional<PayloadDao> fetch(Integer ordinal) {
+    public Collection<PayloadDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
-    @Override
-    public Collection<Payload> fetchByContent(Content content) {
-        //return repository.findAllProjectedBy
-        return null;
-    }
 
     @Override
     public Collection<Payload> update(Text text, Content content, Language language, Dialect dialect, Integer rank) {
         return List.of();
     }
+
+    @Override
+    public Payload addSound(Integer ordinal, Integer dialect, Integer sound) {
+        return null;
+    }
+
+    @Override
+    public Optional<Payload> fetchByOrdinalScriptAndValue(Integer ordinal, Integer script, String value) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Collection<Payload> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+        return List.of();
+    }
+
 }

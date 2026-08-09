@@ -7,7 +7,7 @@ import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Translation;
-import com.saint.kris.entity.Word;
+import com.saint.kris.entity.TranslationPayload;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
@@ -31,18 +31,18 @@ import java.util.*;
 @Slf4j
 public class TranslationController extends WordApi<TranslationDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto, TranslationPayloadDto> {
     private final TranslationService translationService;
-    private final TranslationPayloadService translationPayloadService;
-    private final TranslationTextService translationTextService;
-    private final TranslationContentService translationContentService;
+    private final TranslationPayloadService payloadService;
+    private final TranslationTextService textService;
+    private final TranslationContentService contentService;
     private final MediumFacade<Image, ImageDao> imageService;
     private final ModelMapper modelMapper;
 
-    public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService translationPayloadService, TranslationTextService translationTextService, TranslationContentService translationContentService, MediumFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
+    public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, MediumFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.translationService = translationService;
-        this.translationPayloadService = translationPayloadService;
-        this.translationTextService = translationTextService;
-        this.translationContentService = translationContentService;
+        this.payloadService = payloadService;
+        this.textService = textService;
+        this.contentService = contentService;
         this.imageService = imageService;
         this.modelMapper = modelMapper;
     }
@@ -161,7 +161,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
     @GetMapping("/text/{sku}")
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku){
-        TranslationTextDao dao = translationTextService.fetch(sku).orElseThrow();
+        TranslationTextDao dao = textService.fetch(sku).orElseThrow();
 
 
         TranslationTextDto dto = getObjectMapper().convertValue(dao, TranslationTextDto.class);
@@ -183,7 +183,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @GetMapping("/content/{sku}")
     public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
 
-        TranslationContentDao dao = translationContentService.fetch(sku).orElseThrow();
+        TranslationContentDao dao = contentService.fetch(sku).orElseThrow();
         TranslationContentDto dto = getObjectMapper().convertValue(dao, TranslationContentDto.class);
         dto.setUrl(getTranslationContentUrl(dto.getSku()));
         dto.getPayloads().forEach(payload -> payload.setUrl(getTranslationPayloadUrl(payload.getSku())));
@@ -196,7 +196,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @GetMapping("/payload/{sku}")
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
 
-        TranslationPayloadDao dao = translationPayloadService.fetch(sku).orElseThrow();
+        TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
         TranslationPayloadDto dto = getObjectMapper().convertValue(dao, TranslationPayloadDto.class);
 
         dto.setUrl(getTranslationPayloadUrl(dto.getSku()));
@@ -229,16 +229,51 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
             }
         }
 
-        //WordPayloadDto dto = getObjectMapper().convertValue(dao, WordPayloadDto.class);
-        //Collection<List<TranslationDto>> payload = modelMapper.map(results, Collection.class);
+        Collection<TranslationDto> dto = getObjectMapper().convertValue(
+                results,
+                new TypeReference<>() {
+                }
+        );
 
-        ApiResult<Collection<List<TranslationDto>>> apiResult = ApiResult.<Collection<List<TranslationDto>>>builder()
-                .payload(null)
+
+        ApiResult<Collection<TranslationDto>> apiResult = ApiResult.<Collection<TranslationDto>>builder()
+                .payload(dto)
                 .build();
 
-        return null;
 
-        //return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @Override
+    @PostMapping("payload/sound")
+    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> addSound(DocumentRequest request) {
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+
+        Collection<TranslationPayload> results = new ArrayList<>();
+        for(Row row: sheet){
+            if(!isRowEmpty(row)){
+                Integer ordinal = getNumeric(row,request.getSheet().getWord().getOrdinal());
+                Integer sound = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer dialect = 0;
+
+                TranslationPayload dao =  payloadService.addSound(ordinal,dialect,sound);
+                results.add(dao);
+            }
+        }
+
+        Collection<TranslationPayloadDto> dto = getObjectMapper().convertValue(
+                results,
+                new TypeReference<>() {
+                }
+        );
+
+
+        ApiResult<Collection<TranslationPayloadDto>> apiResult = ApiResult.<Collection<TranslationPayloadDto>>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
 

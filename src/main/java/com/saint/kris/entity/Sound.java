@@ -24,8 +24,8 @@ public class Sound extends Medium {
     @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
-//    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-//    private Collection<Payload> payloads = new ArrayList<>();
+    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<Payload> payloads = new ArrayList<>();
 //
 //    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
 //    private Collection<Example> examplePayloads = new ArrayList<>();

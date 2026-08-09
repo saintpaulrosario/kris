@@ -27,5 +27,5 @@ public abstract class MediumFacade<E,D> {
 
     public abstract boolean existsByCheckSum(String checkSum);
 
-    public abstract E add(Integer row, Integer ordinal, byte[] payload);
+    public abstract E add(Integer row, Integer ordinal, byte[] content);
 }

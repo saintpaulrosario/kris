@@ -48,6 +48,7 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
         return translation;
     }
 
+
     @Override
     public Optional<TranslationDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);

@@ -16,26 +16,24 @@ import java.util.*;
 @RequiredArgsConstructor
 public class ImageService extends MediumFacade<Image,ImageDao> {
     private final ImageRepository repository;
-    //private final WordFacade<Word, WordDao> wordService;
-    //private final WordFacade<Example, ExampleDao> exampleService;
 
     @Override
-    public Image add(Integer row, Integer ordinal, byte[] payload) {
-        if(ObjectUtils.isEmpty(payload)){
-            throw new RuntimeException("image payload is empty");
+    public Image add(Integer row, Integer ordinal, byte[] content) {
+        if(ObjectUtils.isEmpty(content)){
+            throw new RuntimeException("image content is empty");
         }
-        String checkSum = DigestUtils.md5DigestAsHex(payload);
+        String checkSum = DigestUtils.md5DigestAsHex(content);
 
         if(existsByCheckSum(checkSum)){
             return fetchEntity(ordinal).orElseThrow();
         }
-        Long size = (long) payload.length;
+        Long size = (long) content.length;
         return fetchEntity(ordinal)
                 .orElseGet(()-> repository.save(Image.builder()
                         .ordinal(ordinal)
                         .size(size)
                         .checkSum(checkSum)
-                        .payload(payload)
+                        .content(content)
                         .build()));
     }
 

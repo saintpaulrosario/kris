@@ -15,11 +15,16 @@ public abstract class PayloadFacade<T extends Text,C extends Content,E extends P
     @Transactional
     public abstract E add(Script script, T text, C content, String value);
     public abstract Optional<E> fetchEntity(UUID sku);
-    public abstract Optional<E> fetchEntity(Integer ordinal);
+    public abstract Collection<E> fetchEntity(Integer ordinal);
     public abstract Optional<D> fetch(UUID sku);
-    public abstract Optional<D> fetch(Integer ordinal);
-   public abstract Collection<E> fetchByContent(C content);
+    public abstract Collection<D> fetch(Integer ordinal);
+
     @Transactional
     public abstract Collection<E> update(T text, C content, Language language, Dialect dialect,  Integer rank);
 
+    public abstract E addSound(Integer ordinal, Integer dialect, Integer sound);
+
+    public  abstract Optional<E> fetchByOrdinalScriptAndValue( Integer ordinal, Integer script,String value);
+
+    public  abstract Collection<E> fetchByOrdinalAndScript(Integer ordinal,Integer script);
 }

@@ -27,4 +27,11 @@ public abstract class Word extends Identifier {
     @JsonManagedReference
     private Collection<Text> texts = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "word_image",
+            joinColumns = @JoinColumn(name = "word_id"),
+            inverseJoinColumns = @JoinColumn(name = "image_id"))
+    @Builder.Default
+    private Collection<Image> images = new ArrayList<>();
+
 }

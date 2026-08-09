@@ -14,23 +14,23 @@ import java.util.*;
 @Slf4j
 @RequiredArgsConstructor
 public class SoundService extends MediumFacade<Sound,SoundDao>{
-    private final SoundRepository soundRepository;
+    private final SoundRepository repository;
     //private final WordFacade<Word, WordDao> wordFacade;
 
 
     @Override
-    public Sound add(Integer row,Integer ordinal, byte[] payload) {
+    public Sound add(Integer row,Integer ordinal, byte[] content) {
 
-        String checkSum = DigestUtils.md5DigestAsHex(payload);
-        Long size = (long) payload.length;
+        String checkSum = DigestUtils.md5DigestAsHex(content);
+        Long size = (long) content.length;
         if(existsByCheckSum(checkSum)){
              return fetchEntity(ordinal).orElseThrow();
         }else {
              return fetchEntity(ordinal)
-                    .orElse(soundRepository.save(Sound.builder()
+                    .orElse(repository.save(Sound.builder()
                             .size(size)
                             .ordinal(ordinal)
-                            .payload(payload)
+                            .content(content)
                             .size(size)
                             .checkSum(checkSum)
                             .build()));
@@ -40,7 +40,7 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
 
     @Override
     public Optional<SoundDao> fetch(UUID sku) {
-        return soundRepository.findProjectedBySku(sku);
+        return repository.findProjectedBySku(sku);
     }
 
     @Override
@@ -66,6 +66,6 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
 
     @Override
     public boolean existsByCheckSum(String checkSum) {
-        return soundRepository.existsByCheckSum(checkSum);
+        return repository.existsByCheckSum(checkSum);
     }
 }

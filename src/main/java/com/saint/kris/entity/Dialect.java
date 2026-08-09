@@ -27,6 +27,7 @@ public class Dialect extends Word {
     @JoinTable(name = "dialect_languages",
             joinColumns = @JoinColumn(name = "dialect_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
+
     @Builder.Default
     @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
