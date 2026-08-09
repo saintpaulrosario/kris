@@ -14,5 +14,7 @@ public class BaseService {
    final private DialectService dialectService;
     final private ScriptService scriptService;
    final   private TranslationTextService translationTextService;
+   private final ImageService imageService;
+   private final SoundService soundService;
 
 }

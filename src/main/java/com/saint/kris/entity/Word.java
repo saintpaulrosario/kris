@@ -12,13 +12,6 @@ import java.util.Collection;
 @Getter
 @Setter
 @Entity
-@Table(indexes = {
-        @Index(name = "idx_word_sku_unq", columnList = "sku", unique = true),
-        @Index(name = "idx_word_ordinal_unq", columnList = "ordinal", unique = true)
-}, uniqueConstraints = {
-        @UniqueConstraint(name = "uc_word_ordinal", columnNames = {"ordinal"}),
-        @UniqueConstraint(name = "uc_word_sku", columnNames = {"sku"})
-})
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @SuperBuilder
 @NoArgsConstructor

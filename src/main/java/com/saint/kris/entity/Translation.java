@@ -19,13 +19,6 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class Translation extends Word {
-
-    @Column(name = "ordinal",nullable = false)
-    @Positive
-    @EqualsAndHashCode.Include
-    private Integer ordinal;
-
-
 //    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
 //    @Builder.Default
 //    @JsonManagedReference

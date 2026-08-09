@@ -32,4 +32,6 @@ public abstract class WordFacade<E,D> {
 
     @Transactional
    public abstract E update(Integer ordinal1, Integer ordinal2);
+
+    public abstract E addImage(Integer ordinal,Integer image);
 }

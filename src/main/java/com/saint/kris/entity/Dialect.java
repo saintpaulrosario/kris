@@ -14,6 +14,9 @@ import java.util.Collection;
 
 
 @Entity
+@Table(name = "Dialect", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_dialect_ordinal", columnNames = {"ordinal"})
+})
 @Getter
 @SuperBuilder
 @NoArgsConstructor

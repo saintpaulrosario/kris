@@ -19,11 +19,34 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
     //private final WordFacade<Word, WordDao> wordService;
     //private final WordFacade<Example, ExampleDao> exampleService;
 
+    @Override
+    public Image add(Integer row, Integer ordinal, byte[] payload) {
+        if(ObjectUtils.isEmpty(payload)){
+            throw new RuntimeException("image payload is empty");
+        }
+        String checkSum = DigestUtils.md5DigestAsHex(payload);
 
+        if(existsByCheckSum(checkSum)){
+            return fetchEntity(ordinal).orElseThrow();
+        }
+        Long size = (long) payload.length;
+        return fetchEntity(ordinal)
+                .orElseGet(()-> repository.save(Image.builder()
+                        .ordinal(ordinal)
+                        .size(size)
+                        .checkSum(checkSum)
+                        .payload(payload)
+                        .build()));
+    }
 
     @Override
     public Optional<ImageDao> fetch(UUID sku) {
-        return repository.findBySkuAndType(sku,"IMAGE");
+        return repository.findProjectedBySku(sku);
+    }
+
+    @Override
+    public Optional<ImageDao> fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinal(ordinal);
     }
 
 
@@ -33,35 +56,19 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
     }
 
     @Override
-    public Optional<Image> fetchByOrdinalAndRank(Integer ordinal, Integer rank) {
-        return repository.findByOrdinalAndRank(ordinal,rank);
+    public Optional<Image> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public boolean existByCheckSum(String checkSum) {
-        return false;
+    public Optional<Image> fetchEntity(UUID sku) {
+        return repository.findBySku(sku);
     }
 
-    @Override
-    public Image add(Integer row, Integer ordinal, Integer rank, byte[] payload) {
-        if(ObjectUtils.isEmpty(payload)){
-            throw new RuntimeException("image payload is empty");
-        }
-        String checkSum = DigestUtils.md5DigestAsHex(payload);
 
-        if(existByCheckSum(checkSum)){
-            return fetchByOrdinalAndRank(ordinal,rank).orElseThrow();
-        }
-        Long size = (long) payload.length;
-        return fetchByOrdinalAndRank(ordinal,rank)
-                .orElseGet(()-> repository.save(Image.builder()
-                        .ordinal(ordinal)
-                        .row(row)
-                        .rank(rank)
-                        .size(size)
-                        .checkSum(checkSum)
-                        .payload(payload)
-                        .build()));
+    @Override
+    public boolean existsByCheckSum(String checkSum) {
+        return repository.existsByCheckSum(checkSum);
     }
 
 }

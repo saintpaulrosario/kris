@@ -37,6 +37,11 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
         return null;
     }
 
+    @Override
+    public Script addImage(Integer ordinal, Integer image) {
+        return null;
+    }
+
 
     @Override
     public Optional<ScriptDao> fetch(Integer ordinal) {

@@ -10,11 +10,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 
+@Table(name = "sound")
 @Entity
 @Getter
 @SuperBuilder
 @RequiredArgsConstructor
-@DiscriminatorValue("SOUND")
 public class Sound extends Medium {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "sound_dialect",
