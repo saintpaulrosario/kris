@@ -1,0 +1,53 @@
+package com.saint.kris.service;
+
+import com.saint.kris.dao.TextDao;
+import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
+import com.saint.kris.repository.TextRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Collection;
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class TextService extends TextFacade<Word,Text, TextDao>{
+    private final TextRepository repository;
+
+    @Override
+    public Text add(Word word, Integer script, String payload) {
+        return null;
+    }
+
+    @Override
+    public Optional<TextDao> fetch(Integer ordinal) {
+        return repository.findProjectedByOrdinal(ordinal);
+    }
+
+    @Override
+    public Optional<TextDao> fetch(UUID sku) {
+        return repository.findProjectedBySku(sku);
+    }
+
+    @Override
+    public Optional<Text> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
+
+    @Override
+    public Optional<Text> fetchEntity(UUID sku) {
+        return repository.findBySku(sku);
+    }
+
+    @Override
+    public Optional<Text> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
+        return repository.findByOrdinalAndScript(ordinal,script);
+    }
+
+    @Override
+    public Collection<TextDao> fetchAll() {
+        return repository.findAllProjectedBy();
+    }
+}

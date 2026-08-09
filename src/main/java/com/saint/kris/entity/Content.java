@@ -2,6 +2,7 @@ package com.saint.kris.entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
@@ -15,6 +16,12 @@ import java.util.Collection;
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public abstract class Content extends Identifier {
+
+    @Column(name = "ordinal",nullable = false)
+    @Positive
+    @EqualsAndHashCode.Include
+    private Integer ordinal;
+
 
     @ManyToMany(cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)

@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class TranslationPayloadService extends PayloadFacade<TranslationText,TranslationContent, TranslationPayload,TranslationPayload, TranslationPayloadDao> {
+public class TranslationPayloadService extends PayloadFacade<TranslationText,TranslationContent, TranslationPayload, TranslationPayloadDao> {
     private final WordPayloadRepository repository;
     private final MediumFacade<Sound, SoundDao> soundService;
 

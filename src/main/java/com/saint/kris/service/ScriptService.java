@@ -1,16 +1,16 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptDao;
+import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Script;
 import com.saint.kris.repository.ScriptRepository;
-import com.saint.kris.repository.WordTextRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -22,6 +22,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     private final BaseService services;
 
 
+    @Transactional
     @Override
     public Script add(Integer ordinal, Integer script, String payload) {
         Script entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Script.builder()
@@ -39,7 +40,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
 
     @Override
     public Optional<ScriptDao> fetch(Integer ordinal) {
-       return null;
+       return repository.findProjectedByOrdinal(ordinal);
     }
 
     @Override
