@@ -11,9 +11,12 @@ import java.util.UUID;
 
 
 @Service
-public abstract class ContentFacade<W extends Translation, T extends Text, E extends Content,D extends ContentDao> {
+public abstract class ContentFacade<T extends Text, E extends Content,D extends ContentDao> {
     @Transactional
     public abstract E add(Script script,T text,String payload);
+
+    @Transactional
+    public abstract E update(T text, Integer rank, Integer language, Integer dialect);
 
     public abstract Optional<E> fetchEntity(UUID sku);
     public abstract Optional<E> fetchEntity(Integer ordinal);
@@ -21,6 +24,4 @@ public abstract class ContentFacade<W extends Translation, T extends Text, E ext
     public abstract Optional<D> fetch(Integer ordinal);
     public abstract Page<D> fetchAll(Integer page, Integer size);
     public  abstract Optional<E> fetchOrdinalAndScript(Integer ordinal , Integer script);
-    @Transactional
-    public abstract E update(TranslationText text, Integer rank, Integer language, Integer dialect);
 }

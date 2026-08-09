@@ -2,10 +2,8 @@ package com.saint.kris.web.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
-import com.saint.kris.dto.DialectDto;
 import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.model.NumberSystem;
-import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
@@ -69,6 +67,21 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
             Integer size
     );
 
+    public abstract ResponseEntity<ApiResult<PagedModel<T>>> fetchAllTexts(
+            Integer page,
+            Integer size
+    );
+
+    public abstract ResponseEntity<ApiResult<PagedModel<C>>> fetchAllContents(
+            Integer page,
+            Integer size
+    );
+
+    public abstract ResponseEntity<ApiResult<PagedModel<C>>> fetchAllPayloads(
+            Integer page,
+            Integer size
+    );
+
   public abstract   ResponseEntity<ApiResult<T>> fetchText(@PathVariable UUID sku);
 
     public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
@@ -121,46 +134,76 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 Integer rowNum = getNumeric(row, columns.getWord().getRow(),conversion,system);
                 Integer ordinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
 
-                Row sheetRow = getRow(rowNum,ordinal,request);
-                Integer script = getNumeric(sheetRow,request.getSheet().getScript().getOrdinal());
-                String text = getText(sheetRow,request.getSheet().getWord().getText());
+                Collection<Row> sheetRow = getRow(rowNum,ordinal,request,conversion,system);
 
+                for(Row sr: sheetRow){
+                    Integer script = getNumeric(sr,request.getSheet().getScript().getOrdinal(),conversion,system);
+                    String text = getText(sr,request.getSheet().getWord().getText());
 
-                WordModel model = WordModel.builder()
-                        .row(rowNum)
-                        .ordinal(ordinal)
-                        .script(script)
-                        .text(text)
-                        .build();
-                results.add(model);
+                    WordModel model = WordModel.builder()
+                            .row(rowNum)
+                            .ordinal(ordinal)
+                            .script(script)
+                            .text(text)
+                            .build();
+                    results.add(model);
+                }
             }
         }
         return results;
     }
 
-    public Row getRow(Integer rowNum, Integer ordinal, DocumentRequest request){
+    public Collection<Row> getRow(Integer rowNum, Integer ordinal, DocumentRequest request, Map<String, Integer> conversion, NumberSystem system){
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
         ColumRequest columns = request.getSheet();
-        Map<String,Integer> conversion = null;
-        NumberSystem system = null;
-        if(!ObjectUtils.isEmpty(request.getConverter())){
-            conversion = getNumericalConverter().convert(request.getConverter());
-            system = request.getConverter().getNumberSystem();
-        }
+        Collection<Row> results = new ArrayList<>();
+
         for(Row row : sheet){
             if(!isRowEmpty(row)){
                 Integer sheetRow = getNumeric(row, columns.getWord().getRow(),conversion,system);
                 Integer sheetOrdinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
 
-                if(sheetRow.equals(sheetOrdinal) && sheetOrdinal.equals(ordinal)){
-                    return row;
+                if(sheetOrdinal.equals(ordinal)){
+                    results.add(row);
                 }
 
             }
         }
-        throw new RuntimeException("row not found");
+        return results;
     }
 
+
+    public String getWordUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getWordTextUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/text/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getWordContentUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/content/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
+    public String getWordPayloadUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/payload/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
 
 
     public String getTranslationUrl(UUID sku){

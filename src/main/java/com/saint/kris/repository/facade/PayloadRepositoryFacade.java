@@ -1,16 +1,14 @@
 package com.saint.kris.repository.facade;
 
-import com.saint.kris.entity.Language;
-import com.saint.kris.entity.TranslationContent;
-import com.saint.kris.entity.TranslationPayload;
-import com.saint.kris.entity.TranslationText;
+import com.saint.kris.dao.PayloadDao;
+import com.saint.kris.entity.*;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface PayloadRepositoryFacade<E extends TranslationPayload,D>{
+public interface PayloadRepositoryFacade<E extends Payload,D extends PayloadDao>{
     Optional<E> findBySku(UUID sku);
 
     Optional<E> findByOrdinal(Integer ordinal);
@@ -18,6 +16,4 @@ public interface PayloadRepositoryFacade<E extends TranslationPayload,D>{
     Optional<D> findProjectedBySku(UUID sku);
 
     Optional<D> findProjectedByOrdinal(Integer ordinal);
-    /// Optional<E> findByContents(TranslationContent content);
-    ///
 }

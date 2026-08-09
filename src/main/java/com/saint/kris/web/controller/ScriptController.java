@@ -61,12 +61,6 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
           results.add(script);
         }
 
-//        List<IdentifierDto> responses = getObjectMapper().convertValue(
-//                results,
-//                new TypeReference<>() {
-//                }
-//        );
-//
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,
                 new TypeToken<Collection<IdentifierDto>>() {}.getType()
@@ -138,38 +132,20 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @GetMapping("test")
-    public ResponseEntity<ApiResult<Collection<ScriptDto>>> fetchAll2(@RequestParam(defaultValue = "0") Integer page,
-                                                                     @RequestParam(defaultValue = "10") Integer size) {
-        Page<ScriptDao> dao = service.fetchAll(page,size);
+    @GetMapping("text")
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationTextDto>>> fetchAllTexts(Integer page, Integer size) {
+        return null;
+    }
 
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllContents(Integer page, Integer size) {
+        return null;
+    }
 
-        List<ScriptDto> dto = getObjectMapper().convertValue(
-                dao.getContent(),
-                new TypeReference<>() {
-                }
-        );
-
-        for(ScriptDto item: dto){
-            String url =  getTranslationUrl(item.getSku());
-            item.setUrl(url);
-
-            item.getTexts().forEach(text->{
-                String textUrl = getTranslationTextUrl(text.getSku());
-                text.setUrl(textUrl);
-            });
-        }
-
-        Page<ScriptDto> pages = new PageImpl<>(dto);
-        PagedModel<ScriptDto> pagedModel = new PagedModel<>(pages);
-
-
-
-        ApiResult<Collection<ScriptDto>> apiResult = ApiResult.<Collection<ScriptDto>>builder()
-                .payload(dto)
-                .build();
-
-        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllPayloads(Integer page, Integer size) {
+        return null;
     }
 
     @GetMapping("text/{sku}")
@@ -227,12 +203,13 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
         return ResponseEntity.ok(apiResult);
     }
 
+    @PutMapping
     @Override
     public ResponseEntity<ApiResult<Collection<ScriptDto>>> update(DocumentRequest request) {
         return null;
     }
 
-
+    @PostMapping("image")
     @Override
     public ResponseEntity<ApiResult<Collection<ScriptDto>>> addImage(DocumentRequest request) {
         return null;

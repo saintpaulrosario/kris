@@ -2,10 +2,8 @@ package com.saint.kris.entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.Positive;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
@@ -18,7 +16,6 @@ import java.util.Collection;
 @RequiredArgsConstructor
 @DiscriminatorValue("SOUND")
 public class Sound extends Medium {
-
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "sound_dialect",
             joinColumns = @JoinColumn(name = "sound_id"),

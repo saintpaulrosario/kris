@@ -1,5 +1,6 @@
 package com.saint.kris.repository.facade;
 
+import com.saint.kris.dao.TextDao;
 import com.saint.kris.dao.TranslationTextDao;
 import com.saint.kris.entity.Text;
 
@@ -7,7 +8,7 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface TextRepositoryFacade<E extends Text,D extends TranslationTextDao> {
+public interface TextRepositoryFacade<E extends Text,D extends TextDao> {
 
     Optional<E> findByOrdinalAndScript(Integer ordinal, Integer script);
 

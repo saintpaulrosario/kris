@@ -135,6 +135,23 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping("text")
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationTextDto>>> fetchAllTexts(Integer page, Integer size) {
+        return null;
+    }
+
+    @GetMapping("content")
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllContents(Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllPayloads(Integer page, Integer size) {
+        return null;
+    }
+
     @GetMapping("text/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku) {

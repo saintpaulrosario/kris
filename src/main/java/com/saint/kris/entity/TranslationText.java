@@ -3,10 +3,8 @@ package com.saint.kris.entity;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.Positive;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
@@ -19,6 +17,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class TranslationText extends Text {
+
     @OneToMany(mappedBy = "text", cascade = CascadeType.ALL,
             orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default

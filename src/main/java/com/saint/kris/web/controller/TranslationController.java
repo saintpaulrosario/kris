@@ -86,7 +86,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     public ResponseEntity<ApiResult<PagedModel<TranslationDto>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") Integer page,
-            @RequestParam(defaultValue = "10") Integer size
+            @RequestParam(defaultValue = "100") Integer size
     ) {
         Page<TranslationDao>  results = translationService.fetchAll(page,size);
         List<TranslationDao> daos = results.getContent();
@@ -96,9 +96,6 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
                 new TypeReference<>() {
                 }
         );
-
-
-
 
         for(TranslationDto dto: dtos){
            String url =  getTranslationUrl(dto.getSku());
@@ -121,6 +118,21 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
 
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationTextDto>>> fetchAllTexts(Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllContents(Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllPayloads(Integer page, Integer size) {
+        return null;
     }
 
     @GetMapping("{sku}")

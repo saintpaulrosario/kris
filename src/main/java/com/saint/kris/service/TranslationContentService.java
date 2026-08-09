@@ -11,14 +11,14 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class TranslationContentService extends ContentFacade<Translation, TranslationText, TranslationContent, TranslationContentDao> {
+public class TranslationContentService extends ContentFacade<TranslationText, TranslationContent, TranslationContentDao> {
     private final WordContentRepository repository;
     private final TranslationPayloadService translationPayloadService;
     private final LanguageService languageService;
     private final DialectService dialectService;
 
     @Override
-    public TranslationContent add(Script script,TranslationText text, String payload) {
+    public TranslationContent add(Script script, TranslationText text, String payload) {
        TranslationContent content = fetchByText(text)
                .orElseGet(()-> repository.save(TranslationContent.builder()
                                .ordinal(text.getOrdinal())
@@ -52,6 +52,7 @@ public class TranslationContentService extends ContentFacade<Translation, Transl
     public Optional<TranslationContent> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
+
 
     @Override
     public Optional<TranslationContent> fetchEntity(Integer ordinal) {

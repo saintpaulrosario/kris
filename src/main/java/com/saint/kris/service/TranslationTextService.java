@@ -11,7 +11,7 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class TranslationTextService extends TextFacade<Word, TranslationText, TranslationTextDao> {
+public class TranslationTextService extends TextFacade<Word,TranslationText, TranslationTextDao> {
    private final WordTextRepository repository;
    private final TranslationContentService contentService;
    private final ScriptService scriptService;
