@@ -23,14 +23,19 @@ import java.util.Collection;
 public class Image extends Medium {
 
     @ManyToMany(mappedBy = "images", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JsonManagedReference
-    private Collection<Example> examples = new ArrayList<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "image_translation",
-            joinColumns = @JoinColumn(name = "image_id"),
-            inverseJoinColumns = @JoinColumn(name = "translation_id"))
     @Builder.Default
-    @JsonManagedReference
     private Collection<Translation> translations = new ArrayList<>();
+
+
+//    @ManyToMany(mappedBy = "images", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+//    @JsonManagedReference
+//    private Collection<Example> examples = new ArrayList<>();
+//
+//    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+//    @JoinTable(name = "image_translation",
+//            joinColumns = @JoinColumn(name = "image_id"),
+//            inverseJoinColumns = @JoinColumn(name = "translation_id"))
+//    @Builder.Default
+//    @JsonManagedReference
+//    private Collection<Translation> translations = new ArrayList<>();
 }

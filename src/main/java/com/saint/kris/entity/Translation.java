@@ -23,14 +23,18 @@ public class Translation extends Word {
 //    @Builder.Default
 //    @JsonManagedReference
 //    private Collection<TranslationText> texts = new ArrayList<>();
-
-    @ManyToMany(mappedBy = "translations", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<Image> images = new ArrayList<>();;
-
+//
+//
     @ManyToMany(mappedBy = "translations", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     @JsonBackReference
     private Collection<Example> examples = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "translation_image",
+            joinColumns = @JoinColumn(name = "translation_id"),
+            inverseJoinColumns = @JoinColumn(name = "image_id"))
+    @Builder.Default
+    private Collection<Image> images = new ArrayList<>();
+
 }
