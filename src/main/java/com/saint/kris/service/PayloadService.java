@@ -1,9 +1,11 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.PayloadRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -16,7 +18,7 @@ import java.util.UUID;
 public class PayloadService extends PayloadFacade<Text, Content, Payload, PayloadDao> {
     private final PayloadRepository repository;
     @Override
-    public Payload add(Script script, Text text, Content content, String value) {
+    public Payload add(Content content, String value) {
         return null;
     }
 
@@ -42,7 +44,7 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
 
 
     @Override
-    public Collection<Payload> update(Text text, Content content, Language language, Dialect dialect, Integer rank) {
+    public Collection<Payload> update( Content content,  Dialect dialect, Integer rank) {
         return List.of();
     }
 
@@ -52,13 +54,9 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     }
 
     @Override
-    public Optional<Payload> fetchByOrdinalScriptAndValue(Integer ordinal, Integer script, String value) {
-        return Optional.empty();
+    public Collection<IdentifierDao> fetchAll(Example<Payload> example) {
+        return repository.getAllProjectedBy(example);
     }
 
-    @Override
-    public Collection<Payload> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return List.of();
-    }
 
 }

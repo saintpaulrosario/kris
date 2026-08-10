@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Script;
@@ -39,6 +40,11 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
 
     @Override
     public Script addImage(Integer ordinal, Integer image) {
+        return null;
+    }
+
+    @Override
+    public Page<IdentifierDao> getAllProjectedBy(Pageable pageable) {
         return null;
     }
 

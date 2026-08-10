@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
@@ -12,15 +13,20 @@ import java.util.Collection;
 @Getter
 @Setter
 @Entity
-@SuperBuilder
+@SuperBuilder(builderMethodName = "contentBuilder")
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-public abstract class Content extends Identifier {
+public  class Content extends Identifier {
 
     @Column(name = "ordinal",nullable = false)
     @Positive
     @EqualsAndHashCode.Include
     private Integer ordinal;
+
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    @JoinColumn(name = "text_id",nullable = false)
+    @JsonBackReference
+    private Text text;
 
 
     @ManyToMany(cascade = {CascadeType.PERSIST,
@@ -35,4 +41,9 @@ public abstract class Content extends Identifier {
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "script_id")
     private Script script;
+
+//
+//    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
+//    @Builder.Default
+//    private Collection<Payload> payloads = new ArrayList<>();
 }

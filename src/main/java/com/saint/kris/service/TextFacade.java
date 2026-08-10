@@ -1,7 +1,9 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.*;
+import org.springframework.data.domain.Example;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
@@ -18,4 +20,6 @@ public abstract class TextFacade<W extends Word, E extends Text ,D extends TextD
     public abstract Optional<E> fetchEntity(UUID sku);
     public abstract Optional<E> fetchByOrdinalAndScript(Integer ordinal, Integer script);
     public  abstract Collection<D> fetchAll();
+
+    public abstract Collection<IdentifierDao> findAllProjectedBy(Example<E> example);
 }

@@ -180,10 +180,10 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
         TranslationPayloadDto dto = getObjectMapper().convertValue(dao,TranslationPayloadDto.class);
 
-        dto.getLanguages().forEach(l-> getLanguageUrl(l.getSku()));
         dto.getDialects().forEach(d-> getDialectUrl(d.getSku()));
         dto.getContent().setUrl(getTranslationContentUrl(dto.getSku()));
         dto.getTraits().forEach(x-> getTranslationTraitUrl(x.getSku()));
+        dto.getSounds().forEach(x-> getScriptUrl(dto.getSku()));
 
         ApiResult<TranslationPayloadDto> apiResult = ApiResult.<TranslationPayloadDto>builder()
                 .payload(dto)

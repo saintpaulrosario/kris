@@ -9,7 +9,6 @@ public interface PayloadDao extends IdentifierDao {
     String getValue();
     //IdentifierDao getRoot();
     Collection<IdentifierDao> getDialects();
-    Collection<IdentifierDao> getLanguages();
-    //Collection<IdentifierDao> getSounds();
+    Collection<IdentifierDao> getSounds();
     //Collection<IdentifierDao> getExamples();
 }

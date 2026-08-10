@@ -33,10 +33,12 @@ import java.util.*;
 @Slf4j
 public class ImageController extends BaseApi implements MediumApi<ImageDto> {
     private final ImageService service;
+    private final ModelMapper modelMapper;
 
-    public ImageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ImageService service) {
+    public ImageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ImageService service, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
+        this.modelMapper = modelMapper;
     }
 
 
@@ -64,7 +66,7 @@ public class ImageController extends BaseApi implements MediumApi<ImageDto> {
         }
 
 
-        Collection<IdentifierDto> dto = getObjectMapper().convertValue(results, new TypeReference<>() {});
+        Collection<IdentifierDto> dto = modelMapper.map(results,Collection.class);
 
             ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
                     .payload(dto)

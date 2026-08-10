@@ -1,13 +1,16 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.TextRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -49,5 +52,10 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
     @Override
     public Collection<TextDao> fetchAll() {
         return repository.findAllProjectedBy();
+    }
+
+    @Override
+    public Collection<IdentifierDao> findAllProjectedBy(Example<Text> example) {
+        return List.of();
     }
 }
