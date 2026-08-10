@@ -19,12 +19,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class Translation extends Word {
-//    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-//    @Builder.Default
-//    @JsonManagedReference
-//    private Collection<TranslationText> texts = new ArrayList<>();
-//
-//
+
     @ManyToMany(mappedBy = "translations", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     @JsonBackReference

@@ -66,8 +66,8 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     }
 
     @Override
-    public Collection<IdentifierDao> fetchAll(Example<Content> example) {
-        return repository.getAllProjectedBy(example);
+    public Collection<ContentDao> fetchAllByTextAndLanguages(UUID sku, List<UUID> languages) {
+        return repository.findAllProjectedByText_SkuAndLanguages_SkuIn(sku,languages);
     }
 
     @Override

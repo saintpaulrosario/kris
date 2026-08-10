@@ -13,10 +13,10 @@ import java.util.Collection;
 @Getter
 @Setter
 @Entity
-@SuperBuilder(builderMethodName = "contentBuilder")
+@SuperBuilder
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)
-public  class Content extends Identifier {
+public class Content extends Identifier {
 
     @Column(name = "ordinal",nullable = false)
     @Positive
@@ -37,13 +37,4 @@ public  class Content extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "script_id")
-    private Script script;
-
-//
-//    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
-//    @Builder.Default
-//    private Collection<Payload> payloads = new ArrayList<>();
 }

@@ -7,6 +7,7 @@ import org.springframework.data.domain.Example;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -27,4 +28,8 @@ public abstract class PayloadFacade<T extends Text,C extends Content,E extends P
     public abstract E addSound(Integer ordinal, Integer dialect, Integer sound);
 
     public abstract Collection<IdentifierDao> fetchAll(Example<E> of);
+
+    public abstract Collection<D> fetchAllByContentLanguageAndDialects(UUID content, UUID language, List<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByContentLanguage(UUID content, UUID language);
 }

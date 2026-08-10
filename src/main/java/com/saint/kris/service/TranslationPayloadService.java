@@ -80,6 +80,16 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
         return List.of();
     }
 
+    @Override
+    public Collection<TranslationPayloadDao> fetchAllByContentLanguageAndDialects(UUID content, UUID language, List<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByContentLanguage(UUID content, UUID language) {
+        return List.of();
+    }
+
     private Optional<TranslationPayload> fetchByOrdinalAndDialect(Integer ordinal, Integer dialect) {
         return repository.findByOrdinalAndDialects_ordinal(ordinal,dialect);
     }

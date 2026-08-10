@@ -14,10 +14,10 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 public class AttributeDto {
-    private UUID text;
-    private UUID script;
-    private UUID dialect;
-    private UUID language;
-    private UUID trait;
-    private Collection<UUID> sounds;
+    private TextDto text;
+    private TextDto script;
+    private TextDto dialect;
+    private TextDto language;
+    private TraitDto trait;
+    private Collection<SoundDto> sounds;
 }

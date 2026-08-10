@@ -58,5 +58,15 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
         return repository.getAllProjectedBy(example);
     }
 
+    @Override
+    public Collection<PayloadDao> fetchAllByContentLanguageAndDialects(UUID content, UUID language, List<UUID> dialects) {
+        return repository.findAllByContent_SkuAndContent_Languages_SkuAndDialects_SkuIn(content,language,dialects);
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByContentLanguage(UUID content, UUID language) {
+        return repository.findAllByContent_SkuAndContent_Languages_SkuIs(content,language);
+    }
+
 
 }

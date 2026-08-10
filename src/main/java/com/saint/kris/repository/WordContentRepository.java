@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -16,7 +18,10 @@ public interface WordContentRepository extends
 
     @Override
     @Query("select t from TranslationContent t where t.ordinal = :ordinal and t.text.script.ordinal = :script")
-    Optional<TranslationContent> findByOrdinalAndScript(@Param("ordinal") Integer ordinal, @Param("script") Integer script);
+    Optional<TranslationContent> findByOrdinalAndText_ScriptOrdinal(@Param("ordinal") Integer ordinal, @Param("script") Integer script);
 
     Optional<TranslationContent> findByText(TranslationText text);
+
+    Collection<TranslationContentDao> findAllByText_SkuAndLanguages_skuIn(UUID sku, List<UUID> languages);
+
 }

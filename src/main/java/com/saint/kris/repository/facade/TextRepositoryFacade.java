@@ -7,6 +7,7 @@ import com.saint.kris.entity.Text;
 import org.springframework.data.domain.Example;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -25,4 +26,6 @@ public interface TextRepositoryFacade<E extends Text,D extends TextDao> {
     Optional<E> findByOrdinal(Integer ordinal);
 
     Collection<IdentifierDao> getAllProjectedBy(Example<E> example);
+
+    Collection<TextDao> findAllProjectedByWord_skuAndScript_SkuIn(UUID sku, List<UUID> scripts);
 }

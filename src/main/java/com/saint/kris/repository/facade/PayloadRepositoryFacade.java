@@ -6,6 +6,7 @@ import com.saint.kris.entity.*;
 import org.springframework.data.domain.Example;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,4 +20,8 @@ public interface PayloadRepositoryFacade<C extends Content, E extends Payload,D 
     Collection<D> findProjectedByOrdinal(Integer ordinal);
 
     Collection<IdentifierDao> getAllProjectedBy(Example<E> example);
+
+    Collection<D> findAllByContent_SkuAndContent_Languages_SkuAndDialects_SkuIn(UUID content, UUID language, Collection<UUID> dialects);
+
+    Collection<PayloadDao> findAllByContent_SkuAndContent_Languages_SkuIs(UUID content, UUID language);
 }
