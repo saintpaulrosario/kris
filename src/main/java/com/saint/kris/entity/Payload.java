@@ -18,7 +18,7 @@ import java.util.Collection;
 })
 @SuperBuilder(builderMethodName = "payloadBuilder")
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy = InheritanceType.JOINED)
 public  class Payload extends Identifier {
     @Column(name = "value", nullable = false)
     private String value;
@@ -35,8 +35,6 @@ public  class Payload extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
-
-
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)

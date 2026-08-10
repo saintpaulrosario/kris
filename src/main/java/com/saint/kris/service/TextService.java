@@ -56,6 +56,6 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
 
     @Override
     public Collection<IdentifierDao> findAllProjectedBy(Example<Text> example) {
-        return List.of();
+        return repository.getAllProjectedBy(example);
     }
 }

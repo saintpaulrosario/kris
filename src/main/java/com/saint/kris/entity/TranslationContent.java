@@ -20,11 +20,6 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class TranslationContent extends Content {
-    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "text_id",nullable = false)
-    @JsonBackReference
-    private TranslationText text;
-
     @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private Collection<TranslationPayload> payloads = new ArrayList<>();

@@ -16,7 +16,7 @@ import java.util.Collection;
 @SuperBuilder(builderMethodName = "textBuilder")
 @NoArgsConstructor
 @AllArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Text extends Identifier {
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "script_id", nullable = false)
