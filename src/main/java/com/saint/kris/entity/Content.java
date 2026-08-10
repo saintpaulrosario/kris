@@ -15,7 +15,7 @@ import java.util.Collection;
 @Entity
 @SuperBuilder(builderMethodName = "contentBuilder")
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy = InheritanceType.JOINED)
 public  class Content extends Identifier {
 
     @Column(name = "ordinal",nullable = false)

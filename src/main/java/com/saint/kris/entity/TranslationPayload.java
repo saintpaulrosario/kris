@@ -27,8 +27,4 @@ public class TranslationPayload extends Payload {
     @JsonManagedReference
     private Collection<TranslationTrait> traits = new ArrayList<>();
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "content_id", nullable = false)
-    private TranslationContent content;
-
 }

@@ -1,8 +1,10 @@
 package com.saint.kris.repository.facade;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.dao.TranslationTextDao;
 import com.saint.kris.entity.Text;
+import org.springframework.data.domain.Example;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -21,4 +23,6 @@ public interface TextRepositoryFacade<E extends Text,D extends TextDao> {
     Optional<E> findBySku(UUID sku);
 
     Optional<E> findByOrdinal(Integer ordinal);
+
+    Collection<IdentifierDao> getAllProjectedBy(Example<E> example);
 }

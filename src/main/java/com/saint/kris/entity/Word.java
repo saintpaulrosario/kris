@@ -15,7 +15,7 @@ import java.util.Collection;
 @Inheritance(strategy = InheritanceType.JOINED)
 @SuperBuilder
 @NoArgsConstructor
-public abstract class Word extends Identifier {
+public class Word extends Identifier {
 
     @Column(name = "ordinal")
     @Positive

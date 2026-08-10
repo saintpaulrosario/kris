@@ -19,6 +19,7 @@ import org.springframework.data.jpa.support.PageableUtils;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -183,11 +184,24 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     public ResponseEntity<ApiResult<PagedModel<DetailDto>>> fetchDetails(
             @RequestParam(defaultValue = "0", name = "page") Integer page,
             @RequestParam(defaultValue = "100") Integer size,
-            @RequestParam(defaultValue = "scrips") List<UUID> scripts,
-            @RequestParam(name = "languages") List<UUID> languages,
-            @RequestParam(name = "dialects") List<UUID> dialects
+            @RequestHeader(defaultValue = "scripts",required = false) List<UUID> scripts,
+            @RequestHeader(name = "languages",required = false) List<UUID> languages,
+            @RequestHeader(name = "dialects",required = false) List<UUID> dialects
 
     ) {
+
+        if (ObjectUtils.isEmpty(scripts)) {
+            scripts = new ArrayList<>();
+        }
+
+        if (ObjectUtils.isEmpty(languages)) {
+            scripts = new ArrayList<>();
+        }
+
+        if (ObjectUtils.isEmpty(dialects)) {
+            scripts = new ArrayList<>();
+        }
+
         Pageable pageable = PageRequest.of(
                 page,
                 size,
@@ -247,7 +261,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
                     }
                 }
-
+               attributesDto.add(attributeDtoBuilder.build());
             }
             var detailDao = detailDtoBuilder.attributes(attributesDto).build();
             results.add(detailDao);

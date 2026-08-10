@@ -159,33 +159,6 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-//    @GetMapping("/detail")
-//    public ResponseEntity<ApiResult<DetailDto>> fetchAllDetails(
-//            @RequestParam(defaultValue = "0",name = "page") Integer page,
-//            @RequestParam(defaultValue = "100") Integer size,
-//            @RequestParam(defaultValue = "scrips") List<UUID> scripts,
-//            @RequestParam(name = "languages") List<UUID> languages,
-//            @RequestParam(name = "dialects") List<UUID> dialects
-//
-//    ) {
-//        List<TranslationDto> dao = translationService.fetchAll(page,size,scripts,languages,dialects);
-//
-//        TranslationDto dto = getObjectMapper().convertValue(dao, TranslationDto.class);
-//
-//        String uri = getTranslationUrl(dto.getSku());
-//        dto.setUrl(uri);
-//
-//        dto.getTexts().forEach(text -> {
-//            text.setUrl(getTranslationTextUrl(text.getSku()));
-//        });
-//
-//        //eventPublisher.publishEvent(wordEvent);
-//        var apiResult = ApiResult.<TranslationDto>builder()
-//                .payload(dto)
-//                .build();
-//        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
-//    }
-
     @GetMapping("/text/{sku}")
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku){
         TranslationTextDao dao = textService.fetch(sku).orElseThrow();
