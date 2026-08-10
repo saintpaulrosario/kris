@@ -15,6 +15,5 @@ import java.util.Collection;
 public class PayloadDto extends IdentifierDto {
     private String value;
     private Collection<IdentifierDto> dialects;
-    private Collection<IdentifierDto> languages;
     private Collection<IdentifierDto> sounds;
 }

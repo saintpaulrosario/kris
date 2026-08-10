@@ -36,11 +36,11 @@ public class AppConfiguration {
     @Bean
     public BaseService services (@Lazy LanguageService languageService, @Lazy DialectService dialectService,
                                  @Lazy ScriptService scriptService,
-                                 @Lazy TranslationTextService translationTextService,
+                                 @Lazy TextService textService,
                                  @Lazy ImageService imageService,
                                  @Lazy SoundService soundService
     ) {
-        return new BaseService(languageService,dialectService,scriptService,translationTextService,imageService,soundService);
+        return new BaseService(languageService,dialectService,scriptService,textService,imageService,soundService);
     }
 
     @Bean

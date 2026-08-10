@@ -1,9 +1,11 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TranslationContentDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.WordContentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +28,7 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
                                .script(script)
                        .build()));
 
-         translationPayloadService.add(script,text,content,payload);
+         translationPayloadService.add(content,payload);
        return content;
     }
 
@@ -44,7 +46,7 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
             content.getLanguages().add(languageEntity);
             content = repository.save(content);
         }
-        translationPayloadService.update(text,content, languageEntity, dialectEntity,rank);
+        translationPayloadService.update(content, dialectEntity,rank);
         return content;
     }
 
@@ -77,6 +79,11 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     @Override
     public Optional<TranslationContent> fetchOrdinalAndScript(Integer ordinal, Integer script) {
         return repository.findByOrdinalAndScript(ordinal,script);
+    }
+
+    @Override
+    public Collection<IdentifierDao> fetchAll(Example<TranslationContent> example) {
+        return List.of();
     }
 
 

@@ -1,5 +1,6 @@
 package com.saint.kris.repository;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.entity.Translation;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
@@ -11,4 +12,5 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface TranslationRepository extends WordRepositoryFacade<Translation, TranslationDao>, JpaRepository<Translation, UUID> {
+
 }

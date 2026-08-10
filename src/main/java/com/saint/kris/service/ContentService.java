@@ -1,16 +1,20 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ContentDao;
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ContentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -59,6 +63,11 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     @Override
     public Optional<Content> fetchOrdinalAndScript(Integer ordinal, Integer script) {
         return Optional.empty();
+    }
+
+    @Override
+    public Collection<IdentifierDao> fetchAll(Example<Content> example) {
+        return repository.getAllProjectedBy(example);
     }
 
     @Override

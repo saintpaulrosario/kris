@@ -4,6 +4,7 @@ import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.WordTextRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -67,6 +68,11 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
     @Override
     public Collection<TranslationTextDao> fetchAll() {
         return repository.findAllProjectedBy();
+    }
+
+    @Override
+    public Collection<IdentifierDao> findAllProjectedBy(Example<TranslationText> example) {
+        return List.of();
     }
 
 }

@@ -192,7 +192,7 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
 
         dto.setUrl(getTranslationPayloadUrl(dto.getSku()));
         dto.getContent().setUrl(getTranslationContentUrl(dto.getContent().getSku()));
-        dto.getLanguages().forEach(x-> x.setUrl(getLanguageUrl(x.getSku())));
+        dto.getSounds().forEach(x-> getSoundUrl(dto.getSku()));
         dto.getDialects().forEach(x-> x.setUrl(getDialectUrl(x.getSku())));
         dto.getTraits().forEach(x-> x.setUrl(getTranslationTraitUrl(x.getSku())));
 

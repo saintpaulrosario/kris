@@ -16,10 +16,10 @@ import java.util.Collection;
 @Table(uniqueConstraints = {
         @UniqueConstraint(name = "uc_payload_value", columnNames = {"value"})
 })
-@SuperBuilder
+@SuperBuilder(builderMethodName = "payloadBuilder")
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-public abstract class Payload extends Identifier {
+public  class Payload extends Identifier {
     @Column(name = "value", nullable = false)
     private String value;
 

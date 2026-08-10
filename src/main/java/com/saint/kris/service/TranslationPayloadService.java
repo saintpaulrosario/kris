@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.dao.TranslationPayloadDao;
@@ -8,10 +9,12 @@ import com.saint.kris.repository.TranslationPayloadRepository;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -25,11 +28,10 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
 
 
     @Override
-    public TranslationPayload add(Script script, TranslationText text, TranslationContent content, String value) {
-        TranslationPayload payload = fetchByOrdinalScriptAndValue(content.getOrdinal(), script.getOrdinal(),value).orElse(TranslationPayload
+    public TranslationPayload add(TranslationContent content, String value) {
+        TranslationPayload payload = fetchByValueAndContent(content,value).orElse(TranslationPayload
                 .builder()
                         .ordinal(content.getOrdinal())
-                        .text(text)
                         .content(content)
                         .value(value)
                 .build());
@@ -37,22 +39,14 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
         payload = repository.save(payload);
         return payload;
     }
-    
-    @Override
-    public Optional<TranslationPayload> fetchByOrdinalScriptAndValue( Integer ordinal, Integer script,String value) {
-        return repository.findByOrdinalAndValueAndContent_Script_Ordinal(ordinal,value,script);
-    }
-
 
     @Override
     public Collection<TranslationPayload> update(
-            TranslationText text,
             TranslationContent content,
-            Language language,
             Dialect dialect,
             Integer rank) {
 
-        Collection<TranslationPayload> payloads = fetchByOrdinalAndScript(content.getOrdinal(),text.getScript().getOrdinal());
+        Collection<TranslationPayload> payloads = fetchByContent(content);
         Collection<TranslationPayload> filtered = payloads.stream().filter(p-> p.getContent().equals(content))
                 .collect(Collectors.toList());
 
@@ -63,9 +57,13 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
         return repository.saveAll(payloads);
     }
 
-    @Override
-    public Collection<TranslationPayload> fetchByOrdinalAndScript(Integer ordinal,Integer script) {
-        return repository.findByOrdinalAndContent_Script_ordinal(ordinal,script);
+    private Optional<TranslationPayload> fetchByValueAndContent(TranslationContent content, String value) {
+        return repository.findByValueAndContent(value,content);
+    }
+
+
+    private Collection<TranslationPayload> fetchByContent(TranslationContent content) {
+        return  repository.findByContent(content);
     }
 
 
@@ -75,6 +73,11 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
         Sound soundEntity =  services.getSoundService().fetchEntity(sound).orElseThrow();
         entity.getSounds().add(soundEntity);
         return repository.save(entity);
+    }
+
+    @Override
+    public Collection<IdentifierDao> fetchAll(Example<TranslationPayload> of) {
+        return List.of();
     }
 
     private Optional<TranslationPayload> fetchByOrdinalAndDialect(Integer ordinal, Integer dialect) {
