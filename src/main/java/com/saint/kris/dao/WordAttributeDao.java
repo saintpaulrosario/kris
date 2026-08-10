@@ -1,6 +1,5 @@
 package com.saint.kris.dao;
 
-import com.saint.kris.dto.IdentifierDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,7 +12,7 @@ import java.util.Collection;
 @NoArgsConstructor
 @Builder
 @AllArgsConstructor
-public class AttributeDao {
+public class WordAttributeDao {
     private IdentifierDao text;
     private IdentifierDao script;
     private IdentifierDao dialect;

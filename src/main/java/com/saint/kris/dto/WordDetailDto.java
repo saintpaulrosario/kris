@@ -7,17 +7,16 @@ import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.UUID;
 
 @Data
 @NoArgsConstructor
 @Builder
 @AllArgsConstructor
-public class DetailDto {
+public class WordDetailDto {
     private WordDto word;
 
     @Builder.Default
-    private Collection<AttributeDto> attributes  = new ArrayList<>();
+    private Collection<WordAttributeDto> attributes  = new ArrayList<>();
 
     @Builder.Default
     private Collection<IdentifierDto> images = new ArrayList<>();
