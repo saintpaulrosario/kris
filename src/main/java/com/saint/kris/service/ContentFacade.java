@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,5 +29,5 @@ public abstract class ContentFacade<T extends Text, E extends Content,D extends 
     public abstract Page<D> fetchAll(Integer page, Integer size);
     public  abstract Optional<E> fetchOrdinalAndScript(Integer ordinal , Integer script);
 
-    public abstract Collection<IdentifierDao> fetchAll(Example<E> example);
+    public abstract Collection<ContentDao> fetchAllByTextAndLanguages(UUID sku, List<UUID> languages);
 }

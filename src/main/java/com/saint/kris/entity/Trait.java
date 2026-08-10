@@ -18,18 +18,27 @@ import java.util.Collection;
 @Setter
 public abstract class Trait extends Identifier {
 
-    @Column(name = "rank", nullable = false)
-    @Positive
-    private Integer rank;
-    // likes
-
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "dialect_id")
     @JsonBackReference
     private Dialect dialect;
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
-    @JoinColumn(name = "script_id", nullable = false)
-    @JsonBackReference
-    private Script script;
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "payload_id")
+    private Payload payload;
+
+    @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "traint_type",
+            joinColumns = @JoinColumn(name = "trait_id"),
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
+    @Builder.Default
+    private Collection<Type> types = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "trait_definition",
+            joinColumns = @JoinColumn(name = "trait_id"),
+            inverseJoinColumns = @JoinColumn(name = "definition_id"))
+    @Builder.Default
+    private Collection<Definition> definitions = new ArrayList<>();
+
 }

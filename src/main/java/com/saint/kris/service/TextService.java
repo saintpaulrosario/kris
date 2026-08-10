@@ -58,4 +58,9 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
     public Collection<IdentifierDao> findAllProjectedBy(Example<Text> example) {
         return repository.getAllProjectedBy(example);
     }
+
+    @Override
+    public Collection<TextDao> fetchAllByWordAndScripts(UUID sku, List<UUID> scripts) {
+        return repository.findAllProjectedByWord_skuAndScript_SkuIn(sku,scripts);
+    }
 }

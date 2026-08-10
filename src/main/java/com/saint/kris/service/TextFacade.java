@@ -7,6 +7,7 @@ import org.springframework.data.domain.Example;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -22,4 +23,6 @@ public abstract class TextFacade<W extends Word, E extends Text ,D extends TextD
     public  abstract Collection<D> fetchAll();
 
     public abstract Collection<IdentifierDao> findAllProjectedBy(Example<E> example);
+
+    public abstract Collection<D> fetchAllByWordAndScripts(UUID sku, List<UUID> scripts);
 }

@@ -13,7 +13,7 @@ import java.util.Collection;
 @Setter
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
-@SuperBuilder
+@SuperBuilder(builderMethodName = "wordBuilder")
 @NoArgsConstructor
 public class Word extends Identifier {
 

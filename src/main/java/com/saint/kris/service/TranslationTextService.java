@@ -75,4 +75,9 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
         return List.of();
     }
 
+    @Override
+    public Collection<TranslationTextDao> fetchAllByWordAndScripts(UUID sku, List<UUID> scripts) {
+        return List.of();
+    }
+
 }

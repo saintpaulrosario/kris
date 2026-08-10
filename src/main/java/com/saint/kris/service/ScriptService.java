@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.ScriptDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Script;
 import com.saint.kris.repository.ScriptRepository;
@@ -44,7 +45,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     }
 
     @Override
-    public Page<IdentifierDao> getAllProjectedBy(Pageable pageable) {
+    public Page<WordDao> getAllProjectedBy(Pageable pageable) {
         return null;
     }
 

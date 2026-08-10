@@ -2,9 +2,13 @@ package com.saint.kris.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
+
+import java.util.ArrayList;
+import java.util.Collection;
 
 @Entity
 @Getter
@@ -16,8 +20,9 @@ public class Definition extends Word {
     @JsonBackReference
     private Translation translation;
 
-    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "trait_id")
-    @JsonBackReference
-    private Trait trait;
+    @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<TranslationTrait> traits = new ArrayList<>();
+
+    private Integer rank;
 }

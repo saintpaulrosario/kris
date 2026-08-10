@@ -1,6 +1,7 @@
 package com.saint.kris.repository.facade;
 
 import com.saint.kris.dao.IdentifierDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Translation;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -21,5 +22,5 @@ public interface WordRepositoryFacade<E,D> {
 
     Optional<D> findProjectedByOrdinal(Integer ordinal);
 
-    Page<IdentifierDao> getAllProjectedBy(Pageable pageable);
+    Page<D> getAllProjectedBy(Pageable pageable);
 }

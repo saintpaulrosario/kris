@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.*;
 import com.saint.kris.service.ContentService;
 import com.saint.kris.service.PayloadService;
 import com.saint.kris.service.TextService;
@@ -14,12 +13,10 @@ import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import org.springframework.data.domain.*;
-import org.springframework.data.domain.Example;
-import org.springframework.data.jpa.support.PageableUtils;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -181,7 +178,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
 
     @GetMapping("/detail")
-    public ResponseEntity<ApiResult<PagedModel<DetailDto>>> fetchDetails(
+    public ResponseEntity<ApiResult<PagedModel<DetailDao>>> fetchDetails(
             @RequestParam(defaultValue = "0", name = "page") Integer page,
             @RequestParam(defaultValue = "100") Integer size,
             @RequestHeader(defaultValue = "scripts",required = false) List<UUID> scripts,
@@ -190,87 +187,74 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
     ) {
 
-        if (ObjectUtils.isEmpty(scripts)) {
-            scripts = new ArrayList<>();
-        }
-
-        if (ObjectUtils.isEmpty(languages)) {
-            scripts = new ArrayList<>();
-        }
-
-        if (ObjectUtils.isEmpty(dialects)) {
-            scripts = new ArrayList<>();
-        }
-
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<IdentifierDao> dao = service.getAllProjectedBy(pageable);
-        List<DetailDto> results = new ArrayList<>();
-        for (IdentifierDao identifier : dao.getContent()) {
-            var detailDtoBuilder = DetailDto.builder().word(identifier.getSku());
+        Page<WordDao> wordDaos = service.getAllProjectedBy(pageable);
+        List<DetailDao> results = new ArrayList<>();
+        for (WordDao wordDao : wordDaos.getContent()) {
+            var detailDaoBuilder = DetailDao.builder().word(wordDao).images(wordDao.getImages());
+            Collection<AttributeDao> attributes = new ArrayList<>();
+                    //.images(wordDao.g)
+            Collection<TextDao> textDaos;
+            if(CollectionUtils.isEmpty(scripts)){
+                // find all scripts from text
+                // find all languages from content
+                // find all dialects from payload
+            }else {
+                textDaos = textService.fetchAllByWordAndScripts(wordDao.getSku(),scripts);
+                for(TextDao textDao: textDaos){
+                    var attributeDaoBuilder = AttributeDao.builder().text(textDao).script(textDao.getScript());
+                    Collection<ContentDao> contentDaos;
+                    if(CollectionUtils.isEmpty(languages)){
+                        // find all languages from content
+                        // find all dialects from payload
+                    }else{
+                        contentDaos = contentService.fetchAllByTextAndLanguages(textDao.getSku(),languages);
+                        for(ContentDao contentDao: contentDaos){
+                            if(CollectionUtils.isEmpty(contentDao.getLanguages())){
+                                // find all languages from content
+                            }else{
+                                for(IdentifierDao langId: contentDao.getLanguages()){
+                                    attributeDaoBuilder.language(langId);
+                                    Collection<PayloadDao> payloadDaos;
+                                    if(CollectionUtils.isEmpty(dialects)){
+                                        // find all dialect from payload
+                                    }else{
+                                        payloadDaos = payloadService
+                                                .fetchAllByContentLanguageAndDialects(contentDao.getSku(),langId.getSku(),dialects);
 
-            List<AttributeDto> attributesDto = new ArrayList<>();
-            for (UUID scriptId : scripts) {
-                var attributeDtoBuilder = AttributeDto.builder().script(scriptId);
-                Text text = Text.textBuilder()
-                        .word(Translation.builder()
-                                .sku(identifier.getSku())
-                                .build())
+                                        if(CollectionUtils.isEmpty(payloadDaos)){
+                                            // find all dialects by content
+                                            payloadDaos = payloadService
+                                                    .fetchAllByContentLanguage(contentDao.getSku(),langId.getSku());
+                                        }else{
+                                            for(PayloadDao payloadDao: payloadDaos){
+                                                attributeDaoBuilder.text(payloadDao).sounds(payloadDao.getSounds());
+                                            }
+                                        }
 
-                        .script(Script.builder()
-                                .sku(scriptId)
-                                .build())
-                        .build();
-
-                Collection<IdentifierDao> textDao = textService.findAllProjectedBy(Example.of(text));
-
-                for (IdentifierDao textId : textDao) {
-                    attributeDtoBuilder.text(textId.getSku());
-
-                    for (UUID langId : languages) {
-                        attributeDtoBuilder.language(langId);
-
-                        Content content = Content.contentBuilder().text(text)
-                                .languages(List.of(Language.builder()
-                                                .sku(langId)
-                                        .build()))
-                                .build();
-
-                        Collection<IdentifierDao> contentDao = contentService.fetchAll(Example.of(content));
-
-                        for(IdentifierDao contentId: contentDao){
-                            for(UUID dialectId: dialects){
-                                attributeDtoBuilder.dialect(dialectId);
-                                Payload payload = Payload.payloadBuilder()
-                                        .content(content)
-                                        .dialects(List.of(Dialect.builder()
-                                                .build()))
-                                        .build();
-
-                                Collection<IdentifierDao> payloadDao = payloadService.fetchAll(Example.of(payload));
-
-                                for(IdentifierDao payloadId: payloadDao){
-                                    attributeDtoBuilder.text(payloadId.getSku());
+                                    }
                                 }
                             }
                         }
-
                     }
+                   AttributeDao attributeDao =  attributeDaoBuilder.build();
+                    attributes.add(attributeDao);
+
                 }
-               attributesDto.add(attributeDtoBuilder.build());
             }
-            var detailDao = detailDtoBuilder.attributes(attributesDto).build();
+           DetailDao detailDao = detailDaoBuilder.attributes(attributes).build();
             results.add(detailDao);
         }
 
-        Page<DetailDto> pages = new PageImpl(results,pageable,results.size());
-        PagedModel<DetailDto> pagedModel = new PagedModel<>(pages);
+        Page<DetailDao> pages = new PageImpl(results,pageable,results.size());
+        PagedModel<DetailDao> pagedModel = new PagedModel<>(pages);
 
-        ApiResult<PagedModel<DetailDto>> apiResult = ApiResult.<PagedModel<DetailDto>>builder()
+        ApiResult<PagedModel<DetailDao>> apiResult = ApiResult.<PagedModel<DetailDao>>builder()
                 .payload(pagedModel)
                 .build();
         return ResponseEntity.ok(apiResult);

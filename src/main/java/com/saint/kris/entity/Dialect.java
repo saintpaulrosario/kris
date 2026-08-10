@@ -20,7 +20,6 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-@DiscriminatorValue("DIALECT")
 public class Dialect extends Word {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)

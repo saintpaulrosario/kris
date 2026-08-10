@@ -16,7 +16,7 @@ import java.util.Collection;
 @Table(uniqueConstraints = {
         @UniqueConstraint(name = "uc_payload_value", columnNames = {"value"})
 })
-@SuperBuilder(builderMethodName = "payloadBuilder")
+@SuperBuilder
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)
 public  class Payload extends Identifier {
@@ -35,6 +35,7 @@ public  class Payload extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
+
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)

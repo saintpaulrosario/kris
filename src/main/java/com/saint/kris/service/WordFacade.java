@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.IdentifierDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Translation;
 import lombok.Getter;
@@ -38,5 +39,5 @@ public abstract class WordFacade<E,D> {
 
     public abstract E addImage(Integer ordinal,Integer image);
 
-    public abstract Page<IdentifierDao> getAllProjectedBy(Pageable pageable);
+    public abstract Page<WordDao> getAllProjectedBy(Pageable pageable);
 }

@@ -14,7 +14,7 @@ import java.util.UUID;
 @Builder
 @AllArgsConstructor
 public class DetailDto {
-    private UUID word;
+    private WordDto word;
 
     @Builder.Default
     private Collection<AttributeDto> attributes  = new ArrayList<>();
