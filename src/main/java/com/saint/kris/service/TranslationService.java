@@ -1,15 +1,10 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.*;
-import com.saint.kris.dto.AttributeDto;
-import com.saint.kris.dto.DetailDto;
-import com.saint.kris.dto.IdentifierDto;
-import com.saint.kris.dto.TranslationDto;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TranslationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

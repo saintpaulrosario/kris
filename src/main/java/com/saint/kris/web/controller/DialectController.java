@@ -117,9 +117,6 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
                 }
         );
 
-
-
-
         for(DialectDto dto: dtos){
             String url =  getTranslationUrl(dto.getSku());
             dto.setUrl(url);

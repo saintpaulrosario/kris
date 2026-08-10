@@ -178,13 +178,12 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
 
     @GetMapping("/detail")
-    public ResponseEntity<ApiResult<PagedModel<DetailDao>>> fetchDetails(
+    public ResponseEntity<ApiResult<PagedModel<WordDetailDao>>> fetchDetails(
             @RequestParam(defaultValue = "0", name = "page") Integer page,
-            @RequestParam(defaultValue = "100") Integer size,
-            @RequestHeader(defaultValue = "scripts",required = false) List<UUID> scripts,
-            @RequestHeader(name = "languages",required = false) List<UUID> languages,
-            @RequestHeader(name = "dialects",required = false) List<UUID> dialects
-
+            @RequestParam(defaultValue = "100", name = "size") Integer size,
+            @RequestHeader(name = "scripts", required = false) List<UUID> scripts,
+            @RequestHeader(name = "languages", required = false) List<UUID> languages,
+            @RequestHeader(name = "dialects", required = false) List<UUID> dialects
     ) {
 
         Pageable pageable = PageRequest.of(
@@ -194,10 +193,10 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         );
 
         Page<WordDao> wordDaos = service.getAllProjectedBy(pageable);
-        List<DetailDao> results = new ArrayList<>();
+        List<WordDetailDao> results = new ArrayList<>();
         for (WordDao wordDao : wordDaos.getContent()) {
-            var detailDaoBuilder = DetailDao.builder().word(wordDao).images(wordDao.getImages());
-            Collection<AttributeDao> attributes = new ArrayList<>();
+            var detailDaoBuilder = WordDetailDao.builder().word(wordDao).images(wordDao.getImages());
+            Collection<WordAttributeDao> attributes = new ArrayList<>();
                     //.images(wordDao.g)
             Collection<TextDao> textDaos;
             if(CollectionUtils.isEmpty(scripts)){
@@ -207,7 +206,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
             }else {
                 textDaos = textService.fetchAllByWordAndScripts(wordDao.getSku(),scripts);
                 for(TextDao textDao: textDaos){
-                    var attributeDaoBuilder = AttributeDao.builder().text(textDao).script(textDao.getScript());
+                    var attributeDaoBuilder = WordAttributeDao.builder().text(textDao).script(textDao.getScript());
                     Collection<ContentDao> contentDaos;
                     if(CollectionUtils.isEmpty(languages)){
                         // find all languages from content
@@ -242,19 +241,19 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                             }
                         }
                     }
-                   AttributeDao attributeDao =  attributeDaoBuilder.build();
-                    attributes.add(attributeDao);
+                   WordAttributeDao wordAttributeDao =  attributeDaoBuilder.build();
+                    attributes.add(wordAttributeDao);
 
                 }
             }
-           DetailDao detailDao = detailDaoBuilder.attributes(attributes).build();
-            results.add(detailDao);
+           WordDetailDao wordDetailDao = detailDaoBuilder.attributes(attributes).build();
+            results.add(wordDetailDao);
         }
 
-        Page<DetailDao> pages = new PageImpl(results,pageable,results.size());
-        PagedModel<DetailDao> pagedModel = new PagedModel<>(pages);
+        Page<WordDetailDao> pages = new PageImpl(results,pageable,results.size());
+        PagedModel<WordDetailDao> pagedModel = new PagedModel<>(pages);
 
-        ApiResult<PagedModel<DetailDao>> apiResult = ApiResult.<PagedModel<DetailDao>>builder()
+        ApiResult<PagedModel<WordDetailDao>> apiResult = ApiResult.<PagedModel<WordDetailDao>>builder()
                 .payload(pagedModel)
                 .build();
         return ResponseEntity.ok(apiResult);
