@@ -17,7 +17,4 @@ import java.util.UUID;
 public class WordDetailTextDao {
     private Collection<WordTextDetailValue> values;
     private IdentifierDto script;
-    private IdentifierDto dialect;
-    private IdentifierDto language;
-    private Collection<IdentifierDto> sounds;
 }

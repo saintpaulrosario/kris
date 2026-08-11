@@ -1,9 +1,6 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.IdentifierDao;
-import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Identifier;
-import com.saint.kris.entity.Translation;
+import com.saint.kris.entity.Word;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -39,5 +36,5 @@ public abstract class WordFacade<E,D> {
 
     public abstract E addImage(Integer ordinal,Integer image);
 
-    public abstract Page<D> getAllProjectedBy(Pageable pageable);
+    public abstract Page<E> getAllProjectedBy(Pageable pageable);
 }

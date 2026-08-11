@@ -16,11 +16,10 @@ public interface WordRepositoryFacade<E,D> {
     Optional<E> findBySku(UUID sku);
     Optional<E> findByOrdinal(Integer ordinal);
     Page<D> findAllProjectedBy(Pageable pageable);
+    Page<E> getAllProjectedBy(Pageable pageable);
 
 
     Page<D> findAllProjectedBy(Example<D> example, Pageable pageable);
 
     Optional<D> findProjectedByOrdinal(Integer ordinal);
-
-    Page<D> getAllProjectedBy(Pageable pageable);
 }
