@@ -4,6 +4,8 @@ import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.dao.TranslationTextDao;
 import com.saint.kris.entity.Text;
+import com.saint.kris.entity.TranslationText;
+import com.saint.kris.entity.Word;
 import org.springframework.data.domain.Example;
 
 import java.util.Collection;
@@ -30,4 +32,6 @@ public interface TextRepositoryFacade<E extends Text,D extends TextDao> {
     Collection<D> findAllProjectedByWord_skuAndScript_SkuIn(UUID sku, List<UUID> scripts);
 
     Collection<D> findAllProjectedByWord_sku(UUID sku);
+
+    Optional<E> findByWordAndScript_ordinal(Word word, Integer script);
 }

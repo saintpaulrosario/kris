@@ -13,8 +13,8 @@ import java.util.Collection;
 @Getter
 @Setter
 @Entity
-@Table(uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_value", columnNames = {"value"})
+@Table(name = "Payload", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_payload_content_id_value", columnNames = {"content_id", "value"})
 })
 @SuperBuilder
 @NoArgsConstructor
