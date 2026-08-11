@@ -62,9 +62,9 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
                 new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
-        responses.forEach(dto ->{
-            dto.setUrl(getLanguageUrl(dto.getSku()));
-        });
+//        responses.forEach(dto ->{
+//            dto.setUrl(getLanguageUrl(dto.getSku()));
+//        });
 
         var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
                 .success(true)
@@ -77,9 +77,10 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     @GetMapping("{sku}")
     @Override
     public ResponseEntity<ApiResult<LanguageDto>> fetch(@PathVariable UUID sku) {
+        //Language language = service.fetchEntity(sku).orElseThrow();
         LanguageDao dao = service.fetch(sku).orElseThrow();
         LanguageDto dto = getObjectMapper().convertValue(dao,LanguageDto.class);
-        dto.setUrl(getLanguageUrl(dto.getSku()));
+      //  dto.setUrl(getLanguageUrl(dto.getSku()));
 
         var apiResult =  ApiResult.<LanguageDto>builder()
                 .success(true)
@@ -102,17 +103,17 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
                 }
         );
 
-        for(LanguageDto item: dto){
-            String url =  getTranslationUrl(item.getSku());
-            item.setUrl(url);
-
-            item.getDialects().forEach(y-> y.setUrl(getDialectUrl(y.getSku())));
-            item.getScripts().forEach(t -> t.setUrl(getScriptUrl(t.getSku())));
-            item.getTexts().forEach(text->{
-                String textUrl = getTranslationTextUrl(text.getSku());
-                text.setUrl(textUrl);
-            });
-        }
+//        for(LanguageDto item: dto){
+//            String url =  getTranslationUrl(item.getSku());
+//            item.setUrl(url);
+//
+//            item.getDialects().forEach(y-> y.setUrl(getDialectUrl(y.getSku())));
+//            item.getScripts().forEach(t -> t.setUrl(getScriptUrl(t.getSku())));
+//            item.getTexts().forEach(text->{
+//                String textUrl = getTranslationTextUrl(text.getSku());
+//                text.setUrl(textUrl);
+//            });
+//        }
 
         Page<LanguageDto> pages = new PageImpl<>(dto);
         PagedModel<LanguageDto> pagedModel = new PagedModel<>(pages);
@@ -147,9 +148,9 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         TranslationTextDao dao = textService.fetch(sku).orElseThrow();
         TranslationTextDto dto = getObjectMapper().convertValue(dao,TranslationTextDto.class);
 
-        dto.setUrl(getLanguageUrl(dto.getSku()));
-        dto.getContents().forEach(c-> getTranslationContentUrl(c.getSku()));
-        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
+//        dto.setUrl(getLanguageUrl(dto.getSku()));
+//        dto.getContents().forEach(c-> getTranslationContentUrl(c.getSku()));
+//        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
 
         ApiResult<TranslationTextDto> apiResult = ApiResult.<TranslationTextDto>builder()
                 .payload(dto)
@@ -164,8 +165,8 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         TranslationContentDao dao = contentService.fetch(sku).orElseThrow();
         TranslationContentDto dto = getObjectMapper().convertValue(dao,TranslationContentDto.class);
 
-        dto.getLanguages().forEach(l-> getLanguageUrl(l.getSku()));
-        dto.getText().setUrl(getTranslationUrl(dto.getSku()));
+//        dto.getLanguages().forEach(l-> getLanguageUrl(l.getSku()));
+//        dto.getText().setUrl(getTranslationUrl(dto.getSku()));
 
         ApiResult<TranslationContentDto> apiResult = ApiResult.<TranslationContentDto>builder()
                 .payload(dto)
@@ -180,10 +181,10 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
         TranslationPayloadDto dto = getObjectMapper().convertValue(dao,TranslationPayloadDto.class);
 
-        dto.getDialects().forEach(d-> getDialectUrl(d.getSku()));
-        dto.getContent().setUrl(getTranslationContentUrl(dto.getSku()));
-        dto.getTraits().forEach(x-> getTranslationTraitUrl(x.getSku()));
-        dto.getSounds().forEach(x-> getScriptUrl(dto.getSku()));
+//        dto.getDialects().forEach(d-> getDialectUrl(d.getSku()));
+//        dto.getContent().setUrl(getTranslationContentUrl(dto.getSku()));
+//        dto.getTraits().forEach(x-> getTranslationTraitUrl(x.getSku()));
+//        dto.getSounds().forEach(x-> getScriptUrl(dto.getSku()));
 
         ApiResult<TranslationPayloadDto> apiResult = ApiResult.<TranslationPayloadDto>builder()
                 .payload(dto)

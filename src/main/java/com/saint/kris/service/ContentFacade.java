@@ -17,7 +17,7 @@ import java.util.UUID;
 @Service
 public abstract class ContentFacade<T extends Text, E extends Content,D extends ContentDao> {
     @Transactional
-    public abstract E add(Script script,T text,String payload);
+    public abstract E add(T text,String payload);
 
     @Transactional
     public abstract E update(T text, Integer rank, Integer language, Integer dialect);

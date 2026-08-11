@@ -45,7 +45,7 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public Page<WordDao> getAllProjectedBy(Pageable pageable) {
+    public Page<DialectDao> getAllProjectedBy(Pageable pageable) {
         return null;
     }
 

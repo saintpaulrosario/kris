@@ -39,5 +39,5 @@ public abstract class WordFacade<E,D> {
 
     public abstract E addImage(Integer ordinal,Integer image);
 
-    public abstract Page<WordDao> getAllProjectedBy(Pageable pageable);
+    public abstract Page<D> getAllProjectedBy(Pageable pageable);
 }

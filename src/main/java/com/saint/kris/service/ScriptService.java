@@ -45,7 +45,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     }
 
     @Override
-    public Page<WordDao> getAllProjectedBy(Pageable pageable) {
+    public Page<ScriptDao> getAllProjectedBy(Pageable pageable) {
         return null;
     }
 

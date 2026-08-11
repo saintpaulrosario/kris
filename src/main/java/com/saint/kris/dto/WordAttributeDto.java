@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.Collection;
 
 @Data
@@ -12,10 +13,12 @@ import java.util.Collection;
 @AllArgsConstructor
 @Builder
 public class WordAttributeDto {
-    private TextDto text;
-    private TextDto script;
-    private TextDto dialect;
-    private TextDto language;
-    private TraitDto trait;
-    private Collection<SoundDto> sounds;
+    private IdentifierDto text;
+    private IdentifierDto script;
+    private IdentifierDto dialect;
+    private IdentifierDto language;
+    private IdentifierDto trait;
+
+    @Builder.Default
+    private Collection<IdentifierDto> sounds = new ArrayList<>();
 }

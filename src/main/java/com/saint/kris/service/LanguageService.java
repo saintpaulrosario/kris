@@ -78,8 +78,9 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
     }
 
     @Override
-    public Page<WordDao> getAllProjectedBy(Pageable pageable) {
+    public Page<LanguageDao> getAllProjectedBy(Pageable pageable) {
         return null;
     }
+
 
 }

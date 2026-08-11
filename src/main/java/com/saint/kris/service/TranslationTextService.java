@@ -35,7 +35,7 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
                         .script(scriptEntity)
                 .build()));
 
-        contentService.add(scriptEntity,text,payload);
+        contentService.add(text,payload);
 
         return text;
     }

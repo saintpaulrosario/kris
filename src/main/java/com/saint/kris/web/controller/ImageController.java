@@ -83,10 +83,10 @@ public class ImageController extends BaseApi implements MediumApi<ImageDto> {
             @PathVariable(name = "identifier") UUID sku) {
         ImageDao dao = service.fetch(sku).orElseThrow();
         ImageDto dto = getObjectMapper().convertValue(dao, ImageDto.class);
-
-        dto.setUrl(getImageUrl(dto.getSku()));
-
-        dto.getWords().forEach(x-> x.setUrl(getWordUrl(x.getSku())));
+//
+//        dto.setUrl(getImageUrl(dto.getSku()));
+//
+//        dto.getWords().forEach(x-> x.setUrl(getWordUrl(x.getSku())));
 
         ApiResult<ImageDto> apiResult = ApiResult.<ImageDto>builder()
                 .payload(dto)
