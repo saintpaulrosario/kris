@@ -1,16 +1,19 @@
 package com.saint.kris.dao;
 
 import com.saint.kris.dto.IdentifierDto;
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 
 import java.util.Collection;
 import java.util.UUID;
 
 @Data
-@RequiredArgsConstructor
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class WordTextDetailValue {
-    private UUID value;
+    private IdentifierDto text;
     private IdentifierDto trait;
-    private Collection<UUID> images;
+    private Collection<IdentifierDto> dialects;
+    private IdentifierDto language;
+    private Collection<IdentifierDto> sounds;
 }

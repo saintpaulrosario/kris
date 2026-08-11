@@ -5,13 +5,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.service.ContentService;
-import com.saint.kris.service.PayloadService;
-import com.saint.kris.service.TextService;
-import com.saint.kris.service.WordService;
+import com.saint.kris.entity.*;
+import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.*;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
@@ -32,13 +31,17 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     private final TextService textService;
     private final ContentService contentService;
     private final PayloadService payloadService;
+    private final TranslationService translationService;
+    private final ModelMapper modelMapper;
 
-    public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordService service, TextService textService, ContentService contentService, PayloadService payloadService) {
+    public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordService service, TextService textService, ContentService contentService, PayloadService payloadService, TranslationService translationService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
         this.contentService = contentService;
         this.payloadService = payloadService;
+        this.translationService = translationService;
+        this.modelMapper = modelMapper;
     }
 
     @Override
@@ -193,111 +196,88 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                 Sort.by("createdDate").descending()
         );
 
-        Page<WordDao> wordDaos = service.getAllProjectedBy(pageable);
+        Page<Translation> words = translationService.getAllProjectedBy(pageable);
         List<WordDetailDao> results = new ArrayList<>();
-        for (WordDao wordDao : wordDaos.getContent()) {
-            IdentifierDto wordDto = getObjectMapper().convertValue(wordDao, IdentifierDto.class);
-            Collection<IdentifierDao> imagesDao = wordDao.getImages();
-            Collection<IdentifierDto> imagesDto = getObjectMapper().convertValue(imagesDao, new TypeReference<>() {
+        for (Word word : words.getContent()) {
+            IdentifierDto wordDto = modelMapper.map(word, IdentifierDto.class);
+            Collection<Image> images = word.getImages();
+            Collection<IdentifierDto> imagesDto = getObjectMapper().convertValue(images, new TypeReference<>() {
             });
+
             var detailDaoBuilder = WordDetailDao.builder().word(wordDto).images(imagesDto);
 
-            Collection<WordDetailTextDao> texts = new ArrayList<>();
-            Collection<TextDao> textDaos;
-            if(CollectionUtils.isEmpty(scripts)){
-                WordDetailTextDao.WordDetailTextDaoBuilder attributeDaoBuilder = WordDetailTextDao.builder();
-                // todo find all scripts from text
-                textDaos = textService.fetchAllByWord(wordDao.getSku());
-                for(TextDao dao: textDaos){
-                    IdentifierDao scriptDao = dao.getScript();
-                    IdentifierDto scriptDto = getObjectMapper().convertValue(scriptDao, IdentifierDto.class);
-                    attributeDaoBuilder.script(scriptDto);
-                    Collection<ContentDao> contentDaos;
-                    if(CollectionUtils.isEmpty(languages)){
-                        contentDaos = contentService.fetchByText(dao.getSku());
-                    }else{
-                        contentDaos = contentService.fetchAllByTextAndLanguages(dao.getSku(),languages);
-                    }
-                    
-                    for(ContentDao contentDao: contentDaos){
-                        attributeDaoBuilder.language(contentDao.)
-                    }
 
+            for(Text text: word.getTexts()){
+                Collection<WordDetailTextDao> texts = new ArrayList<>();
 
+                var wordTextBuilder = WordDetailTextDao.builder();
+                if(CollectionUtils.isEmpty(scripts)){
+                    Script script = text.getScript();
+                    IdentifierDto scriptDto = modelMapper.map(script, IdentifierDto.class);
+                    wordTextBuilder.script(scriptDto);
 
-                    Collection<PayloadDao> payloadDaos;
-//                    if(CollectionUtils.isEmpty(dialects)){
-//                        payloadDaos = payloadService.findAllBy
-//                    }
-                     if(CollectionUtils.isEmpty(contentDaos)){
-                        payloadDaos = payloadService.findAllByWord(wordDao.getSku());
-                        Collection<UUID> values = new ArrayList<>();
-                        for(var payloadItem: payloadDaos){
-                           values.add(payloadItem.getSku());
-                        }
-                        attributeDaoBuilder.values(values);
-                    }else{
-                        for(var contentItem : contentDaos){
-                            payloadDaos = payloadService.findAllByContent(contentItem.getSku());
+                    Collection<WordTextDetailValue> values = new ArrayList<>();
+                    for(Content content: text.getContents()){
+                        var wordValueBuilder = WordTextDetailValue.builder();
+                        for(Language language: content.getLanguages()){
+                            IdentifierDto languageDto = getObjectMapper().convertValue(language, LanguageDto.class);
+                            wordValueBuilder.language(languageDto);
 
-                            for(var payloadItem : payloadDaos){
-                                attributeDaoBuilder.text(payloadItem);
+                            for(Payload payload: content.getPayloads()){
+                                IdentifierDto payloadDto = getObjectMapper().convertValue(payload, IdentifierDto.class);
+                                wordValueBuilder.text(payloadDto);
+                                Collection<IdentifierDto> dialectsDto = getObjectMapper().convertValue(payload.getDialects(), new TypeReference<>() {
+                                });
+                                wordValueBuilder.dialects(dialectsDto);
                             }
+
                         }
+                        values.add(wordValueBuilder.build());
                     }
+                    wordTextBuilder.values(values);
 
-                }
-                WordDetailTextDao wordDetailTextDao =  attributeDaoBuilder.build();
-                texts.add(wordDetailTextDao);
-                // find all languages from content
-                // find all dialects from payload
-            }else {
-                textDaos = textService.fetchAllByWordAndScripts(wordDao.getSku(),scripts);
-                for(TextDao textDao: textDaos){
-                    Collection<ContentDao> contentDaos;
-                    if(CollectionUtils.isEmpty(languages)){
-                        // find all languages from content
-                        // find all dialects from payload
-                    }else{
-                        contentDaos = contentService.fetchAllByTextAndLanguages(textDao.getSku(),languages);
-                        for(ContentDao contentDao: contentDaos){
-                            if(CollectionUtils.isEmpty(contentDao.getLanguages())){
-                                // find all languages from content
+
+                }else {
+                    if(scripts.contains(text.getScript().getSku())){
+                        Script script = text.getScript();
+                        IdentifierDto scriptDto = getObjectMapper().convertValue(script, IdentifierDto.class);
+                        wordTextBuilder.script(scriptDto);
+                        Collection<WordTextDetailValue> values = new ArrayList<>();
+                        for(Content content : text.getContents()){
+                            var wordValueBuilder = WordTextDetailValue.builder();
+                            if(CollectionUtils.isEmpty(languages)){
+                                for(Language language : content.getLanguages()){
+                                    IdentifierDto languageDto = getObjectMapper().convertValue(language, LanguageDto.class);
+                                    wordValueBuilder.language(languageDto);
+
+                                    for(Payload payload :  content.getPayloads()){
+                                        IdentifierDto payloadDto = getObjectMapper().convertValue(payload, IdentifierDto.class);
+                                        wordValueBuilder.text(payloadDto);
+                                        Collection<IdentifierDto> dialectsDto = getObjectMapper().convertValue(payload.getDialects(), new TypeReference<>() {
+                                        });
+                                        wordValueBuilder.dialects(dialectsDto);
+                                    }
+                                }
                             }else{
-                                for(IdentifierDao langId: contentDao.getLanguages()){
-                                    attributeDaoBuilder.language(langId);
-                                    Collection<PayloadDao> payloadDaos;
-                                    if(CollectionUtils.isEmpty(dialects)){
-                                        // find all dialect from payload
-                                    }else{
-                                        payloadDaos = payloadService
-                                                .fetchAllByContentLanguageAndDialects(contentDao.getSku(),langId.getSku(),dialects);
-
-                                        if(CollectionUtils.isEmpty(payloadDaos)){
-                                            // find all dialects by content
-                                            payloadDaos = payloadService
-                                                    .fetchAllByContentLanguage(contentDao.getSku(),langId.getSku());
-                                        }else{
-                                            for(PayloadDao payloadDao: payloadDaos){
-                                                attributeDaoBuilder.text(payloadDao).sounds(payloadDao.getSounds());
-                                            }
-                                        }
-
+                                for(Language language: content.getLanguages()){
+                                    if(languages.contains(language.getSku())){
+                                        IdentifierDto languageDto = getObjectMapper().convertValue(language, LanguageDto.class);
+                                        wordValueBuilder.language(languageDto);
                                     }
                                 }
                             }
+                            values.add(wordValueBuilder.build());
                         }
+                        wordTextBuilder.values(values);
                     }
-
                 }
-                WordDetailTextDao wordDetailTextDao =  attributeDaoBuilder.build();
-                texts.add(wordDetailTextDao);
+                texts.add(wordTextBuilder.build());
+                detailDaoBuilder.texts(texts);
             }
-           WordDetailDao wordDetailDao = detailDaoBuilder.texts(texts).build();
-            results.add(wordDetailDao);
+            results.add(detailDaoBuilder.build());
         }
 
-        Page<WordDetailDao> pages = new PageImpl(results,pageable,results.size());
+        Page<WordDetailDao> pages = new PageImpl<>(results, pageable, results.size());
         PagedModel<WordDetailDao> pagedModel = new PagedModel<>(pages);
 
         ApiResult<PagedModel<WordDetailDao>> apiResult = ApiResult.<PagedModel<WordDetailDao>>builder()

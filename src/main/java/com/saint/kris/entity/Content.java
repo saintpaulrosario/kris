@@ -36,4 +36,8 @@ public class Content extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
+
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Collection<TranslationPayload> payloads = new ArrayList<>();
 }

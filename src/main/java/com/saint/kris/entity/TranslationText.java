@@ -18,9 +18,9 @@ import java.util.Collection;
 @NoArgsConstructor
 public class TranslationText extends Text {
 
-    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL,
-            orphanRemoval = true,fetch = FetchType.LAZY)
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<TranslationContent> contents = new ArrayList<>();
+//    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL,
+//            orphanRemoval = true,fetch = FetchType.LAZY)
+//    @Builder.Default
+//    @JsonManagedReference
+//    private Collection<TranslationContent> contents = new ArrayList<>();
 }

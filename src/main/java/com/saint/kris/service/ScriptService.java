@@ -1,10 +1,8 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Identifier;
 import com.saint.kris.entity.Script;
+import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -45,7 +43,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     }
 
     @Override
-    public Page<ScriptDao> getAllProjectedBy(Pageable pageable) {
+    public Page<Script> getAllProjectedBy(Pageable pageable) {
         return null;
     }
 
