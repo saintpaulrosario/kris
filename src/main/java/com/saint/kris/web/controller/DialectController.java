@@ -68,9 +68,9 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
                 new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
-        responses.forEach(dto ->{
-            dto.setUrl(getTranslationUrl(dto.getSku()));
-        });
+//        responses.forEach(dto ->{
+//            dto.setUrl(getTranslationUrl(dto.getSku()));
+//        });
 
         var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
                 .success(true)
@@ -117,15 +117,15 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
                 }
         );
 
-        for(DialectDto dto: dtos){
-            String url =  getTranslationUrl(dto.getSku());
-            dto.setUrl(url);
-
-            dto.getTexts().forEach(text->{
-                String textUrl = getTranslationTextUrl(text.getSku());
-                text.setUrl(textUrl);
-            });
-        }
+//        for(DialectDto dto: dtos){
+//            String url =  getTranslationUrl(dto.getSku());
+//            dto.setUrl(url);
+//
+//            dto.getTexts().forEach(text->{
+//                String textUrl = getTranslationTextUrl(text.getSku());
+//                text.setUrl(textUrl);
+//            });
+//        }
 
         Page<DialectDto> pages = new PageImpl<>(dtos);
         PagedModel<DialectDto> pagedModel = new PagedModel<>(pages);
@@ -160,9 +160,9 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         TranslationTextDao dao =  textService.fetch(sku).orElseThrow();
         TranslationTextDto dto = getObjectMapper().convertValue(dao,TranslationTextDto.class);
 
-        dto.setUrl(getTranslationTextUrl(dto.getSku()));
-        dto.getScript().setUrl(getScriptUrl(dto.getScript().getSku()));
-        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
+//        dto.setUrl(getTranslationTextUrl(dto.getSku()));
+//        dto.getScript().setUrl(getScriptUrl(dto.getScript().getSku()));
+//        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
         var apiResult =  ApiResult.<TranslationTextDto>builder()
                 .success(true)
                 .payload(dto)

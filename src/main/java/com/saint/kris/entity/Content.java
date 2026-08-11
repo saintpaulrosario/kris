@@ -28,7 +28,6 @@ public class Content extends Identifier {
     @JsonBackReference
     private Text text;
 
-
     @ManyToMany(cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "content_language",

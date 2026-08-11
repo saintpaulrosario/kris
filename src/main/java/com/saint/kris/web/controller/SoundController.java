@@ -75,11 +75,11 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
 
         SoundDao dao = service.fetch(sku).orElseThrow();
         SoundDto dto = getObjectMapper().convertValue(dao, SoundDto.class);
-
-        dto.setUrl(getSoundUrl(dto.getSku()));
-
-        dto.getDialects().forEach(x-> x.setUrl(getDialectUrl(x.getSku())));
-        dto.getPayloads().forEach(x-> x.setUrl(getWordPayloadUrl(x.getSku())));
+//
+//        dto.setUrl(getSoundUrl(dto.getSku()));
+//
+//        dto.getDialects().forEach(x-> x.setUrl(getDialectUrl(x.getSku())));
+//        dto.getPayloads().forEach(x-> x.setUrl(getWordPayloadUrl(x.getSku())));
 
         ApiResult<SoundDto> apiResult = ApiResult.<SoundDto>builder()
                 .payload(dto)

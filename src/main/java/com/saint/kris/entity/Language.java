@@ -25,7 +25,7 @@ public class Language extends Word {
     private Collection<Dialect> dialects = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "Language_script",
+    @JoinTable(name = "language_script",
             joinColumns = @JoinColumn(name = "language_id"),
             inverseJoinColumns = @JoinColumn(name = "script_id"))
     @JsonManagedReference

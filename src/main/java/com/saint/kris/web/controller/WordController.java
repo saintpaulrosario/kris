@@ -12,7 +12,9 @@ import com.saint.kris.service.WordService;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import lombok.Data;
 import org.springframework.data.domain.*;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,11 +55,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         WordDto dto = getObjectMapper().convertValue(dao, WordDto.class);
 
         String uri = getWordUrl(dto.getSku());
-        dto.setUrl(uri);
-
-        dto.getTexts().forEach(text -> {
-            text.setUrl(getWordTextUrl(text.getSku()));
-        });
+//        dto.setUrl(uri);
+//
+//        dto.getTexts().forEach(text -> {
+//            text.setUrl(getWordTextUrl(text.getSku()));
+//        });
 
         //eventPublisher.publishEvent(wordEvent);
         var apiResult = ApiResult.<WordDto>builder()
@@ -89,15 +91,15 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                 }
         );
 
-        for (WordDto item : dto) {
-            String url = getWordUrl(item.getSku());
-            item.setUrl(url);
-
-            item.getTexts().forEach(text -> {
-                String textUrl = getWordTextUrl(item.getSku());
-                text.setUrl(textUrl);
-            });
-        }
+//        for (WordDto item : dto) {
+//            String url = getWordUrl(item.getSku());
+//            item.setUrl(url);
+//
+//            item.getTexts().forEach(text -> {
+//                String textUrl = getWordTextUrl(item.getSku());
+//                text.setUrl(textUrl);
+//            });
+//        }
 
         Page<WordDto> pages = new PageImpl<>(dto);
         PagedModel<WordDto> pagedModel = new PagedModel<>(pages);
@@ -134,8 +136,8 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     public ResponseEntity<ApiResult<TextDto>> fetchText(@PathVariable UUID sku) {
         TextDao dao = textService.fetch(sku).orElseThrow();
         TextDto dto = getObjectMapper().convertValue(dao, TextDto.class);
-        dto.setUrl(getWordTextUrl(dto.getSku()));
-        dto.getWord().setUrl(getWordUrl(dto.getWord().getSku()));
+        //dto.setUrl(getWordTextUrl(dto.getSku()));
+        //dto.getWord().setUrl(getWordUrl(dto.getWord().getSku()));
 
         var apiResult = ApiResult.<TextDto>builder()
                 .payload(dto)
@@ -148,7 +150,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     public ResponseEntity<ApiResult<ContentDto>> fetchContent(@PathVariable UUID sku) {
         ContentDao dao = contentService.fetch(sku).orElseThrow();
         ContentDto dto = getObjectMapper().convertValue(dao, ContentDto.class);
-        dto.setUrl(getWordContentUrl(dto.getSku()));
+        //dto.setUrl(getWordContentUrl(dto.getSku()));
 
         var apiResult = ApiResult.<ContentDto>builder()
                 .payload(dto)
@@ -162,7 +164,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         PayloadDao dao = payloadService.fetch(sku).orElseThrow();
         PayloadDto dto = getObjectMapper().convertValue(dao, PayloadDto.class);
 
-        dto.setUrl(getWordPayloadUrl(dto.getSku()));
+       // dto.setUrl(getWordPayloadUrl(dto.getSku()));
 
         var apiResult = ApiResult.<PayloadDto>builder()
                 .payload(dto)
@@ -196,17 +198,49 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         List<WordDetailDao> results = new ArrayList<>();
         for (WordDao wordDao : wordDaos.getContent()) {
             var detailDaoBuilder = WordDetailDao.builder().word(wordDao).images(wordDao.getImages());
+            var attributeDaoBuilder = WordAttributeDao.builder();
             Collection<WordAttributeDao> attributes = new ArrayList<>();
-                    //.images(wordDao.g)
             Collection<TextDao> textDaos;
             if(CollectionUtils.isEmpty(scripts)){
-                // find all scripts from text
+                // todo find all scripts from text
+                textDaos = textService.fetchAllByWord(wordDao.getSku());
+                for(TextDao dao: textDaos){
+                    IdentifierDao scriptId = dao.getScript();
+                    attributeDaoBuilder.script(scriptId);
+                    Collection<ContentDao> contentDaos;
+                    if(CollectionUtils.isEmpty(languages)){
+                        contentDaos = contentService.fetchByText(dao.getSku());
+                    }else{
+                        contentDaos = contentService.fetchAllByTextAndLanguages(dao.getSku(),languages);
+                    }
+
+                    Collection<PayloadDao> payloadDaos;
+//                    if(CollectionUtils.isEmpty(dialects)){
+//                        payloadDaos = payloadService.findAllBy
+//                    }
+                     if(CollectionUtils.isEmpty(contentDaos)){
+                        payloadDaos = payloadService.findAllByWord(wordDao.getSku());
+
+                        for(var payloadItem: payloadDaos){
+                            attributeDaoBuilder.text(payloadItem);
+                        }
+
+                    }else{
+                        for(var contentItem : contentDaos){
+                            payloadDaos = payloadService.findAllByContent(contentItem.getSku());
+
+                            for(var payloadItem : payloadDaos){
+                                attributeDaoBuilder.text(payloadItem);
+                            }
+                        }
+                    }
+
+                }
                 // find all languages from content
                 // find all dialects from payload
             }else {
                 textDaos = textService.fetchAllByWordAndScripts(wordDao.getSku(),scripts);
                 for(TextDao textDao: textDaos){
-                    var attributeDaoBuilder = WordAttributeDao.builder().text(textDao).script(textDao.getScript());
                     Collection<ContentDao> contentDaos;
                     if(CollectionUtils.isEmpty(languages)){
                         // find all languages from content

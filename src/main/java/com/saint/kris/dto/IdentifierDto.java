@@ -4,6 +4,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
 import java.util.UUID;
 
 @EqualsAndHashCode(callSuper = true)
@@ -12,5 +13,5 @@ import java.util.UUID;
 public class IdentifierDto extends AuditDto {
     private UUID sku;
     private Integer ordinal;
-    private String url;
+    private Set<String> urls;
 }

@@ -69,4 +69,12 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     }
 
 
+    public Collection<PayloadDao> findAllByWord(UUID sku) {
+        return repository.findAllProjectedByContent_text_word(sku);
+    }
+
+
+    public Collection<PayloadDao> findAllByContent(UUID sku) {
+        return repository.findAllProjectedByContent_sku(sku);
+    }
 }

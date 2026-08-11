@@ -12,4 +12,7 @@ import java.util.UUID;
 public interface PayloadRepository extends PayloadRepositoryFacade<Content,Payload, PayloadDao>, JpaRepository<Payload, UUID> {
 
 
+    Collection<PayloadDao> findAllProjectedByContent_sku(UUID sku);
+
+    Collection<PayloadDao> findAllProjectedByContent_text_word(UUID sku);
 }

@@ -27,5 +27,7 @@ public interface TextRepositoryFacade<E extends Text,D extends TextDao> {
 
     Collection<IdentifierDao> getAllProjectedBy(Example<E> example);
 
-    Collection<TextDao> findAllProjectedByWord_skuAndScript_SkuIn(UUID sku, List<UUID> scripts);
+    Collection<D> findAllProjectedByWord_skuAndScript_SkuIn(UUID sku, List<UUID> scripts);
+
+    Collection<D> findAllProjectedByWord_sku(UUID sku);
 }

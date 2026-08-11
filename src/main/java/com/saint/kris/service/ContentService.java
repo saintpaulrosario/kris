@@ -21,11 +21,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Service
 public class ContentService extends ContentFacade<Text,Content, ContentDao>{
-    private ContentRepository repository;
-    @Override
-    public Content add(Script script, Text text, String payload) {
-        return null;
-    }
+    private final ContentRepository repository;
 
     @Override
     public Optional<Content> fetchEntity(UUID sku) {
@@ -71,7 +67,18 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     }
 
     @Override
+    public Content add(Text text, String payload) {
+        return null;
+    }
+
+    @Override
     public Content update(Text text, Integer rank, Integer language, Integer dialect) {
         return null;
     }
+
+    public Collection<ContentDao> fetchByText(UUID sku) {
+        return repository.findAllProjectedByText_sku(sku);
+    }
+
+
 }

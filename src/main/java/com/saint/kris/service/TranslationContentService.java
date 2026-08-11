@@ -19,7 +19,7 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     private final DialectService dialectService;
 
     @Override
-    public TranslationContent add(Script script, TranslationText text, String payload) {
+    public TranslationContent add(TranslationText text, String payload) {
        TranslationContent content = fetchByText(text)
                .orElseGet(()-> repository.save(TranslationContent.builder()
                                .ordinal(text.getOrdinal())
