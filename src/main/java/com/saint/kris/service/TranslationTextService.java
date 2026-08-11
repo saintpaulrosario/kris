@@ -6,7 +6,6 @@ import com.saint.kris.repository.WordTextRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
@@ -29,7 +28,7 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
     public TranslationText add(Word word, Integer script, String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
-        TranslationText text = fetchByOrdinalAndScript(word.getOrdinal(),script).orElseGet(()-> repository.save(TranslationText.builder()
+        TranslationText text = fetchByWordAndScript(word,script).orElseGet(()-> repository.save(TranslationText.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
                         .script(scriptEntity)
@@ -61,8 +60,8 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
     }
 
     @Override
-    public Optional<TranslationText> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return repository.findByOrdinalAndScript(ordinal,script);
+    public Optional<TranslationText> fetchByWordAndScript(Word word, Integer script) {
+        return repository.findByWordAndScript_ordinal(word,script);
     }
 
     @Override
