@@ -2,6 +2,7 @@ package com.saint.kris.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
@@ -31,10 +32,9 @@ import java.util.UUID;
 @NoArgsConstructor
 @Getter
 @Setter
-@Builder
-@EntityListeners(AuditingEntityListener.class)
+@SuperBuilder
 @AllArgsConstructor
-public class Account implements UserDetails {
+public class Account extends BaseAudit implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -59,7 +59,7 @@ public class Account implements UserDetails {
     private boolean accountExpired;
 
     @Column(name = "credentials_expired", nullable = false, columnDefinition = "TINYINT(1) DEFAULT 0")
-    private boolean credentialsExpired;
+    private boolean credentialsExpired ;
 
     @Column(name = "account_locked", nullable = false, columnDefinition = "TINYINT(1) DEFAULT 0")
     private boolean accountLocked;
@@ -72,23 +72,6 @@ public class Account implements UserDetails {
 
     @Column(name = "phone_verified", nullable = false, columnDefinition = "TINYINT(1) DEFAULT 0")
     private boolean phoneVerified;
-
-    @Version
-    private Integer version;
-
-    @CreatedDate
-    private LocalDateTime created;
-
-    @LastModifiedDate
-    private LocalDateTime modified;
-
-    @CreatedBy
-    @Column(name = "created_by")
-    private String createdBy;
-
-    @LastModifiedBy
-    @Column(name = "last_modified_by")
-    private String lastModifiedBy;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

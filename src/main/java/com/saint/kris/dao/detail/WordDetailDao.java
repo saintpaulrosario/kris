@@ -5,6 +5,6 @@ import com.saint.kris.dao.IdentifierDao;
 import java.util.Collection;
 
 public interface WordDetailDao  extends IdentifierDao {
-     Collection<ImageDetailDao> getImages();
+     Collection<IdentifierDao> getImages();
      Collection<TextDetailDao> getTexts();
 }

@@ -1,8 +1,6 @@
 package com.saint.kris.entity;
 
-import jakarta.persistence.EntityListeners;
-import jakarta.persistence.MappedSuperclass;
-import jakarta.persistence.Version;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -21,7 +19,7 @@ import java.time.ZonedDateTime;
 @Setter
 @ToString
 @RequiredArgsConstructor
-@SuperBuilder(builderMethodName = "baseAuditBuilder")
+@SuperBuilder
 @MappedSuperclass
 @Getter
 public class BaseAudit {
@@ -33,10 +31,14 @@ public class BaseAudit {
     private LocalDateTime  lastModifiedDate;
 
     @CreatedBy
-    private String createdBy;
+    @ManyToOne
+    @JoinColumn(name = "created_by")
+    private Account createdBy;
 
     @LastModifiedBy
-    private String lastModifiedBy;
+    @ManyToOne
+    @JoinColumn(name = "last_modified_by")
+    private Account lastModifiedBy;
 
     @Version
     private Integer version;

@@ -51,7 +51,7 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
 
     @Override
     public Page<WordDetailDao> getAllProjectedBy(Pageable pageable) {
-        return null;
+        return repository.getAllProjectedBy(pageable);
     }
 
 

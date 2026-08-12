@@ -266,7 +266,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @GetMapping("/detail")
     public ResponseEntity<ApiResult<PagedModel<WordDetailDao>>> fetchDetails(
             @RequestParam(defaultValue = "0", name = "page") Integer page,
-            @RequestParam(defaultValue = "100", name = "size") Integer size,
+            @RequestParam(defaultValue = "10", name = "size") Integer size,
             @RequestHeader(name = "scripts", required = false) List<UUID> scripts,
             @RequestHeader(name = "languages", required = false) List<UUID> languages,
             @RequestHeader(name = "dialects", required = false) List<UUID> dialects

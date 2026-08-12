@@ -9,6 +9,6 @@ public class AuditDto {
     private LocalDateTime createdDate;
     private LocalDateTime  lastModifiedDate;
     private Integer version;
-    private String createdBy;
-    private String lastModifiedBy;
+    private AccountDto createdBy;
+    private AccountDto lastModifiedBy;
 }

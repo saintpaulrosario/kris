@@ -23,4 +23,6 @@ public interface WordRepositoryFacade<E,D> {
     Page<D> findAllProjectedBy(Example<D> example, Pageable pageable);
 
     Optional<D> findProjectedByOrdinal(Integer ordinal);
+
+    Page<WordDetailDao> getAllProjectedBy(Pageable pageable);
 }
