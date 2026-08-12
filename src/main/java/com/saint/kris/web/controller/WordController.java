@@ -11,6 +11,7 @@ import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 import org.springframework.data.domain.*;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
@@ -196,7 +197,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                 Sort.by("createdDate").descending()
         );
 
-        Page<Translation> words = translationService.getAllProjectedBy(pageable);
+        Page<Word> words = service.getAllProjectedBy(pageable);
         List<WordDetailDao> results = new ArrayList<>();
         for (Word word : words.getContent()) {
             IdentifierDto wordDto = modelMapper.map(word, IdentifierDto.class);
@@ -205,7 +206,6 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
             });
 
             var detailDaoBuilder = WordDetailDao.builder().word(wordDto).images(imagesDto);
-
 
             for(Text text: word.getTexts()){
                 Collection<WordDetailTextDao> texts = new ArrayList<>();
@@ -219,18 +219,25 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                     Collection<WordTextDetailValue> values = new ArrayList<>();
                     for(Content content: text.getContents()){
                         var wordValueBuilder = WordTextDetailValue.builder();
-                        for(Language language: content.getLanguages()){
-                            IdentifierDto languageDto = getObjectMapper().convertValue(language, LanguageDto.class);
-                            wordValueBuilder.language(languageDto);
-
+                        if(CollectionUtils.isEmpty(content.getLanguages())){
                             for(Payload payload: content.getPayloads()){
-                                IdentifierDto payloadDto = getObjectMapper().convertValue(payload, IdentifierDto.class);
+                                IdentifierDto payloadDto = modelMapper.map(payload, IdentifierDto.class);
                                 wordValueBuilder.text(payloadDto);
-                                Collection<IdentifierDto> dialectsDto = getObjectMapper().convertValue(payload.getDialects(), new TypeReference<>() {
-                                });
+                                Collection<IdentifierDto> dialectsDto = modelMapper.map(payload.getDialects(), new TypeToken<Collection<IdentifierDto>>() {}.getType());
                                 wordValueBuilder.dialects(dialectsDto);
                             }
+                        }else{
+                            for(Language language: content.getLanguages()){
+                                IdentifierDto languageDto = modelMapper.map(language, LanguageDto.class);
+                                wordValueBuilder.language(languageDto);
+                                for(Payload payload: content.getPayloads()){
+                                    IdentifierDto payloadDto = modelMapper.map(payload, IdentifierDto.class);
+                                    wordValueBuilder.text(payloadDto);
+                                    Collection<IdentifierDto> dialectsDto = modelMapper.map(payload.getDialects(), new TypeToken<Collection<IdentifierDto>>() {}.getType());
+                                    wordValueBuilder.dialects(dialectsDto);
+                                }
 
+                            }
                         }
                         values.add(wordValueBuilder.build());
                     }
