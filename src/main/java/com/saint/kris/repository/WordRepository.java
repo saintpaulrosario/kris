@@ -11,6 +11,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.UUID;
 
 public interface WordRepository extends WordRepositoryFacade<Word, WordDao>, JpaRepository<Word, UUID> {
-
-    Page<WordDetailDao> getAllProjectedBy(Pageable pageable);
 }

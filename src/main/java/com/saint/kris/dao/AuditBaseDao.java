@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public interface AuditBaseDao {
     LocalDateTime getCreatedDate();
     LocalDateTime getLastModifiedDate();
-    String getCreatedBy();
-    String getLastModifiedBy();
+    AccountDao getCreatedBy();
+    AccountDao getLastModifiedBy();
     Integer getVersion();
 }
