@@ -4,15 +4,18 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
+import com.saint.kris.dao.detail.WordDetailDao;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Image;
 import com.saint.kris.entity.Translation;
 import com.saint.kris.entity.TranslationPayload;
+import com.saint.kris.entity.Word;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.WordResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -258,6 +261,72 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @GetMapping("/detail")
+    public ResponseEntity<ApiResult<PagedModel<WordDetailDao>>> fetchDetails(
+            @RequestParam(defaultValue = "0", name = "page") Integer page,
+            @RequestParam(defaultValue = "100", name = "size") Integer size,
+            @RequestHeader(name = "scripts", required = false) List<UUID> scripts,
+            @RequestHeader(name = "languages", required = false) List<UUID> languages,
+            @RequestHeader(name = "dialects", required = false) List<UUID> dialects
+    ) {
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+
+//        Specification<Word> spec = Specification.where(null);
+//
+//        if (filter.languageId() != null) {
+//            spec = spec.and((root, query, cb) ->
+//                    cb.equal(
+//                            root.get("language").get("sku"),
+//                            filter.languageId()
+//                    )
+//            );
+//        }
+//
+//        if (filter.scriptId() != null) {
+//            spec = spec.and((root, query, cb) ->
+//                    cb.equal(
+//                            root.get("script").get("sku"),
+//                            filter.scriptId()
+//                    )
+//            );
+//        }
+//
+//        if (filter.text() != null && !filter.text().isBlank()) {
+//            spec = spec.and((root, query, cb) ->
+//                    cb.like(
+//                            cb.lower(root.get("text")),
+//                            "%" + filter.text().toLowerCase() + "%"
+//                    )
+//            );
+//        }
+
+        Page<WordDetailDao> pages = translationService.getAllProjectedBy(pageable);
+
+//        List<WordResponse> responses = getObjectMapper().convertValue(
+//                words.getContent(),
+//                new TypeReference<>() {
+//                }
+//        );
+
+//        List<WordResponse> responses = modelMapper.map(
+//                words.getContent(),
+//                new TypeToken<List<WordResponse>>() {}.getType()
+//        );
+
+        //Page<WordResponse> pages = new PageImpl<>(responses, pageable, responses.size());
+        PagedModel<WordDetailDao> pagedModel = new PagedModel<>(pages);
+
+        ApiResult<PagedModel<WordDetailDao>> apiResult = ApiResult.<PagedModel<WordDetailDao>>builder()
+                .payload(pagedModel)
+                .build();
+        return ResponseEntity.ok(apiResult);
     }
 
 

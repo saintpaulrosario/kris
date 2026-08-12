@@ -4,15 +4,18 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
+import com.saint.kris.dao.detail.WordDetailDao;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import com.saint.kris.web.response.WordResponse;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -197,94 +200,49 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                 Sort.by("createdDate").descending()
         );
 
-        Page<Word> words = service.getAllProjectedBy(pageable);
-        List<WordDetailDao> results = new ArrayList<>();
-        for (Word word : words.getContent()) {
-            IdentifierDto wordDto = modelMapper.map(word, IdentifierDto.class);
-            Collection<Image> images = word.getImages();
-            Collection<IdentifierDto> imagesDto = getObjectMapper().convertValue(images, new TypeReference<>() {
-            });
+//        Specification<Word> spec = Specification.where(null);
+//
+//        if (filter.languageId() != null) {
+//            spec = spec.and((root, query, cb) ->
+//                    cb.equal(
+//                            root.get("language").get("sku"),
+//                            filter.languageId()
+//                    )
+//            );
+//        }
+//
+//        if (filter.scriptId() != null) {
+//            spec = spec.and((root, query, cb) ->
+//                    cb.equal(
+//                            root.get("script").get("sku"),
+//                            filter.scriptId()
+//                    )
+//            );
+//        }
+//
+//        if (filter.text() != null && !filter.text().isBlank()) {
+//            spec = spec.and((root, query, cb) ->
+//                    cb.like(
+//                            cb.lower(root.get("text")),
+//                            "%" + filter.text().toLowerCase() + "%"
+//                    )
+//            );
+//        }
 
-            var detailDaoBuilder = WordDetailDao.builder().word(wordDto).images(imagesDto);
+        Page<WordDetailDao> pages = service.getAllProjectedBy(pageable);
 
-            for(Text text: word.getTexts()){
-                Collection<WordDetailTextDao> texts = new ArrayList<>();
+//        List<WordResponse> responses = getObjectMapper().convertValue(
+//                words.getContent(),
+//                new TypeReference<>() {
+//                }
+//        );
 
-                var wordTextBuilder = WordDetailTextDao.builder();
-                if(CollectionUtils.isEmpty(scripts)){
-                    Script script = text.getScript();
-                    IdentifierDto scriptDto = modelMapper.map(script, IdentifierDto.class);
-                    wordTextBuilder.script(scriptDto);
-
-                    Collection<WordTextDetailValue> values = new ArrayList<>();
-                    for(Content content: text.getContents()){
-                        var wordValueBuilder = WordTextDetailValue.builder();
-                        if(CollectionUtils.isEmpty(content.getLanguages())){
-                            for(Payload payload: content.getPayloads()){
-                                IdentifierDto payloadDto = modelMapper.map(payload, IdentifierDto.class);
-                                wordValueBuilder.text(payloadDto);
-                                Collection<IdentifierDto> dialectsDto = modelMapper.map(payload.getDialects(), new TypeToken<Collection<IdentifierDto>>() {}.getType());
-                                wordValueBuilder.dialects(dialectsDto);
-                            }
-                        }else{
-                            for(Language language: content.getLanguages()){
-                                IdentifierDto languageDto = modelMapper.map(language, LanguageDto.class);
-                                wordValueBuilder.language(languageDto);
-                                for(Payload payload: content.getPayloads()){
-                                    IdentifierDto payloadDto = modelMapper.map(payload, IdentifierDto.class);
-                                    wordValueBuilder.text(payloadDto);
-                                    Collection<IdentifierDto> dialectsDto = modelMapper.map(payload.getDialects(), new TypeToken<Collection<IdentifierDto>>() {}.getType());
-                                    wordValueBuilder.dialects(dialectsDto);
-                                }
-
-                            }
-                        }
-                        values.add(wordValueBuilder.build());
-                    }
-                    wordTextBuilder.values(values);
-
-
-                }else {
-                    if(scripts.contains(text.getScript().getSku())){
-                        Script script = text.getScript();
-                        IdentifierDto scriptDto = getObjectMapper().convertValue(script, IdentifierDto.class);
-                        wordTextBuilder.script(scriptDto);
-                        Collection<WordTextDetailValue> values = new ArrayList<>();
-                        for(Content content : text.getContents()){
-                            var wordValueBuilder = WordTextDetailValue.builder();
-                            if(CollectionUtils.isEmpty(languages)){
-                                for(Language language : content.getLanguages()){
-                                    IdentifierDto languageDto = getObjectMapper().convertValue(language, LanguageDto.class);
-                                    wordValueBuilder.language(languageDto);
-
-                                    for(Payload payload :  content.getPayloads()){
-                                        IdentifierDto payloadDto = getObjectMapper().convertValue(payload, IdentifierDto.class);
-                                        wordValueBuilder.text(payloadDto);
-                                        Collection<IdentifierDto> dialectsDto = getObjectMapper().convertValue(payload.getDialects(), new TypeReference<>() {
-                                        });
-                                        wordValueBuilder.dialects(dialectsDto);
-                                    }
-                                }
-                            }else{
-                                for(Language language: content.getLanguages()){
-                                    if(languages.contains(language.getSku())){
-                                        IdentifierDto languageDto = getObjectMapper().convertValue(language, LanguageDto.class);
-                                        wordValueBuilder.language(languageDto);
-                                    }
-                                }
-                            }
-                            values.add(wordValueBuilder.build());
-                        }
-                        wordTextBuilder.values(values);
-                    }
-                }
-                texts.add(wordTextBuilder.build());
-                detailDaoBuilder.texts(texts);
-            }
-            results.add(detailDaoBuilder.build());
-        }
-
-        Page<WordDetailDao> pages = new PageImpl<>(results, pageable, results.size());
+//        List<WordResponse> responses = modelMapper.map(
+//                words.getContent(),
+//                new TypeToken<List<WordResponse>>() {}.getType()
+//        );
+//
+//        Page<WordResponse> pages = new PageImpl<>(responses, pageable, responses.size());
         PagedModel<WordDetailDao> pagedModel = new PagedModel<>(pages);
 
         ApiResult<PagedModel<WordDetailDao>> apiResult = ApiResult.<PagedModel<WordDetailDao>>builder()
@@ -293,20 +251,4 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return ResponseEntity.ok(apiResult);
     }
 
-    // to do set scrips
-    private WordDetailTextDao.WordDetailTextDaoBuilder getScripts(WordDao word,List<UUID> scripts,WordDetailTextDao.WordDetailTextDaoBuilder builder){
-        return null;
-    }
-    // todo set languages
-    private WordDetailTextDao.WordDetailTextDaoBuilder getLanguages(TextDao text,List<UUID> scripts, List<UUID> languages,
-                                                                    WordDetailTextDao.WordDetailTextDaoBuilder builder){
-        return null;
-    }
-
-    // TODO set payload values
-    private WordDetailTextDao.WordDetailTextDaoBuilder getDialects(TextDao text,List<UUID> scripts, List<UUID> languages,
-                                                                    List<UUID> dialects,
-                                                                    WordDetailTextDao.WordDetailTextDaoBuilder builder){
-        return null;
-    }
 }
