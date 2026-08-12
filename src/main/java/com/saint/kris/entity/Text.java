@@ -32,5 +32,5 @@ public class Text extends Identifier {
             orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
     @JsonManagedReference
-    private Collection<TranslationContent> contents = new ArrayList<>();
+    private Collection<Content> contents = new ArrayList<>();
 }
