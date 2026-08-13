@@ -481,10 +481,58 @@ public abstract class BaseApi {
                 .toUriString();
     }
 
+    public String getScriptTextUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/script/text/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getScriptContentUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/script/content/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getScriptPayloadUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/script/payload/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
     public String getLanguageUrl(UUID uuid){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
                 .path("/language/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getLanguageTextUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/language/text/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getLanguageContentUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/language/content/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getLanguagePayloadUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/language/payload/{sku}")
                 .buildAndExpand(uuid)
                 .toUriString();
     }

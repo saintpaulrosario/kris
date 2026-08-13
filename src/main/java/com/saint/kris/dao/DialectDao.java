@@ -5,6 +5,6 @@ import com.saint.kris.dto.IdentifierDto;
 import java.util.Collection;
 
 public interface DialectDao extends WordDao {
-    Collection<IdentifierDto> getLanguages();
+    Collection<IdentifierDao> getLanguages();
     //Collection<IdentifierDto> getScripts();
 }

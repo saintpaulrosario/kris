@@ -7,6 +7,7 @@ import com.saint.kris.repository.WordContentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -19,14 +20,21 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     private final DialectService dialectService;
 
     @Override
-    public TranslationContent add(TranslationText text, String payload) {
+    public TranslationContent add(TranslationText text, Integer language, Integer dialect, String payload) {
+
        TranslationContent content = fetchByText(text)
-               .orElseGet(()-> repository.save(TranslationContent.builder()
+               .orElse(TranslationContent.builder()
                                .ordinal(text.getOrdinal())
                                .text(text)
-                       .build()));
+                       .build());
 
-         translationPayloadService.add(content,payload);
+        Language languageEntity = ObjectUtils.isEmpty(language)? null: languageService.fetchEntity(language).orElseThrow();
+
+       if(!ObjectUtils.isEmpty(languageEntity) && !content.getLanguages().contains(languageEntity)){
+           content.getLanguages().add(languageEntity);
+       }
+       content = repository.save(content);
+         translationPayloadService.add(content, dialect,payload);
        return content;
     }
 

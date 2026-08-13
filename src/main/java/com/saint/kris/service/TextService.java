@@ -19,8 +19,9 @@ import java.util.UUID;
 public class TextService extends TextFacade<Word,Text, TextDao>{
     private final TextRepository repository;
 
+
     @Override
-    public Text add(Word word, Integer script, String payload) {
+    public Text add(Word word, Integer script, Integer language, Integer dialect, String payload) {
         return null;
     }
 

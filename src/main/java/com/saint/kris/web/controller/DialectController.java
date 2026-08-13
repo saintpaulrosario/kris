@@ -60,7 +60,9 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         Collection<WordModel> models = getModelsReferences(request);
         Collection<Dialect> results = new ArrayList<>();
         for(var model: models){
-            Dialect dialect = service.add(model.getOrdinal(),model.getScript(),model.getText());
+            Dialect dialect = service.add(model.getOrdinal(),model.getScript(),
+                    model.getLanguage(),model.getDialect(),
+                    model.getText());
             results.add(dialect);
         }
         Collection<IdentifierDto> responses = modelMapper.map(

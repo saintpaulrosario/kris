@@ -25,7 +25,7 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
      * @return instance of persisted word's text {@link Text}
      */
     @Override
-    public TranslationText add(Word word, Integer script, String payload) {
+    public TranslationText add(Word word, Integer script, Integer language, Integer dialect, String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
         TranslationText text = fetchByWordAndScript(word,script).orElseGet(()-> repository.save(TranslationText.builder()
@@ -34,7 +34,7 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
                         .script(scriptEntity)
                 .build()));
 
-        contentService.add(text,payload);
+        contentService.add(text, language,dialect, payload);
 
         return text;
     }

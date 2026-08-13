@@ -22,9 +22,7 @@ import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.*;
 
@@ -109,11 +107,15 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                Integer ordinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
                Integer script = getNumeric(row, columns.getScript().getOrdinal(),conversion,system);
                String text =  getText(row, columns.getWord().getText());
+               Integer language = ObjectUtils.isEmpty(columns.getLanguage())? null: getNumeric(row, columns.getLanguage().getOrdinal(),conversion,system);
+               Integer dialect = ObjectUtils.isEmpty(columns.getDialect())? null: getNumeric(row, columns.getDialect().getOrdinal(),conversion,system);
 
                WordModel model = WordModel.builder()
                        .row(rowNum)
                        .ordinal(ordinal)
                        .script(script)
+                       .language(language)
+                       .dialect(dialect)
                        .text(text)
                        .build();
                results.add(model);
@@ -136,8 +138,14 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
             if(!isRowEmpty(row)){
                 Integer rowNum = getNumeric(row, columns.getWord().getRow(),conversion,system);
                 Integer ordinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
+                boolean byRow = !ObjectUtils.isEmpty(columns.getWord().getFilters().getRow()) && columns.getWord().getFilters().getRow();
 
-                Collection<Row> sheetRow = getRow(rowNum,ordinal,request,conversion,system);
+                Collection<Row> sheetRow;
+                if(byRow){
+                    sheetRow = getRow(byRow,rowNum,request,conversion,system);
+                }else{
+                   sheetRow = getRow(byRow,ordinal,request,conversion,system);
+                }
 
                 for(Row sr: sheetRow){
                     Integer script = getNumeric(sr,request.getSheet().getScript().getOrdinal(),conversion,system);
@@ -156,7 +164,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
         return results;
     }
 
-    public Collection<Row> getRow(Integer rowNum, Integer ordinal, DocumentRequest request, Map<String, Integer> conversion, NumberSystem system){
+    public Collection<Row> getRow(boolean byRow, Integer ref, DocumentRequest request, Map<String, Integer> conversion, NumberSystem system){
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
         ColumRequest columns = request.getSheet();
         Collection<Row> results = new ArrayList<>();
@@ -165,11 +173,11 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
             if(!isRowEmpty(row)){
                 Integer sheetRow = getNumeric(row, columns.getWord().getRow(),conversion,system);
                 Integer sheetOrdinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
-
-                if(sheetOrdinal.equals(ordinal)){
+                if(byRow && sheetRow.equals(ref)){
+                    results.add(row);
+                }else if(sheetOrdinal.equals(ref)){
                     results.add(row);
                 }
-
             }
         }
         return results;

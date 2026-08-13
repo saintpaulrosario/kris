@@ -67,7 +67,7 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     }
 
     @Override
-    public Content add(Text text, String payload) {
+    public Content add(Text text, Integer language, Integer dialect, String payload) {
         return null;
     }
 

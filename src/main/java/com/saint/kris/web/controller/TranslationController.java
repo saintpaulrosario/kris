@@ -51,10 +51,10 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
-        Collection<WordModel> models = getModels(request);
+        Collection<WordModel> models = getModelsReferences(request);
         Collection<Translation> results = new ArrayList<>();
         for(WordModel model: models){
-           Translation word =  translationService.add(model.getOrdinal(), model.getScript(), model.getText());
+           Translation word =  translationService.add(model.getOrdinal(), model.getScript(), model.getLanguage(),model.getDialect(), model.getText());
            results.add(word);
         }
 
