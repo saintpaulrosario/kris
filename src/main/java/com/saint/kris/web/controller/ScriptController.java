@@ -25,10 +25,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @RestController
 @RequestMapping("script")
@@ -57,7 +54,10 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
         Collection<WordModel> models = getModelsReferences(request);
         Collection<Script> results = new ArrayList<>();
         for(var model: models){
-          Script script = service.add(model.getOrdinal(),model.getScript(),model.getText());
+          Script script = service.add(model.getOrdinal(),model.getScript(),
+                  model.getLanguage(),
+                  model.getDialect(),
+                  model.getText());
           results.add(script);
         }
 
@@ -110,20 +110,14 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
                 }
         );
 
-//        for(ScriptDto item: dto){
-//            String url =  getTranslationUrl(item.getSku());
-//            item.setUrl(url);
-//
-//            item.getTexts().forEach(text->{
-//                String textUrl = getTranslationTextUrl(text.getSku());
-//                text.setUrl(textUrl);
-//            });
-//        }
+        for(ScriptDto item: dto){
+            item.setUrls(Set.of(getScriptUrl(item.getSku()),getWordUrl(item.getSku())));
+
+            item.getTexts().forEach(text-> text.setUrls(Set.of(getWordTextUrl(text.getSku()),getScriptTextUrl(text.getSku()))));
+        }
 
         Page<ScriptDto> pages = new PageImpl<>(dto);
         PagedModel<ScriptDto> pagedModel = new PagedModel<>(pages);
-
-
 
         ApiResult<PagedModel<ScriptDto>> apiResult = ApiResult.<PagedModel<ScriptDto>>builder()
                 .payload(pagedModel)

@@ -21,6 +21,12 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class Dialect extends Word {
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @Builder.Default
+    @JsonManagedReference
+    private Collection<TranslationText> texts = new ArrayList<>();
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "dialect_languages",

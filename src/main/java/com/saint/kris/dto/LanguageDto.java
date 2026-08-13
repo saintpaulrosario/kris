@@ -9,7 +9,7 @@ import java.util.Collection;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
-public class LanguageDto extends WordDto{
+public class LanguageDto extends WordDto {
     private Collection<IdentifierDto> scripts;
     private Collection<IdentifierDto> dialects;
 }

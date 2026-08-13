@@ -13,6 +13,6 @@ public class KeyValuePair {
     private Integer root;
     private Integer text;
     private String payload;
-    private Reference reference;
+    private filters filters;
     private ColumRequestSheet sheet;
 }

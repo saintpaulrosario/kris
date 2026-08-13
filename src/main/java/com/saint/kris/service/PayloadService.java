@@ -17,8 +17,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PayloadService extends PayloadFacade<Text, Content, Payload, PayloadDao> {
     private final PayloadRepository repository;
+
     @Override
-    public Payload add(Content content, String value) {
+    public Payload add(Content content, Integer dialect, String value) {
         return null;
     }
 
