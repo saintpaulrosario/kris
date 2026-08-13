@@ -17,6 +17,7 @@ import java.util.Collection;
 @NoArgsConstructor
 public abstract class Word extends Identifier {
 
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "word_image",
             joinColumns = @JoinColumn(name = "word_id"),
