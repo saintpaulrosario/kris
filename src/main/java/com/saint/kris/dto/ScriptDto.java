@@ -9,4 +9,5 @@ import java.util.Collection;
 @RequiredArgsConstructor
 public class ScriptDto extends WordDto{
     private Collection<IdentifierDto> languages;
+    private Collection<IdentifierDto> texts;
 }

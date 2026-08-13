@@ -1,7 +1,6 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DialectDao;
-import com.saint.kris.dao.detail.WordDetailDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.DialectRepository;
 import lombok.RequiredArgsConstructor;
@@ -42,12 +41,6 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     public Dialect addImage(Integer ordinal, Integer image) {
         return null;
     }
-
-    @Override
-    public Page<WordDetailDao> getAllProjectedBy(Pageable pageable) {
-        return null;
-    }
-
 
     @Override
     public Optional<DialectDao> fetch(Integer ordinal) {

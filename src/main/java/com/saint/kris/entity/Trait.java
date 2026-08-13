@@ -23,10 +23,6 @@ public abstract class Trait extends Identifier {
     @JsonBackReference
     private Dialect dialect;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "payload_id")
-    private Payload payload;
-
     @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "traint_type",
             joinColumns = @JoinColumn(name = "trait_id"),

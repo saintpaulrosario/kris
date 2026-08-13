@@ -1,7 +1,6 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguageDao;
-import com.saint.kris.dao.detail.WordDetailDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.LanguageRepository;
 import lombok.RequiredArgsConstructor;
@@ -75,11 +74,5 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
     public Language addImage(Integer ordinal, Integer image) {
         return null;
     }
-
-    @Override
-    public Page<WordDetailDao> getAllProjectedBy(Pageable pageable) {
-        return null;
-    }
-
 
 }

@@ -20,4 +20,11 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class TranslationContent extends Content {
+
+
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    @JsonManagedReference
+    private Collection<TranslationPayload> payloads = new ArrayList<>();
+
 }

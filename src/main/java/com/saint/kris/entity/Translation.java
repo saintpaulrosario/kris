@@ -9,6 +9,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Set;
 
 @Entity
 @Table(name = "translation", uniqueConstraints = {
@@ -20,9 +21,13 @@ import java.util.Collection;
 @NoArgsConstructor
 public class Translation extends Word {
 
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @Builder.Default
+    @JsonManagedReference
+    private Collection<TranslationText> texts = new ArrayList<>();
+
     @ManyToMany(mappedBy = "translations", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     @JsonBackReference
     private Collection<Example> examples = new ArrayList<>();
-
 }

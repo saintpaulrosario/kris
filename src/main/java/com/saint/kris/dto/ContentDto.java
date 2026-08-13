@@ -11,5 +11,7 @@ import java.util.Collection;
 @Data
 @NoArgsConstructor
 public class ContentDto extends IdentifierDto {
+    private IdentifierDto text;
     private Collection<IdentifierDto> languages;
+    private Collection<IdentifierDto> payloads;
 }

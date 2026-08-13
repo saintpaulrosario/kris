@@ -1,11 +1,8 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.detail.WordDetailDao;
-import com.saint.kris.entity.Word;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
@@ -36,6 +33,4 @@ public abstract class WordFacade<E,D> {
    public abstract E update(Integer ordinal1, Integer ordinal2);
 
     public abstract E addImage(Integer ordinal,Integer image);
-
-    public abstract Page<WordDetailDao> getAllProjectedBy(Pageable pageable);
 }

@@ -15,18 +15,18 @@ import java.util.Collection;
 @Entity
 @SuperBuilder
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Content extends Identifier {
-
-    @Column(name = "ordinal",nullable = false)
-    @Positive
-    @EqualsAndHashCode.Include
-    private Integer ordinal;
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "text_id",nullable = false)
     @JsonBackReference
     private Text text;
+
+    @Column(name = "ordinal",nullable = false)
+    @Positive
+    @EqualsAndHashCode.Include
+    private Integer ordinal;
 
     @ManyToMany(cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
@@ -36,9 +36,4 @@ public class Content extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
-
-    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<TranslationPayload> payloads = new ArrayList<>();
 }

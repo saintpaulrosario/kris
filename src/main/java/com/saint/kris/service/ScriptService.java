@@ -1,9 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.dao.detail.WordDetailDao;
 import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -42,12 +40,6 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     public Script addImage(Integer ordinal, Integer image) {
         return null;
     }
-
-    @Override
-    public Page<WordDetailDao> getAllProjectedBy(Pageable pageable) {
-        return null;
-    }
-
 
     @Override
     public Optional<ScriptDao> fetch(Integer ordinal) {
