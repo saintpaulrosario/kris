@@ -1,7 +1,6 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.*;
-import com.saint.kris.dao.detail.WordDetailDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TranslationRepository;
 import lombok.RequiredArgsConstructor;
@@ -48,12 +47,6 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
 
         return translation;
     }
-
-    @Override
-    public Page<WordDetailDao> getAllProjectedBy(Pageable pageable) {
-        return repository.getAllProjectedBy(pageable);
-    }
-
 
     @Override
     public Optional<TranslationDao> fetch(Integer ordinal) {

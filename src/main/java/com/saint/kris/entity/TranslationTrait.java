@@ -20,7 +20,7 @@ import java.util.Collection;
 @Setter
 public class TranslationTrait extends Trait{
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "word_payload_id")
+    @JoinColumn(name = "payload_id")
     @JsonBackReference
     private TranslationPayload payload;
 

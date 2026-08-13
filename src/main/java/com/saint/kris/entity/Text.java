@@ -28,9 +28,4 @@ public class Text extends Identifier {
     @JsonBackReference
     private Word word;
 
-    @OneToMany(mappedBy = "text", cascade = CascadeType.ALL,
-            orphanRemoval = true,fetch = FetchType.LAZY)
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<Content> contents = new ArrayList<>();
 }

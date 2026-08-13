@@ -1,6 +1,7 @@
 package com.saint.kris.dto;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.saint.kris.dao.IdentifierDao;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -11,6 +12,6 @@ import java.util.Collection;
 @Data
 @NoArgsConstructor
 public class TranslationDto extends WordDto {
-    private Collection<IdentifierDto> images;
+    Collection<IdentifierDto> texts;
     private Collection<IdentifierDto> examples;
 }

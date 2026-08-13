@@ -8,6 +8,6 @@ import java.util.Collection;
 
 @ProjectedPayload
 public interface TranslationDao extends WordDao {
-    Collection<IdentifierDao> getImages();
+    Collection<IdentifierDao> getTexts();
     Collection<IdentifierDao> getExamples();
 }

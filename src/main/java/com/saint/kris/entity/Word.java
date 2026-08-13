@@ -12,20 +12,10 @@ import java.util.Collection;
 @Getter
 @Setter
 @Entity
-@Inheritance(strategy = InheritanceType.JOINED)
-@SuperBuilder(builderMethodName = "wordBuilder")
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@SuperBuilder
 @NoArgsConstructor
-public class Word extends Identifier {
-
-    @Column(name = "ordinal")
-    @Positive
-    @EqualsAndHashCode.Include
-    private Integer ordinal;
-
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<Text> texts = new ArrayList<>();
+public abstract class Word extends Identifier {
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "word_image",
@@ -33,5 +23,4 @@ public class Word extends Identifier {
             inverseJoinColumns = @JoinColumn(name = "image_id"))
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
-
 }
