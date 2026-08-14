@@ -91,15 +91,14 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     @Override
     public ResponseEntity<ApiResult<PagedModel<LanguageDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                        @RequestParam(defaultValue = "10") Integer size,
-                                                                       @RequestHeader(name = "scripts",required = false)Set<String> scripts
+                                                                       @RequestHeader(name = "scripts",required = false)List<String> scripts
                                                                        ) {
-        Page<LanguageDao> dao = service.fetchAll(page,size);
+        Page<Language> dao = service.fetchAll(page,size, null);
 
 
-        List<LanguageDto> dto = getObjectMapper().convertValue(
+        List<LanguageDto> dto = modelMapper.map(
                 dao.getContent(),
-                new TypeReference<>() {
-                }
+                new TypeToken<Collection<LanguageDto>>() {}.getType()
         );
 
 //        for(LanguageDto item: dto){

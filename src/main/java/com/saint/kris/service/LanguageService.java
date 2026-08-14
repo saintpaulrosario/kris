@@ -1,13 +1,16 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguageDao;
+import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.LanguageRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -51,14 +54,14 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
     }
 
     @Override
-    public Page<LanguageDao> fetchAll(Integer page, Integer size) {
+    public Page<Language> fetchAll(Integer page, Integer size, Specification<Language> specification) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<LanguageDao> result = repository.findAllProjectedBy(pageable);
+        Page<Language> result = repository.findAll(pageable);
 
         return result;
     }
@@ -72,6 +75,11 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
 
     @Override
     public Language addImage(Integer ordinal, Integer image) {
+        return null;
+    }
+
+    @Override
+    public Page<Language> fetchAll(Integer page, Integer size) {
         return null;
     }
 

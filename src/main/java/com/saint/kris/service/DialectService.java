@@ -1,13 +1,16 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DialectDao;
+import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.DialectRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -43,6 +46,11 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
+    public Page<Dialect> fetchAll(Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
     public Optional<DialectDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
@@ -63,14 +71,14 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public Page<DialectDao> fetchAll(Integer page, Integer size) {
+    public Page<Dialect> fetchAll(Integer page, Integer size, Specification<Dialect> specification) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<DialectDao> result = repository.findAllProjectedBy(pageable);
+        Page<Dialect> result = repository.findAll(pageable);
 
         return result;
     }

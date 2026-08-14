@@ -5,10 +5,13 @@ import com.saint.kris.entity.*;
 import com.saint.kris.repository.TranslationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -19,10 +22,12 @@ import java.util.*;
 public class TranslationService extends WordFacade<Translation, TranslationDao> {
     private final TranslationRepository repository;
     private final BaseService services;
+    private final ModelMapper modelMapper;
 
 
     @Override
     public Translation add(Integer ordinal, Integer script, Integer language, Integer dialect, String payload) {
+        // validate langiage and dialect nullabiliy
         Translation entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Translation.builder()
                 .ordinal(ordinal).build()));
 
@@ -49,6 +54,17 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
     }
 
     @Override
+    public Page<Translation> fetchAll(Integer page, Integer size) {
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return repository.findAll(pageable);
+    }
+
+    @Override
     public Optional<TranslationDao> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
@@ -70,16 +86,21 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
     }
 
     @Override
-    public Page<TranslationDao> fetchAll(Integer page, Integer size) {
-
+    public Page<Translation> fetchAll(
+            Integer page,
+            Integer size,
+            Specification<Translation> specification
+    ) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<TranslationDao> result = repository.findAllProjectedBy(pageable);
-        return result;
+        Page<Translation> translations =
+                repository.findAll(specification, pageable);
+
+        return translations;
     }
 
 //    public Collection<DetailDao> fetchAll(Integer page, Integer size, List<UUID> scripts, List<UUID> languages, List<UUID> dialects) {

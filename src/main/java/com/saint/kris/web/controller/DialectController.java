@@ -6,9 +6,6 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.Language;
-import com.saint.kris.entity.Script;
-import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.DialectService;
 import com.saint.kris.service.TranslationContentService;
@@ -17,7 +14,6 @@ import com.saint.kris.service.TranslationTextService;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.IdentifierResponse;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
@@ -107,15 +103,13 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     @Override
     public ResponseEntity<ApiResult<PagedModel<DialectDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                       @RequestParam(defaultValue = "10") Integer size,
-                                                                      @RequestHeader(name = "scripts", required = false) Set<String> scripts
+                                                                      @RequestHeader(name = "scripts", required = false) List<String> scripts
                                                                       ) {
-        Page<DialectDao> results = service.fetchAll(page,size);
-        List<DialectDao> daos = results.getContent();
+        Page<Dialect> dao = service.fetchAll(page,size, null);
 
-        List<DialectDto> dtos = getObjectMapper().convertValue(
-                daos,
-                new TypeReference<>() {
-                }
+        List<DialectDto> dto = modelMapper.map(
+                dao.getContent(),
+                new TypeToken<Collection<DialectDto>>() {}.getType()
         );
 
 //        for(DialectDto dto: dtos){
@@ -128,7 +122,7 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
 //            });
 //        }
 
-        Page<DialectDto> pages = new PageImpl<>(dtos);
+        Page<DialectDto> pages = new PageImpl<>(dto);
         PagedModel<DialectDto> pagedModel = new PagedModel<>(pages);
 
         ApiResult<PagedModel<DialectDto>> apiResult = ApiResult.<PagedModel<DialectDto>>builder()

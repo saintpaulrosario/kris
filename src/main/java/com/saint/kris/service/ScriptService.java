@@ -1,13 +1,13 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptDao;
+import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.entity.Script;
+import com.saint.kris.entity.Translation;
 import com.saint.kris.repository.ScriptRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,6 +46,16 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     }
 
     @Override
+    public Page<Script> fetchAll(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return repository.findAll(pageable);
+    }
+
+    @Override
     public Optional<ScriptDao> fetch(Integer ordinal) {
        return repository.findProjectedByOrdinal(ordinal);
     }
@@ -66,7 +76,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     }
 
     @Override
-    public Page<ScriptDao> fetchAll(Integer page, Integer size) {
+    public Page<Script> fetchAll(Integer page, Integer size, Specification<Script> specification) {
 
         Pageable pageable = PageRequest.of(
                 page,
@@ -74,7 +84,7 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
                 Sort.by("createdDate").descending()
         );
 
-        Page<ScriptDao> result = repository.findAllProjectedBy(pageable);
+        Page<Script> result = repository.findAll(specification, pageable);
 
         return result;
     }
