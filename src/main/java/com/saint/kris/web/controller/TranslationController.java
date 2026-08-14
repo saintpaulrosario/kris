@@ -80,7 +80,8 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     public ResponseEntity<ApiResult<PagedModel<TranslationDto>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") Integer page,
-            @RequestParam(defaultValue = "100") Integer size
+            @RequestParam(defaultValue = "100") Integer size,
+            @RequestHeader(name = "scripts",required = false) Set<String> scripts
     ) {
         Page<TranslationDao>  results = translationService.fetchAll(page,size);
         List<TranslationDao> daos = results.getContent();

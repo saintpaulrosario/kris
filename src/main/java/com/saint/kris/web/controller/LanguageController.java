@@ -22,10 +22,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @RestController
 @RequestMapping("language")
@@ -93,7 +90,9 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<LanguageDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                      @RequestParam(defaultValue = "10") Integer size) {
+                                                                       @RequestParam(defaultValue = "10") Integer size,
+                                                                       @RequestHeader(name = "scripts",required = false)Set<String> scripts
+                                                                       ) {
         Page<LanguageDao> dao = service.fetchAll(page,size);
 
 
