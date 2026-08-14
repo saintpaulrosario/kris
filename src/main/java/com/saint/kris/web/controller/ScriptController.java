@@ -6,8 +6,6 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Script;
-import com.saint.kris.entity.TranslationContent;
-import com.saint.kris.model.Types;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.ScriptService;
 import com.saint.kris.service.TranslationContentService;
@@ -101,15 +99,14 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     @Override
     public ResponseEntity<ApiResult<PagedModel<ScriptDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                      @RequestParam(defaultValue = "10") Integer size,
-                                                                     @RequestHeader(name = "scripts",required = false) Set<String> scripts
+                                                                     @RequestHeader(name = "scripts",required = false) List<String> scripts
                                                                      ) {
-        Page<ScriptDao> dao = service.fetchAll(page,size);
+        Page<Script> dao = service.fetchAll(page,size);
 
 
-        List<ScriptDto> dto = getObjectMapper().convertValue(
+        List<ScriptDto> dto = modelMapper.map(
                 dao.getContent(),
-                new TypeReference<>() {
-                }
+                new TypeToken<Collection<ScriptDto>>() {}.getType()
         );
 
         for(ScriptDto item: dto){

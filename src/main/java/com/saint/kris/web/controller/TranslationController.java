@@ -5,23 +5,25 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.Image;
-import com.saint.kris.entity.Translation;
-import com.saint.kris.entity.TranslationPayload;
+import com.saint.kris.entity.*;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
+import jakarta.persistence.criteria.Join;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.data.domain.*;
+import org.springframework.data.domain.Example;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -51,7 +53,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
-        Collection<WordModel> models = getModelsReferences(request);
+        Collection<WordModel> models = getModels(request);
         Collection<Translation> results = new ArrayList<>();
         for(WordModel model: models){
            Translation word =  translationService.add(model.getOrdinal(), model.getScript(), model.getLanguage(),model.getDialect(), model.getText());
@@ -81,20 +83,36 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     public ResponseEntity<ApiResult<PagedModel<TranslationDto>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") Integer page,
             @RequestParam(defaultValue = "100") Integer size,
-            @RequestHeader(name = "scripts",required = false) Set<String> scripts
+            @RequestHeader(name = "scripts",required = false) List<String> scripts
     ) {
-        Page<TranslationDao>  results = translationService.fetchAll(page,size);
-        List<TranslationDao> daos = results.getContent();
+        Page<Translation>  results;
+        if(!ObjectUtils.isEmpty(scripts)){
+            List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
+            Specification<Translation> specification = (root, query, cb) -> {
+                query.distinct(true);
+                Join<Translation, TranslationText> text =
+                        root.join(Translation_.texts);
 
-        List<TranslationDto> dtos = getObjectMapper().convertValue(
-                daos,
-                new TypeReference<>() {
-                }
+                Join<TranslationText, Script> script =
+                        text.join(TranslationText_.script);
+
+                return script.get(Script_.sku).in(ids);
+            };
+
+             results = translationService.fetchAll(page,size,specification);
+        }else{
+            results = translationService.fetchAll(page,size);
+        }
+
+        List<TranslationDto> dtos = modelMapper.map(
+                results.getContent(),
+                new TypeToken<Collection<TranslationDto>>() {}.getType()
         );
+
 
         for(TranslationDto dto: dtos){
             dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
-            dto.getTexts().forEach(text-> text.setUrls(Set.of(getTranslationUrl(text.getSku()),getWordUrl(text.getSku()))));
+            dto.getTexts().forEach(x-> x.setUrls(Set.of(getTranslationUrl(x.getSku()),getWordUrl(x.getSku()))));
         }
 
         Page<TranslationDto> pages = new PageImpl<>(dtos);

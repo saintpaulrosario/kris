@@ -1,8 +1,12 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.TranslationDao;
+import com.saint.kris.entity.Translation;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
@@ -20,7 +24,7 @@ public abstract class WordFacade<E,D> {
 
     public abstract Optional<E> fetchEntity(UUID sku);
 
-    public abstract Page<D> fetchAll(Integer page, Integer size);
+    public abstract Page<E> fetchAll(Integer page, Integer size, Specification<E> specification);
 
     @Transactional
     public abstract E add(
@@ -35,4 +39,6 @@ public abstract class WordFacade<E,D> {
    public abstract E update(Integer ordinal1, Integer ordinal2);
 
     public abstract E addImage(Integer ordinal,Integer image);
+
+    public abstract Page<E> fetchAll(Integer page, Integer size);
 }

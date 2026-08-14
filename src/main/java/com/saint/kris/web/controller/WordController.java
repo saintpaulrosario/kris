@@ -5,24 +5,19 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.*;
+import com.saint.kris.entity.Word;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import com.saint.kris.web.response.WordResponse;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.TypeToken;
 import org.springframework.data.domain.*;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("word")
@@ -84,10 +79,10 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @Override
     public ResponseEntity<ApiResult<PagedModel<WordDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                    @RequestParam(defaultValue = "10") Integer size,
-                                                                   @RequestHeader(name = "scripts",required = false) Set<String> scripts
+                                                                   @RequestHeader(name = "scripts",required = false) List<String> scripts
                                                                    ) {
-        Page<WordDao> results = service.fetchAll(page, size);
-        List<WordDao> dao = results.getContent();
+        Page<Word> results = service.fetchAll(page, size, null);
+        List<Word> dao = results.getContent();
 
         List<WordDto> dto = getObjectMapper().convertValue(
                 dao,
