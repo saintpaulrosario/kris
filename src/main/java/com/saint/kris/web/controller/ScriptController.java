@@ -100,7 +100,9 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<ScriptDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                     @RequestParam(defaultValue = "10") Integer size) {
+                                                                     @RequestParam(defaultValue = "10") Integer size,
+                                                                     @RequestHeader(name = "scripts",required = false) Set<String> scripts
+                                                                     ) {
         Page<ScriptDao> dao = service.fetchAll(page,size);
 
 

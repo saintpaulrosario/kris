@@ -21,10 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
@@ -86,7 +83,9 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<WordDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                   @RequestParam(defaultValue = "10") Integer size) {
+                                                                   @RequestParam(defaultValue = "10") Integer size,
+                                                                   @RequestHeader(name = "scripts",required = false) Set<String> scripts
+                                                                   ) {
         Page<WordDao> results = service.fetchAll(page, size);
         List<WordDao> dao = results.getContent();
 

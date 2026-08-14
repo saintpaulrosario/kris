@@ -61,7 +61,8 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
-            Integer size
+            Integer size,
+            Set<String> scrips
     );
 
     public abstract ResponseEntity<ApiResult<PagedModel<T>>> fetchAllTexts(
