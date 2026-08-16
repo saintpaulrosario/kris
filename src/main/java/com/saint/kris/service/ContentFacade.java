@@ -8,10 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 
 @Service
@@ -29,5 +26,16 @@ public abstract class ContentFacade<T extends Text, E extends Content,D extends 
     public abstract Page<D> fetchAll(Integer page, Integer size);
     public  abstract Optional<E> fetchOrdinalAndScript(Integer ordinal , Integer script);
 
-    public abstract Collection<ContentDao> fetchAllByTextAndLanguages(UUID sku, List<UUID> languages);
+
+    public abstract Collection<D> fetch(Collection<UUID> identifiers);
+
+    public abstract Collection<D> fetch(Collection<UUID> identifiers, Set<UUID> languages);
+
+    public abstract Collection<D> fetchBySkuAndScripts(Collection<UUID> identifiers, Set<UUID> scripts);
+
+    public abstract Collection<D> fetchBySkuAndLanguages(Collection<UUID> identifiers, Set<UUID> languages);
+
+    public abstract Collection<D> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages);
+
+    public abstract Collection<D> fetchAll();
 }

@@ -11,19 +11,15 @@ import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import jakarta.persistence.criteria.Join;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
 import org.springframework.data.domain.*;
-import org.springframework.data.domain.Example;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -82,40 +78,22 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     public ResponseEntity<ApiResult<PagedModel<TranslationDto>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") Integer page,
-            @RequestParam(defaultValue = "100") Integer size,
-            @RequestHeader(name = "scripts",required = false) List<String> scripts
+            @RequestParam(defaultValue = "100") Integer size
     ) {
-        Page<Translation>  results;
-        if(!ObjectUtils.isEmpty(scripts)){
-            List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
-            Specification<Translation> specification = (root, query, cb) -> {
-                query.distinct(true);
-                Join<Translation, TranslationText> text =
-                        root.join(Translation_.texts);
+        Page<TranslationDao> dao = translationService.fetchAll(page, size);
 
-                Join<TranslationText, Script> script =
-                        text.join(TranslationText_.script);
-
-                return script.get(Script_.sku).in(ids);
-            };
-
-             results = translationService.fetchAll(page,size,specification);
-        }else{
-            results = translationService.fetchAll(page,size);
-        }
-
-        List<TranslationDto> dtos = modelMapper.map(
-                results.getContent(),
-                new TypeToken<Collection<TranslationDto>>() {}.getType()
+        List<TranslationDto> dto = getObjectMapper().convertValue(
+                dao.getContent(),
+                new TypeReference<>() {
+                }
         );
 
-
-        for(TranslationDto dto: dtos){
-            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
-            dto.getTexts().forEach(x-> x.setUrls(Set.of(getTranslationUrl(x.getSku()),getWordUrl(x.getSku()))));
+        for(TranslationDto item: dto){
+            item.setUrls(Set.of(getTranslationUrl(item.getSku()),getWordUrl(item.getSku())));
+            item.getTexts().forEach(x-> x.setUrls(Set.of(getTranslationUrl(x.getSku()),getWordUrl(x.getSku()))));
         }
 
-        Page<TranslationDto> pages = new PageImpl<>(dtos);
+        Page<TranslationDto> pages = new PageImpl<>(dto);
         PagedModel<TranslationDto> pagedModel = new PagedModel<>(pages);
 
         ApiResult<PagedModel<TranslationDto>> apiResult = ApiResult.<PagedModel<TranslationDto>>builder()
@@ -126,20 +104,6 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
     }
 
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<TranslationTextDto>>> fetchAllTexts(Integer page, Integer size) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllContents(Integer page, Integer size) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllPayloads(Integer page, Integer size) {
-        return null;
-    }
 
     @GetMapping("{sku}")
     @Override
@@ -161,7 +125,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @GetMapping("/text/{sku}")
+    @GetMapping("text/{sku}")
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku){
         TranslationTextDao dao = textService.fetch(sku).orElseThrow();
 
@@ -180,8 +144,13 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+        return null;
+    }
 
-    @GetMapping("/content/{sku}")
+
+    @GetMapping("content/{sku}")
     public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
 
         TranslationContentDao dao = contentService.fetch(sku).orElseThrow();
@@ -195,7 +164,12 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         return ResponseEntity.ok(apiResult);
     }
 
-    @GetMapping("/payload/{sku}")
+    @Override
+    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
+    @GetMapping("payload/{sku}")
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
 
         TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
@@ -209,6 +183,12 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
         return ResponseEntity.ok(apiResult);
     }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+        return null;
+    }
+
 
     @Override
     public ResponseEntity<ApiResult<Collection<TranslationDto>>> update(DocumentRequest request) {

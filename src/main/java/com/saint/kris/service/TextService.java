@@ -9,10 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -63,6 +60,16 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
     @Override
     public Collection<TextDao> fetchAllByWordAndScripts(UUID sku, List<UUID> scripts) {
         return repository.findAllProjectedByWord_skuAndScript_SkuIn(sku,scripts);
+    }
+
+    @Override
+    public Collection<TextDao> fetch(Collection<UUID> skus, Set<UUID> scripts) {
+        return repository.findAllProjectedBySkuInAndScript_skuIn(skus,scripts);
+    }
+
+    @Override
+    public Collection<TextDao> fetch(Collection<UUID> skus) {
+        return repository.findAllProjectedBySkuIn(skus);
     }
 
     public Collection<TextDao> fetchAllByWord(UUID sku) {

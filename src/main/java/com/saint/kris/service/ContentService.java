@@ -13,10 +13,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @RequiredArgsConstructor
 @Service
@@ -62,8 +59,33 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     }
 
     @Override
-    public Collection<ContentDao> fetchAllByTextAndLanguages(UUID sku, List<UUID> languages) {
-        return repository.findAllProjectedByText_SkuAndLanguages_SkuIn(sku,languages);
+    public Collection<ContentDao> fetch(Collection<UUID> identifiers) {
+        return repository.findAllProjectedBySkuIn(identifiers);
+    }
+
+    @Override
+    public Collection<ContentDao> fetch(Collection<UUID> identifiers, Set<UUID> languages) {
+        return repository.findAllProjectedBySkuInAndLanguages_skuIn(identifiers,languages);
+    }
+
+    @Override
+    public Collection<ContentDao> fetchBySkuAndScripts(Collection<UUID> identifiers, Set<UUID> scripts) {
+        return repository.findAllProjectedBySkuInAndText_ScriptSkuIn(identifiers,scripts);
+    }
+
+    @Override
+    public Collection<ContentDao> fetchBySkuAndLanguages(Collection<UUID> identifiers, Set<UUID> languages) {
+        return repository.findAllProjectedBySkuInAndLanguages_skuIn(identifiers,languages);
+    }
+
+    @Override
+    public Collection<ContentDao> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
+        return repository.findAllProjectedBySkuInAndLanguages_skuInAndText_ScriptIn(identifiers,languages,scripts);
+    }
+
+    @Override
+    public Collection<ContentDao> fetchAll() {
+        return repository.findAllProjectedBy();
     }
 
     @Override

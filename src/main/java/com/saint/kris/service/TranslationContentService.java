@@ -88,8 +88,32 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     }
 
     @Override
-    public Collection<ContentDao> fetchAllByTextAndLanguages(UUID sku, List<UUID> languages) {
+    public Collection<TranslationContentDao> fetch(Collection<UUID> identifiers) {
         return List.of();
     }
 
+    @Override
+    public Collection<TranslationContentDao> fetch(Collection<UUID> identifiers, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<TranslationContentDao> fetchBySkuAndScripts(Collection<UUID> identifiers, Set<UUID> scripts) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<TranslationContentDao> fetchBySkuAndLanguages(Collection<UUID> identifiers, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<TranslationContentDao> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<TranslationContentDao> fetchAll() {
+        return List.of();
+    }
 }
