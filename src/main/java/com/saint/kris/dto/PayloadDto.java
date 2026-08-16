@@ -14,6 +14,8 @@ import java.util.Collection;
 @NoArgsConstructor
 public class PayloadDto extends IdentifierDto {
     private String value;
+    private IdentifierDto script;
+    private IdentifierDto content;
     private Collection<IdentifierDto> dialects;
     private Collection<IdentifierDto> sounds;
 }
