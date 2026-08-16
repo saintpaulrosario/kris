@@ -79,7 +79,7 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
     }
 
     @Override
-    public Page<Language> fetchAll(Integer page, Integer size) {
+    public Page<LanguageDao> fetchAll(Integer page, Integer size) {
         return null;
     }
 

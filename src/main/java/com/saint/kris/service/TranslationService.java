@@ -54,14 +54,14 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
     }
 
     @Override
-    public Page<Translation> fetchAll(Integer page, Integer size) {
+    public Page<TranslationDao> fetchAll(Integer page, Integer size) {
 
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
-        return repository.findAll(pageable);
+        return repository.findAllProjectedBy(pageable);
     }
 
     @Override

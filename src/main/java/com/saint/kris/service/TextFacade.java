@@ -6,10 +6,7 @@ import com.saint.kris.entity.*;
 import org.springframework.data.domain.Example;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public abstract class TextFacade<W extends Word, E extends Text ,D extends TextDao> {
 
@@ -25,4 +22,8 @@ public abstract class TextFacade<W extends Word, E extends Text ,D extends TextD
     public abstract Collection<IdentifierDao> findAllProjectedBy(Example<E> example);
 
     public abstract Collection<D> fetchAllByWordAndScripts(UUID sku, List<UUID> scripts);
+
+    public abstract Collection<D> fetch(Collection<UUID> skus, Set<UUID> scripts);
+
+    public abstract Collection<TextDao> fetch(Collection<UUID> skus);
 }

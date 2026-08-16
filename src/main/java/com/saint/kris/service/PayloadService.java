@@ -8,10 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -60,22 +57,89 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByContentLanguageAndDialects(UUID content, UUID language, List<UUID> dialects) {
-        return repository.findAllByContent_SkuAndContent_Languages_SkuAndDialects_SkuIn(content,language,dialects);
+    public Collection<PayloadDao> fetch(Collection<UUID> identifiers) {
+        return repository.findAllProjectedBySkuIn(identifiers);
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByContentLanguage(UUID content, UUID language) {
-        return repository.findAllByContent_SkuAndContent_Languages_SkuIs(content,language);
+    public Collection<PayloadDao> fetch(Collection<UUID> identifiers, Set<UUID> dialects) {
+        return repository.findAllProjectedBySkuInAndDialects_skuIn(identifiers,dialects);
     }
 
-
-    public Collection<PayloadDao> findAllByWord(UUID sku) {
-        return repository.findAllProjectedByContent_text_word(sku);
+    @Override
+    public Collection<PayloadDao> fetchAll() {
+        return repository.findAllProjectedBy();
     }
 
-
-    public Collection<PayloadDao> findAllByContent(UUID sku) {
-        return repository.findAllProjectedByContent_sku(sku);
+    @Override
+    public Collection<PayloadDao> fetchAllByIdentifiersScriptsSkus(Collection<UUID> identifiers, Set<UUID> scripts) {
+        //return repository.fetchAllProjectedBySkuInAndContent
+        return List.of();
     }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByIdentifiersAndDialectsSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByIdentifiersAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByScripts(Set<UUID> scripts) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByLanguages(Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByDialects(Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByScriptsAndLanguages(Set<UUID> scripts, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByScriptsAndDialects(Set<UUID> scripts, Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByLanguagesAndDialects(Set<UUID> languages, Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByIdentifiersLanguagesAndDialects(Collection<UUID> identifiers, Set<UUID> languages, Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+        return List.of();
+    }
+
 }

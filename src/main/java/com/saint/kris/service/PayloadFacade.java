@@ -6,10 +6,7 @@ import com.saint.kris.entity.*;
 import org.springframework.data.domain.Example;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 
 public abstract class PayloadFacade<T extends Text,C extends Content,E extends Payload,D extends PayloadDao> {
@@ -29,7 +26,37 @@ public abstract class PayloadFacade<T extends Text,C extends Content,E extends P
 
     public abstract Collection<IdentifierDao> fetchAll(Example<E> of);
 
-    public abstract Collection<D> fetchAllByContentLanguageAndDialects(UUID content, UUID language, List<UUID> dialects);
+    public abstract Collection<D> fetch(Collection<UUID> identifiers);
 
-    public abstract Collection<PayloadDao> fetchAllByContentLanguage(UUID content, UUID language);
+    public abstract Collection<D> fetch(Collection<UUID> identifiers, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAll();
+
+    public abstract Collection<PayloadDao> fetchAllByIdentifiersScriptsSkus(Collection<UUID> identifiers, Set<UUID> scripts);
+
+    public abstract Collection<PayloadDao> fetchAllByIdentifiersAndDialectsSkus(Collection<UUID> identifiers, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByIdentifiersAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByScripts(Set<UUID> scripts);
+
+    public abstract Collection<PayloadDao> fetchAllByLanguages(Set<UUID> languages);
+
+    public  abstract Collection<PayloadDao> fetchAllByDialects(Set<UUID> dialects);
+
+    public  abstract Collection<PayloadDao> fetchAllByScriptsAndLanguages(Set<UUID> scripts, Set<UUID> languages);
+
+    public abstract Collection<PayloadDao> fetchAllByScriptsAndDialects(Set<UUID> scripts, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByLanguagesAndDialects(Set<UUID> languages, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByIdentifiersLanguagesAndDialects(Collection<UUID> identifiers, Set<UUID> languages, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects);
+
+    public abstract Collection<PayloadDao> fetchAllByIdentifiersScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages);
+
+    public abstract Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects);
 }

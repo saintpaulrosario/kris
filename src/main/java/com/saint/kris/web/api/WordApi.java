@@ -2,7 +2,10 @@ package com.saint.kris.web.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dto.ContentDto;
 import com.saint.kris.dto.IdentifierDto;
+import com.saint.kris.dto.PayloadDto;
+import com.saint.kris.dto.TextDto;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.web.request.ColumRequest;
@@ -61,30 +64,21 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
-            Integer size,
-            List<String> scrips
-    );
-
-    public abstract ResponseEntity<ApiResult<PagedModel<T>>> fetchAllTexts(
-            Integer page,
-            Integer size
-    );
-
-    public abstract ResponseEntity<ApiResult<PagedModel<C>>> fetchAllContents(
-            Integer page,
-            Integer size
-    );
-
-    public abstract ResponseEntity<ApiResult<PagedModel<C>>> fetchAllPayloads(
-            Integer page,
             Integer size
     );
 
   public abstract   ResponseEntity<ApiResult<T>> fetchText(UUID sku);
 
+    public abstract ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> identifiers, Set<UUID> scripts);
+
     public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
 
+    public abstract ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus,Set<UUID> Script, Set<UUID> languages);
+
     public abstract ResponseEntity<ApiResult<P>> fetchPayload(UUID sku);
+
+    public abstract ResponseEntity<ApiResult<Collection<P>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts,
+                                                                           Set<UUID> languages, Set<UUID> dialects);
 
     public abstract ResponseEntity<ApiResult<Collection<W>>> update(DocumentRequest request);
 

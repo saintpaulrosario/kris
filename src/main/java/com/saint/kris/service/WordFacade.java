@@ -40,5 +40,5 @@ public abstract class WordFacade<E,D> {
 
     public abstract E addImage(Integer ordinal,Integer image);
 
-    public abstract Page<E> fetchAll(Integer page, Integer size);
+    public abstract Page<D> fetchAll(Integer page, Integer size);
 }

@@ -46,13 +46,13 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     }
 
     @Override
-    public Page<Script> fetchAll(Integer page, Integer size) {
+    public Page<ScriptDao> fetchAll(Integer page, Integer size) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
-        return repository.findAll(pageable);
+        return repository.findAllProjectedBy(pageable);
     }
 
     @Override

@@ -27,6 +27,8 @@ public  class Payload extends Identifier {
     @JoinColumn(name = "content_id", nullable = false)
     private Content content;
 
+
+
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "payload_dialect",

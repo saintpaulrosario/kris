@@ -1,6 +1,5 @@
 package com.saint.kris.web.controller;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
@@ -102,8 +101,7 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<DialectDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                      @RequestParam(defaultValue = "10") Integer size,
-                                                                      @RequestHeader(name = "scripts", required = false) List<String> scripts
+                                                                      @RequestParam(defaultValue = "10") Integer size
                                                                       ) {
         Page<Dialect> dao = service.fetchAll(page,size, null);
 
@@ -132,22 +130,6 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @GetMapping("text")
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<TranslationTextDto>>> fetchAllTexts(Integer page, Integer size) {
-        return null;
-    }
-
-    @GetMapping("content")
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllContents(Integer page, Integer size) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<TranslationContentDto>>> fetchAllPayloads(Integer page, Integer size) {
-        return null;
-    }
 
     @GetMapping("text/{sku}")
     @Override
@@ -166,6 +148,12 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return ResponseEntity.ok(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+        return null;
+    }
+
+
     @GetMapping("content/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
@@ -180,6 +168,12 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return ResponseEntity.ok(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
+
     @GetMapping("payload/{sku}")
     @Override
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
@@ -193,6 +187,12 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
 
         return ResponseEntity.ok(apiResult);
     }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+        return null;
+    }
+
 
     @Override
     @PutMapping("language")

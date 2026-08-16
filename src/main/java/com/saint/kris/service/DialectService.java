@@ -46,7 +46,7 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public Page<Dialect> fetchAll(Integer page, Integer size) {
+    public Page<DialectDao> fetchAll(Integer page, Integer size) {
         return null;
     }
 
