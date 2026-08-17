@@ -20,11 +20,6 @@ import java.util.UUID;
 @NoArgsConstructor
 public class Script extends Word {
 
-    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<TranslationText> texts = new ArrayList<>();
-
     @ManyToMany(mappedBy = "scripts", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     private Collection<Language> languages = new ArrayList<>();

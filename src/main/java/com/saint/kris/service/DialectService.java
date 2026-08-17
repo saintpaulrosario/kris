@@ -13,6 +13,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -47,7 +48,12 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
 
     @Override
     public Page<DialectDao> fetchAll(Integer page, Integer size) {
-        return null;
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return repository.findAllProjectedBy(pageable);
     }
 
     @Override
@@ -71,15 +77,16 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public Page<Dialect> fetchAll(Integer page, Integer size, Specification<Dialect> specification) {
+    public Page<DialectDao> fetchAll(Integer page, Integer size, List<UUID> scripts) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<Dialect> result = repository.findAll(pageable);
+        Page<DialectDao> result = repository.findAllProjectedByTexts_Script_SkuIn(pageable,scripts);
 
         return result;
     }
+
 }

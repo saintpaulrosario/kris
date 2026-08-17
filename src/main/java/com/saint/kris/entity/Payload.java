@@ -45,8 +45,4 @@ public  class Payload extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Sound> sounds = new ArrayList<>();
-
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "script_id")
-    private Script script;
 }

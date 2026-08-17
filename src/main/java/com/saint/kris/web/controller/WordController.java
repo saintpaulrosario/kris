@@ -80,10 +80,21 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<WordDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                   @RequestParam(defaultValue = "10") Integer size
+                                                                   @RequestParam(defaultValue = "10") Integer size,
+                                                                   @RequestHeader(required = false,name = "scripts") List<String> scripts
                                                                    ) {
-        Page<Word> results = service.fetchAll(page, size, null);
-        List<Word> dao = results.getContent();
+
+        size = size < 1? 50: size;
+
+        Page<WordDao> results;
+        if(!CollectionUtils.isEmpty(scripts)){
+            List<UUID> ids = scripts.stream().map(x-> UUID.fromString(x)).toList();
+             results = service.fetchAll(page,size,ids);
+        }else{
+             results = service.fetchAll(page,size);
+        }
+
+        List<WordDao> dao = results.getContent();
 
         List<WordDto> dto = getObjectMapper().convertValue(
                 dao,

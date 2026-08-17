@@ -7,7 +7,6 @@ import java.util.List;
 
 public interface PayloadDao extends IdentifierDao {
     String getValue();
-    IdentifierDao getScript();
     IdentifierDao getContent();
     //IdentifierDao getRoot();
     Collection<IdentifierDao> getDialects();
