@@ -31,8 +31,6 @@ public abstract class WordFacade<E,D> {
     public abstract E add(
             Integer ordinal,
             Integer script,
-            Integer language,
-            Integer dialect,
             String payload
     );
 

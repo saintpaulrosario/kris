@@ -25,7 +25,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
 
 
     @Override
-    public TranslationPayload add(TranslationContent content, Integer dialect, String value) {
+    public TranslationPayload add(TranslationContent content, String value) {
 
         TranslationPayload payload = fetchByValueAndContent(content,value).orElse(TranslationPayload
                 .builder()
@@ -33,12 +33,6 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
                         .content(content)
                         .value(value)
                 .build());
-
-        Dialect dialectEntity = ObjectUtils.isEmpty(dialect)? null: services.getDialectService().fetchEntity(dialect).orElseThrow();
-
-        if(!ObjectUtils.isEmpty(dialect) && !payload.getDialects().contains(dialectEntity)){
-            payload.getDialects().add(dialectEntity);
-        }
 
         payload = repository.save(payload);
         return payload;

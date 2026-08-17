@@ -45,9 +45,9 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
        Collection<WordModel> models = getModels(request);
         Collection<Definition>  results = new ArrayList<>();
         for(WordModel model: models){
-            Definition result = service.add(model.getOrdinal(),model.getScript(),
-                    model.getLanguage(),model.getDialect(),model.getText());
-            results.add(result);
+//            Definition result = service.add(model.getOrdinal(),model.getScript(),
+//                    model.getLanguage(),model.getDialect(),model.getText());
+            results.add(null);
         }
 
         List<IdentifierDto> responses = modelMapper.map(

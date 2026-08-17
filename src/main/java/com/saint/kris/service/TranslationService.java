@@ -26,12 +26,12 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
 
 
     @Override
-    public Translation add(Integer ordinal, Integer script, Integer language, Integer dialect, String payload) {
+    public Translation add(Integer ordinal, Integer script, String payload) {
         // validate langiage and dialect nullabiliy
         Translation entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Translation.builder()
                 .ordinal(ordinal).build()));
 
-        services.getTranslationTextService().add(entity,script, language,dialect,payload);
+        services.getTextService().add(entity,script,payload);
         return entity;
     }
 

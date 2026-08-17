@@ -96,21 +96,12 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     }
 
     @Override
-    public Content add(Text text, Integer language, Integer dialect, String payload) {
-        Content content = fetchByText(text).orElse(Content.builder()
+    public Content add(Text text, String payload) {
+        Content content = fetchByText(text).orElseGet(()-> repository.save(Content.builder()
                         .ordinal(text.getOrdinal())
                         .text(text)
-                .build());
-
-        Language languageEntity = ObjectUtils.isEmpty(language)? null: services.getLanguageService().fetchEntity(language).orElseThrow();
-
-        if((ObjectUtils.isEmpty(language) || content.getLanguages().contains(languageEntity))){
-            content.getLanguages().add(languageEntity);
-        }
-        content =  repository.save(content);
-
-        services.getPayloadService().add(content,dialect,payload);
-
+                .build()));
+        services.getPayloadService().add(content,payload);
         return content;
     }
 

@@ -18,21 +18,14 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     private final BaseService services;
 
     @Override
-    public Payload add(Content content, Integer dialect, String value) {
+    public Payload add(Content content,String value) {
        Payload payload = repository.findByValueAndContent(value,content)
-               .orElse(Payload.builder()
+               .orElseGet(()-> repository.save(Payload.builder()
                        .ordinal(content.getOrdinal())
                        .content(content)
                        .value(value)
-                       .build());
+                       .build()));
 
-
-        Dialect dialectEntity = ObjectUtils.isEmpty(dialect)? null: services.getDialectService().fetchEntity(dialect).orElseThrow();
-
-        if(!ObjectUtils.isEmpty(dialect) && !payload.getDialects().contains(dialectEntity)){
-            payload.getDialects().add(dialectEntity);
-        }
-        payload = repository.save(payload);
         return payload;
     }
 

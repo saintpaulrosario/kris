@@ -62,12 +62,12 @@ public class DefinitionService extends  WordFacade<Definition, DefinitionDao> {
     }
 
     @Override
-    public Definition add(Integer ordinal, Integer script, Integer language, Integer dialect, String payload) {
+    public Definition add(Integer ordinal, Integer script, String payload) {
         Definition definition = fetchEntity(ordinal).orElseGet(()-> repository.save(Definition
                 .builder()
                         .ordinal(ordinal)
                 .build()));
-         services.getTextService().add(definition,script,language,dialect,payload);
+         services.getTextService().add(definition,script,payload);
         return definition;
     }
 
