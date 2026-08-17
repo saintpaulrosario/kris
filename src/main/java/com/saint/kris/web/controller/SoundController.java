@@ -3,22 +3,18 @@ package com.saint.kris.web.controller;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
-import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.dto.SoundDto;
 import com.saint.kris.entity.Sound;
-import com.saint.kris.service.MediumFacade;
 import com.saint.kris.service.SoundService;
 import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
-import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -41,7 +37,7 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
 

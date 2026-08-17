@@ -29,7 +29,7 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
         Dialect entity =  fetchEntity(ordinal).orElseGet(()-> repository.save(Dialect.builder()
                         .ordinal(ordinal)
                 .build()));
-        services.getTextService().add(entity,script, payload);
+        services.getTranslationTextService().add(entity,script, payload);
         return entity;
     }
 

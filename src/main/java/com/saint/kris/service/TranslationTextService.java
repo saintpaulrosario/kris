@@ -35,7 +35,6 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
                 .build()));
 
         contentService.add(text,payload);
-
         return text;
     }
 

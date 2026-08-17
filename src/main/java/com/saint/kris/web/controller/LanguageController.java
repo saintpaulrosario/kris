@@ -6,6 +6,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Language;
+import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
@@ -47,11 +48,12 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
-        Collection<WordModel> models = getModels(request);
+        Collection<WordModel> models = getReferenceModels(request);
         Collection<Language> results = new ArrayList<>();
         for(var model: models){
-            //Language language = service.add(model.getOrdinal(),model.getScript(),model.getLanguage(), model.getDialect(),model.getText());
-            results.add(null);
+            WordMetadata meta = model.getWord();
+            Language language = service.add(meta.getOrdinal(),meta.getScript(),meta.getText());
+            results.add(language);
         }
 
         Collection<IdentifierDto> responses = modelMapper.map(
@@ -197,7 +199,7 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
 
     @PutMapping("script")
     public ResponseEntity<ApiResult<Collection<LanguageDto>>> update(@RequestBody DocumentRequest request){
-        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
         Collection<Language> results = new ArrayList<>();
         for(Row row: sheet){
             if(!isRowEmpty(row)){

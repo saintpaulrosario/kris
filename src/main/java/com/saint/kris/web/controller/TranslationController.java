@@ -6,6 +6,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
@@ -53,8 +54,9 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         Collection<WordModel> models = getModels(request);
         Collection<Translation> results = new ArrayList<>();
         for(WordModel model: models){
-           //Translation word =  translationService.add(model.getOrdinal(), model.getScript(), model.getLanguage(),model.getDialect(), model.getText());
-           results.add(null);
+            WordMetadata word = model.getWord();
+           Translation translation =  translationService.add(word.getOrdinal(), word.getScript(), word.getText());
+           results.add(translation);
         }
 
         Collection<IdentifierDto> responses = modelMapper.map(
@@ -208,7 +210,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     @PostMapping("image")
     public ResponseEntity<ApiResult<Collection<TranslationDto>>> addImage(@RequestBody DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Translation> results = new ArrayList<>();
         for(Row row: sheet){
@@ -240,7 +242,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     @PostMapping("payload/sound")
     public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> addSound(DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<TranslationPayload> results = new ArrayList<>();
         for(Row row: sheet){

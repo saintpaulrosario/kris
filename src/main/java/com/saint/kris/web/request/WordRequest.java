@@ -4,14 +4,14 @@ import lombok.Data;
 
 @Data
 public class WordRequest {
-    private String sheetName;
-    private Integer sheetIndex;
+    private String name;
+    private Integer index;
     private Integer version;
     private Integer row;
     private Integer ordinal;
     private Integer script;
     private Integer language;
     private Integer dialect;
-    private Integer payload;
+    private Integer text;
     private Integer rank;
 }

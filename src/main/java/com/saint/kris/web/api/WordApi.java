@@ -5,7 +5,6 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dto.ContentDto;
 import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.dto.TextDto;
-import com.saint.kris.entity.Word;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
@@ -88,9 +87,9 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public abstract ResponseEntity<ApiResult<Collection<P>>> addSound(@Parameter DocumentRequest request);
 
    public Collection<WordModel> getModels(DocumentRequest request){
-       Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+       Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
        Collection<WordModel> results = new ArrayList<>();
-       WordRequest word = request.getReference();
+       WordRequest word = request.getSheet();
        Map<String,Integer> conversion = null;
        NumberSystem system = null;
        if(!ObjectUtils.isEmpty(request.getConverter())){
@@ -101,8 +100,9 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
            if(!isRowEmpty(row)){
                Integer rowNum = getNumeric(row, word.getRow(),conversion,system);
                Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
-               String text =  getText(row, word.getPayload());
                Integer script = getNumeric(row, word.getScript(),conversion,system);
+               String text =  getText(row, word.getText());
+
 
                WordMetadata meta = WordMetadata.builder()
                        .row(rowNum)
@@ -122,7 +122,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
    }
 
     public Collection<WordModel> getReferenceModels(DocumentRequest request){
-        Sheet referenceSheet = getByName(request.getReference().getSheetName(), request.getScript(), request.getVersion());
+        Sheet referenceSheet = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
         Collection<WordModel> results = new ArrayList<>();
         WordRequest word = request.getReference();
         Map<String,Integer> conversion = null;
@@ -137,7 +137,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
                 Integer dialect =  ObjectUtils.isEmpty(word.getDialect())? null: getNumeric(row, word.getDialect(),conversion,system);
                 Integer language =  ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
-                String text =  ObjectUtils.isEmpty(word.getPayload()) ? null: getText(row, word.getPayload());
+                String text =  ObjectUtils.isEmpty(word.getText()) ? null: getText(row, word.getText());
 
                 WordMetadata meta = WordMetadata.builder()
                         .row(rowNum)
@@ -167,7 +167,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public Collection<WordMetadata> getRow(Integer refRow, Integer refOrdinal, DocumentRequest request,
                                   Map<String, Integer> conversion, NumberSystem system){
 
-        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
         WordRequest word = request.getSheet();
         Collection<WordMetadata> results = new ArrayList<>();
 
@@ -177,17 +177,15 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
                 if(rowNum.equals(refRow) && ordinal.equals(refOrdinal)){
 
-                    Integer dialect =  ObjectUtils.isEmpty(word.getDialect())? null: getNumeric(row, word.getDialect(),conversion,system);
-                    Integer language =  ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
-                    String text =  ObjectUtils.isEmpty(word.getPayload()) ? null: getText(row, word.getPayload());
+                    Integer script =  ObjectUtils.isEmpty(word.getScript()) ? null: getNumeric(row, word.getScript(),conversion,system);
+                    String text =  ObjectUtils.isEmpty(word.getText()) ? null: getText(row, word.getText());
 
 
                     WordMetadata meta = WordMetadata.builder()
                             .row(rowNum)
                             .ordinal(ordinal)
-                            .dialect(dialect)
+                            .script(script)
                             .text(text)
-                            .language(language)
                             .build();
 
                     results.add(meta);
