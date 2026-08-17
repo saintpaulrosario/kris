@@ -7,6 +7,7 @@ import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.dto.TextDto;
 import com.saint.kris.entity.Word;
 import com.saint.kris.model.NumberSystem;
+import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.request.WordRequest;
@@ -103,6 +104,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                Integer refOrdinal = getNumeric(row, reference.getOrdinal(),conversion,system);
                Integer dialect = getNumeric(row, reference.getDialect(),conversion,system);
                Integer language = getNumeric(row, reference.getLanguage(),conversion,system);
+               String text =  getText(row, word.getPayload());
 
                Collection<Row> sheetRow = getRow(rowNum, refOrdinal, request,conversion,system);
 
@@ -111,7 +113,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                    String text =  getText(sr, word.getPayload());
                    Integer script = getNumeric(row, word.getScript(),conversion,system);
 
-                   WordModel model = WordModel.builder()
+                   WordMetadata model = WordMetadata.builder()
                            .row(rowNum)
                            .ordinal(ordinal)
                            .script(script)

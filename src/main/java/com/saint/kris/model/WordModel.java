@@ -6,11 +6,6 @@ import lombok.Data;
 @Data
 @Builder
 public class WordModel {
-    private Integer row;
-    private Integer ordinal;
-    private Integer rank;
-    private Integer script;
-    private Integer language;
-    private Integer dialect;
-    private String text;
+   private WordMetadata word;
+   private WordMetadata reference;
 }
