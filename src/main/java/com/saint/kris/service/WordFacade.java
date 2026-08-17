@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -24,7 +25,7 @@ public abstract class WordFacade<E,D> {
 
     public abstract Optional<E> fetchEntity(UUID sku);
 
-    public abstract Page<E> fetchAll(Integer page, Integer size, Specification<E> specification);
+    public abstract Page<D> fetchAll(Integer page, Integer size, List<UUID> scripts);
 
     @Transactional
     public abstract E add(

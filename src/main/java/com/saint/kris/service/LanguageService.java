@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguageDao;
+import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.LanguageRepository;
@@ -13,6 +14,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -54,14 +56,14 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
     }
 
     @Override
-    public Page<Language> fetchAll(Integer page, Integer size, Specification<Language> specification) {
+    public Page<LanguageDao> fetchAll(Integer page, Integer size, List<UUID> scripts) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<Language> result = repository.findAll(pageable);
+        Page<LanguageDao> result = repository.findAllProjectedByTexts_Script_SkuIn(pageable,scripts);
 
         return result;
     }
@@ -80,7 +82,12 @@ public class LanguageService extends WordFacade<Language, LanguageDao>{
 
     @Override
     public Page<LanguageDao> fetchAll(Integer page, Integer size) {
-        return null;
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+        return repository.findAllProjectedBy(pageable);
     }
 
 }

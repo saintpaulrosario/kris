@@ -11,12 +11,18 @@ import java.util.Collection;
 
 @Getter
 @Setter
+@Table(name = "word")
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @SuperBuilder
 @NoArgsConstructor
-public abstract class Word extends Identifier {
+public  class Word extends Identifier {
 
+
+    @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @Builder.Default
+    @JsonManagedReference
+    private Collection<Text> texts = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "word_image",

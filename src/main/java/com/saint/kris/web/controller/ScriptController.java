@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
@@ -97,14 +98,16 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<ScriptDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                     @RequestParam(defaultValue = "10") Integer size
+                                                                     @RequestParam(defaultValue = "10") Integer size,
+                                                                     @RequestHeader(required = false,name = "scripts") List<String> scripts
                                                                      ) {
         Page<ScriptDao> dao = service.fetchAll(page,size);
 
 
-        List<ScriptDto> dto = modelMapper.map(
+        List<ScriptDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),
-                new TypeToken<Collection<ScriptDto>>() {}.getType()
+                new TypeReference<>() {
+                }
         );
 
         for(ScriptDto item: dto){

@@ -20,6 +20,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -78,9 +79,18 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     public ResponseEntity<ApiResult<PagedModel<TranslationDto>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") Integer page,
-            @RequestParam(defaultValue = "100") Integer size
+            @RequestParam(defaultValue = "100") Integer size,
+            @RequestParam(required = false,name = "scripts") List<String> scripts
     ) {
-        Page<TranslationDao> dao = translationService.fetchAll(page, size);
+        size = size < 1? 50:size;
+        Page<TranslationDao> dao;
+        if(!CollectionUtils.isEmpty(scripts)){
+                List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
+             dao = translationService.fetchAll(page, size,ids);
+        }else{
+            dao = translationService.fetchAll(page, size);
+        }
+
 
         List<TranslationDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),

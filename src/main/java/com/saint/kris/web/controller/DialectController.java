@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
@@ -101,13 +102,15 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<DialectDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
-                                                                      @RequestParam(defaultValue = "10") Integer size
+                                                                      @RequestParam(defaultValue = "10") Integer size,
+                                                                      @RequestHeader(required = false,name = "scripts") List<String> scripts
                                                                       ) {
-        Page<Dialect> dao = service.fetchAll(page,size, null);
+        Page<DialectDao> dao = service.fetchAll(page,size);
 
-        List<DialectDto> dto = modelMapper.map(
+        List<DialectDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),
-                new TypeToken<Collection<DialectDto>>() {}.getType()
+                new TypeReference<>() {
+                }
         );
 
 //        for(DialectDto dto: dtos){

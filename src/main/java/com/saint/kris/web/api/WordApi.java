@@ -26,6 +26,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.util.*;
 
@@ -64,7 +65,8 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
-            Integer size
+            Integer size,
+           List<String> scripts
     );
 
   public abstract   ResponseEntity<ApiResult<T>> fetchText(UUID sku);

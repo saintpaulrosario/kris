@@ -33,5 +33,4 @@ public class Text extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Content> contents = new ArrayList<>();
-
 }
