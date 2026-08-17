@@ -53,8 +53,8 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         Collection<WordModel> models = getModels(request);
         Collection<Translation> results = new ArrayList<>();
         for(WordModel model: models){
-           Translation word =  translationService.add(model.getOrdinal(), model.getScript(), model.getLanguage(),model.getDialect(), model.getText());
-           results.add(word);
+           //Translation word =  translationService.add(model.getOrdinal(), model.getScript(), model.getLanguage(),model.getDialect(), model.getText());
+           results.add(null);
         }
 
         Collection<IdentifierDto> responses = modelMapper.map(

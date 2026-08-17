@@ -50,8 +50,8 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         Collection<WordModel> models = getModels(request);
         Collection<Language> results = new ArrayList<>();
         for(var model: models){
-            Language language = service.add(model.getOrdinal(),model.getScript(),model.getLanguage(), model.getDialect(),model.getText());
-            results.add(language);
+            //Language language = service.add(model.getOrdinal(),model.getScript(),model.getLanguage(), model.getDialect(),model.getText());
+            results.add(null);
         }
 
         Collection<IdentifierDto> responses = modelMapper.map(

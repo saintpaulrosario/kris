@@ -25,12 +25,12 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
 
     @Transactional
     @Override
-    public Script add(Integer ordinal, Integer script, Integer language, Integer dialect, String payload) {
+    public Script add(Integer ordinal, Integer script, String payload) {
         try {
             Script entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Script.builder()
                             .ordinal(ordinal)
                     .build()));
-            services.getTranslationTextService().add(entity,script,null,null,payload);
+            services.getTranslationTextService().add(entity,script,payload);
             return entity;
         } catch (Exception e) {
             throw new RuntimeException(e);

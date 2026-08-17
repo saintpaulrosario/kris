@@ -6,6 +6,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Script;
+import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.ScriptService;
 import com.saint.kris.service.TranslationContentService;
@@ -52,10 +53,10 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
         Collection<WordModel> models = getModels(request);
         Collection<Script> results = new ArrayList<>();
         for(var model: models){
-          Script script = service.add(model.getOrdinal(),model.getScript(),
-                  model.getLanguage(),
-                  model.getDialect(),
-                  model.getText());
+            WordMetadata wordMeta = model.getWord();
+
+          Script script = service.add(wordMeta.getOrdinal(),wordMeta.getScript(),
+                  wordMeta.getText());
           results.add(script);
         }
 

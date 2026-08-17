@@ -13,7 +13,7 @@ public abstract class PayloadFacade<T extends Text,C extends Content,E extends P
 
 
     @Transactional
-    public abstract E add(C content, Integer dialect, String value);
+    public abstract E add(C content,String value);
     public abstract Optional<E> fetchEntity(UUID sku);
     public abstract Collection<E> fetchEntity(Integer ordinal);
     public abstract Optional<D> fetch(UUID sku);

@@ -20,22 +20,13 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     private final DialectService dialectService;
 
     @Override
-    public TranslationContent add(TranslationText text, Integer language, Integer dialect, String payload) {
+    public TranslationContent add(TranslationText text, String payload) {
 
-       TranslationContent content = fetchByText(text)
-               .orElse(TranslationContent.builder()
-                               .ordinal(text.getOrdinal())
-                               .text(text)
-                       .build());
-
-        Language languageEntity = ObjectUtils.isEmpty(language)? null: languageService.fetchEntity(language).orElseThrow();
-
-       if(!ObjectUtils.isEmpty(languageEntity) && !content.getLanguages().contains(languageEntity)){
-           content.getLanguages().add(languageEntity);
-       }
-       content = repository.save(content);
-         translationPayloadService.add(content, dialect,payload);
-       return content;
+        return fetchByText(text)
+                .orElseGet(()-> repository.save(TranslationContent.builder()
+                                .ordinal(text.getOrdinal())
+                                .text(text)
+                        .build()));
     }
 
     @Override

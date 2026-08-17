@@ -88,57 +88,109 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public abstract ResponseEntity<ApiResult<Collection<P>>> addSound(@Parameter DocumentRequest request);
 
    public Collection<WordModel> getModels(DocumentRequest request){
-       Sheet referenceSheet = getByName(request.getReference().getSheetName(), request.getScript(), request.getVersion());
+       Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
        Collection<WordModel> results = new ArrayList<>();
        WordRequest word = request.getReference();
-       WordRequest reference = request.getSheet();
        Map<String,Integer> conversion = null;
        NumberSystem system = null;
        if(!ObjectUtils.isEmpty(request.getConverter())){
            conversion = getNumericalConverter().convert(request.getConverter());
            system = request.getConverter().getNumberSystem();
        }
-       for(Row row : referenceSheet){
+       for(Row row : sheet){
            if(!isRowEmpty(row)){
-               Integer rowNum = getNumeric(row, reference.getRow(),conversion,system);
-               Integer refOrdinal = getNumeric(row, reference.getOrdinal(),conversion,system);
-               Integer dialect = getNumeric(row, reference.getDialect(),conversion,system);
-               Integer language = getNumeric(row, reference.getLanguage(),conversion,system);
+               Integer rowNum = getNumeric(row, word.getRow(),conversion,system);
+               Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
                String text =  getText(row, word.getPayload());
+               Integer script = getNumeric(row, word.getScript(),conversion,system);
 
-               Collection<Row> sheetRow = getRow(rowNum, refOrdinal, request,conversion,system);
+               WordMetadata meta = WordMetadata.builder()
+                       .row(rowNum)
+                       .ordinal(ordinal)
+                       .script(script)
+                       .text(text)
+                       .build();
 
-               for(Row sr: sheetRow){
-                   Integer ordinal  = getNumeric(sr, word.getOrdinal(),conversion,system);
-                   String text =  getText(sr, word.getPayload());
-                   Integer script = getNumeric(row, word.getScript(),conversion,system);
+               WordModel model = WordModel.builder()
+                       .word(meta)
+                       .build();
 
-                   WordMetadata model = WordMetadata.builder()
-                           .row(rowNum)
-                           .ordinal(ordinal)
-                           .script(script)
-                           .language(language)
-                           .dialect(dialect)
-                           .text(text)
-                           .build();
-                   results.add(model);
-               }
+               results.add(model);
            }
        }
        return results;
    }
 
-    public Collection<Row> getRow(Integer refRow, Integer refOrdinal, DocumentRequest request, Map<String, Integer> conversion, NumberSystem system){
+    public Collection<WordModel> getReferenceModels(DocumentRequest request){
+        Sheet referenceSheet = getByName(request.getReference().getSheetName(), request.getScript(), request.getVersion());
+        Collection<WordModel> results = new ArrayList<>();
+        WordRequest word = request.getReference();
+        Map<String,Integer> conversion = null;
+        NumberSystem system = null;
+        if(!ObjectUtils.isEmpty(request.getConverter())){
+            conversion = getNumericalConverter().convert(request.getConverter());
+            system = request.getConverter().getNumberSystem();
+        }
+        for(Row row : referenceSheet){
+            if(!isRowEmpty(row)){
+                Integer rowNum = getNumeric(row, word.getRow(),conversion,system);
+                Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
+                Integer dialect =  ObjectUtils.isEmpty(word.getDialect())? null: getNumeric(row, word.getDialect(),conversion,system);
+                Integer language =  ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
+                String text =  ObjectUtils.isEmpty(word.getPayload()) ? null: getText(row, word.getPayload());
+
+                WordMetadata meta = WordMetadata.builder()
+                        .row(rowNum)
+                        .ordinal(ordinal)
+                        .language(language)
+                        .dialect(dialect)
+                        .text(text)
+                        .build();
+
+                Collection<WordMetadata> wordRows = getRow(rowNum,ordinal,request,conversion,system);
+
+                for(WordMetadata wordMetaData: wordRows){
+
+                    WordModel model = WordModel.builder()
+                            .reference(meta)
+                            .word(wordMetaData)
+                            .build();
+
+                    results.add(model);
+                }
+
+            }
+        }
+        return results;
+    }
+
+    public Collection<WordMetadata> getRow(Integer refRow, Integer refOrdinal, DocumentRequest request,
+                                  Map<String, Integer> conversion, NumberSystem system){
+
         Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
         WordRequest word = request.getSheet();
-        Collection<Row> results = new ArrayList<>();
+        Collection<WordMetadata> results = new ArrayList<>();
 
         for(Row row : sheet){
             if(!isRowEmpty(row)){
-                Integer sheetRow = getNumeric(row, word.getRow(),conversion,system);
-                Integer sheetOrdinal = getNumeric(row, word.getOrdinal(),conversion,system);
-                if(sheetRow.equals(refRow) && sheetOrdinal.equals(refOrdinal)){
-                    results.add(row);
+                Integer rowNum = getNumeric(row, word.getRow(),conversion,system);
+                Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
+                if(rowNum.equals(refRow) && ordinal.equals(refOrdinal)){
+
+                    Integer dialect =  ObjectUtils.isEmpty(word.getDialect())? null: getNumeric(row, word.getDialect(),conversion,system);
+                    Integer language =  ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
+                    String text =  ObjectUtils.isEmpty(word.getPayload()) ? null: getText(row, word.getPayload());
+
+
+                    WordMetadata meta = WordMetadata.builder()
+                            .row(rowNum)
+                            .ordinal(ordinal)
+                            .dialect(dialect)
+                            .text(text)
+                            .language(language)
+                            .build();
+
+                    results.add(meta);
                 }
             }
         }

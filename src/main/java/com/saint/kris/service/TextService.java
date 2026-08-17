@@ -20,7 +20,7 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
 
 
     @Override
-    public Text add(Word word, Integer script, Integer language, Integer dialect, String payload) {
+    public Text add(Word word, Integer script, String payload) {
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
 
         Text text = fetchEntity(word.getOrdinal()).orElseGet(()-> repository
@@ -30,7 +30,7 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
                         .script(scriptEntity)
                         .build()));
 
-        services.getContentService().add(text,language,dialect,payload);
+        services.getContentService().add(text,payload);
 
         return text;
     }
