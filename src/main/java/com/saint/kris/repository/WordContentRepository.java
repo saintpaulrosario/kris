@@ -21,7 +21,4 @@ public interface WordContentRepository extends
     Optional<TranslationContent> findByOrdinalAndText_ScriptOrdinal(@Param("ordinal") Integer ordinal, @Param("script") Integer script);
 
     Optional<TranslationContent> findByText(TranslationText text);
-
-    Collection<TranslationContentDao> findAllByText_SkuAndLanguages_skuIn(UUID sku, List<UUID> languages);
-
 }

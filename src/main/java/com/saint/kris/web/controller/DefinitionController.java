@@ -1,72 +1,142 @@
-//package com.saint.kris.web.controller;
-//
-//import com.saint.kris.converter.NumericalConverter;
-//import com.saint.kris.dao.DefinitionDao;
-//import com.saint.kris.dao.WordDao;
-//import com.saint.kris.entity.Definition;
-//import com.saint.kris.entity.Word;
-//import com.saint.kris.model.NumberSystem;
-//import com.saint.kris.model.Types;
-//import com.saint.kris.model.WordModel;
-//import com.saint.kris.service.WordFacade;
-//import com.saint.kris.web.api.BaseLoader;
-//import com.saint.kris.web.api.WordApi;
-//import com.saint.kris.web.request.ColumRequest;
-//import com.saint.kris.web.request.DocumentRequest;
-//import com.saint.kris.web.response.ApiResult;
-//import com.saint.kris.web.response.IdentifierResponse;
-//import lombok.RequiredArgsConstructor;
-//import org.apache.poi.ss.usermodel.Row;
-//import org.apache.poi.ss.usermodel.Sheet;
-//import org.modelmapper.ModelMapper;
-//import org.springframework.data.domain.Page;
-//import org.springframework.http.HttpStatus;
-//import org.springframework.http.ResponseEntity;
-//import org.springframework.util.ObjectUtils;
-//import org.springframework.web.bind.annotation.*;
-//
-//import java.util.*;
-//
-//@RestController
-//@RequestMapping("definition")
-//public class DefinitionController extends  WordApi<Definition, DefinitionDao> {
-//    private final WordFacade<Definition,DefinitionDao> wordFacade;
-//
-//    public DefinitionController(NumericalConverter numericalConverter, ModelMapper modelMapper, WordFacade<Definition, DefinitionDao> wordFacade) {
-//        super(numericalConverter, modelMapper);
-//        this.wordFacade = wordFacade;
-//    }
-//
-//    @PostMapping
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<IdentifierResponse>>> add(@RequestBody DocumentRequest request) {
-//        Collection<WordModel> models = getModels(request);
-//        Collection<Word> results = new ArrayList<>();
-//        for(WordModel model: models){
-//          // Word word = wordFacade.add(model);
-//           results.add(null);
-//        }
-//
-//        var apiResult = getApiResult(results);
-//
-//        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
-//    }
-//
-//    @GetMapping("{identifier}")
-//    @Override
-//    public ResponseEntity<ApiResult<DefinitionDao>> fetch(UUID identifier) {
-//        return null;
-//    }
-//
-//    @PostMapping("image")
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<DefinitionDao>>> addImage(DocumentRequest request) {
-//        return null;
-//    }
-//
-//    @GetMapping
-//    @Override
-//    public ResponseEntity<ApiResult<Page<DefinitionDao>>> fetchAll(Integer page, Integer size, Types maya) {
-//        return null;
-//    }
-//}
+package com.saint.kris.web.controller;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dto.*;
+import com.saint.kris.entity.Definition;
+import com.saint.kris.model.WordModel;
+import com.saint.kris.service.ContentService;
+import com.saint.kris.service.DefinitionService;
+import com.saint.kris.service.PayloadService;
+import com.saint.kris.service.TextService;
+import com.saint.kris.web.api.WordApi;
+import com.saint.kris.web.request.DocumentRequest;
+import com.saint.kris.web.response.ApiResult;
+import jakarta.validation.Valid;
+import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
+import org.springframework.data.web.PagedModel;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.*;
+
+@RestController
+@RequestMapping("definition")
+public class DefinitionController extends WordApi<DefinitionDto, TextDto, ContentDto, PayloadDto, TraitDto> {
+    private final DefinitionService service;
+    private final TextService textService;
+    private final ContentService contentService;
+    private final PayloadService payloadService;
+    private final ModelMapper modelMapper;
+    public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper, DefinitionService service, TextService textService, ContentService contentService, PayloadService payloadService, ModelMapper modelMapper) {
+        super(numericalConverter, objectMapper);
+        this.service = service;
+        this.textService = textService;
+        this.contentService = contentService;
+        this.payloadService = payloadService;
+        this.modelMapper = modelMapper;
+    }
+
+    @PostMapping
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody @Valid DocumentRequest request) {
+       Collection<WordModel> models = getModels(request);
+        Collection<Definition>  results = new ArrayList<>();
+        for(WordModel model: models){
+            Definition result = service.add(model.getOrdinal(),model.getScript(),
+                    model.getLanguage(),model.getDialect(),model.getText());
+            results.add(result);
+        }
+
+        List<IdentifierDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+
+    }
+
+    @GetMapping("{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<DefinitionDto>> fetch(@PathVariable(name = "identifier") UUID identifier) {
+        return null;
+    }
+
+    @GetMapping
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<DefinitionDto>>> fetchAll(Integer page, Integer size, List<String> scripts) {
+        return null;
+    }
+
+    @GetMapping("text/{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<TextDto>> fetchText(@PathVariable("identifier") UUID sku) {
+        return null;
+    }
+
+    @GetMapping("text")
+    @Override
+    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(
+           @RequestParam(name = "identifiers",required = false) Collection<UUID> identifiers,
+            @RequestParam(name = "scripts",required = false) Set<UUID> scripts) {
+        return null;
+    }
+
+    @GetMapping("content/{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<ContentDto>> fetchContent(@PathVariable(name = "identifier") UUID sku) {
+        return null;
+    }
+
+    @GetMapping("content")
+    @Override
+    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(
+           @RequestParam(name = "identifiers",required = false) Collection<UUID> skus,
+           @RequestParam(name = "scripts",required = false) Set<UUID> Scripts,
+           @RequestParam(name = "languages",required = false) Set<UUID> languages) {
+        return null;
+    }
+
+    @GetMapping("payload/{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<PayloadDto>> fetchPayload(@PathVariable(name = "identifier") UUID sku) {
+        return null;
+    }
+
+    @GetMapping("payload")
+    @Override
+    public ResponseEntity<ApiResult<Collection<PayloadDto>>> fetchPayloads(
+           @RequestParam(name = "identifiers",required = false) Collection<UUID> skus,
+           @RequestParam(name = "scripts",required = false) Set<UUID> scripts,
+           @RequestParam(name = "languages",required = false) Set<UUID> languages,
+           @RequestParam(name = "dialects",required = false) Set<UUID> dialects) {
+        return null;
+    }
+
+    @PutMapping
+    @Override
+    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> update(DocumentRequest request) {
+        return null;
+    }
+
+    @PostMapping("image")
+    @Override
+    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> addImage(DocumentRequest request) {
+        return null;
+    }
+
+    @PostMapping("sound")
+    @Override
+    public ResponseEntity<ApiResult<Collection<PayloadDto>>> addSound(DocumentRequest request) {
+        return null;
+    }
+
+
+}

@@ -49,7 +49,7 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(
            @RequestBody DocumentRequest request) {
 
-        Collection<WordModel> models = getModelsReferences(request);
+        Collection<WordModel> models = getModels(request);
         Collection<Script> results = new ArrayList<>();
         for(var model: models){
           Script script = service.add(model.getOrdinal(),model.getScript(),

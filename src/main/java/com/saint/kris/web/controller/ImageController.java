@@ -50,14 +50,14 @@ public class ImageController extends BaseApi implements MediumApi<ImageDto> {
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
 
         Collection<Image> results = new ArrayList<>();
 
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
-                Integer rowNum = getNumeric(row,request.getSheet().getImage().getRow());
+                Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());
+                Integer rowNum = getNumeric(row,request.getSheet().getRow());
                 byte[] payload = getPayload(ordinal,"image");
 
                 Image image = service.add(rowNum,ordinal,payload);

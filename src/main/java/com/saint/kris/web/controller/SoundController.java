@@ -41,14 +41,14 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody @Valid DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
 
         Collection<Sound> results = new ArrayList<>();
 
         for (Row row : sheet) {
             if (!isRowEmpty(row)) {
-                Integer rowNum = getNumeric(row, request.getSheet().getSound().getRow());
-                Integer ordinal = getNumeric(row, request.getSheet().getSound().getOrdinal());
+                Integer rowNum = 0;
+                Integer ordinal = 0;
 
                 byte[] payload = getPayload(ordinal,"sound");
 

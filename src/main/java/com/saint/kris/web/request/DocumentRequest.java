@@ -12,6 +12,6 @@ public class DocumentRequest {
     private Integer index;
     private Integer version;
     private Converter converter;
-    private ColumRequest sheet;
-    private ColumRequest reference;
+    private WordRequest sheet;
+    private WordRequest reference;
 }

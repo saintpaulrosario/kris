@@ -12,6 +12,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -19,6 +20,7 @@ import java.util.*;
 @Service
 public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     private final ContentRepository repository;
+    private final BaseService services;
 
     @Override
     public Optional<Content> fetchEntity(UUID sku) {
@@ -89,18 +91,32 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     }
 
     @Override
+    public Optional<Content> fetchByText(Text text) {
+        return repository.findByText(text);
+    }
+
+    @Override
     public Content add(Text text, Integer language, Integer dialect, String payload) {
-        return null;
+        Content content = fetchByText(text).orElse(Content.builder()
+                        .ordinal(text.getOrdinal())
+                        .text(text)
+                .build());
+
+        Language languageEntity = ObjectUtils.isEmpty(language)? null: services.getLanguageService().fetchEntity(language).orElseThrow();
+
+        if((ObjectUtils.isEmpty(language) || content.getLanguages().contains(languageEntity))){
+            content.getLanguages().add(languageEntity);
+        }
+        content =  repository.save(content);
+
+        services.getPayloadService().add(content,dialect,payload);
+
+        return content;
     }
 
     @Override
     public Content update(Text text, Integer rank, Integer language, Integer dialect) {
         return null;
     }
-
-    public Collection<ContentDao> fetchByText(UUID sku) {
-        return repository.findAllProjectedByText_sku(sku);
-    }
-
 
 }

@@ -208,13 +208,13 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     @PostMapping("image")
     public ResponseEntity<ApiResult<Collection<TranslationDto>>> addImage(@RequestBody DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
 
         Collection<Translation> results = new ArrayList<>();
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getSheet().getWord().getOrdinal());
-                Integer imageOrdinal = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getReference().getOrdinal());
 
                 Translation word =  translationService.addImage(ordinal,imageOrdinal);
                 results.add(word);
@@ -240,13 +240,13 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     @Override
     @PostMapping("payload/sound")
     public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> addSound(DocumentRequest request) {
-        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
 
         Collection<TranslationPayload> results = new ArrayList<>();
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer ordinal = getNumeric(row,request.getSheet().getWord().getOrdinal());
-                Integer sound = getNumeric(row,request.getSheet().getImage().getOrdinal());
+                Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());
+                Integer sound = getNumeric(row,request.getReference().getOrdinal());
                 Integer dialect = 0;
 
                 TranslationPayload dao =  payloadService.addSound(ordinal,dialect,sound);

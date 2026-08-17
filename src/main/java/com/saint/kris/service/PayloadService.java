@@ -7,6 +7,7 @@ import com.saint.kris.repository.PayloadRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -14,10 +15,25 @@ import java.util.*;
 @RequiredArgsConstructor
 public class PayloadService extends PayloadFacade<Text, Content, Payload, PayloadDao> {
     private final PayloadRepository repository;
+    private final BaseService services;
 
     @Override
     public Payload add(Content content, Integer dialect, String value) {
-        return null;
+       Payload payload = repository.findByValueAndContent(value,content)
+               .orElse(Payload.builder()
+                       .ordinal(content.getOrdinal())
+                       .content(content)
+                       .value(value)
+                       .build());
+
+
+        Dialect dialectEntity = ObjectUtils.isEmpty(dialect)? null: services.getDialectService().fetchEntity(dialect).orElseThrow();
+
+        if(!ObjectUtils.isEmpty(dialect) && !payload.getDialects().contains(dialectEntity)){
+            payload.getDialects().add(dialectEntity);
+        }
+        payload = repository.save(payload);
+        return payload;
     }
 
     @Override
@@ -140,6 +156,11 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     @Override
     public Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
+    }
+
+    @Override
+    public Optional<Payload> fetchByValueAndContent(Content content, String value) {
+        return repository.findByValueAndContent(value,content);
     }
 
 }

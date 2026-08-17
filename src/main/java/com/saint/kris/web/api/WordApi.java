@@ -4,12 +4,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dto.ContentDto;
 import com.saint.kris.dto.IdentifierDto;
-import com.saint.kris.dto.PayloadDto;
 import com.saint.kris.dto.TextDto;
+import com.saint.kris.entity.Word;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.web.request.ColumRequest;
 import com.saint.kris.web.request.DocumentRequest;
+import com.saint.kris.web.request.WordRequest;
 import com.saint.kris.web.response.ApiResult;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -25,8 +25,6 @@ import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.util.*;
 
@@ -89,36 +87,29 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public abstract ResponseEntity<ApiResult<Collection<P>>> addSound(@Parameter DocumentRequest request);
 
    public Collection<WordModel> getModels(DocumentRequest request){
-       Sheet reference = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
+       Sheet referenceSheet = getByName(request.getReference().getSheetName(), request.getScript(), request.getVersion());
        Collection<WordModel> results = new ArrayList<>();
-       ColumRequest refColumns = request.getReference();
-       ColumRequest sheetColumns = request.getSheet();
+       WordRequest word = request.getReference();
+       WordRequest reference = request.getSheet();
        Map<String,Integer> conversion = null;
        NumberSystem system = null;
        if(!ObjectUtils.isEmpty(request.getConverter())){
            conversion = getNumericalConverter().convert(request.getConverter());
            system = request.getConverter().getNumberSystem();
        }
-       for(Row row : reference){
+       for(Row row : referenceSheet){
            if(!isRowEmpty(row)){
-               Integer rowNum = getNumeric(row, refColumns.getWord().getRow(),conversion,system);
-               Integer refOrdinal = getNumeric(row, refColumns.getWord().getOrdinal(),conversion,system);
-               Integer script = getNumeric(row, refColumns.getScript().getOrdinal(),conversion,system);
-               Integer dialect = getNumeric(row, refColumns.getDialect().getOrdinal(),conversion,system);
-               Integer language = getNumeric(row, refColumns.getLanguage().getOrdinal(),conversion,system);
+               Integer rowNum = getNumeric(row, reference.getRow(),conversion,system);
+               Integer refOrdinal = getNumeric(row, reference.getOrdinal(),conversion,system);
+               Integer dialect = getNumeric(row, reference.getDialect(),conversion,system);
+               Integer language = getNumeric(row, reference.getLanguage(),conversion,system);
 
-               boolean byRow = !ObjectUtils.isEmpty(refColumns.getWord().getFilters().getRow()) && refColumns.getWord().getFilters().getRow();
-
-               Collection<Row> sheetRow;
-               if(byRow){
-                   sheetRow = getRow(byRow,rowNum,request,conversion,system);
-               }else{
-                   sheetRow = getRow(byRow,refOrdinal,request,conversion,system);
-               }
+               Collection<Row> sheetRow = getRow(rowNum, refOrdinal, request,conversion,system);
 
                for(Row sr: sheetRow){
-                   Integer ordinal  = getNumeric(sr, sheetColumns.getWord().getOrdinal(),conversion,system);
-                   String text =  getText(sr, sheetColumns.getWord().getText());
+                   Integer ordinal  = getNumeric(sr, word.getOrdinal(),conversion,system);
+                   String text =  getText(sr, word.getPayload());
+                   Integer script = getNumeric(row, word.getScript(),conversion,system);
 
                    WordModel model = WordModel.builder()
                            .row(rowNum)
@@ -135,58 +126,16 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
        return results;
    }
 
-    public Collection<WordModel> getModelsReferences(@RequestBody DocumentRequest request){
-        Sheet sheet = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
-        Collection<WordModel> results = new ArrayList<>();
-        ColumRequest columns = request.getReference();
-        Map<String,Integer> conversion = null;
-        NumberSystem system = null;
-        if(!ObjectUtils.isEmpty(request.getConverter())){
-            conversion = getNumericalConverter().convert(request.getConverter());
-            system = request.getConverter().getNumberSystem();
-        }
-        for(Row row : sheet){
-            if(!isRowEmpty(row)){
-                Integer rowNum = getNumeric(row, columns.getWord().getRow(),conversion,system);
-                Integer ordinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
-                boolean byRow = !ObjectUtils.isEmpty(columns.getWord().getFilters().getRow()) && columns.getWord().getFilters().getRow();
-
-                Collection<Row> sheetRow;
-                if(byRow){
-                    sheetRow = getRow(byRow,rowNum,request,conversion,system);
-                }else{
-                   sheetRow = getRow(byRow,ordinal,request,conversion,system);
-                }
-
-                for(Row sr: sheetRow){
-                    Integer script = getNumeric(sr,request.getSheet().getScript().getOrdinal(),conversion,system);
-                    String text = getText(sr,request.getSheet().getWord().getText());
-
-                    WordModel model = WordModel.builder()
-                            .row(rowNum)
-                            .ordinal(ordinal)
-                            .script(script)
-                            .text(text)
-                            .build();
-                    results.add(model);
-                }
-            }
-        }
-        return results;
-    }
-
-    public Collection<Row> getRow(boolean byRow, Integer ref, DocumentRequest request, Map<String, Integer> conversion, NumberSystem system){
-        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
-        ColumRequest columns = request.getSheet();
+    public Collection<Row> getRow(Integer refRow, Integer refOrdinal, DocumentRequest request, Map<String, Integer> conversion, NumberSystem system){
+        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+        WordRequest word = request.getSheet();
         Collection<Row> results = new ArrayList<>();
 
         for(Row row : sheet){
             if(!isRowEmpty(row)){
-                Integer sheetRow = getNumeric(row, columns.getWord().getRow(),conversion,system);
-                Integer sheetOrdinal = getNumeric(row, columns.getWord().getOrdinal(),conversion,system);
-                if(byRow && sheetRow.equals(ref)){
-                    results.add(row);
-                }else if(sheetOrdinal.equals(ref)){
+                Integer sheetRow = getNumeric(row, word.getRow(),conversion,system);
+                Integer sheetOrdinal = getNumeric(row, word.getOrdinal(),conversion,system);
+                if(sheetRow.equals(refRow) && sheetOrdinal.equals(refOrdinal)){
                     results.add(row);
                 }
             }

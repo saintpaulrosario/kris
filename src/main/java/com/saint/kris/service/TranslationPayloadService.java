@@ -65,6 +65,11 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
         return repository.findByValueAndContent(value,content);
     }
 
+    @Override
+    public Optional<TranslationPayload> fetchByValueAndContent(Content content, String value) {
+        return Optional.empty();
+    }
+
 
     private Collection<TranslationPayload> fetchByContent(TranslationContent content) {
         return  repository.findByContent(content);
@@ -168,6 +173,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
     public Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
+
 
     private Optional<TranslationPayload> fetchByOrdinalAndDialect(Integer ordinal, Integer dialect) {
         return repository.findByOrdinalAndDialects_ordinal(ordinal,dialect);

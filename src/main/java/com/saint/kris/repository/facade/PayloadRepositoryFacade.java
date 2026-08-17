@@ -27,4 +27,8 @@ public interface PayloadRepositoryFacade<C extends Content, E extends Payload,D 
     Collection<D> findAllProjectedBySkuInAndDialects_skuIn(Collection<UUID> identifiers, Collection<UUID> dialects);
 
     Collection<D> findAllProjectedBy();
+
+    Collection<E> findByContent(Content content);
+
+    Optional<E> findByValueAndContent(String value, Content content);
 }

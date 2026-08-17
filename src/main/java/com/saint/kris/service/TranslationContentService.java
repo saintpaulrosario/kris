@@ -38,7 +38,8 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
        return content;
     }
 
-    private Optional<TranslationContent> fetchByText(TranslationText text) {
+    @Override
+    public Optional<TranslationContent> fetchByText(TranslationText text) {
         return repository.findByText(text);
     }
 
@@ -116,4 +117,5 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     public Collection<TranslationContentDao> fetchAll() {
         return List.of();
     }
+
 }
