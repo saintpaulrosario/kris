@@ -47,7 +47,7 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     @PostMapping
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
-        Collection<WordModel> models = getModelsReferences(request);
+        Collection<WordModel> models = getModels(request);
         Collection<Language> results = new ArrayList<>();
         for(var model: models){
             Language language = service.add(model.getOrdinal(),model.getScript(),model.getLanguage(), model.getDialect(),model.getText());
@@ -197,12 +197,12 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
 
     @PutMapping("script")
     public ResponseEntity<ApiResult<Collection<LanguageDto>>> update(@RequestBody DocumentRequest request){
-        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
         Collection<Language> results = new ArrayList<>();
         for(Row row: sheet){
             if(!isRowEmpty(row)){
-                Integer language = getNumeric(row,request.getSheet().getLanguage().getOrdinal());
-                Integer script = getNumeric(row,request.getSheet().getScript().getOrdinal());
+                Integer language = getNumeric(row,request.getSheet().getLanguage());
+                Integer script = getNumeric(row,request.getSheet().getScript());
                 Language entity = service.update(language,script);
                 results.add(entity);
             }

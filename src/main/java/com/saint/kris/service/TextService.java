@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TextDao;
+import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.TextRepository;
@@ -15,11 +16,23 @@ import java.util.*;
 @RequiredArgsConstructor
 public class TextService extends TextFacade<Word,Text, TextDao>{
     private final TextRepository repository;
+    private final BaseService services;
 
 
     @Override
     public Text add(Word word, Integer script, Integer language, Integer dialect, String payload) {
-        return null;
+        Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
+
+        Text text = fetchEntity(word.getOrdinal()).orElseGet(()-> repository
+                .save(Text.textBuilder()
+                        .ordinal(word.getOrdinal())
+                        .word(word)
+                        .script(scriptEntity)
+                        .build()));
+
+        services.getContentService().add(text,language,dialect,payload);
+
+        return text;
     }
 
     @Override

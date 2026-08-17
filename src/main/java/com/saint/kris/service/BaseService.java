@@ -18,4 +18,6 @@ public class BaseService {
    private final ImageService imageService;
    private final SoundService soundService;
    private final TranslationTextService translationTextService;
+   private final  ContentService contentService;
+   private final PayloadService payloadService;
 }

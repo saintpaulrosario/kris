@@ -3,13 +3,11 @@ package com.saint.kris.web.api;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.model.NumberSystem;
-import com.saint.kris.web.request.ColumRequest;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.apache.poi.ss.usermodel.*;
-import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -52,17 +50,6 @@ public abstract class BaseApi {
         return extension;
     }
 
-    public Row fetchRow(Integer rowNum, Sheet sheet, ColumRequest reference,Map<String,Integer> converter, NumberSystem system) {
-        for(Row row: sheet){
-            if(!isRowEmpty(row)){
-                int ref = getNumeric(row,reference.getWord().getRow(),converter,system);
-                if (rowNum.equals(ref)){
-                    return row;
-                }
-            }
-        }
-        throw new RuntimeException("row not found");
-    }
 
 //    public
 //

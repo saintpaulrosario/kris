@@ -38,4 +38,6 @@ public abstract class ContentFacade<T extends Text, E extends Content,D extends 
     public abstract Collection<D> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages);
 
     public abstract Collection<D> fetchAll();
+
+   public abstract Optional<E> fetchByText(T text);
 }

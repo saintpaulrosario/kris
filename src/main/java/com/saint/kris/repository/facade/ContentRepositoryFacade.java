@@ -2,6 +2,9 @@ package com.saint.kris.repository.facade;
 
 import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.Content;
+import com.saint.kris.entity.Text;
+import com.saint.kris.entity.TranslationContent;
+import com.saint.kris.entity.TranslationText;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -28,4 +31,6 @@ public interface ContentRepositoryFacade<E extends Content,D extends ContentDao>
     Collection<D> findAllProjectedBySkuInAndText_ScriptSkuIn(Collection<UUID> identifiers, Set<UUID> scripts);
 
     Collection<D> findAllProjectedBy();
+
+    Optional<E> findByText(Text text);
 }
