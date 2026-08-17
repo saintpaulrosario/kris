@@ -22,11 +22,13 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     @Override
     public TranslationContent add(TranslationText text, String payload) {
 
-        return fetchByText(text)
+        TranslationContent content = fetchByText(text)
                 .orElseGet(()-> repository.save(TranslationContent.builder()
                                 .ordinal(text.getOrdinal())
                                 .text(text)
                         .build()));
+        translationPayloadService.add(content,payload);
+        return content;
     }
 
     @Override

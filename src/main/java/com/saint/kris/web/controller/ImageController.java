@@ -1,22 +1,17 @@
 package com.saint.kris.web.controller;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ImageDao;
-import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.dto.ImageDto;
-import com.saint.kris.dto.WordDto;
 import com.saint.kris.entity.Image;
 import com.saint.kris.service.ImageService;
-import com.saint.kris.service.MediumFacade;
 import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -50,7 +45,7 @@ public class ImageController extends BaseApi implements MediumApi<ImageDto> {
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody @Valid DocumentRequest request) {
         // get the script sheet
-        Sheet sheet = getByName(request.getSheet().getSheetName(), request.getScript(), request.getVersion());
+        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Image> results = new ArrayList<>();
 
