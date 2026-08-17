@@ -29,4 +29,5 @@ public interface WordRepositoryFacade<E,D> {
             List<UUID> scripts
     );
 
+    Page<D> findAllProjectedByTexts_Contents_LanguagesIsNotEmpty(Pageable pageable);
 }

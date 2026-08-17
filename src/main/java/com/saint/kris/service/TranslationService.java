@@ -60,7 +60,7 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
                 Sort.by("createdDate").descending()
         );
 
-        Page<TranslationDao> result = repository.findAllProjectedBy(pageable);
+        Page<TranslationDao> result =  repository.findAllProjectedByTexts_Contents_LanguagesIsNotEmpty(pageable);
 
         return result;
     }
