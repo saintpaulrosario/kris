@@ -1,9 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ContentDao;
-import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.entity.*;
-import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,7 +15,7 @@ public abstract class ContentFacade<T extends Text, E extends Content,D extends 
     public abstract E add(T text, String payload);
 
     @Transactional
-    public abstract E update(T text, Integer rank, Integer language, Integer dialect);
+    public abstract E update(Integer ordinal, String text, Integer script, Integer language, Integer dialect);
 
     public abstract Optional<E> fetchEntity(UUID sku);
     public abstract Optional<E> fetchEntity(Integer ordinal);

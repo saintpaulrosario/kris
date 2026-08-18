@@ -6,6 +6,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Dialect;
+import com.saint.kris.entity.TranslationContent;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.DialectService;
@@ -173,7 +174,12 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 

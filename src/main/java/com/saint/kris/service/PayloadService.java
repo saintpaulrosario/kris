@@ -49,11 +49,11 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
         return repository.findProjectedByOrdinal(ordinal);
     }
 
-
     @Override
-    public Collection<Payload> update( Content content,  Dialect dialect, Integer rank) {
-        return List.of();
+    public Payload update(Content content, String text, Integer dialect) {
+        return null;
     }
+
 
     @Override
     public Payload addSound(Integer ordinal, Integer dialect, Integer sound) {

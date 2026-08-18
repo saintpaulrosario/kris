@@ -14,7 +14,8 @@ public interface TranslationPayloadRepository extends PayloadRepositoryFacade<Tr
 
     Optional<TranslationPayload> findByOrdinalAndDialects_ordinal(Integer ordinal, Integer dialect);
 
-    Optional<TranslationPayload> findByValueAndContent(String value, TranslationContent content);
+    Optional<TranslationPayload> findByContentAndValue(TranslationContent content, String value);
+
 
     Collection<TranslationPayload> findByContent(TranslationContent content);
 

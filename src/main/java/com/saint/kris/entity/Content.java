@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -16,6 +17,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+//@SQLRestriction("EXISTS (SELECT 1 FROM language l WHERE l.content_id = id)")
 public class Content extends Identifier {
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)

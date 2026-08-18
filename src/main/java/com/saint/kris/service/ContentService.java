@@ -1,18 +1,14 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ContentDao;
-import com.saint.kris.dao.IdentifierDao;
-import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ContentRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -95,6 +91,7 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
         return repository.findByText(text);
     }
 
+
     @Override
     public Content add(Text text, String payload) {
         Content content = fetchByText(text).orElseGet(()-> repository.save(Content.builder()
@@ -106,7 +103,7 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
     }
 
     @Override
-    public Content update(Text text, Integer rank, Integer language, Integer dialect) {
+    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         return null;
     }
 

@@ -6,6 +6,7 @@ import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -30,4 +31,21 @@ public interface WordRepositoryFacade<E,D> {
     );
 
     Page<D> findAllProjectedByTexts_Contents_LanguagesIsNotEmpty(Pageable pageable);
+
+    @Query("""
+    SELECT DISTINCT t
+    FROM Translation t
+    JOIN t.texts tx
+    JOIN tx.contents c
+    WHERE EXISTS (
+        SELECT 1
+        FROM Language lang
+        JOIN lang.texts ltx
+        JOIN ltx.contents lc
+        WHERE ltx = tx
+          AND lc = c
+    )
+""")
+    Page<TranslationDao> findAllWithLanguageContents(Pageable pageable);
+    Page<D> findDistinctProjectedByTexts_Contents_LanguagesIsNotEmpty(Pageable pageable);
 }

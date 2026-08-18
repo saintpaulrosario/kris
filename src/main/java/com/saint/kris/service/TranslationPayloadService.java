@@ -2,19 +2,15 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.PayloadDao;
-import com.saint.kris.dao.SoundDao;
 import com.saint.kris.dao.TranslationPayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TranslationPayloadRepository;
-import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -27,7 +23,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
     @Override
     public TranslationPayload add(TranslationContent content, String value) {
 
-        TranslationPayload payload = fetchByValueAndContent(content,value).orElse(TranslationPayload
+        TranslationPayload payload = fetchByContentAndValue(content,value).orElse(TranslationPayload
                 .builder()
                         .ordinal(content.getOrdinal())
                         .content(content)
@@ -39,30 +35,25 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
     }
 
     @Override
-    public Collection<TranslationPayload> update(
+    public TranslationPayload update(
             TranslationContent content,
-            Dialect dialect,
-            Integer rank) {
+            String text,
+            Integer dialect) {
 
-        Collection<TranslationPayload> payloads = fetchByContent(content);
-        Collection<TranslationPayload> filtered = payloads.stream().filter(p-> p.getContent().equals(content))
-                .collect(Collectors.toList());
-
-        if (ObjectUtils.isEmpty(filtered)) {
-            payloads.forEach(x -> x.getDialects().add(dialect));
+        TranslationPayload payload = fetchByContentAndValue(content,text).orElseThrow();
+        Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
+        if (!payload.getDialects().contains(dialectEntity)) {
+            payload.getDialects().add(dialectEntity);
+            payload = repository.save(payload);
         }
 
-        return repository.saveAll(payloads);
+        return payload;
     }
 
-    private Optional<TranslationPayload> fetchByValueAndContent(TranslationContent content, String value) {
-        return repository.findByValueAndContent(value,content);
+    private Optional<TranslationPayload> fetchByContentAndValue(TranslationContent content, String value) {
+        return repository.findByContentAndValue(content,value);
     }
 
-    @Override
-    public Optional<TranslationPayload> fetchByValueAndContent(Content content, String value) {
-        return Optional.empty();
-    }
 
 
     private Collection<TranslationPayload> fetchByContent(TranslationContent content) {
@@ -166,6 +157,11 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
     @Override
     public Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
+    }
+
+    @Override
+    public Optional<TranslationPayload> fetchByValueAndContent(Content content, String value) {
+        return Optional.empty();
     }
 
 

@@ -169,9 +169,15 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
         return null;
     }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
 
     @GetMapping("payload/{sku}")
     @Override
