@@ -73,7 +73,9 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
     public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
 
-    public abstract ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus,Set<UUID> Script, Set<UUID> languages);
+    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request);
+
+    public abstract ResponseEntity<ApiResult<Collection<C>>> fetchContents(Collection<UUID> skus,Set<UUID> Script, Set<UUID> languages);
 
     public abstract ResponseEntity<ApiResult<P>> fetchPayload(UUID sku);
 
@@ -137,14 +139,12 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
                 Integer dialect =  ObjectUtils.isEmpty(word.getDialect())? null: getNumeric(row, word.getDialect(),conversion,system);
                 Integer language =  ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
-                String text =  ObjectUtils.isEmpty(word.getText()) ? null: getText(row, word.getText());
 
                 WordMetadata meta = WordMetadata.builder()
                         .row(rowNum)
                         .ordinal(ordinal)
                         .language(language)
                         .dialect(dialect)
-                        .text(text)
                         .build();
 
                 Collection<WordMetadata> wordRows = getRow(rowNum,ordinal,request,conversion,system);

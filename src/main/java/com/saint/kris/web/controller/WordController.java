@@ -172,6 +172,13 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
+        return null;
+    }
+
+
     @GetMapping("content")
     @Override
     public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(@RequestParam(value = "identifiers",required = false) Collection<UUID> identifiers,

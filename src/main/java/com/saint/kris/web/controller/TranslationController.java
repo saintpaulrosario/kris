@@ -176,8 +176,39 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         return ResponseEntity.ok(apiResult);
     }
 
+    @PostMapping("content")
     @Override
-    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getReferenceModels(request);
+        Collection<TranslationContent> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata reference = model.getReference();
+            WordMetadata word = model.getWord();
+            TranslationContent translation =  contentService.update(word.getOrdinal(),
+                    word.getText(),
+                    word.getScript(), reference.getLanguage(),reference.getDialect());
+            results.add(translation);
+        }
+
+        Collection<IdentifierDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        responses.forEach(dto ->{
+            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
+        });
+
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 

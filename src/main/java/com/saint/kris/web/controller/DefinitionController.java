@@ -95,6 +95,11 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
+        return null;
+    }
+
     @GetMapping("content")
     @Override
     public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(

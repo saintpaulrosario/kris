@@ -1,13 +1,11 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.ContentDao;
 import com.saint.kris.dao.TranslationContentDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.WordContentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
@@ -18,6 +16,7 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     private final TranslationPayloadService translationPayloadService;
     private final LanguageService languageService;
     private final DialectService dialectService;
+    private final BaseService services;
 
     @Override
     public TranslationContent add(TranslationText text, String payload) {
@@ -31,22 +30,19 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
         return content;
     }
 
-    @Override
-    public Optional<TranslationContent> fetchByText(TranslationText text) {
-        return repository.findByText(text);
-    }
+
 
 
     @Override
-    public TranslationContent update(TranslationText text, Integer rank, Integer language, Integer dialect) {
-        TranslationContent content = fetchOrdinalAndScript(text.getOrdinal(),text.getScript().getOrdinal()).orElseThrow();
+    public TranslationContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        TranslationText textEntity = services.getTranslationTextService().fetchByOrdinalAndScript(ordinal,script).orElseThrow();
+        TranslationContent content = fetchByText(textEntity).orElseThrow();
         Language languageEntity = languageService.fetchEntity(language).orElseThrow();
-        Dialect dialectEntity = dialectService.fetchEntity(dialect).orElseThrow();
-        if(content.getLanguages().contains(languageEntity)){
+        if(!content.getLanguages().contains(languageEntity)){
             content.getLanguages().add(languageEntity);
             content = repository.save(content);
         }
-        translationPayloadService.update(content, dialectEntity,rank);
+        translationPayloadService.update(content,  text, dialect);
         return content;
     }
 
@@ -109,6 +105,11 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     @Override
     public Collection<TranslationContentDao> fetchAll() {
         return List.of();
+    }
+
+    @Override
+    public Optional<TranslationContent> fetchByText(TranslationText text) {
+        return repository.findByText(text);
     }
 
 }

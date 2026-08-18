@@ -20,7 +20,7 @@ public abstract class PayloadFacade<T extends Text,C extends Content,E extends P
     public abstract Collection<D> fetch(Integer ordinal);
 
     @Transactional
-    public abstract Collection<E> update(C content,Dialect dialect,  Integer rank);
+    public abstract E update(C content, String text,Integer dialect);
 
     public abstract E addSound(Integer ordinal, Integer dialect, Integer sound);
 

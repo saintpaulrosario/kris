@@ -169,7 +169,13 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
+        return null;
+    }
+
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 
