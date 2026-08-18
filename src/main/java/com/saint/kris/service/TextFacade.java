@@ -16,7 +16,7 @@ public abstract class TextFacade<W extends Word, E extends Text ,D extends TextD
     public abstract Optional<D> fetch(UUID sku);
     public abstract Optional<E> fetchEntity(Integer ordinal);
     public abstract Optional<E> fetchEntity(UUID sku);
-    public abstract Optional<E> fetchByWordAndScript(Word word, Integer script);
+    public abstract Optional<E> fetchByWordAndScript(Word word, Script script);
     public  abstract Collection<D> fetchAll();
 
     public abstract Collection<IdentifierDao> findAllProjectedBy(Example<E> example);

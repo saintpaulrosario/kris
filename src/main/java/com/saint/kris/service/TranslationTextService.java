@@ -28,7 +28,7 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
     public TranslationText add(Word word, Integer script,String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
-        TranslationText text = fetchByWordAndScript(word,script).orElseGet(()-> repository.save(TranslationText.builder()
+        TranslationText text = fetchByWordAndScript(word,scriptEntity).orElseGet(()-> repository.save(TranslationText.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
                         .script(scriptEntity)
@@ -59,8 +59,8 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
     }
 
     @Override
-    public Optional<TranslationText> fetchByWordAndScript(Word word, Integer script) {
-        return repository.findByWordAndScript_ordinal(word,script);
+    public Optional<TranslationText> fetchByWordAndScript(Word word, Script script) {
+        return repository.findByWordAndScript(word,script);
     }
 
     @Override
