@@ -279,11 +279,12 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());
-                Integer sound = getNumeric(row,request.getReference().getOrdinal());
-                Integer dialect = 0;
-
-                TranslationPayload dao =  payloadService.addSound(ordinal,dialect,sound);
-                results.add(dao);
+                Integer sound = getNumeric(row,request.getSheet().getSound());
+                Integer dialect = getNumeric(row,request.getSheet().getDialect());
+                Integer language = getNumeric(row,request.getSheet().getLanguage());
+                //Integer ordinal, Integer dialect, Integer sound
+               // TranslationPayload dao =  payloadService.addSound(ordinal,sound,dialect,language);
+                results.add(null);
             }
         }
 
