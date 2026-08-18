@@ -84,7 +84,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
     public abstract ResponseEntity<ApiResult<Collection<W>>> update(DocumentRequest request);
 
-    public abstract ResponseEntity<ApiResult<Collection<W>>> addImage(@Parameter DocumentRequest request);
+    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(@Parameter DocumentRequest request);
 
     public abstract ResponseEntity<ApiResult<Collection<P>>> addSound(@Parameter DocumentRequest request);
 

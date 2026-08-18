@@ -133,7 +133,7 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
 
     @PostMapping("image")
     @Override
-    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> addImage(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(DocumentRequest request) {
         return null;
     }
 

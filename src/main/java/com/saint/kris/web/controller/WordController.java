@@ -68,7 +68,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<WordDto>>> addImage(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(DocumentRequest request) {
         return null;
     }
 
