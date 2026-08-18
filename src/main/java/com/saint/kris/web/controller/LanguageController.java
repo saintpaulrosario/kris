@@ -229,7 +229,7 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<LanguageDto>>> addImage(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(DocumentRequest request) {
         return null;
     }
 

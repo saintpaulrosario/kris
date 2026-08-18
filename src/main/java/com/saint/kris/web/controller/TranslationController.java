@@ -240,7 +240,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
     @Override
     @PostMapping("image")
-    public ResponseEntity<ApiResult<Collection<TranslationDto>>> addImage(@RequestBody DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(@RequestBody DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<Translation> results = new ArrayList<>();
@@ -254,14 +254,14 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
             }
         }
 
-        Collection<TranslationDto> dto = getObjectMapper().convertValue(
+
+        Collection<IdentifierDto> dto = modelMapper.map(
                 results,
-                new TypeReference<>() {
-                }
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
 
-        ApiResult<Collection<TranslationDto>> apiResult = ApiResult.<Collection<TranslationDto>>builder()
+        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
                 .payload(dto)
                 .build();
 

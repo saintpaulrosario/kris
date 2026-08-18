@@ -212,7 +212,7 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
 
     @PostMapping("image")
     @Override
-    public ResponseEntity<ApiResult<Collection<ScriptDto>>> addImage(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(DocumentRequest request) {
         return null;
     }
 
