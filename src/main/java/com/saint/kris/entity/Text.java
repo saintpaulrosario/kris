@@ -11,9 +11,12 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 @Entity
+@Table(name = "Text", uniqueConstraints = {
+        @UniqueConstraint(name = "uc_text_script_id_word_id", columnNames = {"script_id", "word_id"})
+})
 @Getter
 @Setter
-@SuperBuilder(builderMethodName = "textBuilder")
+@SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
 @Inheritance(strategy = InheritanceType.JOINED)

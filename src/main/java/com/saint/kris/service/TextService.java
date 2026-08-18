@@ -24,7 +24,7 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
 
         Text text = fetchEntity(word.getOrdinal()).orElseGet(()-> repository
-                .save(Text.textBuilder()
+                .save(Text.builder()
                         .ordinal(word.getOrdinal())
                         .word(word)
                         .script(scriptEntity)
@@ -56,9 +56,10 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
     }
 
     @Override
-    public Optional<Text> fetchByWordAndScript(Word word, Integer script) {
-        return repository.findByWordAndScript_ordinal(word,script);
+    public Optional<Text> fetchByWordAndScript(Word word, Script script) {
+        return Optional.empty();
     }
+
 
     @Override
     public Collection<TextDao> fetchAll() {

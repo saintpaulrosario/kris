@@ -3,6 +3,7 @@ package com.saint.kris.repository.facade;
 import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.TextDao;
 import com.saint.kris.dao.TranslationTextDao;
+import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Text;
 import com.saint.kris.entity.TranslationText;
 import com.saint.kris.entity.Word;
@@ -35,4 +36,6 @@ public interface TextRepositoryFacade<E extends Text,D extends TextDao> {
     Collection<D> findAllProjectedBySkuIn(Collection<UUID> skus);
 
     Collection<D> findAllProjectedBySkuInAndScript_skuIn(Collection<UUID> skus, Set<UUID> scripts);
+
+    Optional<E> findByWordAndScript(Word word, Script script);
 }
