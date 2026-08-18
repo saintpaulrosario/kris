@@ -12,6 +12,7 @@ public class WordRequest {
     private Integer script;
     private Integer language;
     private Integer dialect;
+    private Integer image;
     private Integer text;
     private Integer rank;
 }
