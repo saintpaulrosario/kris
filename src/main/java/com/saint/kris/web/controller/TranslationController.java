@@ -247,7 +247,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());
-                Integer imageOrdinal = getNumeric(row,request.getReference().getOrdinal());
+                Integer imageOrdinal = getNumeric(row,request.getSheet().getImage());
 
                 Translation word =  translationService.addImage(ordinal,imageOrdinal);
                 results.add(word);
