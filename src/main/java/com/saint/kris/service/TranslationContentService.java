@@ -35,6 +35,7 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
 
     @Override
     public TranslationContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+
         TranslationText textEntity = services.getTranslationTextService().fetchByOrdinalAndScript(ordinal,script).orElseThrow();
         TranslationContent content = fetchByText(textEntity).orElseThrow();
         Language languageEntity = languageService.fetchEntity(language).orElseThrow();
