@@ -216,7 +216,12 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
 
         TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
-        TranslationPayloadDto dto = getObjectMapper().convertValue(dao, TranslationPayloadDto.class);
+       // TranslationPayloadDto dto = getObjectMapper().convertValue(dao, TranslationPayloadDto.class);
+
+        TranslationPayloadDto dto = modelMapper.map(
+                dao,
+                new TypeToken<IdentifierDto>() {}.getType()
+        );
 
         dto.setUrls(Set.of(getTranslationPayloadUrl(dto.getSku()),getWordPayloadUrl(dto.getSku())));
         dto.getContent().setUrls(Set.of(getTranslationContentUrl(dto.getContent().getSku()),getWordContentUrl(dto.getSku())));

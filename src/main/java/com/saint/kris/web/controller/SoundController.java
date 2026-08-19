@@ -15,6 +15,8 @@ import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
+import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,12 +27,14 @@ import java.util.*;
 @RequestMapping("/sound")
 public class SoundController extends BaseApi implements MediumApi<SoundDto> {
     private final SoundService service;
+    private final ModelMapper modelMapper;
 
     public SoundController(NumericalConverter numericalConverter,
-                           ObjectMapper objectMapper, SoundService service) {
+                           ObjectMapper objectMapper, SoundService service, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
 
         this.service = service;
+        this.modelMapper = modelMapper;
     }
 
 
@@ -54,7 +58,10 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
             }
         }
 
-        Collection<IdentifierDto> dto = getObjectMapper().convertValue(results, new TypeReference<>() {});
+        Collection<IdentifierDto> dto = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
 
         ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
                 .payload(dto)
@@ -86,7 +93,7 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<SoundDto>>> fetch(@RequestParam(name = "identifiers") Collection<String> identifiers) {
+    public ResponseEntity<ApiResult<Collection<SoundDto>>> fetch(@RequestParam(name = "identifiers") Collection<UUID> identifiers) {
 
         return null;
     }

@@ -15,5 +15,5 @@ import java.util.UUID;
 public interface MediumApi<D> {
     ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(DocumentRequest request);
     ResponseEntity<ApiResult<D>> fetchBySku(UUID sku);
-    ResponseEntity<ApiResult<Collection<D>>> fetch(Collection<String> identifiers);
+    ResponseEntity<ApiResult<Collection<D>>> fetch(Collection<UUID> identifiers);
 }
