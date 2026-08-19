@@ -46,13 +46,13 @@ public class MediumController extends BaseApi implements MediumApi<MediumDto> {
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<MediumDto>>> fetch(@RequestParam(required = false,name = "identifiers") Collection<String> identifiers) {
+    public ResponseEntity<ApiResult<Collection<MediumDto>>> fetch(@RequestParam(required = false,name = "identifiers") Collection<UUID> identifiers) {
         Collection<MediumDao> dao;
         if(CollectionUtils.isEmpty(identifiers)){
             dao = service.fetch();
         }else {
-            List<UUID> ids = identifiers.stream().map(UUID::fromString).toList();
-             dao = service.fetch(ids);
+
+             dao = service.fetch(identifiers);
         }
 
         Collection<MediumDto> dto = getObjectMapper().convertValue(dao, new TypeReference<>() {});

@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
@@ -23,8 +24,9 @@ public  class Payload extends Identifier {
     @Column(name = "value", nullable = false)
     private String value;
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
+    @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "content_id", nullable = false)
+    @JsonBackReference
     private Content content;
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,

@@ -94,7 +94,7 @@ public class ImageController extends BaseApi implements MediumApi<ImageDto> {
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<ImageDto>>> fetch(Collection<String> identifiers) {
+    public ResponseEntity<ApiResult<Collection<ImageDto>>> fetch(Collection<UUID> identifiers) {
         return null;
     }
 

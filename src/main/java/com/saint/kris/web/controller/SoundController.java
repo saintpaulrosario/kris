@@ -93,7 +93,7 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<SoundDto>>> fetch(@RequestParam(name = "identifiers") Collection<String> identifiers) {
+    public ResponseEntity<ApiResult<Collection<SoundDto>>> fetch(@RequestParam(name = "identifiers") Collection<UUID> identifiers) {
 
         return null;
     }
