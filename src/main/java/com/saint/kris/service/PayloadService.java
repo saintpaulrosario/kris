@@ -55,10 +55,7 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     }
 
 
-    @Override
-    public Payload addSound(Integer ordinal, Integer dialect, Integer sound) {
-        return null;
-    }
+
 
     @Override
     public Collection<IdentifierDao> fetchAll(Example<Payload> example) {
