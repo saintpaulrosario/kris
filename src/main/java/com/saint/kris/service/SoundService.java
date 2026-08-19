@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.SoundDao;
 import com.saint.kris.entity.Sound;
 import com.saint.kris.repository.SoundRepository;
@@ -36,6 +37,16 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
                             .build()));
         }
 
+    }
+
+    @Override
+    public Collection<SoundDao> fetch(Collection<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<MediumDao> fetch() {
+        return List.of();
     }
 
     @Override

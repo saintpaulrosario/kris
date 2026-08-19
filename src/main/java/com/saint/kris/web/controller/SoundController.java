@@ -91,5 +91,12 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping
+    @Override
+    public ResponseEntity<ApiResult<Collection<SoundDto>>> fetch(@RequestParam(name = "identifiers") Collection<String> identifiers) {
+
+        return null;
+    }
+
 
 }
