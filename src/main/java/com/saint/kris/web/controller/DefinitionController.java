@@ -4,11 +4,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
+import com.saint.kris.entity.Translation;
+import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.service.ContentService;
-import com.saint.kris.service.DefinitionService;
-import com.saint.kris.service.PayloadService;
-import com.saint.kris.service.TextService;
+import com.saint.kris.service.*;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -29,13 +28,15 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
     private final TextService textService;
     private final ContentService contentService;
     private final PayloadService payloadService;
+    private final TranslationService translationService;
     private final ModelMapper modelMapper;
-    public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper, DefinitionService service, TextService textService, ContentService contentService, PayloadService payloadService, ModelMapper modelMapper) {
+    public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper, DefinitionService service, TextService textService, ContentService contentService, PayloadService payloadService, TranslationService translationService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
         this.contentService = contentService;
         this.payloadService = payloadService;
+        this.translationService = translationService;
         this.modelMapper = modelMapper;
     }
 
@@ -45,9 +46,9 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
        Collection<WordModel> models = getModels(request);
         Collection<Definition>  results = new ArrayList<>();
         for(WordModel model: models){
-//            Definition result = service.add(model.getOrdinal(),model.getScript(),
-//                    model.getLanguage(),model.getDialect(),model.getText());
-            results.add(null);
+            WordMetadata word = model.getWord();
+            Definition result = service.add(word.getOrdinal(),word.getScript(), word.getText());
+            results.add(result);
         }
 
         List<IdentifierDto> responses = modelMapper.map(

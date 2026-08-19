@@ -19,7 +19,7 @@ import java.util.Collection;
 })
 @SuperBuilder
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public  class Payload extends Identifier {
     @Column(name = "value", nullable = false)
     private String value;

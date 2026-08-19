@@ -165,7 +165,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
     }
 
     @Override
-    public Optional<TranslationPayload> fetchByValueAndContent(Content content, String value) {
+    public Optional<TranslationPayload> fetchByContentAndValue(Content content, String value) {
         return Optional.empty();
     }
 

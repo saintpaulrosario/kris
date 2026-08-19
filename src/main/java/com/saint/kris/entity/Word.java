@@ -18,7 +18,6 @@ import java.util.Collection;
 @NoArgsConstructor
 public  class Word extends Identifier {
 
-
     @OneToMany(mappedBy = "word", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
     @JsonManagedReference
