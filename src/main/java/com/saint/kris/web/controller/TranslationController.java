@@ -272,29 +272,28 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
     @Override
     @PostMapping("payload/sound")
-    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> addSound(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(@RequestBody DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<TranslationPayload> results = new ArrayList<>();
         for(Row row: sheet){
             if(!isRowEmpty(row)){
                 Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());
-                Integer sound = getNumeric(row,request.getReference().getOrdinal());
-                Integer dialect = 0;
+                Integer sound = getNumeric(row,request.getSheet().getSound());
+                Integer dialect = getNumeric(row,request.getSheet().getDialect());
 
                 TranslationPayload dao =  payloadService.addSound(ordinal,dialect,sound);
                 results.add(dao);
             }
         }
 
-        Collection<TranslationPayloadDto> dto = getObjectMapper().convertValue(
+        Collection<IdentifierDto> dto = modelMapper.map(
                 results,
-                new TypeReference<>() {
-                }
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
 
-        ApiResult<Collection<TranslationPayloadDto>> apiResult = ApiResult.<Collection<TranslationPayloadDto>>builder()
+        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
                 .payload(dto)
                 .build();
 

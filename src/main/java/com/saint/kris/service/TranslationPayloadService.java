@@ -63,10 +63,15 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
 
     @Override
     public TranslationPayload addSound(Integer ordinal, Integer dialect, Integer sound) {
-        TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialect).orElseThrow();
+        Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
+        TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialectEntity).orElseThrow();
         Sound soundEntity =  services.getSoundService().fetchEntity(sound).orElseThrow();
-        entity.getSounds().add(soundEntity);
-        return repository.save(entity);
+        if(!entity.getSounds().contains(soundEntity)){
+            entity.getSounds().add(soundEntity);
+            entity = repository.save(entity);
+        }
+
+        return entity;
     }
 
     @Override
@@ -165,8 +170,8 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
     }
 
 
-    private Optional<TranslationPayload> fetchByOrdinalAndDialect(Integer ordinal, Integer dialect) {
-        return repository.findByOrdinalAndDialects_ordinal(ordinal,dialect);
+    private Optional<TranslationPayload> fetchByOrdinalAndDialect(Integer ordinal, Dialect dialect) {
+        return repository.findByOrdinalAndDialectsIn(ordinal,Arrays.asList(dialect));
     }
 
 

@@ -56,7 +56,7 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
 
     @Override
     public Optional<Sound> fetchEntity(Integer ordinal) {
-        return Optional.empty();
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override

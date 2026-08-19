@@ -73,7 +73,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<PayloadDto>>> addSound(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
         return null;
     }
 

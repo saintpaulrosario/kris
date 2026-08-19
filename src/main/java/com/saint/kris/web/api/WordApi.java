@@ -86,7 +86,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
     public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(@Parameter DocumentRequest request);
 
-    public abstract ResponseEntity<ApiResult<Collection<P>>> addSound(@Parameter DocumentRequest request);
+    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(@Parameter DocumentRequest request);
 
    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
