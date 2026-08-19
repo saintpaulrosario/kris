@@ -171,7 +171,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
 
 
     private Optional<TranslationPayload> fetchByOrdinalAndDialect(Integer ordinal, Dialect dialect) {
-        return repository.findByOrdinalAndDialectsIn(ordinal,Arrays.asList(dialect));
+        return repository.findByOrdinalAndDialectsIn(ordinal, Collections.singletonList(dialect));
     }
 
 

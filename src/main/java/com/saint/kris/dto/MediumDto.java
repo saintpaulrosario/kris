@@ -7,7 +7,7 @@ import lombok.RequiredArgsConstructor;
 @Data
 @NoArgsConstructor
 public class MediumDto extends IdentifierDto {
-    private byte[] content;
+    private String content;
     private long size;
     private String encoding;
 }

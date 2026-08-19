@@ -16,7 +16,7 @@ import java.util.Collection;
 @SuperBuilder
 @RequiredArgsConstructor
 public class Sound extends Medium {
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "sound_dialect",
             joinColumns = @JoinColumn(name = "sound_id"),
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
@@ -26,14 +26,15 @@ public class Sound extends Medium {
 
 
 
-    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     private Collection<Payload> payloads = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "sound_language",
             joinColumns = @JoinColumn(name = "sound_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
     @Builder.Default
+    @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
 
 //
