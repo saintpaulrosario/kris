@@ -139,7 +139,7 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
 
     @PostMapping("sound")
     @Override
-    public ResponseEntity<ApiResult<Collection<PayloadDto>>> addSound(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
         return null;
     }
 

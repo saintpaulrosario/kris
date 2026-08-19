@@ -43,8 +43,8 @@ public class SoundController extends BaseApi implements MediumApi<SoundDto> {
 
         for (Row row : sheet) {
             if (!isRowEmpty(row)) {
-                Integer rowNum = 0;
-                Integer ordinal = 0;
+                Integer rowNum = getNumeric(row,request.getSheet().getRow());;
+                Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());;
 
                 byte[] payload = getPayload(ordinal,"sound");
 

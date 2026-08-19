@@ -31,4 +31,6 @@ public interface PayloadRepositoryFacade<C extends Content, E extends Payload,D 
     Collection<E> findByContent(Content content);
 
     Optional<E> findByValueAndContent(String value, Content content);
+
+    Optional<E> findByOrdinalAndDialectsIn(Integer ordinal, List<Dialect> list);
 }
