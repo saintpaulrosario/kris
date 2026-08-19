@@ -54,7 +54,10 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
         return null;
     }
 
-
+    @Override
+    public Payload addSound(Integer ordinal, Integer dialect, Integer sound) {
+        return null;
+    }
 
 
     @Override
