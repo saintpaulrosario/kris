@@ -14,6 +14,9 @@ public class WordRequest {
     private Integer dialect;
     private Integer image;
     private Integer sound;
+    private Integer word;
+    private Integer example;
+    private Integer definition;
     private Integer text;
     private Integer rank;
 }

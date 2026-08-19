@@ -103,6 +103,8 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                Integer rowNum = getNumeric(row, word.getRow(),conversion,system);
                Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
                Integer script = getNumeric(row, word.getScript(),conversion,system);
+               Integer wordOrdinal = ObjectUtils.isEmpty(word.getWord()) ? null: getNumeric(row, word.getWord(),conversion,system);
+               Integer definition = ObjectUtils.isEmpty(word.getDefinition()) ? null: getNumeric(row, word.getDefinition(),conversion,system);
                String text =  getText(row, word.getText());
 
 
@@ -111,6 +113,8 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                        .ordinal(ordinal)
                        .script(script)
                        .text(text)
+                       .definition(definition)
+                       .word(wordOrdinal)
                        .build();
 
                WordModel model = WordModel.builder()
@@ -177,7 +181,8 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                 Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
                 if(rowNum.equals(refRow) && ordinal.equals(refOrdinal)){
 
-                    Integer script =  ObjectUtils.isEmpty(word.getScript()) ? null: getNumeric(row, word.getScript(),conversion,system);
+                    Integer script =  ObjectUtils.isEmpty(word.getScript()) ? null
+                            : getNumeric(row, word.getScript(),conversion,system);
                     String text =  ObjectUtils.isEmpty(word.getText()) ? null: getText(row, word.getText());
 
 

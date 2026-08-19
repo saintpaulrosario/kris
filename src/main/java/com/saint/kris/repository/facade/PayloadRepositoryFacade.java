@@ -7,7 +7,7 @@ import org.springframework.data.domain.Example;
 
 import java.util.*;
 
-public interface PayloadRepositoryFacade<C extends Content, E extends Payload,D extends PayloadDao>{
+public interface PayloadRepositoryFacade<E extends Payload,D extends PayloadDao>{
     Optional<E> findBySku(UUID sku);
 
     Collection<E> findByOrdinal(Integer ordinal);

@@ -152,7 +152,7 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
     }
 
     @Override
-    public Optional<Payload> fetchByValueAndContent(Content content, String value) {
+    public Optional<Payload> fetchByContentAndValue(Content content, String value) {
         return repository.findByValueAndContent(value,content);
     }
 

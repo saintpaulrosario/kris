@@ -14,8 +14,5 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "definition_payload")
 public class DefinitionPayload extends Payload{
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "definition_id", nullable = false)
-    @JsonBackReference
-    private Definition definition;
+
 }

@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Collection;
 import java.util.UUID;
 
-public interface PayloadRepository extends PayloadRepositoryFacade<Content,Payload, PayloadDao>, JpaRepository<Payload, UUID> {
+public interface PayloadRepository extends PayloadRepositoryFacade<Payload, PayloadDao>, JpaRepository<Payload, UUID> {
 
 
     Collection<PayloadDao> findAllProjectedByContent_sku(UUID sku);

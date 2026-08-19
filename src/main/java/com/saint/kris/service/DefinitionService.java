@@ -26,6 +26,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class DefinitionService extends  WordFacade<Definition, DefinitionDao> {
     private final DefinitionRepository repository;
+    private final DefinitionTextService textService;
     private final BaseService services;
 
 
@@ -67,7 +68,7 @@ public class DefinitionService extends  WordFacade<Definition, DefinitionDao> {
                 .builder()
                         .ordinal(ordinal)
                 .build()));
-         services.getTextService().add(definition,script,payload);
+         textService.add(definition,script,payload);
         return definition;
     }
 

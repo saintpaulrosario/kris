@@ -1,0 +1,99 @@
+package com.saint.kris.service;
+
+import com.saint.kris.dao.DefinitionContentDao;
+import com.saint.kris.entity.DefinitionContent;
+import com.saint.kris.entity.DefinitionText;
+import com.saint.kris.repository.DefinitionContentRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+
+@Service
+@RequiredArgsConstructor
+public class DefinitionContentService extends ContentFacade<DefinitionText, DefinitionContent, DefinitionContentDao> {
+    private final DefinitionContentRepository repository;
+    private final DefinitionPayloadService payloadService;
+
+    @Override
+    public DefinitionContent add(DefinitionText text, String payload) {
+        DefinitionContent content = fetchByText(text).orElseGet(()-> repository.save(DefinitionContent.builder()
+                .ordinal(text.getOrdinal())
+                .text(text)
+                .build() ));
+
+        payloadService.add(content,payload);
+        return content;
+    }
+
+    @Override
+    public DefinitionContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
+    }
+
+    @Override
+    public Optional<DefinitionContent> fetchEntity(UUID sku) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<DefinitionContent> fetchEntity(Integer ordinal) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<DefinitionContentDao> fetch(UUID sku) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<DefinitionContentDao> fetch(Integer ordinal) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Page<DefinitionContentDao> fetchAll(Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public Optional<DefinitionContent> fetchOrdinalAndScript(Integer ordinal, Integer script) {
+        return Optional.empty();
+    }
+
+    @Override
+    public Collection<DefinitionContentDao> fetch(Collection<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<DefinitionContentDao> fetch(Collection<UUID> identifiers, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<DefinitionContentDao> fetchBySkuAndScripts(Collection<UUID> identifiers, Set<UUID> scripts) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<DefinitionContentDao> fetchBySkuAndLanguages(Collection<UUID> identifiers, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<DefinitionContentDao> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<DefinitionContentDao> fetchAll() {
+        return List.of();
+    }
+
+    @Override
+    public Optional<DefinitionContent> fetchByText(DefinitionText text) {
+        return repository.findByText(text);
+    }
+}

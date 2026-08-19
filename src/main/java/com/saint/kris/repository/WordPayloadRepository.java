@@ -12,7 +12,7 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface WordPayloadRepository extends PayloadRepositoryFacade<Content,Payload, PayloadDao>,
+public interface WordPayloadRepository extends PayloadRepositoryFacade<Payload, PayloadDao>,
         JpaRepository<TranslationPayload, UUID> {
 
     Collection<TranslationPayload> findAllByContent(TranslationContent content);

@@ -10,7 +10,7 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface TranslationPayloadRepository extends PayloadRepositoryFacade<TranslationContent, TranslationPayload, TranslationPayloadDao> , JpaRepository<TranslationPayload, UUID> {
+public interface TranslationPayloadRepository extends PayloadRepositoryFacade<TranslationPayload, TranslationPayloadDao> , JpaRepository<TranslationPayload, UUID> {
 
     Optional<TranslationPayload> findByOrdinalAndDialects_ordinal(Integer ordinal, Integer dialect);
 
