@@ -75,8 +75,6 @@ public class ImageController extends BaseApi implements MediumApi<ImageDto> {
         }
 
 
-
-
     @GetMapping("{identifier}")
     public ResponseEntity<ApiResult<ImageDto>> fetchBySku(
             @PathVariable(name = "identifier") UUID sku) {
@@ -92,6 +90,12 @@ public class ImageController extends BaseApi implements MediumApi<ImageDto> {
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @GetMapping
+    @Override
+    public ResponseEntity<ApiResult<Collection<ImageDto>>> fetch(Collection<String> identifiers) {
+        return null;
     }
 
 }

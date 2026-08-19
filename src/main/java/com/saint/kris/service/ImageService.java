@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ImageDao;
+import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Image;
 import com.saint.kris.repository.ImageRepository;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +36,16 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
                         .checkSum(checkSum)
                         .content(content)
                         .build()));
+    }
+
+    @Override
+    public Collection<ImageDao> fetch(Collection<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Collection<MediumDao> fetch() {
+        return List.of();
     }
 
     @Override
