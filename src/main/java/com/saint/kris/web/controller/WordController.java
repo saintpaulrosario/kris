@@ -82,6 +82,16 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<TraitDto>> fetchTrait(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(List<UUID> identifiers) {
+        return null;
+    }
+
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<WordDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,

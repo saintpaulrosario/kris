@@ -44,7 +44,7 @@ public class DefinitionContentService extends ContentFacade<DefinitionText, Defi
 
     @Override
     public Optional<DefinitionContentDao> fetch(UUID sku) {
-        return Optional.empty();
+        return repository.findProjectedBySku(sku);
     }
 
     @Override

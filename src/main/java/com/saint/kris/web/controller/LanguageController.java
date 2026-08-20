@@ -243,4 +243,14 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<LanguageDao>> fetchTrait(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<LanguageDao>>> fetchTraits(List<UUID> identifiers) {
+        return null;
+    }
+
 }

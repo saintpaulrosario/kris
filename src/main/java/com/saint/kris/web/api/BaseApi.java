@@ -460,6 +460,14 @@ public abstract class BaseApi {
                 .toUriString();
     }
 
+    public String getTranslationWordTraitUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/trait/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
     public String getScriptUrl(UUID uuid){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
@@ -528,6 +536,38 @@ public abstract class BaseApi {
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
                 .path("/dialect/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDefinitionUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/definition/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDefinitionTextUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/definition/text/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDefinitionContentUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/definition/content/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDefinitionPayloadUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/definition/payload/{sku}")
                 .buildAndExpand(uuid)
                 .toUriString();
     }

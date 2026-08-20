@@ -225,4 +225,14 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
         return null;
     }
+
+    @Override
+    public ResponseEntity<ApiResult<ScriptDao>> fetchTrait(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<ScriptDao>>> fetchTraits(List<UUID> identifiers) {
+        return null;
+    }
 }

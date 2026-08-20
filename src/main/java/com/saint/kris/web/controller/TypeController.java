@@ -106,6 +106,16 @@ public class TypeController  extends WordApi<TypeDto, TextDto, ContentDto, Paylo
     }
 
     @Override
+    public ResponseEntity<ApiResult<TraitDto>> fetchTrait(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(List<UUID> identifiers) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<PayloadDto>>> fetchPayloads(Collection skus, Set scripts, Set languages, Set dialects) {
         return null;
     }
