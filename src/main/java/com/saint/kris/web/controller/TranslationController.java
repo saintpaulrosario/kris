@@ -29,7 +29,7 @@ import java.util.*;
 @RestController
 @RequestMapping("translation")
 @Slf4j
-public class TranslationController extends WordApi<TranslationDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto, TranslationPayloadDto> {
+public class TranslationController extends WordApi<TranslationDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto, TranslationTraitDto> {
     private final TranslationService translationService;
     private final TranslationPayloadService payloadService;
     private final TranslationTextService textService;
@@ -220,9 +220,9 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
        // TranslationPayloadDto dto = getObjectMapper().convertValue(dao, TranslationPayloadDto.class);
 
-        TranslationPayloadDto dto = modelMapper.map(
+        TranslationPayloadDto dto = getObjectMapper().convertValue(
                 dao,
-                new TypeToken<IdentifierDto>() {}.getType()
+                TranslationPayloadDto.class
         );
 
         dto.setUrls(Set.of(getTranslationPayloadUrl(dto.getSku()),getWordPayloadUrl(dto.getSku())));
@@ -327,7 +327,7 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         );
 
         responses.forEach(dto ->{
-            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
+            dto.setUrls(Set.of(getTranslationTraitUrl(dto.getSku()),getWordUrl(dto.getSku())));
         });
 
         var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
@@ -336,5 +336,36 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @GetMapping("trait/{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<TranslationTraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
+        TranslationTraitDao dao = traitService.fetch(sku).orElseThrow();
+
+        TranslationTraitDto dto = getObjectMapper().convertValue(
+                dao,
+                TranslationTraitDto.class
+        );
+
+
+        dto.setUrls(Set.of(getTranslationTraitUrl(dto.getSku())));
+        dto.getPayload().setUrls(Set.of(getTranslationPayloadUrl(dto.getPayload().getSku())));
+        dto.getDefinitions().forEach(d-> d.setUrls(Set.of(getDefinitionUrl(d.getSku()))));
+
+
+
+        var apiResult =  ApiResult.<TranslationTraitDto>builder()
+                .success(true)
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @GetMapping("trait")
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationTraitDto>>> fetchTraits(@RequestParam List<UUID> identifiers) {
+        return null;
     }
 }

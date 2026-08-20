@@ -2,6 +2,7 @@ package com.saint.kris.web.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
 import com.saint.kris.entity.DefinitionContent;
@@ -72,7 +73,23 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
     @GetMapping("{identifier}")
     @Override
     public ResponseEntity<ApiResult<DefinitionDto>> fetch(@PathVariable(name = "identifier") UUID identifier) {
-        return null;
+        DefinitionDao dao = service.fetch(identifier).orElseThrow();
+
+        DefinitionDto dto = getObjectMapper().convertValue(
+                dao,
+                DefinitionDto.class
+        );
+
+
+        dto.setUrls(Set.of(getWordTextUrl(dto.getSku()), getDefinitionUrl(dto.getSku())));
+        dto.getTexts().forEach(t-> t.setUrls(Set.of(getWordTextUrl(t.getSku()),getDefinitionTextUrl(t.getSku()))));
+        dto.getTraits().forEach(x-> x.setUrls(Set.of(getTranslationWordTraitUrl(x.getSku()),getTranslationTraitUrl(x.getSku()))));
+
+        ApiResult<DefinitionDto> apiResult = ApiResult.<DefinitionDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping
@@ -84,7 +101,24 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
     @GetMapping("text/{identifier}")
     @Override
     public ResponseEntity<ApiResult<TextDto>> fetchText(@PathVariable("identifier") UUID sku) {
-        return null;
+        TextDao dao = textService.fetch(sku).orElseThrow();
+
+        TextDto dto = getObjectMapper().convertValue(
+                dao,
+                TextDto.class
+        );
+
+        dto.setUrls(Set.of(getDefinitionTextUrl(dto.getSku()),getWordTextUrl(dto.getSku())));
+        dto.getWord().setUrls(Set.of(getWordUrl(dto.getWord().getSku())));
+        dto.getScript().setUrls(Set.of(getWordTextUrl(dto.getScript().getSku()),getWordUrl(dto.getSku())));
+
+        dto.getContents().forEach(x-> x.setUrls(Set.of(getDefinitionContentUrl(x.getSku()),getWordContentUrl(x.getSku()))));
+
+        ApiResult<TextDto> apiResult = ApiResult.<TextDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping("text")
@@ -98,7 +132,27 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
     @GetMapping("content/{identifier}")
     @Override
     public ResponseEntity<ApiResult<ContentDto>> fetchContent(@PathVariable(name = "identifier") UUID sku) {
-        return null;
+        ContentDao dao = contentService.fetch(sku).orElseThrow();
+
+        ContentDto dto = getObjectMapper().convertValue(
+                dao,
+                ContentDto.class
+        );
+
+        dto.setUrls(Set.of(getWordContentUrl(dto.getSku()),getDefinitionContentUrl(dto.getSku())));
+
+        dto.getText().setUrls(Set.of(getWordContentUrl(dto.getText().getSku()),getDefinitionContentUrl(dto.getText().getSku())));
+
+        dto.getLanguages().forEach(l-> l.setUrls(Set.of(getWordUrl(l.getSku()),getDefinitionContentUrl(l.getSku()))));
+
+        dto.getPayloads().forEach(p-> p.setUrls(Set.of(getDefinitionPayloadUrl(p.getSku()),getWordPayloadUrl(p.getSku()))));
+
+
+        ApiResult<ContentDto> apiResult = ApiResult.<ContentDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @Override
@@ -118,7 +172,24 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
     @GetMapping("payload/{identifier}")
     @Override
     public ResponseEntity<ApiResult<PayloadDto>> fetchPayload(@PathVariable(name = "identifier") UUID sku) {
-        return null;
+        PayloadDao dao = payloadService.fetch(sku).orElseThrow();
+
+        PayloadDto dto = getObjectMapper().convertValue(
+                dao,
+                PayloadDto.class
+        );
+
+        dto.setUrls(Set.of(getDefinitionPayloadUrl(dto.getSku()),getWordPayloadUrl(dto.getSku())));
+
+        dto.getContent().setUrls(Set.of(getDefinitionContentUrl(dto.getContent().getSku()),getWordContentUrl(dto.getContent().getSku())));
+
+        dto.getDialects().forEach(d-> d.setUrls(Set.of(getWordUrl(d.getSku()),getDialectUrl(d.getSku()))));
+        dto.getSounds().forEach(s-> s.setUrls(Set.of(getSoundUrl(s.getSku()),getMediumUrl(s.getSku()))));
+        ApiResult<PayloadDto> apiResult = ApiResult.<PayloadDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping("payload")
@@ -152,6 +223,18 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
         throw new RuntimeException("operation not available");
+    }
+
+    @GetMapping("trait/{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<TraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
+
+        throw new RuntimeException("operation not allowed");
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(List<UUID> identifiers) {
+        throw new RuntimeException("operation not allowed");
     }
 
 

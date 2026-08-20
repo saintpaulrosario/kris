@@ -106,6 +106,16 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<DialectDao>> fetchTrait(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<DialectDao>>> fetchTraits(List<UUID> identifiers) {
+        return null;
+    }
+
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<DialectDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
