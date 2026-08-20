@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
+import com.saint.kris.entity.DefinitionContent;
 import com.saint.kris.entity.Translation;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
@@ -26,11 +27,14 @@ import java.util.*;
 public class DefinitionController extends WordApi<DefinitionDto, TextDto, ContentDto, PayloadDto, TraitDto> {
     private final DefinitionService service;
     private final TextService textService;
-    private final ContentService contentService;
+    private final DefinitionContentService contentService;
     private final PayloadService payloadService;
     private final TranslationService translationService;
     private final ModelMapper modelMapper;
-    public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper, DefinitionService service, TextService textService, ContentService contentService, PayloadService payloadService, TranslationService translationService, ModelMapper modelMapper) {
+    public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
+                                DefinitionService service, TextService textService,
+                                DefinitionContentService contentService, PayloadService payloadService,
+                                TranslationService translationService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
@@ -48,6 +52,7 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
         for(WordModel model: models){
             WordMetadata word = model.getWord();
             Definition result = service.add(word.getOrdinal(),word.getScript(), word.getText());
+           DefinitionContent content = contentService.update(word.getOrdinal(),word.getText(),word.getScript(),word.getLanguage(),word.getDialect());
             results.add(result);
         }
 
@@ -142,6 +147,11 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
         return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+        throw new RuntimeException("operation not available");
     }
 
 

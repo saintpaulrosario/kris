@@ -154,4 +154,9 @@ public class DefinitionPayloadService extends PayloadFacade<DefinitionText, Defi
     public Optional<DefinitionPayload> fetchByContentAndValue(Content content, String value) {
         return Optional.empty();
     }
+
+    @Override
+    public Collection<DefinitionPayload> fetchByContent(Content content) {
+        return repository.findByContent(content);
+    }
 }

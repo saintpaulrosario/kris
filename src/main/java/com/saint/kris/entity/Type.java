@@ -16,9 +16,6 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 public class Type extends Word{
-    @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JsonManagedReference
-    private Collection<Trait> traits = new ArrayList<>();
 
     @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @Builder.Default

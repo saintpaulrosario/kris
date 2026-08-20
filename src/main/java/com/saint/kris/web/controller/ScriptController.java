@@ -220,4 +220,9 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
         return null;
     }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+        return null;
+    }
 }

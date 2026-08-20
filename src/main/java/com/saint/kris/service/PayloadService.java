@@ -156,4 +156,9 @@ public class PayloadService extends PayloadFacade<Text, Content, Payload, Payloa
         return repository.findByValueAndContent(value,content);
     }
 
+    @Override
+    public Collection<Payload> fetchByContent(Content content) {
+        return repository.findByContent(content);
+    }
+
 }

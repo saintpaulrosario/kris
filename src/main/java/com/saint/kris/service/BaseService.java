@@ -21,4 +21,6 @@ public class BaseService {
    private final  ContentService contentService;
    private final PayloadService payloadService;
    private final TranslationService translationService;
+   private final DefinitionService definitionService;
+   //private final TranslationP
 }

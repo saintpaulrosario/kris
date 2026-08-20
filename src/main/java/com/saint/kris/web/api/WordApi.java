@@ -88,6 +88,9 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
     public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(@Parameter DocumentRequest request);
 
+    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(@Parameter DocumentRequest request);
+
+
    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
        Collection<WordModel> results = new ArrayList<>();
@@ -105,7 +108,9 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                Integer script = getNumeric(row, word.getScript(),conversion,system);
                Integer wordOrdinal = ObjectUtils.isEmpty(word.getWord()) ? null: getNumeric(row, word.getWord(),conversion,system);
                Integer definition = ObjectUtils.isEmpty(word.getDefinition()) ? null: getNumeric(row, word.getDefinition(),conversion,system);
-               String text =  getText(row, word.getText());
+               Integer language = ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
+               Integer dialect = ObjectUtils.isEmpty(word.getDialect()) ? null: getNumeric(row, word.getDialect(),conversion,system);
+               String text =  ObjectUtils.isEmpty(word.getText())? null: getText(row, word.getText());
 
 
                WordMetadata meta = WordMetadata.builder()
@@ -113,6 +118,8 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                        .ordinal(ordinal)
                        .script(script)
                        .text(text)
+                       .dialect(dialect)
+                       .language(language)
                        .definition(definition)
                        .word(wordOrdinal)
                        .build();

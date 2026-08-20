@@ -42,10 +42,11 @@ public class AppConfiguration {
                                  @Lazy TranslationTextService translationTextService,
                                  @Lazy ContentService contentService,
                                  @Lazy PayloadService payloadService,
-                                 @Lazy TranslationService translationService
+                                 @Lazy TranslationService translationService,
+                                 @Lazy DefinitionService definitionService
     ) {
         return new BaseService(languageService,dialectService,scriptService,textService,
-                imageService,soundService,translationTextService, contentService,payloadService,translationService);
+                imageService,soundService,translationTextService, contentService,payloadService,translationService,definitionService);
     }
 
     @Bean

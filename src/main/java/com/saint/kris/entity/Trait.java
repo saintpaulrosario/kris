@@ -18,17 +18,22 @@ import java.util.Collection;
 @Setter
 public abstract class Trait extends Identifier {
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "payload_id")
+    @JsonBackReference
+    private Payload payload;
+
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "dialect_id")
     @JsonBackReference
     private Dialect dialect;
 
-    @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "traint_type",
-            joinColumns = @JoinColumn(name = "trait_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
-    private Collection<Type> types = new ArrayList<>();
+//    @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+//    @JoinTable(name = "traint_type",
+//            joinColumns = @JoinColumn(name = "trait_id"),
+//            inverseJoinColumns = @JoinColumn(name = "type_id"))
+//    @Builder.Default
+//    private Collection<Type> types = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "trait_definition",
