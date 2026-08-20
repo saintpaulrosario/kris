@@ -238,4 +238,9 @@ public class LanguageController extends WordApi<LanguageDto, TranslationTextDto,
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+        return null;
+    }
+
 }

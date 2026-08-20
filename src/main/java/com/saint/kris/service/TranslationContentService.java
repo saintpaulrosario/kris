@@ -37,7 +37,9 @@ public class TranslationContentService extends ContentFacade<TranslationText, Tr
     public TranslationContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         Translation translation = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
-        TranslationText translationText = services.getTranslationTextService().fetchByWordAndScript(translation,scriptEntity).orElseThrow();
+        TranslationText translationText = services.getTranslationTextService()
+                .fetchByWordAndScript(translation,scriptEntity).orElseThrow();
+
         TranslationContent content = fetchByText(translationText).orElseThrow();
         Language languageEntity = languageService.fetchEntity(language).orElseThrow();
         if(!content.getLanguages().contains(languageEntity)){

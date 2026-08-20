@@ -101,6 +101,11 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+        return null;
+    }
+
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<DialectDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,

@@ -61,4 +61,6 @@ public abstract class PayloadFacade<T extends Text,C extends Content,E extends P
     public abstract Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects);
 
     public abstract Optional<E> fetchByContentAndValue(Content content, String value);
+
+    public  abstract Collection<E> fetchByContent(Content content);
 }

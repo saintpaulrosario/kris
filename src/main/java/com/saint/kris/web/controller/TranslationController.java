@@ -34,15 +34,17 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     private final TranslationPayloadService payloadService;
     private final TranslationTextService textService;
     private final TranslationContentService contentService;
+    private final TranslationTraitService traitService;
     private final MediumFacade<Image, ImageDao> imageService;
     private final ModelMapper modelMapper;
 
-    public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, MediumFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
+    public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, TranslationTraitService traitService, MediumFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.translationService = translationService;
         this.payloadService = payloadService;
         this.textService = textService;
         this.contentService = contentService;
+        this.traitService = traitService;
         this.imageService = imageService;
         this.modelMapper = modelMapper;
     }
@@ -302,6 +304,35 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
 
         ApiResult<Collection<TranslationPayloadDto>> apiResult = ApiResult.<Collection<TranslationPayloadDto>>builder()
                 .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @PostMapping("trait/definition")
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getModels(request);
+        Collection<TranslationTrait> results = new ArrayList<>();
+
+        for(WordModel model: models){
+            WordMetadata word = model.getWord();
+            TranslationTrait trait = traitService.update(word.getOrdinal(), word.getDialect(),word.getScript(),word.getText(),word.getDialect());
+            results.add(trait);
+        }
+
+        Collection<IdentifierDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        responses.forEach(dto ->{
+            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
+        });
+
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
+                .success(true)
+                .payload(responses)
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);

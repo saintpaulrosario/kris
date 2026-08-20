@@ -19,10 +19,6 @@ import java.util.Collection;
 @Getter
 @Setter
 public class TranslationTrait extends Trait{
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "payload_id")
-    @JsonBackReference
-    private TranslationPayload payload;
 
     @OneToMany(mappedBy = "trait", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default

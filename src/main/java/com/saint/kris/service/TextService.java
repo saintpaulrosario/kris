@@ -57,7 +57,7 @@ public class TextService extends TextFacade<Word,Text, TextDao>{
 
     @Override
     public Optional<Text> fetchByWordAndScript(Word word, Script script) {
-        return Optional.empty();
+        return repository.findByWordAndScript_ordinal(word,script.getOrdinal());
     }
 
 

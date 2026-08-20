@@ -101,6 +101,11 @@ public class TypeController  extends WordApi<TypeDto, TextDto, ContentDto, Paylo
     }
 
     @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<PayloadDto>>> fetchPayloads(Collection skus, Set scripts, Set languages, Set dialects) {
         return null;
     }

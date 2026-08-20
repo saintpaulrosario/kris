@@ -1,0 +1,9 @@
+package com.saint.kris.dao;
+
+import java.util.Collection;
+
+public interface TraitDao extends IdentifierDao {
+    IdentifierDao getPayload();
+    IdentifierDao getDialect();
+    Collection<IdentifierDao> getDefinitions();
+}

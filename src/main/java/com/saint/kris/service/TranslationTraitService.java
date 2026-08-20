@@ -1,0 +1,55 @@
+package com.saint.kris.service;
+
+import com.saint.kris.dao.TranslationTraitDao;
+import com.saint.kris.entity.*;
+import com.saint.kris.repository.TranslationTraitRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class TranslationTraitService extends TraitFacade<TranslationTrait, TranslationTraitDao> {
+    private final TranslationTraitRepository repository;
+    private final BaseService services;
+
+    @Override
+    public TranslationTrait add(Payload payload) {
+        TranslationTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(TranslationTrait.builder()
+                        .ordinal(payload.getOrdinal())
+                        .payload(payload)
+                .build()));
+        return trait;
+    }
+
+    @Override
+    public Optional<TranslationTrait> fetchEntityByPayload(Payload payload) {
+        return repository.findByPayload(payload);
+    }
+
+    @Override
+    public TranslationTrait update(Integer ordinal, Integer definition, Integer script,String value,Integer dialect) {
+        Definition definitionEntity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
+        Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
+        Word word = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
+        Text text = services.getTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
+        Content content = services.getContentService().fetchByText(text).orElseThrow();
+        Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
+        Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
+        Payload payload = payloads.stream().filter(p-> p.getDialects().contains(dialectEntity)).findAny().orElseThrow();
+        TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
+        if(!payload.getDialects().contains(dialectEntity)){
+            throw new RuntimeException("dialect not available in selected payload");
+        }
+
+        if(!trait.getDefinitions().contains(definitionEntity)){
+            trait.getDefinitions().add(definitionEntity);
+            trait = repository.save(trait);
+        }
+
+        return trait;
+    }
+}

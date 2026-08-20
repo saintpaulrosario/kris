@@ -17,6 +17,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class TranslationPayloadService extends PayloadFacade<TranslationText,TranslationContent, TranslationPayload, TranslationPayloadDao> {
     private final TranslationPayloadRepository repository;
+    private final TranslationTraitService traitService;
     private final BaseService services;
 
 
@@ -29,7 +30,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
                         .content(content)
                         .value(value)
                 .build());
-
+        traitService.add(payload);
         payload = repository.save(payload);
         return payload;
     }
@@ -46,7 +47,7 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
             payload.getDialects().add(dialectEntity);
             payload = repository.save(payload);
         }
-
+        traitService.add(payload);
         return payload;
     }
 
@@ -167,6 +168,11 @@ public class TranslationPayloadService extends PayloadFacade<TranslationText,Tra
     @Override
     public Optional<TranslationPayload> fetchByContentAndValue(Content content, String value) {
         return Optional.empty();
+    }
+
+    @Override
+    public Collection<TranslationPayload> fetchByContent(Content content) {
+        return List.of();
     }
 
 

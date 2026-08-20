@@ -77,6 +77,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+        return null;
+    }
+
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<WordDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
