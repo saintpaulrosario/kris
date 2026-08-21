@@ -5,6 +5,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dto.ContentDto;
 import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.dto.TextDto;
+import com.saint.kris.dto.TranslationTraitDto;
 import com.saint.kris.model.NumberSystem;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
@@ -29,7 +30,7 @@ import org.springframework.util.ObjectUtils;
 import java.util.*;
 
 @Getter
-public abstract class WordApi<W,T,C,P,D> extends BaseApi {
+public abstract class WordApi<W,T,C,P,S> extends BaseApi {
 
 
     public WordApi(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
@@ -89,10 +90,11 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(@Parameter DocumentRequest request);
 
 
-    public abstract ResponseEntity<ApiResult<D>> fetchTrait(UUID sku);
-    public abstract ResponseEntity<ApiResult<Collection<D>>> fetchTraits(List<UUID> identifiers,List<UUID> dialects);
+    public abstract ResponseEntity<ApiResult<S>> fetchTrait(UUID sku);
+    public abstract ResponseEntity<ApiResult<Collection<S>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects);
 
-   public Collection<WordModel> getModels(DocumentRequest request){
+
+    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
        Collection<WordModel> results = new ArrayList<>();
        WordRequest word = request.getSheet();

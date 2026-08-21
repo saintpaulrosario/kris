@@ -3,162 +3,147 @@ package com.saint.kris.service;
 import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.PayloadRepository;
+import com.saint.kris.repository.facade.PayloadRepository;
+import com.saint.kris.service.base.BaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class PayloadService extends PayloadFacade<Payload, PayloadDao> {
-    private final PayloadRepository repository;
+public abstract class PayloadService<E extends Payload, D extends PayloadDao> {
+    private final PayloadRepository<E,D> repository;
     private final BaseService services;
 
-    @Override
-    public Payload add(Content content,String value) {
-       Payload payload = repository.findByValueAndContent(value,content)
-               .orElseGet(()-> repository.save(Payload.builder()
-                       .ordinal(content.getOrdinal())
-                       .content(content)
-                       .value(value)
-                       .build()));
 
-        return payload;
-    }
+    public  abstract E add(Content content,String value);
 
-    @Override
-    public Optional<Payload> fetchEntity(UUID sku) {
+    public Optional<E> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
 
-    @Override
-    public Collection<Payload> fetchEntity(Integer ordinal) {
+    public Collection<E> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
-    @Override
-    public Optional<PayloadDao> fetch(UUID sku) {
+
+    public Optional<D> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
-    @Override
-    public Collection<PayloadDao> fetch(Integer ordinal) {
+
+    public Collection<D> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
-    @Override
-    public Payload update(Content content, String text, Integer dialect) {
+    public E update(Content content, String text, Integer dialect) {
         return null;
     }
 
-    @Override
-    public Payload addSound(Integer ordinal, Integer dialect, Integer sound) {
+    public E addSound(Integer ordinal, Integer dialect, Integer sound) {
         return null;
     }
 
 
-    @Override
-    public Collection<IdentifierDao> fetchAll(Example<Payload> example) {
+    public Collection<IdentifierDao> fetchAll(Example<E> example) {
         return repository.getAllProjectedBy(example);
     }
 
-    @Override
-    public Collection<PayloadDao> fetch(Collection<UUID> identifiers) {
+    public Collection<D> fetch(Collection<UUID> identifiers) {
         return repository.findAllProjectedBySkuIn(identifiers);
     }
 
-    @Override
-    public Collection<PayloadDao> fetch(Collection<UUID> identifiers, Set<UUID> dialects) {
+    public Collection<D> fetch(Collection<UUID> identifiers, Set<UUID> dialects) {
         return repository.findAllProjectedBySkuInAndDialects_skuIn(identifiers,dialects);
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAll() {
+
+    public Collection<D> fetchAll() {
         return repository.findAllProjectedBy();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsSkus(Collection<UUID> identifiers, Set<UUID> scripts) {
+
+    public Collection<D> fetchAllByIdentifiersScriptsSkus(Collection<UUID> identifiers, Set<UUID> scripts) {
         //return repository.fetchAllProjectedBySkuInAndContent
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersAndDialectsSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByIdentifiersAndDialectsSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByIdentifiersAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByScripts(Set<UUID> scripts) {
+
+    public Collection<D> fetchAllByScripts(Set<UUID> scripts) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByLanguages(Set<UUID> languages) {
+
+    public Collection<D> fetchAllByLanguages(Set<UUID> languages) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByDialects(Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByDialects(Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByScriptsAndLanguages(Set<UUID> scripts, Set<UUID> languages) {
+
+    public Collection<D> fetchAllByScriptsAndLanguages(Set<UUID> scripts, Set<UUID> languages) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByScriptsAndDialects(Set<UUID> scripts, Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByScriptsAndDialects(Set<UUID> scripts, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByLanguagesAndDialects(Set<UUID> languages, Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByLanguagesAndDialects(Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersLanguagesAndDialects(Collection<UUID> identifiers, Set<UUID> languages, Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByIdentifiersLanguagesAndDialects(Collection<UUID> identifiers, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
+
     public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
+    public Collection<D> fetchAllByIdentifiersScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
         return List.of();
     }
 
-    @Override
-    public Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+
+    public Collection<D> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
-    @Override
-    public Optional<Payload> fetchByContentAndValue(Content content, String value) {
+    public Optional<E> fetchByContentAndValue(Content content, String value) {
         return repository.findByValueAndContent(value,content);
     }
 
-    @Override
-    public Collection<Payload> fetchByContent(Content content) {
+
+    public Collection<E> fetchByContent(Content content) {
         return repository.findByContent(content);
     }
 
+    public Optional<E> fetchByOrdinalAndDialect(Integer ordinal, Dialect dialect) {
+        return repository.findByOrdinalAndDialectsIn(ordinal, Collections.singletonList(dialect));
+    }
 }

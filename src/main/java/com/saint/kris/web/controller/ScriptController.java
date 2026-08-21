@@ -8,11 +8,8 @@ import com.saint.kris.dto.*;
 import com.saint.kris.entity.Script;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.service.ScriptService;
-import com.saint.kris.service.TranslationContentService;
-import com.saint.kris.service.TranslationPayloadService;
-import com.saint.kris.service.TranslationTextService;
-import com.saint.kris.web.api.WordApi;
+import com.saint.kris.service.*;
+import com.saint.kris.web.api.ScriptApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import org.modelmapper.ModelMapper;
@@ -28,15 +25,14 @@ import java.util.*;
 
 @RestController
 @RequestMapping("script")
-public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, TranslationContentDto,TranslationPayloadDto,ScriptDao> {
+public class ScriptController extends ScriptApi {
     private final ScriptService service;
-    private final TranslationTextService textService;
-    private final TranslationContentService contentService;
-    private final TranslationPayloadService payloadService;
+    private final ScriptTextService textService;
+    private final ScriptContentService contentService;
+    private final ScriptPayloadService payloadService;
     private final ModelMapper modelMapper;
 
-
-    public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ScriptService service, TranslationTextService textService, TranslationContentService contentService, TranslationPayloadService payloadService, ModelMapper modelMapper) {
+    public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ScriptService service, ScriptTextService textService, ScriptContentService contentService, ScriptPayloadService payloadService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
@@ -44,6 +40,7 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
         this.payloadService = payloadService;
         this.modelMapper = modelMapper;
     }
+
 
     @PostMapping
     @Override
@@ -131,15 +128,15 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
 
     @GetMapping("text/{sku}")
     @Override
-    public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku) {
-        TranslationTextDao dao = textService.fetch(sku).orElseThrow();
-        TranslationTextDto dto = getObjectMapper().convertValue(dao, TranslationTextDto.class);
+    public ResponseEntity<ApiResult<ScriptTextDto>> fetchText(@PathVariable UUID sku) {
+        ScriptTextDao dao = textService.fetch(sku).orElseThrow();
+        ScriptTextDto dto = getObjectMapper().convertValue(dao, ScriptTextDto.class);
 
 //        dto.setUrl(getTranslationTextUrl(dto.getSku()));
 //        dto.getWord().setUrl(getTranslationUrl(dto.getSku()));
 //        dto.getContents().forEach(x-> getTranslationContentUrl(dto.getSku()));
 
-        ApiResult<TranslationTextDto> apiResult = ApiResult.<TranslationTextDto>builder()
+        ApiResult<ScriptTextDto> apiResult = ApiResult.<ScriptTextDto>builder()
                 .payload(dto)
                 .build();
 
@@ -153,17 +150,17 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
 
     @GetMapping("content/{sku}")
     @Override
-    public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
-        TranslationContentDao dao = contentService.fetch(sku).orElseThrow();
+    public ResponseEntity<ApiResult<ScriptContentDto>> fetchContent(@PathVariable UUID sku) {
+        ScriptContentDao dao = contentService.fetch(sku).orElseThrow();
 
-        TranslationContentDto dto = getObjectMapper().convertValue(dao, TranslationContentDto.class);
+        ScriptContentDto dto = getObjectMapper().convertValue(dao, ScriptContentDto.class);
 //
 //        dto.setUrl(getTranslationContentUrl(dto.getSku()));
 //        dto.getText().setUrl(getTranslationUrl(dto.getText().getSku()));
 //        dto.getPayloads().forEach(x-> x.setUrl(getTranslationPayloadUrl(x.getSku())));
 //        dto.getLanguages().forEach(x->x.setUrl(getLanguageUrl(x.getSku())));
 
-        ApiResult<TranslationContentDto> apiResult = ApiResult.<TranslationContentDto>builder()
+        ApiResult<ScriptContentDto> apiResult = ApiResult.<ScriptContentDto>builder()
                 .payload(dto)
                 .build();
 
@@ -177,16 +174,17 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
 
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+    public ResponseEntity<ApiResult<Collection<ScriptContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 
 
     @GetMapping("payload/{sku}")
     @Override
-    public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
-        TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
-        TranslationPayloadDto dto = getObjectMapper().convertValue(dao, TranslationPayloadDto.class);
+    public ResponseEntity<ApiResult<ScriptPayloadDto>> fetchPayload(@PathVariable UUID sku) {
+
+        ScriptPayloadDao dao = payloadService.fetch(sku).orElseThrow();
+        ScriptPayloadDto dto = getObjectMapper().convertValue(dao, ScriptPayloadDto.class);
 
 //        dto.setUrl(getTranslationPayloadUrl(dto.getSku()));
 //        dto.getContent().setUrl(getTranslationContentUrl(dto.getContent().getSku()));
@@ -194,7 +192,7 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
 //        dto.getDialects().forEach(x-> x.setUrl(getDialectUrl(x.getSku())));
 //        dto.getTraits().forEach(x-> x.setUrl(getTranslationTraitUrl(x.getSku())));
 
-        ApiResult<TranslationPayloadDto> apiResult = ApiResult.<TranslationPayloadDto>builder()
+        ApiResult<ScriptPayloadDto> apiResult = ApiResult.<ScriptPayloadDto>builder()
                 .payload(dto)
                 .build();
 
@@ -202,7 +200,7 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<ScriptPayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return null;
     }
 
@@ -224,17 +222,12 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+    public ResponseEntity<ApiResult<ScriptPayloadDto>> fetchTrait(UUID sku) {
         return null;
     }
 
     @Override
-    public ResponseEntity<ApiResult<ScriptDao>> fetchTrait(UUID sku) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<Collection<ScriptDao>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<ScriptPayloadDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
         return null;
     }
 

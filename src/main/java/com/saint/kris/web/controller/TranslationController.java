@@ -9,6 +9,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
+import com.saint.kris.web.api.TranslationApi;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -29,7 +30,7 @@ import java.util.*;
 @RestController
 @RequestMapping("translation")
 @Slf4j
-public class TranslationController extends WordApi<TranslationDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto, TranslationTraitDto> {
+public class TranslationController extends TranslationApi {
     private final TranslationService translationService;
     private final TranslationPayloadService payloadService;
     private final TranslationTextService textService;

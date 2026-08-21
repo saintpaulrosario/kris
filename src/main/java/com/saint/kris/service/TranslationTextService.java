@@ -2,19 +2,25 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.WordTextRepository;
-import lombok.RequiredArgsConstructor;
+import com.saint.kris.repository.TranslationTextRepository;
+import com.saint.kris.repository.facade.TextRepository;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 
 @Service
-@RequiredArgsConstructor
-public class TranslationTextService extends TextFacade<Word,TranslationText, TranslationTextDao> {
-   private final WordTextRepository repository;
+public class TranslationTextService extends TextService<TranslationText, TranslationTextDao> {
+   private final TranslationTextRepository repository;
    private final TranslationContentService contentService;
    private final ScriptService scriptService;
+
+    public TranslationTextService(TextRepository<TranslationText, TranslationTextDao> repository, TranslationTextRepository repository1, TranslationContentService contentService, ScriptService scriptService) {
+        super(repository);
+        this.repository = repository1;
+        this.contentService = contentService;
+        this.scriptService = scriptService;
+    }
 
 
     /***
@@ -38,57 +44,4 @@ public class TranslationTextService extends TextFacade<Word,TranslationText, Tra
         return text;
     }
 
-    @Override
-    public Optional<TranslationTextDao> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinal(ordinal);
-    }
-
-    @Override
-    public Optional<TranslationTextDao> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
-    }
-
-    @Override
-    public Optional<TranslationText> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
-    }
-
-    @Override
-    public Optional<TranslationText> fetchEntity(UUID sku) {
-        return repository.findBySku(sku);
-    }
-
-    @Override
-    public Optional<TranslationText> fetchByWordAndScript(Word word, Script script) {
-        return repository.findByWordAndScript(word,script);
-    }
-
-    @Override
-    public Collection<TranslationTextDao> fetchAll() {
-        return repository.findAllProjectedBy();
-    }
-
-    @Override
-    public Collection<IdentifierDao> findAllProjectedBy(Example<TranslationText> example) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TranslationTextDao> fetchAllByWordAndScripts(UUID sku, List<UUID> scripts) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TranslationTextDao> fetch(Collection<UUID> skus, Set<UUID> scripts) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TextDao> fetch(Collection<UUID> skus) {
-        return List.of();
-    }
-
-    public Optional<TranslationText> fetchByOrdinalAndScript(Integer ordinal, Integer script) {
-        return repository.findByOrdinalAndScript(ordinal,script);
-    }
 }
