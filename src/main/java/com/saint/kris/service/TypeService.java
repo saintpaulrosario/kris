@@ -74,12 +74,13 @@ public class TypeService extends WordFacade<Type, TypeDao> {
     }
 
     @Override
-    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+    public Page<TypeDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
         return null;
     }
 
     @Override
-    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+    public Page<TypeDao> fetchAllByIdentifierSkus(List<UUID> skus) {
         return null;
     }
+
 }

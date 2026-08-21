@@ -61,14 +61,15 @@ public class DialectService extends WordFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+    public Page<DialectDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
         return null;
     }
 
     @Override
-    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+    public Page<DialectDao> fetchAllByIdentifierSkus(List<UUID> skus) {
         return null;
     }
+
 
     @Override
     public Optional<DialectDao> fetch(Integer ordinal) {

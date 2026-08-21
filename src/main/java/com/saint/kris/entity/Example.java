@@ -47,4 +47,6 @@ public class Example extends Word {
             inverseJoinColumns = @JoinColumn(name = "definition_id"))
     @Builder.Default
     private Collection<Definition> definitions = new ArrayList<>();
+
+    // example should have trait
 }

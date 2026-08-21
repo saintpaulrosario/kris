@@ -22,5 +22,4 @@ public class ExamplePayload extends Payload{
     @JoinColumn(name = "example_id", nullable = false)
     @JsonBackReference
     private Example example;
-
 }

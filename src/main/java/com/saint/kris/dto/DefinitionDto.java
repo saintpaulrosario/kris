@@ -12,4 +12,5 @@ import java.util.Collection;
 public class DefinitionDto extends WordDto {
     private Collection<IdentifierDto> traits;
     private Collection<IdentifierDto> types;
+    private Collection<IdentifierDto> examples;
 }

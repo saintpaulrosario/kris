@@ -13,7 +13,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 
-@Service
 @Getter
 @RequiredArgsConstructor
 public abstract class WordFacade<E,D> {
@@ -45,7 +44,7 @@ public abstract class WordFacade<E,D> {
 
     public abstract Collection<D> fetch(List<UUID> identifiers);
 
-    public abstract Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size);
+    public abstract Page<D> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size);
 
-    public abstract Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus);
+    public abstract Page<D> fetchAllByIdentifierSkus(List<UUID> skus);
 }

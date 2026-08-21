@@ -572,6 +572,39 @@ public abstract class BaseApi {
                 .toUriString();
     }
 
+    public String getExamplePayloadUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/example/payload/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getExampleTextUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/example/text/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getExampleContentUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/example/content/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+
+    public String getExampleUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/example/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
     public String getImageUrl(UUID uuid){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()

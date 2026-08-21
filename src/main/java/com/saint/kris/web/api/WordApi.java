@@ -105,12 +105,15 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
        }
        for(Row row : sheet){
            if(!isRowEmpty(row)){
-               Integer rowNum = getNumeric(row, word.getRow(),conversion,system);
-               Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
-               Integer script = getNumeric(row, word.getScript(),conversion,system);
+               Integer rowNum = ObjectUtils.isEmpty(word.getRow())? null: getNumeric(row, word.getRow(),conversion,system);
+               Integer ordinal = ObjectUtils.isEmpty(word.getOrdinal())?null: getNumeric(row, word.getOrdinal(),conversion,system);
+               Integer script = ObjectUtils.isEmpty(word.getScript())?null: getNumeric(row, word.getScript(),conversion,system);
                Integer wordOrdinal = ObjectUtils.isEmpty(word.getWord()) ? null: getNumeric(row, word.getWord(),conversion,system);
                Integer definition = ObjectUtils.isEmpty(word.getDefinition()) ? null: getNumeric(row, word.getDefinition(),conversion,system);
                Integer language = ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
+
+               Integer example = ObjectUtils.isEmpty(word.getExample()) ? null: getNumeric(row, word.getExample(),conversion,system);
+
                Integer dialect = ObjectUtils.isEmpty(word.getDialect()) ? null: getNumeric(row, word.getDialect(),conversion,system);
                String text =  ObjectUtils.isEmpty(word.getText())? null: getText(row, word.getText());
 
@@ -122,6 +125,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
                        .text(text)
                        .dialect(dialect)
                        .language(language)
+                       .example(example)
                        .definition(definition)
                        .word(wordOrdinal)
                        .build();

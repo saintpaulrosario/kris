@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionDao;
 import com.saint.kris.entity.Definition;
+import com.saint.kris.entity.Example;
 import com.saint.kris.repository.DefinitionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -116,5 +117,16 @@ public class DefinitionService extends  WordFacade<Definition, DefinitionDao> {
         Page<DefinitionDao> result = repository.findAllProjectedBySkuIn(pageable,skus);
 
         return result;
+    }
+
+    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
+        Definition entity = fetchEntity(definitionOrdinal).orElseThrow();
+        Example exampleEntity = services.getExampleService().fetchEntity(exampleOrdinal).orElseThrow();
+
+        if(entity.getExamples().contains(exampleEntity)){
+            entity.getExamples().add(exampleEntity);
+            entity = repository.save(entity);
+        }
+        return entity;
     }
 }
