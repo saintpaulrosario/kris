@@ -88,7 +88,6 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
 
     public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(@Parameter DocumentRequest request);
 
-    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(@Parameter DocumentRequest request);
 
     public abstract ResponseEntity<ApiResult<D>> fetchTrait(UUID sku);
     public abstract ResponseEntity<ApiResult<Collection<D>>> fetchTraits(List<UUID> identifiers,List<UUID> dialects);

@@ -278,10 +278,6 @@ public class DefinitionController extends DefinitionApi {
         return null;
     }
 
-    @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
-        throw new RuntimeException("operation not available");
-    }
 
     @GetMapping("trait/{identifier}")
     @Override

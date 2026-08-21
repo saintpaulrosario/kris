@@ -20,4 +20,11 @@ import java.util.Collection;
 @Setter
 public class TranslationTrait extends Trait{
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "trait_definition",
+            joinColumns = @JoinColumn(name = "trait_id"),
+            inverseJoinColumns = @JoinColumn(name = "definition_id"))
+    @Builder.Default
+    private Collection<Definition> definitions = new ArrayList<>();
+
 }
