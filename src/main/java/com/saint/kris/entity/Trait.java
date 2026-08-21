@@ -35,13 +35,6 @@ public abstract class Trait extends Identifier {
 //    @Builder.Default
 //    private Collection<Type> types = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "trait_definition",
-            joinColumns = @JoinColumn(name = "trait_id"),
-            inverseJoinColumns = @JoinColumn(name = "definition_id"))
-    @Builder.Default
-    private Collection<Definition> definitions = new ArrayList<>();
-
     // exmaples
     // should be fetched based on the type
 
