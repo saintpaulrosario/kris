@@ -20,8 +20,4 @@ import java.util.Collection;
 @Setter
 public class TranslationTrait extends Trait{
 
-    @OneToMany(mappedBy = "trait", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<Example> examples = new ArrayList<>();
 }

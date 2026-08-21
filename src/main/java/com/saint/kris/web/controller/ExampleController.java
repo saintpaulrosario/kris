@@ -1,7 +1,10 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dao.DefinitionDao;
+import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
@@ -14,9 +17,12 @@ import com.saint.kris.web.response.ApiResult;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -69,16 +75,72 @@ public class ExampleController extends ExampleApi {
 
     @GetMapping("{identifier}")
     @Override
-    public ResponseEntity<ApiResult<Example>> fetch(@PathVariable(name = "identifier") UUID identifier) {
-        return null;
+    public ResponseEntity<ApiResult<ExampleDto>> fetch(@PathVariable(name = "identifier") UUID identifier) {
+        ExampleDao dao = service.fetch(identifier).orElseThrow();
+
+        ExampleDto dto = getObjectMapper().convertValue(dao,ExampleDto.class);
+
+        dto.getTexts().forEach(x-> x.setUrls(Set.of(getWordTextUrl(x.getSku()),getExampleUrl(x.getSku()))));
+        dto.getDefinitions().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
+
+        dto.getPayloads().forEach(x-> Set.of(getTranslationPayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
+
+        ApiResult<ExampleDto> apiResult = ApiResult.<ExampleDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+
     }
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<PagedModel<Example>>> fetchAll(@RequestParam(name = "page",required = false) Integer page,
+    public ResponseEntity<ApiResult<PagedModel<ExampleDto>>> fetchAll(@RequestParam(name = "page",required = false) Integer page,
                                                                    @RequestParam(name = "size",required = false) Integer size, Set<String> scripts,
                                                                    @RequestParam(name = "identifiers",required = false) Set<String> identifiers) {
-        return null;
+
+        size = size < 1? 50:size;
+        Page<ExampleDao> dao;
+        if(!CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
+            List<UUID> skus = identifiers.stream().map(UUID::fromString).toList();
+            List<UUID> scriptskus = scripts.stream().map(UUID::fromString).toList();
+            dao = service.fetchByIdentifierSkusAndScripts(skus,scriptskus,page,size);
+        }else if(CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
+            List<UUID> skus = identifiers.stream().map(UUID::fromString).toList();
+            dao = service.fetchAllByIdentifierSkus(skus);
+        }
+        else if(!CollectionUtils.isEmpty(scripts)){
+            List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
+            dao = service.fetchAll(page, size,ids);
+        }else{
+            dao = service.fetchAll(page, size);
+        }
+
+        List<ExampleDto> dto = getObjectMapper().convertValue(
+                dao.getContent(),
+                new TypeReference<>() {
+                }
+        );
+
+        for(ExampleDto item: dto){
+            item.setUrls(Set.of(getExampleUrl(item.getSku()),getWordUrl(item.getSku())));
+            item.getTexts().forEach(x-> x.setUrls(Set.of(getExampleTextUrl(x.getSku()),getWordUrl(x.getSku()))));
+
+            item.getTranslations().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getTranslationUrl(x.getSku()))));
+            item.getDefinitions().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
+            item.getPayloads().forEach(x-> Set.of(getExamplePayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
+            item.getImages().forEach(x-> Set.of(getMediumUrl(x.getSku()),getImageUrl(x.getSku())));
+        }
+
+        Page<ExampleDto> pages = new PageImpl<>(dto);
+        PagedModel<ExampleDto> pagedModel = new PagedModel<>(pages);
+
+        ApiResult<PagedModel<ExampleDto>> apiResult = ApiResult.<PagedModel<ExampleDto>>builder()
+                .payload(pagedModel)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+
     }
 
     @Override
@@ -119,7 +181,7 @@ public class ExampleController extends ExampleApi {
 
     @PutMapping
     @Override
-    public ResponseEntity<ApiResult<Collection<Example>>> update(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<ExampleDto>>> update(DocumentRequest request) {
         return null;
     }
 

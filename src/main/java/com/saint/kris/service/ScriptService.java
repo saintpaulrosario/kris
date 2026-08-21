@@ -61,14 +61,15 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
     }
 
     @Override
-    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+    public Page<ScriptDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
         return null;
     }
 
     @Override
-    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+    public Page<ScriptDao> fetchAllByIdentifierSkus(List<UUID> skus) {
         return null;
     }
+
 
     @Override
     public Optional<ScriptDao> fetch(Integer ordinal) {

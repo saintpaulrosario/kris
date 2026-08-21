@@ -12,6 +12,6 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @NoArgsConstructor
 @Entity
-@Table(name = "example_payload")
+@Table(name = "example_content")
 public class ExampleContent extends Content{
 }

@@ -23,6 +23,7 @@ public class BaseService {
    private final TranslationService translationService;
    private final DefinitionService definitionService;
    private final DefinitionTextService definitionTextService;
+   private final ExampleService exampleService;
 
    //private final TranslationP
 }

@@ -6,12 +6,17 @@ import com.saint.kris.repository.ExampleRepository;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Service
 @RequiredArgsConstructor
 public class ExampleService extends WordFacade<Example,ExampleDao> {
     private final ExampleRepository repository;
@@ -71,12 +76,26 @@ public class ExampleService extends WordFacade<Example,ExampleDao> {
     }
 
     @Override
-    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
-        return null;
+    public Page<ExampleDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                0,
+                200,
+                Sort.by("createdDate").descending()
+        );
+        Page<ExampleDao> result = repository.findAllProjectedBySkuInAndTexts_Script_SkuIn(pageable,skus,scripts);
+
+        return result;
     }
 
     @Override
-    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
-        return null;
+    public Page<ExampleDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+        Pageable pageable = PageRequest.of(
+                0,
+                200,
+                Sort.by("createdDate").descending()
+        );
+        Page<ExampleDao> result = repository.findAllProjectedBySkuIn(pageable,skus);
+
+        return result;
     }
 }
