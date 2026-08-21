@@ -14,7 +14,7 @@ import java.util.*;
 
 @RequiredArgsConstructor
 @Service
-public class ContentService extends ContentFacade<Text,Content, ContentDao>{
+public class ContentService extends ContentFacade<Content, ContentDao>{
     private final ContentRepository repository;
     private final BaseService services;
 
@@ -104,6 +104,7 @@ public class ContentService extends ContentFacade<Text,Content, ContentDao>{
 
     @Override
     public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        //Content content = fetchByText(null);
         return null;
     }
 

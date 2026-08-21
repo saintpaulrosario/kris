@@ -13,7 +13,7 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class PayloadService extends PayloadFacade<Text, Content, Payload, PayloadDao> {
+public class PayloadService extends PayloadFacade<Payload, PayloadDao> {
     private final PayloadRepository repository;
     private final BaseService services;
 

@@ -10,9 +10,9 @@ import java.util.*;
 
 
 @Service
-public abstract class ContentFacade<T extends Text, E extends Content,D extends ContentDao> {
+public abstract class ContentFacade<E extends Content,D extends ContentDao> {
     @Transactional
-    public abstract E add(T text, String payload);
+    public abstract E add(Text text, String payload);
 
     @Transactional
     public abstract E update(Integer ordinal, String text, Integer script, Integer language, Integer dialect);
@@ -37,5 +37,5 @@ public abstract class ContentFacade<T extends Text, E extends Content,D extends 
 
     public abstract Collection<D> fetchAll();
 
-   public abstract Optional<E> fetchByText(T text);
+   public abstract Optional<E> fetchByText(Text text);
 }

@@ -2,11 +2,8 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionPayloadDao;
 import com.saint.kris.dao.IdentifierDao;
-import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.Content;
-import com.saint.kris.entity.DefinitionContent;
 import com.saint.kris.entity.DefinitionPayload;
-import com.saint.kris.entity.DefinitionText;
 import com.saint.kris.repository.DefinitionPayloadRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
@@ -16,11 +13,11 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class DefinitionPayloadService extends PayloadFacade<DefinitionText, DefinitionContent, DefinitionPayload, DefinitionPayloadDao> {
+public class DefinitionPayloadService extends PayloadFacade<DefinitionPayload, DefinitionPayloadDao> {
     private final DefinitionPayloadRepository repository;
 
     @Override
-    public DefinitionPayload add(DefinitionContent content, String value) {
+    public DefinitionPayload add(Content content, String value) {
         DefinitionPayload payload = fetchByContentAndValue(content,value).orElseGet(()-> repository.save(DefinitionPayload.builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
@@ -51,7 +48,7 @@ public class DefinitionPayloadService extends PayloadFacade<DefinitionText, Defi
     }
 
     @Override
-    public DefinitionPayload update(DefinitionContent content, String text, Integer dialect) {
+    public DefinitionPayload update(Content content, String text, Integer dialect) {
         return null;
     }
 
@@ -76,77 +73,77 @@ public class DefinitionPayloadService extends PayloadFacade<DefinitionText, Defi
     }
 
     @Override
-    public Collection<PayloadDao> fetchAll() {
+    public Collection<DefinitionPayloadDao> fetchAll() {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsSkus(Collection<UUID> identifiers, Set<UUID> scripts) {
+    public Collection<DefinitionPayloadDao> fetchAllByIdentifiersScriptsSkus(Collection<UUID> identifiers, Set<UUID> scripts) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersAndDialectsSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByIdentifiersAndDialectsSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByIdentifiersAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByScripts(Set<UUID> scripts) {
+    public Collection<DefinitionPayloadDao> fetchAllByScripts(Set<UUID> scripts) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByLanguages(Set<UUID> languages) {
+    public Collection<DefinitionPayloadDao> fetchAllByLanguages(Set<UUID> languages) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByDialects(Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByDialects(Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByScriptsAndLanguages(Set<UUID> scripts, Set<UUID> languages) {
+    public Collection<DefinitionPayloadDao> fetchAllByScriptsAndLanguages(Set<UUID> scripts, Set<UUID> languages) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByScriptsAndDialects(Set<UUID> scripts, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByScriptsAndDialects(Set<UUID> scripts, Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByLanguagesAndDialects(Set<UUID> languages, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByLanguagesAndDialects(Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersLanguagesAndDialects(Collection<UUID> identifiers, Set<UUID> languages, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByIdentifiersLanguagesAndDialects(Collection<UUID> identifiers, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
+    public Collection<DefinitionPayloadDao> fetchAllByIdentifiersScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
         return List.of();
     }
 
     @Override
-    public Collection<PayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+    public Collection<DefinitionPayloadDao> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return List.of();
     }
 
@@ -157,6 +154,7 @@ public class DefinitionPayloadService extends PayloadFacade<DefinitionText, Defi
 
     @Override
     public Collection<DefinitionPayload> fetchByContent(Content content) {
-        return repository.findByContent(content);
+        return List.of();
     }
+
 }
