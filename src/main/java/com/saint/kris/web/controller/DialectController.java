@@ -112,7 +112,7 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<DialectDao>>> fetchTraits(List<UUID> identifiers) {
+    public ResponseEntity<ApiResult<Collection<DialectDao>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
         return null;
     }
 
@@ -120,8 +120,10 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     @Override
     public ResponseEntity<ApiResult<PagedModel<DialectDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                       @RequestParam(defaultValue = "10") Integer size,
-                                                                      @RequestHeader(required = false,name = "scripts") List<String> scripts
-                                                                      ) {
+                                                                      @RequestHeader(required = false,name = "scripts") Set<String> scripts,
+                                                                      @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
+
+    ) {
         Page<DialectDao> dao = service.fetchAll(page,size);
 
         List<DialectDto> dto = getObjectMapper().convertValue(

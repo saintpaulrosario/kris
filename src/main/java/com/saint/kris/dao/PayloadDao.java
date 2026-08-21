@@ -1,9 +1,6 @@
 package com.saint.kris.dao;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-
 import java.util.Collection;
-import java.util.List;
 
 public interface PayloadDao extends IdentifierDao {
     String getValue();
@@ -11,5 +8,6 @@ public interface PayloadDao extends IdentifierDao {
     //IdentifierDao getRoot();
     Collection<IdentifierDao> getDialects();
     Collection<IdentifierDao> getSounds();
+    Collection<IdentifierDao> getTraits();
     //Collection<IdentifierDao> getExamples();
 }

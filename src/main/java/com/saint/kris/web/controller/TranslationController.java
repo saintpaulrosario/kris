@@ -84,7 +84,9 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
     public ResponseEntity<ApiResult<PagedModel<TranslationDto>>> fetchAll(
             @RequestParam(defaultValue = "0",name = "page") Integer page,
             @RequestParam(defaultValue = "100") Integer size,
-            @RequestParam(required = false,name = "scripts") List<String> scripts
+            @RequestParam(required = false,name = "scripts") Set<String> scripts,
+            @RequestParam(required = false,name = "identifiers") Set<String> identifiers
+
     ) {
         size = size < 1? 50:size;
         Page<TranslationDao> dao;
@@ -363,9 +365,10 @@ public class TranslationController extends WordApi<TranslationDto, TranslationTe
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
-    @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationTraitDto>>> fetchTraits(@RequestParam List<UUID> identifiers) {
+    public ResponseEntity<ApiResult<Collection<TranslationTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
         return null;
     }
+
+
 }

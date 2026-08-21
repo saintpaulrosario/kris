@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.TraitDao;
 import com.saint.kris.dao.TranslationTraitDao;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.TranslationPayload;
@@ -18,4 +19,10 @@ public  abstract class TraitFacade<E,D> {
 
     public abstract Optional<D> fetch(UUID sku);
     public abstract Collection<D> fetch(List<UUID> skus);
+
+    public abstract Collection<D> fetchByDialects(List<UUID> dialects);
+
+    public abstract Collection<D> fetchByIdentifersAndDialects(List<UUID> identifiers, List<UUID> dialects);
+
+    public abstract Collection<D> fetch();
 }

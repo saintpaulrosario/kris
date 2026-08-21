@@ -49,4 +49,8 @@ public  class Payload extends Identifier {
     private Collection<Sound> sounds = new ArrayList<>();
 
 
+    @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private Collection<Trait> traits = new ArrayList<>();
+
 }

@@ -29,15 +29,17 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     private final ContentService contentService;
     private final PayloadService payloadService;
     private final TranslationService translationService;
+    private final TranslationTraitService traitService;
     private final ModelMapper modelMapper;
 
-    public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordService service, TextService textService, ContentService contentService, PayloadService payloadService, TranslationService translationService, ModelMapper modelMapper) {
+    public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordService service, TextService textService, ContentService contentService, PayloadService payloadService, TranslationService translationService, TranslationTraitService traitService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
         this.contentService = contentService;
         this.payloadService = payloadService;
         this.translationService = translationService;
+        this.traitService = traitService;
         this.modelMapper = modelMapper;
     }
 
@@ -82,28 +84,63 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return null;
     }
 
+    @GetMapping("trait/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<TraitDto>> fetchTrait(UUID sku) {
-        return null;
+    public ResponseEntity<ApiResult<TraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
+        TraitDao dao = traitService.fetch(sku).orElseThrow();
+        TraitDto dto = getObjectMapper().convertValue(dao,TraitDto.class);
+
+        var apiResult = ApiResult.<TraitDto>builder()
+                .payload(dto)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(List<UUID> identifiers) {
-        return null;
+    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(@RequestParam(name = "identifiers",required = false) List<UUID> identifiers,
+                                                                       @RequestParam(name = "dialects",required = false)  List<UUID> dialects) {
+
+        Collection<TranslationTraitDao> dao;
+        if(CollectionUtils.isEmpty(dialects) && CollectionUtils.isEmpty(identifiers)){
+            dao = traitService.fetch();
+        }
+       else  if(CollectionUtils.isEmpty(dialects)){
+           dao = traitService.fetch(identifiers);
+        }
+
+        else if(CollectionUtils.isEmpty(identifiers)){
+            dao = traitService.fetchByDialects(dialects);
+        }else{
+            dao = traitService.fetchByIdentifersAndDialects(identifiers,dialects);
+        }
+
+        Collection<TraitDto> dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+        var apiResult = ApiResult.<Collection<TraitDto>>builder()
+                .payload(dto)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
+
+
 
     @GetMapping
     @Override
     public ResponseEntity<ApiResult<PagedModel<WordDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                    @RequestParam(defaultValue = "10") Integer size,
-                                                                   @RequestHeader(required = false,name = "scripts") List<String> scripts
+                                                                   @RequestHeader(required = false,name = "scripts") Set<String> scripts,
+                                                                   @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
                                                                    ) {
 
         size = size < 1? 50: size;
 
         Page<WordDao> results;
         if(!CollectionUtils.isEmpty(scripts)){
-            List<UUID> ids = scripts.stream().map(x-> UUID.fromString(x)).toList();
+            List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
              results = service.fetchAll(page,size,ids);
         }else{
              results = service.fetchAll(page,size);
@@ -156,7 +193,8 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
     @GetMapping("text")
     public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(@RequestParam(name = "identifiers") Collection<UUID> identifiers,
-                                                                     @RequestParam(name = "scripts",required = false) Set<UUID> scripts) {
+                                                                     @RequestParam(name = "scripts",required = false) Set<UUID> scripts
+    ) {
         Collection<TextDao> dao;
         if(!CollectionUtils.isEmpty(scripts)){
             dao = textService.fetch(identifiers,scripts);

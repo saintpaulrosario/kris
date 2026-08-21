@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
@@ -16,9 +17,12 @@ import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
@@ -94,9 +98,53 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<PagedModel<DefinitionDto>>> fetchAll(Integer page, Integer size, List<String> scripts) {
-        return null;
+    public ResponseEntity<ApiResult<PagedModel<DefinitionDto>>> fetchAll(
+            @RequestParam(defaultValue = "0",name = "page") Integer page,
+            @RequestParam(defaultValue = "100") Integer size,
+            @RequestParam(required = false,name = "scripts") Set<String> scripts,
+            @RequestParam(required = false,name = "identifiers") Set<String> identifiers
+
+    ) {
+        size = size < 1? 50:size;
+        Page<DefinitionDao> dao;
+        if(!CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
+            List<UUID> skus = identifiers.stream().map(UUID::fromString).toList();
+            List<UUID> scriptskus = scripts.stream().map(UUID::fromString).toList();
+            dao = service.fetchByIdentifierSkusAndScripts(skus,scriptskus,page,size);
+        }else if(CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
+            List<UUID> skus = identifiers.stream().map(UUID::fromString).toList();
+            dao = service.fetchAllByIdentifierSkus(skus);
+        }
+       else if(!CollectionUtils.isEmpty(scripts)){
+            List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
+            dao = service.fetchAll(page, size,ids);
+        }else{
+            dao = service.fetchAll(page, size);
+        }
+
+
+        List<DefinitionDto> dto = getObjectMapper().convertValue(
+                dao.getContent(),
+                new TypeReference<>() {
+                }
+        );
+
+        for(DefinitionDto item: dto){
+            item.setUrls(Set.of(getDefinitionUrl(item.getSku()),getWordUrl(item.getSku())));
+            item.getTexts().forEach(x-> x.setUrls(Set.of(getDefinitionTextUrl(x.getSku()),getWordUrl(x.getSku()))));
+        }
+
+        Page<DefinitionDto> pages = new PageImpl<>(dto);
+        PagedModel<DefinitionDto> pagedModel = new PagedModel<>(pages);
+
+        ApiResult<PagedModel<DefinitionDto>> apiResult = ApiResult.<PagedModel<DefinitionDto>>builder()
+                .payload(pagedModel)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+
     }
+
 
     @GetMapping("text/{identifier}")
     @Override
@@ -232,10 +280,11 @@ public class DefinitionController extends WordApi<DefinitionDto, TextDto, Conten
         throw new RuntimeException("operation not allowed");
     }
 
+    @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(List<UUID> identifiers) {
-        throw new RuntimeException("operation not allowed");
-    }
+    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(@RequestParam("identifier") List<UUID> identifiers, @RequestParam("dialects") List<UUID> dialects) {
 
+        return null;
+    }
 
 }

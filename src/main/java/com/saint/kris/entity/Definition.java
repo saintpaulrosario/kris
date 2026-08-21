@@ -20,7 +20,8 @@ public class Definition extends Word {
 //    @JsonBackReference
 //    private Translation translation;
 
-    @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST,
+            CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @Builder.Default
     private Collection<TranslationTrait> traits = new ArrayList<>();
 
@@ -32,4 +33,10 @@ public class Definition extends Word {
             inverseJoinColumns = @JoinColumn(name = "type_id"))
     @Builder.Default
     private Collection<Type> types = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "definitions",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH,
+                    CascadeType.DETACH},fetch = FetchType.LAZY)
+    @Builder.Default
+    private Collection<Example> examples = new ArrayList<>();
 }

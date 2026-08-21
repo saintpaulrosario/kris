@@ -99,8 +99,10 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     @Override
     public ResponseEntity<ApiResult<PagedModel<ScriptDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                      @RequestParam(defaultValue = "10") Integer size,
-                                                                     @RequestHeader(required = false,name = "scripts") List<String> scripts
-                                                                     ) {
+                                                                     @RequestHeader(required = false,name = "scripts") Set<String> scripts,
+                                                                     @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
+
+    ) {
         Page<ScriptDao> dao = service.fetchAll(page,size);
 
 
@@ -232,7 +234,8 @@ public class ScriptController extends WordApi<ScriptDto, TranslationTextDto, Tra
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<ScriptDao>>> fetchTraits(List<UUID> identifiers) {
+    public ResponseEntity<ApiResult<Collection<ScriptDao>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
         return null;
     }
+
 }
