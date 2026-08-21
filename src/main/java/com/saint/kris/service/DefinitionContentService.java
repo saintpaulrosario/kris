@@ -1,8 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionContentDao;
-import com.saint.kris.entity.DefinitionContent;
-import com.saint.kris.entity.DefinitionText;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.DefinitionContentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -12,12 +11,14 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
-public class DefinitionContentService extends ContentFacade<DefinitionText, DefinitionContent, DefinitionContentDao> {
+public class DefinitionContentService extends ContentFacade<DefinitionContent, DefinitionContentDao> {
     private final DefinitionContentRepository repository;
     private final DefinitionPayloadService payloadService;
 
+    private final BaseService services;
+
     @Override
-    public DefinitionContent add(DefinitionText text, String payload) {
+    public DefinitionContent add(Text text, String payload) {
         DefinitionContent content = fetchByText(text).orElseGet(()-> repository.save(DefinitionContent.builder()
                 .ordinal(text.getOrdinal())
                 .text(text)
@@ -29,7 +30,19 @@ public class DefinitionContentService extends ContentFacade<DefinitionText, Defi
 
     @Override
     public DefinitionContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
-        return null;
+        Definition definition = services.getDefinitionService().fetchEntity(ordinal).orElseThrow();
+        //Text textEntity = services.d
+
+        DefinitionContent content = fetchByText(null).orElseThrow();
+        Language languageEntity = services.getLanguageService().fetchEntity(language).orElseThrow();
+
+
+        if(!content.getLanguages().contains(languageEntity)){
+            content.getLanguages().add(languageEntity);
+            content = repository.save(content);
+        }
+
+        return content;
     }
 
     @Override
@@ -93,7 +106,7 @@ public class DefinitionContentService extends ContentFacade<DefinitionText, Defi
     }
 
     @Override
-    public Optional<DefinitionContent> fetchByText(DefinitionText text) {
+    public Optional<DefinitionContent> fetchByText(Text text) {
         return repository.findByText(text);
     }
 }

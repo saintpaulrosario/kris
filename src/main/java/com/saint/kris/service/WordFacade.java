@@ -4,6 +4,7 @@ import com.saint.kris.dao.DefinitionDao;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
@@ -12,6 +13,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 
+@Service
 @Getter
 @RequiredArgsConstructor
 public abstract class WordFacade<E,D> {
