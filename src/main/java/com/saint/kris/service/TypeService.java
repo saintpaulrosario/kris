@@ -1,5 +1,6 @@
 package com.saint.kris.service;
 
+import com.saint.kris.dao.DefinitionDao;
 import com.saint.kris.dao.TypeDao;
 import com.saint.kris.entity.Type;
 import com.saint.kris.repository.TypeRepository;
@@ -7,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -63,6 +65,21 @@ public class TypeService extends WordFacade<Type, TypeDao> {
 
     @Override
     public Page<TypeDao> fetchAll(Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public Collection<TypeDao> fetch(List<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
         return null;
     }
 }

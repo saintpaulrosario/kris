@@ -1,15 +1,14 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.TranslationDao;
+import com.saint.kris.dao.DefinitionDao;
 import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Translation;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.WordRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -67,6 +66,21 @@ public class WordService extends WordFacade<Word, WordDao> {
         Page<WordDao> result = repository.findAllProjectedBy(pageable);
 
         return result;
+    }
+
+    @Override
+    public Collection<WordDao> fetch(List<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+        return null;
     }
 
     @Override

@@ -64,7 +64,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
             Integer size,
-           List<String> scripts
+           Set<String> scripts, Set<String> identifiers
     );
 
   public abstract   ResponseEntity<ApiResult<T>> fetchText(UUID sku);
@@ -91,7 +91,7 @@ public abstract class WordApi<W,T,C,P,D> extends BaseApi {
     public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(@Parameter DocumentRequest request);
 
     public abstract ResponseEntity<ApiResult<D>> fetchTrait(UUID sku);
-    public abstract ResponseEntity<ApiResult<Collection<D>>> fetchTraits(List<UUID> identifiers);
+    public abstract ResponseEntity<ApiResult<Collection<D>>> fetchTraits(List<UUID> identifiers,List<UUID> dialects);
 
    public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());

@@ -66,6 +66,11 @@ public class TypeController  extends WordApi<TypeDto, TextDto, ContentDto, Paylo
     }
 
     @Override
+    public ResponseEntity<ApiResult<PagedModel<TypeDto>>> fetchAll(Integer page, Integer size, Set<String> scripts, Set<String> identifiers) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<TextDto>> fetchText(UUID sku) {
         return null;
     }
@@ -111,9 +116,10 @@ public class TypeController  extends WordApi<TypeDto, TextDto, ContentDto, Paylo
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(List<UUID> identifiers) {
+    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
         return null;
     }
+
 
     @Override
     public ResponseEntity<ApiResult<Collection<PayloadDto>>> fetchPayloads(Collection skus, Set scripts, Set languages, Set dialects) {
@@ -130,8 +136,4 @@ public class TypeController  extends WordApi<TypeDto, TextDto, ContentDto, Paylo
         return null;
     }
 
-    @Override
-    public ResponseEntity<ApiResult<PagedModel<TypeDto>>> fetchAll(Integer page, Integer size, List scripts) {
-        return null;
-    }
 }

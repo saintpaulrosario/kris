@@ -42,4 +42,7 @@ public abstract class Trait extends Identifier {
     @Builder.Default
     private Collection<Definition> definitions = new ArrayList<>();
 
+    // exmaples
+    // should be fetched based on the type
+
 }

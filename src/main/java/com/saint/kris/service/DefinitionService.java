@@ -1,14 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionDao;
-import com.saint.kris.dao.DefinitionTextDao;
-import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Definition;
-import com.saint.kris.entity.Example;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Word;
-import com.saint.kris.model.Types;
-import com.saint.kris.model.WordModel;
 import com.saint.kris.repository.DefinitionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -91,6 +84,36 @@ public class DefinitionService extends  WordFacade<Definition, DefinitionDao> {
                 Sort.by("createdDate").descending()
         );
         Page<DefinitionDao> result = repository.findAllProjectedBy(pageable);
+
+        return result;
+    }
+
+    @Override
+    public Collection<DefinitionDao> fetch(List<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+
+        Pageable pageable = PageRequest.of(
+                0,
+                200,
+                Sort.by("createdDate").descending()
+        );
+        Page<DefinitionDao> result = repository.findAllProjectedBySkuInAndTexts_Script_SkuIn(pageable,skus,scripts);
+
+        return result;
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+        Pageable pageable = PageRequest.of(
+                0,
+                200,
+                Sort.by("createdDate").descending()
+        );
+        Page<DefinitionDao> result = repository.findAllProjectedBySkuIn(pageable,skus);
 
         return result;
     }

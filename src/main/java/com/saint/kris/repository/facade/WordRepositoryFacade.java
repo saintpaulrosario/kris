@@ -1,8 +1,7 @@
 package com.saint.kris.repository.facade;
 
+import com.saint.kris.dao.DefinitionDao;
 import com.saint.kris.dao.TranslationDao;
-import com.saint.kris.entity.Word;
-import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -48,4 +47,8 @@ public interface WordRepositoryFacade<E,D> {
 """)
     Page<TranslationDao> findAllWithLanguageContents(Pageable pageable);
     Page<D> findDistinctProjectedByTexts_Contents_LanguagesIsNotEmpty(Pageable pageable);
+
+    Page<D> findAllProjectedBySkuInAndTexts_Script_SkuIn(Pageable pageable, List<UUID> skus, List<UUID> scripts);
+
+    Page<D> findAllProjectedBySkuIn(Pageable pageable, List<UUID> skus);
 }

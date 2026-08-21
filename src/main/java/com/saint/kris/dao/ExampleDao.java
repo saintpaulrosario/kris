@@ -2,8 +2,9 @@ package com.saint.kris.dao;
 
 import java.util.Collection;
 
-public interface ExampleDao extends TranslationDao {
-    Collection<IdentifierDao> getWords();
-    Collection<IdentifierDao> getVideos();
+public interface ExampleDao extends WordDao {
+    Collection<IdentifierDao> getTranslations();
+    Collection<IdentifierDao> getDefinitions();
+    //Collection<IdentifierDao> getVideos();
     Collection<IdentifierDao> getPayloads();
 }

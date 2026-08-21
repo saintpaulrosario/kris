@@ -23,8 +23,4 @@ public class TranslationPayload extends Payload {
     @JsonManagedReference
     private TranslationContent root;
 
-    @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
-    private Collection<TranslationTrait> traits = new ArrayList<>();
-
 }

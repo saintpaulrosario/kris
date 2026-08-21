@@ -6,12 +6,10 @@ import com.saint.kris.repository.TranslationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
-import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -63,6 +61,21 @@ public class TranslationService extends WordFacade<Translation, TranslationDao> 
         Page<TranslationDao> result =  repository.findAllProjectedBy(pageable);
 
         return result;
+    }
+
+    @Override
+    public Collection<TranslationDao> fetch(List<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+        return null;
     }
 
 

@@ -15,4 +15,6 @@ public interface TraitRepositoryFacade<E,D> {
     Optional<D> findProjectedBySku(UUID sku);
 
     Collection<D> findAllProjectedBySkuIn(List<UUID> skus);
+
+    Collection<D> findAllProjectedBy();
 }

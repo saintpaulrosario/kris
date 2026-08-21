@@ -63,4 +63,19 @@ public class TranslationTraitService extends TraitFacade<TranslationTrait, Trans
     public Collection<TranslationTraitDao> fetch(List<UUID> skus) {
         return repository.findAllProjectedBySkuIn(skus);
     }
+
+    @Override
+    public Collection<TranslationTraitDao> fetchByDialects(List<UUID> dialects) {
+        return repository.findAllProjectedByDialectIn(dialects);
+    }
+
+    @Override
+    public Collection<TranslationTraitDao> fetchByIdentifersAndDialects(List<UUID> identifiers, List<UUID> dialects) {
+        return repository.findAllProjectedBySkuInAndDialectIn(identifiers,dialects);
+    }
+
+    @Override
+    public Collection<TranslationTraitDao> fetch() {
+        return repository.findAllProjectedBy();
+    }
 }

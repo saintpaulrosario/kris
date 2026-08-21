@@ -1,17 +1,15 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.DialectDao;
+import com.saint.kris.dao.DefinitionDao;
 import com.saint.kris.dao.ScriptDao;
-import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.entity.Script;
-import com.saint.kris.entity.Translation;
 import com.saint.kris.repository.ScriptRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -55,6 +53,21 @@ public class ScriptService extends WordFacade<Script, ScriptDao> {
                 Sort.by("createdDate").descending()
         );
         return repository.findAllProjectedBy(pageable);
+    }
+
+    @Override
+    public Collection<ScriptDao> fetch(List<UUID> identifiers) {
+        return List.of();
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
+        return null;
+    }
+
+    @Override
+    public Page<DefinitionDao> fetchAllByIdentifierSkus(List<UUID> skus) {
+        return null;
     }
 
     @Override
