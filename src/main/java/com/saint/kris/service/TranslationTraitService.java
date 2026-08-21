@@ -3,7 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.TranslationTraitDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TranslationTraitRepository;
-import lombok.RequiredArgsConstructor;
+import com.saint.kris.service.base.BaseService;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -12,10 +12,15 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
-public class TranslationTraitService extends TraitFacade<TranslationTrait, TranslationTraitDao> {
+public class TranslationTraitService extends TraitService<TranslationTrait, TranslationTraitDao> {
     private final TranslationTraitRepository repository;
     private final BaseService services;
+
+    public TranslationTraitService(TranslationTraitRepository repository, BaseService services) {
+        super(repository);
+        this.repository = repository;
+        this.services = services;
+    }
 
     @Override
     public TranslationTrait add(Payload payload) {
@@ -36,8 +41,8 @@ public class TranslationTraitService extends TraitFacade<TranslationTrait, Trans
         Definition definitionEntity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
         Word word = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
-        Text text = services.getTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
-        Content content = services.getContentService().fetchByText(text).orElseThrow();
+        TranslationText text = services.getTranslationTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
+        TranslationContent content = services.getTranslationContentService().fetchByText(text).orElseThrow();
         Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
         Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
         Payload payload = payloads.stream().filter(p-> p.getDialects().contains(dialectEntity)).findAny().orElseThrow();

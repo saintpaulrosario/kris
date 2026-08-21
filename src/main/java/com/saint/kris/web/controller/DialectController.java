@@ -6,14 +6,10 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.TranslationContent;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.service.DialectService;
-import com.saint.kris.service.TranslationContentService;
-import com.saint.kris.service.TranslationPayloadService;
-import com.saint.kris.service.TranslationTextService;
-import com.saint.kris.web.api.WordApi;
+import com.saint.kris.service.*;
+import com.saint.kris.web.api.DialectApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import org.apache.poi.ss.usermodel.Row;
@@ -31,23 +27,28 @@ import java.util.*;
 
 @RestController
 @RequestMapping("dialect")
-public class DialectController extends WordApi<DialectDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto,DialectDao> {
+public class DialectController extends DialectApi {
     private final DialectService service;
-    private final TranslationTextService textService;
-    private final TranslationContentService contentService;
-    private final TranslationPayloadService payloadService;
+    private final DialectTextService textService;
+    private final DialectContentService contentService;
+    private final DialectPayloadService payloadService;
     private final ObjectMapper objectMapper;
     private final ModelMapper modelMapper;
 
-    public DialectController(NumericalConverter numericalConverter, ObjectMapper objectMapper, DialectService service, TranslationTextService textService, TranslationContentService contentService, TranslationPayloadService payloadService, ObjectMapper objectMapper1, ModelMapper modelMapper) {
+    public DialectController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
+                             DialectService service, DialectTextService textService1,
+                             DialectContentService contentService1,
+                             DialectPayloadService payloadService1, ObjectMapper objectMapper1,
+                             ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
-        this.textService = textService;
-        this.contentService = contentService;
-        this.payloadService = payloadService;
+        this.textService = textService1;
+        this.contentService = contentService1;
+        this.payloadService = payloadService1;
         this.objectMapper = objectMapper1;
         this.modelMapper = modelMapper;
     }
+
 
     @PostMapping
     @Override
@@ -102,17 +103,12 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
+    public ResponseEntity<ApiResult<DialectTraitDto>> fetchTrait(UUID sku) {
         return null;
     }
 
     @Override
-    public ResponseEntity<ApiResult<DialectDao>> fetchTrait(UUID sku) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<Collection<DialectDao>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<DialectTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
         return null;
     }
 
@@ -155,14 +151,14 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
 
     @GetMapping("text/{sku}")
     @Override
-    public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku) {
-        TranslationTextDao dao =  textService.fetch(sku).orElseThrow();
-        TranslationTextDto dto = getObjectMapper().convertValue(dao,TranslationTextDto.class);
+    public ResponseEntity<ApiResult<DialectTextDto>> fetchText(@PathVariable UUID sku) {
+        DialectTextDao dao =  textService.fetch(sku).orElseThrow();
+        DialectTextDto dto = getObjectMapper().convertValue(dao,DialectTextDto.class);
 
 //        dto.setUrl(getTranslationTextUrl(dto.getSku()));
 //        dto.getScript().setUrl(getScriptUrl(dto.getScript().getSku()));
 //        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
-        var apiResult =  ApiResult.<TranslationTextDto>builder()
+        var apiResult =  ApiResult.<DialectTextDto>builder()
                 .success(true)
                 .payload(dto)
                 .build();
@@ -178,11 +174,11 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
 
     @GetMapping("content/{sku}")
     @Override
-    public ResponseEntity<ApiResult<TranslationContentDto>> fetchContent(@PathVariable UUID sku) {
-        TranslationContentDao dao = contentService.fetch(sku).orElseThrow();
-        TranslationContentDto dto = objectMapper.convertValue(dao,TranslationContentDto.class);
+    public ResponseEntity<ApiResult<DialectContentDto>> fetchContent(@PathVariable UUID sku) {
+        DialectContentDao dao = contentService.fetch(sku).orElseThrow();
+        DialectContentDto dto = objectMapper.convertValue(dao,DialectContentDto.class);
 
-        var apiResult =  ApiResult.<TranslationContentDto>builder()
+        var apiResult =  ApiResult.<DialectContentDto>builder()
                 .success(true)
                 .payload(dto)
                 .build();
@@ -196,18 +192,18 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+    public ResponseEntity<ApiResult<Collection<DialectContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 
 
     @GetMapping("payload/{sku}")
     @Override
-    public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
-        TranslationPayloadDao dao = payloadService.fetch(sku).orElseThrow();
-        TranslationPayloadDto dto = objectMapper.convertValue(dao,TranslationPayloadDto.class);
+    public ResponseEntity<ApiResult<DialectPayloadDto>> fetchPayload(@PathVariable UUID sku) {
+        DialectPayloadDao dao = payloadService.fetch(sku).orElseThrow();
+        DialectPayloadDto dto = objectMapper.convertValue(dao,DialectPayloadDto.class);
 
-        var apiResult =  ApiResult.<TranslationPayloadDto>builder()
+        var apiResult =  ApiResult.<DialectPayloadDto>builder()
                 .success(true)
                 .payload(dto)
                 .build();
@@ -216,7 +212,7 @@ public class DialectController extends WordApi<DialectDto, TranslationTextDto, T
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<DialectPayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
         return null;
     }
 

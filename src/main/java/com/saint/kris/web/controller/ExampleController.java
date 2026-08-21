@@ -33,12 +33,12 @@ import java.util.*;
 public class ExampleController extends ExampleApi {
     private final ExampleService service;
     private final ModelMapper modelMapper;
-    private final ContentService contentService;
-    private final TextService textService;
-    private final PayloadService payloadService;
-    private final TranslationTraitService traitService;
+    private final ExampleContentService contentService;
+    private final ExampleTextService textService;
+    private final ExamplePayloadService payloadService;
+    private final ExampleTraitService traitService;
 
-    public ExampleController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ExampleService service, ModelMapper modelMapper, ContentService contentService, TextService textService, PayloadService payloadService, TranslationTraitService traitService) {
+    public ExampleController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ExampleService service, ModelMapper modelMapper, ExampleContentService contentService, ExampleTextService textService, ExamplePayloadService payloadService, ExampleTraitService traitService) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.modelMapper = modelMapper;
@@ -47,6 +47,7 @@ public class ExampleController extends ExampleApi {
         this.payloadService = payloadService;
         this.traitService = traitService;
     }
+
 
     @PostMapping
     @Override
@@ -194,11 +195,6 @@ public class ExampleController extends ExampleApi {
     @PostMapping("sound")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
-        return null;
-    }
-
-    @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(DocumentRequest request) {
         return null;
     }
 

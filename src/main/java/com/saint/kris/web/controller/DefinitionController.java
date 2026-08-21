@@ -7,12 +7,10 @@ import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
 import com.saint.kris.entity.DefinitionContent;
-import com.saint.kris.entity.Translation;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.DefinitionApi;
-import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import jakarta.validation.Valid;
@@ -32,21 +30,19 @@ import java.util.*;
 @RequestMapping("definition")
 public class DefinitionController extends DefinitionApi {
     private final DefinitionService service;
-    private final TextService textService;
+    private final DefinitionTextService textService;
     private final DefinitionContentService contentService;
-    private final PayloadService payloadService;
-    private final TranslationService translationService;
+    private final DefinitionPayloadService payloadService;
     private final ModelMapper modelMapper;
     public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
-                                DefinitionService service, TextService textService,
-                                DefinitionContentService contentService, PayloadService payloadService,
-                                TranslationService translationService, ModelMapper modelMapper) {
+                                DefinitionService service, DefinitionTextService textService1,
+                                DefinitionContentService contentService,
+                                DefinitionPayloadService payloadService1, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
-        this.textService = textService;
+        this.textService = textService1;
         this.contentService = contentService;
-        this.payloadService = payloadService;
-        this.translationService = translationService;
+        this.payloadService = payloadService1;
         this.modelMapper = modelMapper;
     }
 
@@ -281,14 +277,14 @@ public class DefinitionController extends DefinitionApi {
 
     @GetMapping("trait/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<TraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
+    public ResponseEntity<ApiResult<DefinitionTraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
 
         throw new RuntimeException("operation not allowed");
     }
 
     @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(@RequestParam("identifier") List<UUID> identifiers, @RequestParam("dialects") List<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<DefinitionTraitDto>>> fetchTraits(@RequestParam("identifier") List<UUID> identifiers, @RequestParam("dialects") List<UUID> dialects) {
 
         return null;
     }

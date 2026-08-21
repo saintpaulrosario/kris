@@ -2,6 +2,7 @@ package com.saint.kris.web.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dao.DefinitionTraitDao;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
 import com.saint.kris.web.request.DocumentRequest;
@@ -11,7 +12,7 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Collection;
 
-public abstract class DefinitionApi extends WordApi<DefinitionDto, TextDto, ContentDto, PayloadDto, TraitDto> {
+public abstract class DefinitionApi extends WordApi<DefinitionDto, TextDto, ContentDto, PayloadDto, DefinitionTraitDto> {
     public DefinitionApi(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
         super(numericalConverter, objectMapper);
     }

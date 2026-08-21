@@ -1,0 +1,28 @@
+package com.saint.kris.service;
+
+import com.saint.kris.dao.ExampleTraitDao;
+import com.saint.kris.entity.ExampleTrait;
+import com.saint.kris.entity.Payload;
+import com.saint.kris.repository.ExampleTraitRepository;
+import com.saint.kris.repository.facade.TraitRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ExampleTraitService extends TraitService<ExampleTrait, ExampleTraitDao>{
+    private final ExampleTraitRepository repository;
+
+    public ExampleTraitService(ExampleTraitRepository repository) {
+        super(repository);
+        this.repository = repository;
+    }
+
+    @Override
+    public ExampleTrait add(Payload payload) {
+        return null;
+    }
+
+    @Override
+    public ExampleTrait update(Integer ordinal, Integer definition, Integer script, String value, Integer dialect) {
+        return null;
+    }
+}

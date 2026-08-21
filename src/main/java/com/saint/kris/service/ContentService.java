@@ -2,7 +2,8 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.ContentRepository;
+import com.saint.kris.repository.facade.ContentRepository;
+import com.saint.kris.service.base.BaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -14,95 +15,75 @@ import java.util.*;
 
 @RequiredArgsConstructor
 @Service
-public class ContentService extends ContentFacade<Content, ContentDao>{
-    private final ContentRepository repository;
+public  abstract class ContentService <E extends  Content, D extends ContentDao>{
+    private final ContentRepository<E,D> repository;
     private final BaseService services;
 
-    @Override
-    public Optional<Content> fetchEntity(UUID sku) {
+    public Optional<E> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
     }
 
-    @Override
-    public Optional<Content> fetchEntity(Integer ordinal) {
+    public Optional<E> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
-    @Override
-    public Optional<ContentDao> fetch(UUID sku) {
+    public Optional<D> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
-    @Override
-    public Optional<ContentDao> fetch(Integer ordinal) {
+    public Optional<D> fetch(Integer ordinal) {
         return repository.findProjectedByOrdinal(ordinal);
     }
 
-    @Override
-    public Page<ContentDao> fetchAll(Integer page, Integer size) {
+    public Page<D> fetchAll(Integer page, Integer size) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<ContentDao> result = repository.findAllProjectedBy(pageable);
+        Page<D> result = repository.findAllProjectedBy(pageable);
         return result;
 
     }
 
-    @Override
-    public Optional<Content> fetchOrdinalAndScript(Integer ordinal, Integer script) {
+    public Optional<E> fetchOrdinalAndScript(Integer ordinal, Integer script) {
         return Optional.empty();
     }
 
-    @Override
-    public Collection<ContentDao> fetch(Collection<UUID> identifiers) {
+    public Collection<D> fetch(Collection<UUID> identifiers) {
         return repository.findAllProjectedBySkuIn(identifiers);
     }
 
-    @Override
-    public Collection<ContentDao> fetch(Collection<UUID> identifiers, Set<UUID> languages) {
+    public Collection<D> fetch(Collection<UUID> identifiers, Set<UUID> languages) {
         return repository.findAllProjectedBySkuInAndLanguages_skuIn(identifiers,languages);
     }
 
-    @Override
-    public Collection<ContentDao> fetchBySkuAndScripts(Collection<UUID> identifiers, Set<UUID> scripts) {
+
+    public Collection<D> fetchBySkuAndScripts(Collection<UUID> identifiers, Set<UUID> scripts) {
         return repository.findAllProjectedBySkuInAndText_ScriptSkuIn(identifiers,scripts);
     }
 
-    @Override
-    public Collection<ContentDao> fetchBySkuAndLanguages(Collection<UUID> identifiers, Set<UUID> languages) {
+    public Collection<D> fetchBySkuAndLanguages(Collection<UUID> identifiers, Set<UUID> languages) {
         return repository.findAllProjectedBySkuInAndLanguages_skuIn(identifiers,languages);
     }
 
-    @Override
-    public Collection<ContentDao> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
+
+    public Collection<D> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
         return repository.findAllProjectedBySkuInAndLanguages_skuInAndText_ScriptIn(identifiers,languages,scripts);
     }
 
-    @Override
-    public Collection<ContentDao> fetchAll() {
+    public Collection<D> fetchAll() {
         return repository.findAllProjectedBy();
     }
 
-    @Override
-    public Optional<Content> fetchByText(Text text) {
+    public Optional<E> fetchByText(Text text) {
         return repository.findByText(text);
     }
 
 
-    @Override
-    public Content add(Text text, String payload) {
-        Content content = fetchByText(text).orElseGet(()-> repository.save(Content.builder()
-                        .ordinal(text.getOrdinal())
-                        .text(text)
-                .build()));
-        services.getPayloadService().add(content,payload);
-        return content;
-    }
+    public abstract E add(Text text, String payload);
 
-    @Override
     public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         //Content content = fetchByText(null);
         return null;

@@ -10,6 +10,7 @@ import lombok.experimental.SuperBuilder;
 import java.util.ArrayList;
 import java.util.Collection;
 
+@Table(name = "definition")
 @Entity
 @Getter
 @SuperBuilder

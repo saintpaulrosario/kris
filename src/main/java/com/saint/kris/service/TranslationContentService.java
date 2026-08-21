@@ -2,21 +2,29 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TranslationContentDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.WordContentRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
+import com.saint.kris.repository.TranslationContentRepository;
+import com.saint.kris.repository.facade.ContentRepository;
+import com.saint.kris.service.base.BaseService;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-
 @Service
-@RequiredArgsConstructor
-public class TranslationContentService extends ContentFacade<TranslationContent, TranslationContentDao> {
-    private final WordContentRepository repository;
+public class TranslationContentService extends ContentService<TranslationContent, TranslationContentDao> {
     private final TranslationPayloadService translationPayloadService;
+    private final TranslationContentRepository repository;
     private final LanguageService languageService;
-    private final DialectService dialectService;
     private final BaseService services;
+
+    public TranslationContentService(ContentRepository<TranslationContent, TranslationContentDao> repository,
+                                     BaseService services, TranslationPayloadService translationPayloadService,
+                                     TranslationContentRepository repository1, LanguageService languageService,
+                                    BaseService services1) {
+        super(repository, services);
+        this.translationPayloadService = translationPayloadService;
+        this.repository = repository1;
+        this.languageService = languageService;
+        this.services = services1;
+    }
+
 
     @Override
     public TranslationContent add(Text text, String payload) {
@@ -48,72 +56,6 @@ public class TranslationContentService extends ContentFacade<TranslationContent,
         }
         translationPayloadService.update(content,  text, dialect);
         return content;
-    }
-
-    @Override
-    public Optional<TranslationContent> fetchEntity(UUID sku) {
-        return repository.findBySku(sku);
-    }
-
-
-    @Override
-    public Optional<TranslationContent> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
-    }
-
-    @Override
-    public Optional<TranslationContentDao> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
-    }
-
-    @Override
-    public Optional<TranslationContentDao> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinal(ordinal);
-    }
-
-    @Override
-    public Page<TranslationContentDao> fetchAll(Integer page, Integer size) {
-        return null;
-    }
-
-    @Override
-    public Optional<TranslationContent> fetchOrdinalAndScript(Integer ordinal, Integer script) {
-        return repository.findByOrdinalAndText_ScriptOrdinal(ordinal,script);
-    }
-
-    @Override
-    public Collection<TranslationContentDao> fetch(Collection<UUID> identifiers) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TranslationContentDao> fetch(Collection<UUID> identifiers, Set<UUID> languages) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TranslationContentDao> fetchBySkuAndScripts(Collection<UUID> identifiers, Set<UUID> scripts) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TranslationContentDao> fetchBySkuAndLanguages(Collection<UUID> identifiers, Set<UUID> languages) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TranslationContentDao> fetchBySkuScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<TranslationContentDao> fetchAll() {
-        return List.of();
-    }
-
-    @Override
-    public Optional<TranslationContent> fetchByText(Text text) {
-        return repository.findByText(text);
     }
 
 }

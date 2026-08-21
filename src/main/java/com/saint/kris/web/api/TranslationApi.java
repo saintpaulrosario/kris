@@ -9,8 +9,10 @@ import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
 
-public abstract class TranslationApi extends WordApi<TranslationDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto, TranslationTraitDto>{
+public abstract class TranslationApi extends WordApi<TranslationDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto,TranslationTraitDto>{
     public TranslationApi(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
         super(numericalConverter, objectMapper);
     }
