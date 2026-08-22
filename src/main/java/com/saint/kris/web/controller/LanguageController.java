@@ -8,6 +8,7 @@ import com.saint.kris.dto.*;
 import com.saint.kris.entity.Language;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
+import com.saint.kris.repository.LanguageTraitRepository;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.LanguageApi;
 import com.saint.kris.web.request.DocumentRequest;
@@ -32,14 +33,16 @@ public class LanguageController extends LanguageApi {
     private final LanguageTextService textService;
     private final LanguageContentService contentService;
     private final LanguagePayloadService payloadService;
+    private final LanguageTraitRepository traitRepository;
     private final ModelMapper modelMapper;
 
-    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, LanguageTextService textService, LanguageContentService contentService, LanguagePayloadService payloadService, ModelMapper modelMapper) {
+    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, LanguageTextService textService, LanguageContentService contentService, LanguagePayloadService payloadService, LanguageTraitRepository traitRepository, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
         this.contentService = contentService;
         this.payloadService = payloadService;
+        this.traitRepository = traitRepository;
         this.modelMapper = modelMapper;
     }
 
@@ -129,15 +132,16 @@ public class LanguageController extends LanguageApi {
     }
 
 
-    @GetMapping("text/{sku}")
+    @GetMapping("text/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<LanguageTextDto>> fetchText(@PathVariable UUID sku) {
+    public ResponseEntity<ApiResult<LanguageTextDto>> fetchText(@PathVariable(name = "identifier") UUID sku) {
         LanguageTextDao dao = textService.fetch(sku).orElseThrow();
         LanguageTextDto dto = getObjectMapper().convertValue(dao,LanguageTextDto.class);
 
-//        dto.setUrl(getLanguageUrl(dto.getSku()));
-//        dto.getContents().forEach(c-> getTranslationContentUrl(c.getSku()));
-//        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
+        dto.setUrls(Set.of(getLanguageTextUrl(dto.getSku()),getWordTextUrl(dto.getSku())));
+        dto.getContents().forEach(c-> c.setUrls(Set.of(getLanguageContentUrl(c.getSku()),getWordContentUrl(c.getSku()))));
+        dto.getWord().setUrls(Set.of(getLanguageUrl(dto.getSku()),getWordUrl(dto.getSku())));
+        dto.getScript().setUrls(Set.of(getScriptUrl(dto.getScript().getSku()),getWordUrl(dto.getScript().getSku())));
 
         ApiResult<LanguageTextDto> apiResult = ApiResult.<LanguageTextDto>builder()
                 .payload(dto)
@@ -158,8 +162,8 @@ public class LanguageController extends LanguageApi {
         LanguageContentDao dao = contentService.fetch(sku).orElseThrow();
         LanguageContentDto dto = getObjectMapper().convertValue(dao,LanguageContentDto.class);
 
-//        dto.getLanguages().forEach(l-> getLanguageUrl(l.getSku()));
-//        dto.getText().setUrl(getTranslationUrl(dto.getSku()));
+        dto.getLanguages().forEach(l-> l.setUrls(Set.of(getLanguageUrl(l.getSku()),getWordUrl(l.getSku()))));
+        dto.getText().setUrls(Set.of(getLanguageTextUrl(dto.getText().getSku()),getWordTextUrl(dto.getText().getSku())));
 
         ApiResult<LanguageContentDto> apiResult = ApiResult.<LanguageContentDto>builder()
                 .payload(dto)

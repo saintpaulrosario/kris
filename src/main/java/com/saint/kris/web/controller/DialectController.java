@@ -128,6 +128,11 @@ public class DialectController extends DialectApi {
                 }
         );
 
+        dto.forEach(d->{
+            d.setUrls(Set.of(getDialectUrl(d.getSku()),getWordUrl(d.getSku())));
+            d.getLanguages().forEach(l-> l.setUrls(Set.of(getLanguageUrl(l.getSku()),getWordUrl(l.getSku()))));
+        });
+
 //        for(DialectDto dto: dtos){
 //            String url =  getTranslationUrl(dto.getSku());
 //            dto.setUrl(url);
@@ -155,9 +160,9 @@ public class DialectController extends DialectApi {
         DialectTextDao dao =  textService.fetch(sku).orElseThrow();
         DialectTextDto dto = getObjectMapper().convertValue(dao,DialectTextDto.class);
 
-//        dto.setUrl(getTranslationTextUrl(dto.getSku()));
-//        dto.getScript().setUrl(getScriptUrl(dto.getScript().getSku()));
-//        dto.getWord().setUrl(getTranslationUrl(dto.getWord().getSku()));
+        dto.setUrls(Set.of(getDialectTextUrl(dto.getSku()),getWordTextUrl(dto.getSku())));
+        dto.getScript().setUrls(Set.of(getScriptUrl(dto.getScript().getSku()),getWordTextUrl(dto.getScript().getSku())));
+        dto.getWord().setUrls(Set.of(getDialectTextUrl(dto.getWord().getSku()),getDialectUrl(dto.getWord().getSku())));
         var apiResult =  ApiResult.<DialectTextDto>builder()
                 .success(true)
                 .payload(dto)
