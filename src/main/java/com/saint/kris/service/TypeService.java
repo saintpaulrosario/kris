@@ -11,9 +11,9 @@ public class TypeService extends WordServiceFacade<Type, TypeDao> {
     private final TypeRepository repository;
     private final BaseService services;
 
-    public TypeService(WordRepositoryFacade<Type, TypeDao> repository, TypeRepository repository1, BaseService services) {
-        super(repository);
-        this.repository = repository1;
+    public TypeService(TypeRepository repository, BaseService services) {
+        super(repository,null);
+        this.repository = repository;
         this.services = services;
     }
 

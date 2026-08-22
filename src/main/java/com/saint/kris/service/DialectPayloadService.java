@@ -14,7 +14,7 @@ public class DialectPayloadService extends PayloadServiceFacade<DialectPayload, 
     private final DialectTraitService traitService;
 
     public DialectPayloadService(BaseService services, DialectPayloadRepository repository, DialectTraitService traitService) {
-        super(repository, services);
+        super(repository, null,null,null);
         this.repository = repository;
         this.traitService = traitService;
     }
@@ -30,5 +30,10 @@ public class DialectPayloadService extends PayloadServiceFacade<DialectPayload, 
                 .build()));
         traitService.add(payload);
         return payload;
+    }
+
+    @Override
+    public DialectPayload update(Content content, String text, Integer dialect) {
+        return null;
     }
 }

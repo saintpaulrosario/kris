@@ -1,6 +1,8 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DialectTraitDao;
+import com.saint.kris.entity.DefinitionPayload;
+import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.DialectTrait;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.repository.DialectTraitRepository;
@@ -25,7 +27,12 @@ public class DialectTraitService extends TraitServiceFacade<DialectTrait, Dialec
     }
 
     @Override
-    public DialectTrait update(Integer ordinal, Integer definition, Integer script, String value, Integer dialect) {
-        return null;
+    public DialectTrait update(Payload payload, Dialect dialect) {
+        DialectTrait trait = fetchEntityByPayload(payload).orElseThrow();
+        if (!trait.getDialect().equals(dialect)){
+            trait.setDialect(dialect);
+            trait = repository.save(trait);
+        }
+        return trait;
     }
 }

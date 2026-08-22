@@ -3,7 +3,9 @@ package com.saint.kris.service;
 import com.saint.kris.dao.DefinitionPayloadDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.DefinitionPayload;
+import com.saint.kris.entity.Dialect;
 import com.saint.kris.repository.DefinitionPayloadRepository;
+import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.PayloadServiceFacade;
 import org.springframework.stereotype.Service;
@@ -13,10 +15,11 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
     private final DefinitionPayloadRepository repository;
     private final DefinitionTraitService traitService;
 
-    public DefinitionPayloadService(BaseService services, DefinitionPayloadRepository repository, DefinitionTraitService traitService) {
-        super(repository, services);
-        this.repository = repository;
+    public DefinitionPayloadService(AudioService audioService, DialectService dialectService, BaseService services,
+                                    DefinitionPayloadRepository repository, DefinitionTraitService traitService) {
+        super(repository, audioService, dialectService, services);
         this.traitService = traitService;
+        this.repository = repository;
     }
 
 
@@ -28,6 +31,19 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
                 .value(value)
                 .build()));
         traitService.add(payload);
+        return payload;
+    }
+
+    @Override
+    public DefinitionPayload update(Content content, String text, Integer dialect) {
+        DefinitionPayload payload = fetchByContentAndValue(content,text).orElseThrow();
+        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
+        if(!payload.getDialects().contains(dialectEntity)){
+            payload.getDialects().add(dialectEntity);
+            payload = repository.save(payload);
+        }
+
+        traitService.update(payload,dialectEntity);
         return payload;
     }
 }

@@ -84,9 +84,6 @@ public  abstract class ContentServiceFacade<E extends  Content, D extends Conten
 
     public abstract E add(Text text, String payload);
 
-    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
-        //Content content = fetchByText(null);
-        return null;
-    }
+    public abstract Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect);
 
 }

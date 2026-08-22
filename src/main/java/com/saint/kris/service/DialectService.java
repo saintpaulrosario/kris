@@ -14,8 +14,8 @@ public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
     private final DialectTextService textService;
     private final BaseService services;
 
-    public DialectService(DialectRepository repository, DialectTextService textService, BaseService services) {
-        super(repository);
+    public DialectService(DialectRepository repository, DialectTextService textService, BaseService services, ImageService imageService) {
+        super(repository,imageService);
         this.repository = repository;
         this.textService = textService;
         this.services = services;

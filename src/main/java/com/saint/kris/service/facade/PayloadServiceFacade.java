@@ -4,7 +4,10 @@ import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.facade.PayloadRepositoryFacade;
+import com.saint.kris.service.AudioService;
+import com.saint.kris.service.DialectService;
 import com.saint.kris.service.base.BaseService;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
@@ -13,8 +16,11 @@ import java.util.*;
 
 @Service
 @RequiredArgsConstructor
+@Getter
 public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadDao> {
     private final PayloadRepositoryFacade<E,D> repository;
+    private final AudioService audioService;
+    private final DialectService dialectService;
     private final BaseService services;
 
 
@@ -38,9 +44,7 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
         return repository.findProjectedByOrdinal(ordinal);
     }
 
-    public E update(Content content, String text, Integer dialect) {
-        return null;
-    }
+    public  abstract E update(Content content, String text, Integer dialect);
 
     public E addSound(Integer ordinal, Integer dialect, Integer sound) {
         return null;

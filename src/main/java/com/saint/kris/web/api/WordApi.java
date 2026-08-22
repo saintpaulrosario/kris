@@ -29,9 +29,12 @@ import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 
+@Tag(
+        name = "Word",
+        description = "Operations for managing words"
+)
 @Getter
 public abstract class WordApi<W,T,C,P,S> extends BaseApi {
-
 
     public WordApi(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
         super(numericalConverter, objectMapper);
@@ -50,9 +53,8 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
 
 
     @Tag(name = "word", description = "word")
-    @Tag(name = "example", description = "example")
     @Operation(summary = "fetch",
-            description = "fetch word or example by it's sku identifier")
+            description = "fetch word by it's sku identifier")
 
     @ApiResponses({
             @ApiResponse(responseCode = "200", content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE,

@@ -13,13 +13,20 @@ import org.springframework.stereotype.Service;
 public class PayloadService extends PayloadServiceFacade<Payload, PayloadDao> {
     private final PayloadRepository repository;
 
-    public PayloadService(BaseService services, PayloadRepository repository) {
-        super(repository, services);
+    public PayloadService(AudioService audioService, DialectService dialectService, BaseService services,
+                          PayloadRepository repository) {
+        super(repository, audioService, dialectService, services);
         this.repository = repository;
     }
 
+
     @Override
     public Payload add(Content content, String value) {
+        return null;
+    }
+
+    @Override
+    public Payload update(Content content, String text, Integer dialect) {
         return null;
     }
 }

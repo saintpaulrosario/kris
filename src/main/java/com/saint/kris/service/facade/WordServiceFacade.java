@@ -3,6 +3,8 @@ package com.saint.kris.service.facade;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
+import com.saint.kris.service.ImageService;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
@@ -12,10 +14,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Getter
 @Service
 @RequiredArgsConstructor
 public abstract class WordServiceFacade<E, D> {
     private final WordRepositoryFacade<E,D> repository;
+    private final ImageService imageService;
 
     public Optional<E> fetch(Integer ordinal) {
         return repository.findByOrdinal(ordinal);

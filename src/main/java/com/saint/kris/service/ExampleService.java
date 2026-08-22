@@ -12,14 +12,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
     private final ExampleRepository repository;
-    private final BaseService services;
+    private final ExampleTextService textService;
 
-    public ExampleService(WordRepositoryFacade<Example, ExampleDao> repository, ExampleRepository repository1, BaseService services) {
-        super(repository);
-        this.repository = repository1;
-        this.services = services;
+    public ExampleService(ImageService imageService, ExampleRepository repository, ExampleTextService textService) {
+        super(repository, imageService);
+        this.repository = repository;
+        this.textService = textService;
     }
-
 
 
     @Override
@@ -27,7 +26,7 @@ public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
         Example example = fetchEntity(ordinal).orElseGet(()-> repository.save(Example.builder()
                         .ordinal(ordinal)
                 .build()));
-        services.getTextServiceFacade().add(example,script,payload);
+        textService.add(example,script,payload);
         return example;
     }
 }

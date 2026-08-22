@@ -13,12 +13,16 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
 
     private final DefinitionRepository repository;
     private final DefinitionTextService textService;
+    private final ExampleService exampleService;
     private final BaseService services;
 
-    public DefinitionService(DefinitionRepository repository, DefinitionTextService textService, BaseService services) {
-        super(repository);
+    public DefinitionService(DefinitionRepository repository,
+                             ImageService imageService,
+                             DefinitionTextService textService, ExampleService exampleService, BaseService services) {
+        super(repository,imageService);
         this.repository = repository;
         this.textService = textService;
+        this.exampleService = exampleService;
         this.services = services;
     }
 
@@ -35,7 +39,7 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
 
     public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
         Definition entity = fetchEntity(definitionOrdinal).orElseThrow();
-        Example exampleEntity = services.getExampleService().fetchEntity(exampleOrdinal).orElseThrow();
+        Example exampleEntity = exampleService.fetchEntity(exampleOrdinal).orElseThrow();
 
         if(entity.getExamples().contains(exampleEntity)){
             entity.getExamples().add(exampleEntity);

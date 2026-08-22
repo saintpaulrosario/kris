@@ -6,12 +6,14 @@ import com.saint.kris.dto.*;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
+@Tag(name = "translation", description = "Translation operations")
 public abstract class TranslationApi extends WordApi<TranslationDto, TranslationTextDto, TranslationContentDto, TranslationPayloadDto,TranslationTraitDto>{
     public TranslationApi(NumericalConverter numericalConverter, ObjectMapper objectMapper) {
         super(numericalConverter, objectMapper);

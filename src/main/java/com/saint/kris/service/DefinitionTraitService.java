@@ -1,7 +1,9 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionTraitDao;
+import com.saint.kris.entity.DefinitionPayload;
 import com.saint.kris.entity.DefinitionTrait;
+import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.repository.DefinitionTraitRepository;
 import com.saint.kris.service.facade.TraitServiceFacade;
@@ -26,7 +28,8 @@ public class DefinitionTraitService extends TraitServiceFacade<DefinitionTrait, 
     }
 
     @Override
-    public DefinitionTrait update(Integer ordinal, Integer definition, Integer script, String value, Integer dialect) {
+    public DefinitionTrait update(Payload payload, Dialect dialect) {
         return null;
     }
+
 }

@@ -14,19 +14,15 @@ import lombok.RequiredArgsConstructor;
 public class BaseService {
    final private LanguageService languageService;
    final private DialectService dialectService;
-    final private ScriptService scriptService;
-   final  private TextServiceFacade textServiceFacade;
-   private final ImageService imageService;
-   private final AudioService audioService;
-   private final TranslationTextService translationTextService;
-   private final ContentServiceFacade contentServiceFacade;
-   private final PayloadServiceFacade payloadServiceFacade;
+   final private ScriptService scriptService;
+   private final MediumService mediumService;
+   private final TextService textService;
+   private final WordService wordService;
+   private final ContentService contentService;
+   private final PayloadService payloadService;
+   private final TraitService traitService;
    private final TranslationService translationService;
+   private final TranslationTextService translationTextService;
    private final DefinitionService definitionService;
    private final DefinitionTextService definitionTextService;
-   private final ExampleService exampleService;
-   private final TranslationContentService translationContentService;
-   private final TranslationPayloadService translationPayloadService;
-
-   //private final TranslationP
 }

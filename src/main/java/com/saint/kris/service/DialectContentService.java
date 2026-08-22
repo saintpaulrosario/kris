@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DialectContentDao;
+import com.saint.kris.entity.Content;
 import com.saint.kris.entity.DialectContent;
 import com.saint.kris.entity.Text;
 import com.saint.kris.repository.DialectContentRepository;
@@ -27,5 +28,10 @@ public class DialectContentService extends ContentServiceFacade<DialectContent, 
                         .build()));
         payloadService.add(content,payload);
         return content;
+    }
+
+    @Override
+    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
     }
 }

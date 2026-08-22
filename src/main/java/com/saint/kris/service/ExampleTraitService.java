@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ExampleTraitDao;
+import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.ExampleTrait;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.repository.ExampleTraitRepository;
@@ -22,7 +23,9 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
     }
 
     @Override
-    public ExampleTrait update(Integer ordinal, Integer definition, Integer script, String value, Integer dialect) {
+    public ExampleTrait update(Payload payload, Dialect dialect) {
         return null;
     }
+
+
 }
