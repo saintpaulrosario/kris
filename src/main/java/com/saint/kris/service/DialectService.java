@@ -11,11 +11,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class DialectService extends WordService<Dialect, DialectDao> {
     private final DialectRepository repository;
+    private final DialectTextService textService;
     private final BaseService services;
 
-    public DialectService(WordRepository<Dialect, DialectDao> repository, DialectRepository repository1, BaseService services) {
+    public DialectService(DialectRepository repository, DialectTextService textService, BaseService services) {
         super(repository);
-        this.repository = repository1;
+        this.repository = repository;
+        this.textService = textService;
         this.services = services;
     }
 
@@ -24,7 +26,7 @@ public class DialectService extends WordService<Dialect, DialectDao> {
         Dialect entity =  fetchEntity(ordinal).orElseGet(()-> repository.save(Dialect.builder()
                         .ordinal(ordinal)
                 .build()));
-        services.getTranslationTextService().add(entity,script, payload);
+        textService.add(entity,script, payload);
         return entity;
     }
 
