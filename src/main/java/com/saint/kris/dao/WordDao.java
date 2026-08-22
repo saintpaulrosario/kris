@@ -9,5 +9,4 @@ import java.util.Collection;
 @ProjectedPayload
 public interface WordDao extends IdentifierDao {
      Collection<IdentifierDao> getTexts();
-     Collection<IdentifierDao> getImages();
 }

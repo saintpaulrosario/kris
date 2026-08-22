@@ -57,9 +57,9 @@ public class TranslationPayloadService extends PayloadService<TranslationPayload
     public TranslationPayload addSound(Integer ordinal, Integer dialect, Integer sound) {
         Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
         TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialectEntity).orElseThrow();
-        Sound soundEntity =  services.getSoundService().fetchEntity(sound).orElseThrow();
-        if(!entity.getSounds().contains(soundEntity)){
-            entity.getSounds().add(soundEntity);
+        Audio audioEntity =  services.getSoundService().fetchEntity(sound).orElseThrow();
+        if(!entity.getAudio().contains(audioEntity)){
+            entity.getAudio().add(audioEntity);
             entity = repository.save(entity);
         }
 

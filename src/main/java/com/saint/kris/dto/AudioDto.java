@@ -7,7 +7,7 @@ import java.util.Collection;
 
 @Data
 @NoArgsConstructor
-public class SoundDto extends MediumDto {
+public class AudioDto extends MediumDto {
     private Collection<IdentifierDto> dialects;
     private Collection<IdentifierDto> payloads;
 }

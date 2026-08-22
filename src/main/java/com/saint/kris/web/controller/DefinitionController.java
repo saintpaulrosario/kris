@@ -88,7 +88,6 @@ public class DefinitionController extends DefinitionApi {
 
         dto.getExamples().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getExampleUrl(x.getSku()))));
 
-        dto.getImages().forEach(x-> x.setUrls(Set.of(getMediumUrl(x.getSku()),getImageUrl(x.getSku()))));
         ApiResult<DefinitionDto> apiResult = ApiResult.<DefinitionDto>builder()
                 .payload(dto)
                 .build();

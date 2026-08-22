@@ -25,7 +25,7 @@ public class Image extends Medium {
     @ManyToMany(mappedBy = "images", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @Builder.Default
     @JsonManagedReference
-    private Collection<Word> words = new ArrayList<>();
+    private Collection<Translation> translations = new ArrayList<>();
 
 
 //    @ManyToMany(mappedBy = "images", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})

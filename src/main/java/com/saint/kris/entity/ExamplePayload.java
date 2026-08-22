@@ -18,8 +18,4 @@ import java.util.Collection;
 @Table(name = "example_payload")
 public class ExamplePayload extends Payload{
 
-    @ManyToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "example_id", nullable = false)
-    @JsonBackReference
-    private Example example;
 }
