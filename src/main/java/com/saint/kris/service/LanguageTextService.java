@@ -2,18 +2,35 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguageTextDao;
 import com.saint.kris.entity.LanguageText;
+import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
-import com.saint.kris.repository.facade.TextRepository;
+import com.saint.kris.repository.LanguageTextRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class LanguageTextService extends TextService<LanguageText, LanguageTextDao>{
-    public LanguageTextService(TextRepository<LanguageText, LanguageTextDao> repository) {
+    private final ScriptService scriptService;
+    private final LanguageTextRepository repository;
+    private final LanguageContentService contentService;
+    public LanguageTextService(ScriptService scriptService, LanguageTextRepository repository,
+                               LanguageContentService contentService) {
         super(repository);
+        this.scriptService = scriptService;
+        this.repository = repository;
+        this.contentService = contentService;
     }
 
     @Override
     public LanguageText add(Word word, Integer script, String payload) {
-        return null;
+        Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
+
+        LanguageText text = fetchByWordAndScript(word,scriptEntity).orElseGet(()-> repository.save(LanguageText.builder()
+                .ordinal(word.getOrdinal())
+                .word(word)
+                .script(scriptEntity)
+                .build()));
+
+        contentService.add(text,payload);
+        return text;
     }
 }

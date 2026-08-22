@@ -11,11 +11,13 @@ import org.springframework.stereotype.Service;
 
 public class LanguageService extends WordService<Language, LanguageDao>{
     private final LanguageRepository repository;
+    private final LanguageTextService textService;
     private final BaseService services;
 
-    public LanguageService(WordRepository<Language, LanguageDao> repository, LanguageRepository repository1, BaseService services) {
+    public LanguageService(WordRepository<Language, LanguageDao> repository, LanguageRepository repository1, LanguageTextService textService, BaseService services) {
         super(repository);
         this.repository = repository1;
+        this.textService = textService;
         this.services = services;
     }
 
@@ -25,13 +27,13 @@ public class LanguageService extends WordService<Language, LanguageDao>{
         Language entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Language.builder()
                         .ordinal(ordinal)
                 .build()));
-        services.getTranslationTextService().add(entity,script, payload);
+        textService.add(entity,script, payload);
         return entity;
     }
 
 
     public Language update(Integer language, Integer script) {
-        Language languageEntity = services.getLanguageService().fetchEntity(language).orElseThrow();
+        Language languageEntity = fetchEntity(language).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
         languageEntity.getScripts().add(scriptEntity);
         return repository.save(languageEntity);
