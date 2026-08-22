@@ -7,26 +7,20 @@ import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.dto.MediumDto;
 import com.saint.kris.service.MediumService;
-import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("medium")
-public class MediumController extends BaseApi implements MediumApi<MediumDto> {
+public class MediumController extends MediumApi<MediumDto> {
     private final MediumService service;
 
     public MediumController(NumericalConverter numericalConverter, ObjectMapper objectMapper, MediumService service) {
@@ -39,9 +33,17 @@ public class MediumController extends BaseApi implements MediumApi<MediumDto> {
         return null;
     }
 
+    @GetMapping("{identifiers}")
     @Override
-    public ResponseEntity<ApiResult<MediumDto>> fetchBySku(UUID sku) {
-        return null;
+    public ResponseEntity<ApiResult<MediumDto>> fetchBySku(@PathVariable(name = "identifier") UUID sku) {
+        MediumDao dao = service.fetch(sku).orElseThrow();
+        MediumDto dto = getObjectMapper().convertValue(dao,MediumDto.class);
+
+        ApiResult<MediumDto> apiResult = ApiResult.<MediumDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping
