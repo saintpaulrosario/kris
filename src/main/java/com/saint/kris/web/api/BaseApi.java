@@ -645,10 +645,10 @@ public abstract class BaseApi {
                 .toUriString();
     }
 
-    public String getSoundUrl(UUID uuid){
+    public String getAudioUrl(UUID uuid){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
-                .path("/sound/{sku}")
+                .path("/audio/{sku}")
                 .buildAndExpand(uuid)
                 .toUriString();
     }

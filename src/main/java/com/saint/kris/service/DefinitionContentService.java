@@ -2,21 +2,22 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionContentDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.DefinitionContentRepository;
-import com.saint.kris.repository.facade.ContentRepository;
+import com.saint.kris.repository.DefinitionContentRepositoryFacade;
+import com.saint.kris.repository.facade.ContentRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.ContentServiceFacade;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 
 @Service
-public class DefinitionContentService extends ContentService<DefinitionContent, DefinitionContentDao> {
-    private final DefinitionContentRepository repository;
+public class DefinitionContentService extends ContentServiceFacade<DefinitionContent, DefinitionContentDao> {
+    private final DefinitionContentRepositoryFacade repository;
     private final DefinitionPayloadService payloadService;
     private final BaseService services;
 
-    public DefinitionContentService(ContentRepository<DefinitionContent, DefinitionContentDao> repository, BaseService services, DefinitionContentRepository repository1, DefinitionPayloadService payloadService, BaseService services1) {
+    public DefinitionContentService(ContentRepositoryFacade<DefinitionContent, DefinitionContentDao> repository, BaseService services, DefinitionContentRepositoryFacade repository1, DefinitionPayloadService payloadService, BaseService services1) {
         super(repository, services);
         this.repository = repository1;
         this.payloadService = payloadService;

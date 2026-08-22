@@ -7,10 +7,11 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.base.WordBaseRepository;
-import com.saint.kris.repository.facade.WordRepository;
+import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.*;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.base.WordBaseService;
+import com.saint.kris.service.facade.*;
 import io.jsonwebtoken.io.Serializer;
 import io.jsonwebtoken.jackson.io.JacksonSerializer;
 import org.modelmapper.ModelMapper;
@@ -35,27 +36,27 @@ public class AppConfiguration {
 
         return new JacksonSerializer<>(objectMapper());
     }
-
-    @Bean
-    public WordBaseService wordBaseService(
-            @Lazy WordService<Word, WordDao> wordService,
-            @Lazy TextService<Text, TextDao> textService,
-           @Lazy ContentService<Content, ContentDao> contentService,
-           @Lazy PayloadService<Payload, PayloadDao> payloadService,
-           @Lazy TraitService<Trait,TraitDao> traitService
-    ){
-        return new WordBaseService(wordService,textService,contentService,payloadService,traitService);
-    }
+//
+//    @Bean
+//    public WordBaseService wordBaseService(
+//            @Lazy WordServiceFacade<Word, WordDao> wordServiceFacade,
+//            @Lazy TextServiceFacade<Text, TextDao> textServiceFacade,
+//           @Lazy ContentServiceFacade<Content, ContentDao> contentServiceFacade,
+//           @Lazy PayloadServiceFacade<Payload, PayloadDao> payloadServiceFacade,
+//           @Lazy TraitServiceFacade<Trait,TraitDao> traitServiceFacade
+//    ){
+//        return new WordBaseService(wordServiceFacade, textServiceFacade, contentServiceFacade, payloadServiceFacade, traitServiceFacade);
+//    }
 
     @Bean
     public BaseService services (@Lazy LanguageService languageService, @Lazy DialectService dialectService,
                                  @Lazy ScriptService scriptService,
-                                 @Lazy TextService textService,
+                                 @Lazy TextServiceFacade textServiceFacade,
                                  @Lazy ImageService imageService,
                                  @Lazy SoundService soundService,
                                  @Lazy TranslationTextService translationTextService,
-                                 @Lazy ContentService contentService,
-                                 @Lazy PayloadService payloadService,
+                                 @Lazy ContentServiceFacade contentServiceFacade,
+                                 @Lazy PayloadServiceFacade payloadServiceFacade,
                                  @Lazy TranslationService translationService,
                                  @Lazy DefinitionService definitionService,
                                  @Lazy DefinitionTextService definitionTextService,
@@ -63,14 +64,14 @@ public class AppConfiguration {
                                  @Lazy TranslationContentService translationContentService,
                                  @Lazy TranslationPayloadService translationPayloadService
     ) {
-        return new BaseService(languageService,dialectService,scriptService,textService,
-                imageService,soundService,translationTextService, contentService,
-                payloadService,translationService,definitionService,definitionTextService,exampleService,translationContentService,translationPayloadService);
+        return new BaseService(languageService,dialectService,scriptService, textServiceFacade,
+                imageService,soundService,translationTextService, contentServiceFacade,
+                payloadServiceFacade,translationService,definitionService,definitionTextService,exampleService,translationContentService,translationPayloadService);
     }
 
     @Bean
-    public WordBaseRepository wordBaseRepository(@Lazy WordRepository<Word, WordDao> wordRepository){
-        return new WordBaseRepository(wordRepository);
+    public WordBaseRepository wordBaseRepository(@Lazy WordRepositoryFacade<Word, WordDao> wordRepositoryFacade){
+        return new WordBaseRepository(wordRepositoryFacade);
     }
 
     @Bean

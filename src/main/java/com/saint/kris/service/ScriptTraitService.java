@@ -3,16 +3,15 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ScriptTraitDao;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.ScriptTrait;
-import com.saint.kris.entity.TranslationTrait;
-import com.saint.kris.repository.ScriptTraitRepository;
-import com.saint.kris.repository.facade.TraitRepository;
+import com.saint.kris.repository.ScriptTraitRepositoryFacade;
+import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ScriptTraitService extends TraitService<ScriptTrait, ScriptTraitDao>{
-  private final ScriptTraitRepository repository;
+public class ScriptTraitService extends TraitServiceFacade<ScriptTrait, ScriptTraitDao> {
+  private final ScriptTraitRepositoryFacade repository;
 
-    public ScriptTraitService(ScriptTraitRepository repository) {
+    public ScriptTraitService(ScriptTraitRepositoryFacade repository) {
         super(repository);
         this.repository = repository;
     }

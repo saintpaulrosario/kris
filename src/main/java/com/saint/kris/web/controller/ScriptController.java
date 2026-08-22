@@ -192,7 +192,7 @@ public class ScriptController extends ScriptApi {
 
         dto.setUrls(Set.of(getTranslationPayloadUrl(dto.getSku()),getWordPayloadUrl(dto.getSku())));
         dto.getContent().setUrls(Set.of(getTranslationContentUrl(dto.getContent().getSku()),getWordPayloadUrl(dto.getContent().getSku())));
-        dto.getSounds().forEach(x-> x.setUrls(Set.of(getMediumUrl(x.getSku()),getSoundUrl(x.getSku()))));
+        dto.getAudios().forEach(x-> x.setUrls(Set.of(getMediumUrl(x.getSku()), getAudioUrl(x.getSku()))));
         dto.getDialects().forEach(x-> x.setUrls(Set.of(getDialectUrl(x.getSku()),getWordUrl(x.getSku()))));
         dto.getTraits().forEach(x-> x.setUrls(Set.of(getTranslationTraitUrl(x.getSku()),getScriptTraitUrl(x.getSku()))));
 

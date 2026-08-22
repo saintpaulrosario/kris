@@ -4,6 +4,7 @@ import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Image;
 import com.saint.kris.repository.ImageRepository;
+import com.saint.kris.service.facade.MediumFacade;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

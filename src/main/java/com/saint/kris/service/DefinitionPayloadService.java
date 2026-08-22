@@ -3,17 +3,18 @@ package com.saint.kris.service;
 import com.saint.kris.dao.DefinitionPayloadDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.DefinitionPayload;
-import com.saint.kris.repository.DefinitionPayloadRepository;
-import com.saint.kris.repository.facade.PayloadRepository;
+import com.saint.kris.repository.DefinitionPayloadRepositoryFacade;
+import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.PayloadServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
 
-public class DefinitionPayloadService extends PayloadService<DefinitionPayload, DefinitionPayloadDao> {
-    private final DefinitionPayloadRepository repository;
+public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPayload, DefinitionPayloadDao> {
+    private final DefinitionPayloadRepositoryFacade repository;
 
-    public DefinitionPayloadService(PayloadRepository<DefinitionPayload, DefinitionPayloadDao> repository, BaseService services, DefinitionPayloadRepository repository1) {
+    public DefinitionPayloadService(PayloadRepositoryFacade<DefinitionPayload, DefinitionPayloadDao> repository, BaseService services, DefinitionPayloadRepositoryFacade repository1) {
         super(repository, services);
         this.repository = repository1;
     }

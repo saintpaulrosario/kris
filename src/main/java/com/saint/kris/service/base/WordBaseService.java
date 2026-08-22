@@ -2,17 +2,16 @@ package com.saint.kris.service.base;
 
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.service.*;
+import com.saint.kris.service.facade.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
 
 @RequiredArgsConstructor
 @Getter
 public class WordBaseService {
-    private final WordService<Word, WordDao> wordService;
-    private final TextService<Text, TextDao> textService;
-    private final ContentService<Content, ContentDao> contentService;
-    private final PayloadService<Payload, PayloadDao> payloadService;
-    private final TraitService<Trait,TraitDao> traitService;
+    private final WordServiceFacade<Word, WordDao> wordServiceFacade;
+    private final TextServiceFacade<Text, TextDao> textServiceFacade;
+    private final ContentServiceFacade<Content, ContentDao> contentServiceFacade;
+    private final PayloadServiceFacade<Payload, PayloadDao> payloadServiceFacade;
+    private final TraitServiceFacade<Trait,TraitDao> traitServiceFacade;
 }

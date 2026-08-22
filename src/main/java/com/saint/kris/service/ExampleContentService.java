@@ -2,13 +2,14 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ExampleContentDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.facade.ContentRepository;
+import com.saint.kris.repository.facade.ContentRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.ContentServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ExampleContentService extends ContentService<ExampleContent, ExampleContentDao> {
-    public ExampleContentService(ContentRepository<ExampleContent, ExampleContentDao> repository, BaseService services) {
+public class ExampleContentService extends ContentServiceFacade<ExampleContent, ExampleContentDao> {
+    public ExampleContentService(ContentRepositoryFacade<ExampleContent, ExampleContentDao> repository, BaseService services) {
         super(repository, services);
     }
 

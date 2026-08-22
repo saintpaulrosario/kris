@@ -4,6 +4,7 @@ import com.saint.kris.dao.MediumDao;
 import com.saint.kris.dao.AudioDao;
 import com.saint.kris.entity.Audio;
 import com.saint.kris.repository.SoundRepository;
+import com.saint.kris.service.facade.MediumFacade;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -14,7 +15,7 @@ import java.util.*;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class SoundService extends MediumFacade<Audio, AudioDao>{
+public class SoundService extends MediumFacade<Audio, AudioDao> {
     private final SoundRepository repository;
     //private final WordFacade<Word, WordDao> wordFacade;
 

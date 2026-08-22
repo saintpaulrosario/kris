@@ -4,17 +4,18 @@ import com.saint.kris.dao.DefinitionTextDao;
 import com.saint.kris.entity.DefinitionText;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
-import com.saint.kris.repository.DefinitionTextRepository;
-import com.saint.kris.repository.facade.TextRepository;
+import com.saint.kris.repository.DefinitionTextRepositoryFacade;
+import com.saint.kris.repository.facade.TextRepositoryFacade;
+import com.saint.kris.service.facade.TextServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
-public class DefinitionTextService extends TextService<DefinitionText, DefinitionTextDao> {
-    private final DefinitionTextRepository textRepository;
+public class DefinitionTextService extends TextServiceFacade<DefinitionText, DefinitionTextDao> {
+    private final DefinitionTextRepositoryFacade textRepository;
     private final DefinitionContentService contentService;
     private  final ScriptService scriptService;
 
-    public DefinitionTextService(TextRepository<DefinitionText, DefinitionTextDao> repository, DefinitionTextRepository textRepository, DefinitionContentService contentService, ScriptService scriptService) {
+    public DefinitionTextService(TextRepositoryFacade<DefinitionText, DefinitionTextDao> repository, DefinitionTextRepositoryFacade textRepository, DefinitionContentService contentService, ScriptService scriptService) {
         super(repository);
         this.textRepository = textRepository;
         this.contentService = contentService;

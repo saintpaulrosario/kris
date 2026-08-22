@@ -2,20 +2,21 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TranslationPayloadDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.TranslationPayloadRepository;
-import com.saint.kris.repository.facade.PayloadRepository;
+import com.saint.kris.repository.TranslationPayloadRepositoryFacade;
+import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.PayloadServiceFacade;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
-public class TranslationPayloadService extends PayloadService<TranslationPayload, TranslationPayloadDao> {
-    private final TranslationPayloadRepository repository;
+public class TranslationPayloadService extends PayloadServiceFacade<TranslationPayload, TranslationPayloadDao> {
+    private final TranslationPayloadRepositoryFacade repository;
     private final TranslationTraitService traitService;
     private final BaseService services;
 
-    public TranslationPayloadService(PayloadRepository<TranslationPayload, TranslationPayloadDao> repository, BaseService services, TranslationPayloadRepository repository1, TranslationTraitService traitService, BaseService services1) {
+    public TranslationPayloadService(PayloadRepositoryFacade<TranslationPayload, TranslationPayloadDao> repository, BaseService services, TranslationPayloadRepositoryFacade repository1, TranslationTraitService traitService, BaseService services1) {
         super(repository, services);
         this.repository = repository1;
         this.traitService = traitService;
@@ -58,8 +59,8 @@ public class TranslationPayloadService extends PayloadService<TranslationPayload
         Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
         TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialectEntity).orElseThrow();
         Audio audioEntity =  services.getSoundService().fetchEntity(sound).orElseThrow();
-        if(!entity.getAudio().contains(audioEntity)){
-            entity.getAudio().add(audioEntity);
+        if(!entity.getAudios().contains(audioEntity)){
+            entity.getAudios().add(audioEntity);
             entity = repository.save(entity);
         }
 

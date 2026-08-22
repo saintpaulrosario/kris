@@ -1,149 +1,25 @@
 package com.saint.kris.service;
 
-import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.PayloadDao;
-import com.saint.kris.entity.*;
-import com.saint.kris.repository.facade.PayloadRepository;
+import com.saint.kris.entity.Content;
+import com.saint.kris.entity.Payload;
+import com.saint.kris.repository.PayloadRepository;
+import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Example;
+import com.saint.kris.service.facade.PayloadServiceFacade;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-
 @Service
-@RequiredArgsConstructor
-public abstract class PayloadService<E extends Payload, D extends PayloadDao> {
-    private final PayloadRepository<E,D> repository;
-    private final BaseService services;
+public class PayloadService extends PayloadServiceFacade<Payload, PayloadDao> {
+    private final PayloadRepository repository;
 
-
-    public  abstract E add(Content content,String value);
-
-    public Optional<E> fetchEntity(UUID sku) {
-        return repository.findBySku(sku);
+    public PayloadService(BaseService services, PayloadRepository repository) {
+        super(repository, services);
+        this.repository = repository;
     }
 
-    public Collection<E> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
-    }
-
-
-    public Optional<D> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
-    }
-
-
-    public Collection<D> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinal(ordinal);
-    }
-
-    public E update(Content content, String text, Integer dialect) {
+    @Override
+    public Payload add(Content content, String value) {
         return null;
-    }
-
-    public E addSound(Integer ordinal, Integer dialect, Integer sound) {
-        return null;
-    }
-
-
-    public Collection<IdentifierDao> fetchAll(Example<E> example) {
-        return repository.getAllProjectedBy(example);
-    }
-
-    public Collection<D> fetch(Collection<UUID> identifiers) {
-        return repository.findAllProjectedBySkuIn(identifiers);
-    }
-
-    public Collection<D> fetch(Collection<UUID> identifiers, Set<UUID> dialects) {
-        return repository.findAllProjectedBySkuInAndDialects_skuIn(identifiers,dialects);
-    }
-
-
-    public Collection<D> fetchAll() {
-        return repository.findAllProjectedBy();
-    }
-
-
-    public Collection<D> fetchAllByIdentifiersScriptsSkus(Collection<UUID> identifiers, Set<UUID> scripts) {
-        //return repository.fetchAllProjectedBySkuInAndContent
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByIdentifiersAndDialectsSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByIdentifiersAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> dialects) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByScripts(Set<UUID> scripts) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByLanguages(Set<UUID> languages) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByDialects(Set<UUID> dialects) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByScriptsAndLanguages(Set<UUID> scripts, Set<UUID> languages) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByScriptsAndDialects(Set<UUID> scripts, Set<UUID> dialects) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByLanguagesAndDialects(Set<UUID> languages, Set<UUID> dialects) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByIdentifiersLanguagesAndDialects(Collection<UUID> identifiers, Set<UUID> languages, Set<UUID> dialects) {
-        return List.of();
-    }
-
-
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects) {
-        return List.of();
-    }
-
-    public Collection<D> fetchAllByIdentifiersScriptsAndLanguages(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> languages) {
-        return List.of();
-    }
-
-
-    public Collection<D> fetchAllByScriptsLanguagesAndDialects(Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
-        return List.of();
-    }
-
-    public Optional<E> fetchByContentAndValue(Content content, String value) {
-        return repository.findByValueAndContent(value,content);
-    }
-
-
-    public Collection<E> fetchByContent(Content content) {
-        return repository.findByContent(content);
-    }
-
-    public Optional<E> fetchByOrdinalAndDialect(Integer ordinal, Dialect dialect) {
-        return repository.findByOrdinalAndDialectsIn(ordinal, Collections.singletonList(dialect));
     }
 }

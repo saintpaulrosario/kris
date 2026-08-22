@@ -3,15 +3,15 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ExampleTraitDao;
 import com.saint.kris.entity.ExampleTrait;
 import com.saint.kris.entity.Payload;
-import com.saint.kris.repository.ExampleTraitRepository;
-import com.saint.kris.repository.facade.TraitRepository;
+import com.saint.kris.repository.ExampleTraitRepositoryFacade;
+import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ExampleTraitService extends TraitService<ExampleTrait, ExampleTraitDao>{
-    private final ExampleTraitRepository repository;
+public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, ExampleTraitDao> {
+    private final ExampleTraitRepositoryFacade repository;
 
-    public ExampleTraitService(ExampleTraitRepository repository) {
+    public ExampleTraitService(ExampleTraitRepositoryFacade repository) {
         super(repository);
         this.repository = repository;
     }

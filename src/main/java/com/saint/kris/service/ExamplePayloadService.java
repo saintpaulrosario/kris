@@ -2,18 +2,19 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.ExamplePayloadRepository;
-import com.saint.kris.repository.facade.PayloadRepository;
+import com.saint.kris.repository.ExamplePayloadRepositoryFacade;
+import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.PayloadServiceFacade;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
-public class ExamplePayloadService extends  PayloadService<ExamplePayload, ExamplePayloadDao>{
-    private final ExamplePayloadRepository repository;
+public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, ExamplePayloadDao> {
+    private final ExamplePayloadRepositoryFacade repository;
 
-    public ExamplePayloadService(PayloadRepository<ExamplePayload, ExamplePayloadDao> repository, BaseService services, ExamplePayloadRepository repository1) {
+    public ExamplePayloadService(PayloadRepositoryFacade<ExamplePayload, ExamplePayloadDao> repository, BaseService services, ExamplePayloadRepositoryFacade repository1) {
         super(repository, services);
         this.repository = repository1;
     }

@@ -2,6 +2,9 @@ package com.saint.kris.service.base;
 
 
 import com.saint.kris.service.*;
+import com.saint.kris.service.facade.ContentServiceFacade;
+import com.saint.kris.service.facade.PayloadServiceFacade;
+import com.saint.kris.service.facade.TextServiceFacade;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -12,12 +15,12 @@ public class BaseService {
    final private LanguageService languageService;
    final private DialectService dialectService;
     final private ScriptService scriptService;
-   final  private TextService textService;
+   final  private TextServiceFacade textServiceFacade;
    private final ImageService imageService;
    private final SoundService soundService;
    private final TranslationTextService translationTextService;
-   private final  ContentService contentService;
-   private final PayloadService payloadService;
+   private final ContentServiceFacade contentServiceFacade;
+   private final PayloadServiceFacade payloadServiceFacade;
    private final TranslationService translationService;
    private final DefinitionService definitionService;
    private final DefinitionTextService definitionTextService;

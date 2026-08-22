@@ -5,10 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.Content;
-import com.saint.kris.entity.Payload;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Word;
 import com.saint.kris.service.*;
 import com.saint.kris.service.base.WordBaseService;
 import com.saint.kris.web.api.WordApi;
@@ -23,17 +19,24 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("word")
 public class WordController extends WordApi<WordDto, TextDto, ContentDto, PayloadDto,TraitDto> {
-    private final WordBaseService services;
+    private final WordService wordService;
+    private final TextService textService;
+    private final ContentService contentService;
+    private final PayloadService payloadService;
+    private final TraitService traitService;
     private final ModelMapper modelMapper;
 
-    public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordBaseService services, ModelMapper modelMapper) {
+    public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordService wordService, TextService textService, ContentService contentService, PayloadService payloadService, TraitService traitService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
-        this.services = services;
+        this.wordService = wordService;
+        this.textService = textService;
+        this.contentService = contentService;
+        this.payloadService = payloadService;
+        this.traitService = traitService;
         this.modelMapper = modelMapper;
     }
 
@@ -46,7 +49,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @GetMapping("{sku}")
     @Override
     public ResponseEntity<ApiResult<WordDto>> fetch(@PathVariable UUID sku) {
-        WordDao dao = services.getWordService().fetch(sku).orElseThrow();
+        WordDao dao = wordService.fetch(sku).orElseThrow();
 
         WordDto dto = getObjectMapper().convertValue(dao, WordDto.class);
 
@@ -77,7 +80,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @GetMapping("trait/{identifier}")
     @Override
     public ResponseEntity<ApiResult<TraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
-        TraitDao dao = services.getTraitService().fetch(sku).orElseThrow();
+        TraitDao dao = traitService.fetch(sku).orElseThrow();
         TraitDto dto = getObjectMapper().convertValue(dao,TraitDto.class);
 
         var apiResult = ApiResult.<TraitDto>builder()
@@ -93,16 +96,16 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
         Collection<TraitDao> dao;
         if(CollectionUtils.isEmpty(dialects) && CollectionUtils.isEmpty(identifiers)){
-            dao = services.getTraitService().fetch();
+            dao = traitService.fetch();
         }
        else  if(CollectionUtils.isEmpty(dialects)){
-           dao = services.getTraitService().fetch(identifiers);
+           dao = traitService.fetch(identifiers);
         }
 
         else if(CollectionUtils.isEmpty(identifiers)){
-            dao = services.getTraitService().fetchByDialects(dialects);
+            dao = traitService.fetchByDialects(dialects);
         }else{
-            dao = services.getTraitService().fetchByIdentifersAndDialects(identifiers,dialects);
+            dao = traitService.fetchByIdentifersAndDialects(identifiers,dialects);
         }
 
         Collection<TraitDto> dto = getObjectMapper().convertValue(
@@ -131,9 +134,9 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         Page<WordDao> results;
         if(!CollectionUtils.isEmpty(scripts)){
             List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
-             results = services.getWordService().fetchAll(page,size,ids);
+             results = wordService.fetchAll(page,size,ids);
         }else{
-             results = services.getWordService().fetchAll(page,size);
+             results = wordService.fetchAll(page,size);
         }
 
         List<WordDao> dao = results.getContent();
@@ -169,7 +172,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @GetMapping("text/{sku}")
     @Override
     public ResponseEntity<ApiResult<TextDto>> fetchText(@PathVariable UUID sku) {
-        TextDao dao = services.getTextService().fetch(sku).orElseThrow();
+        TextDao dao = textService.fetch(sku).orElseThrow();
         TextDto dto = getObjectMapper().convertValue(dao, TextDto.class);
         //dto.setUrl(getWordTextUrl(dto.getSku()));
         //dto.getWord().setUrl(getWordUrl(dto.getWord().getSku()));
@@ -187,9 +190,9 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     ) {
         Collection<TextDao> dao;
         if(!CollectionUtils.isEmpty(scripts)){
-            dao = services.getTextService().fetch(identifiers,scripts);
+            dao = textService.fetch(identifiers,scripts);
         }else {
-           dao =  services.getTextService().fetch(identifiers);
+           dao =  textService.fetch(identifiers);
         }
 
         Collection<TextDto> dto = getObjectMapper().convertValue(
@@ -206,7 +209,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @GetMapping("content/{sku}")
     @Override
     public ResponseEntity<ApiResult<ContentDto>> fetchContent(@PathVariable UUID sku) {
-        ContentDao dao = services.getContentService().fetch(sku).orElseThrow();
+        ContentDao dao = contentService.fetch(sku).orElseThrow();
         ContentDto dto = getObjectMapper().convertValue(dao, ContentDto.class);
         //dto.setUrl(getWordContentUrl(dto.getSku()));
 
@@ -229,17 +232,17 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                                                                            @RequestParam(name = "languages",required = false) Set<UUID> languages) {
         Collection<ContentDao> dao;
         if(CollectionUtils.isEmpty(identifiers) && CollectionUtils.isEmpty(scripts) && CollectionUtils.isEmpty(languages)){
-            dao = services.getContentService().fetchAll();
+            dao = contentService.fetchAll();
         }
        else  if(CollectionUtils.isEmpty(scripts) && CollectionUtils.isEmpty(languages)){
-            dao = services.getContentService().fetch(identifiers);
+            dao = contentService.fetch(identifiers);
         }
         else if(CollectionUtils.isEmpty(languages)){
-            dao = services.getContentService().fetchBySkuAndScripts(identifiers,scripts);
+            dao = contentService.fetchBySkuAndScripts(identifiers,scripts);
         }else if(CollectionUtils.isEmpty(scripts)){
-            dao = services.getContentService().fetchBySkuAndLanguages(identifiers,languages);
+            dao = contentService.fetchBySkuAndLanguages(identifiers,languages);
         }else{
-            dao = services.getContentService().fetchBySkuScriptsAndLanguages(identifiers, scripts,languages);
+            dao = contentService.fetchBySkuScriptsAndLanguages(identifiers, scripts,languages);
         }
         Collection<ContentDto> dto = getObjectMapper().convertValue(
                 dao,
@@ -255,7 +258,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     @GetMapping("payload/{sku}")
     @Override
     public ResponseEntity<ApiResult<PayloadDto>> fetchPayload(@PathVariable UUID sku) {
-        PayloadDao dao = services.getPayloadService().fetch(sku).orElseThrow();
+        PayloadDao dao = payloadService.fetch(sku).orElseThrow();
         PayloadDto dto = getObjectMapper().convertValue(dao, PayloadDto.class);
 
        // dto.setUrl(getWordPayloadUrl(dto.getSku()));
@@ -303,32 +306,32 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         if (!hasIdentifiers && !hasScripts && !hasLanguages && !hasDialects) {
 
             // 1. Nothing
-            dao = services.getPayloadService().fetchAll();
+            dao = payloadService.fetchAll();
 
         } else if (hasIdentifiers && !hasScripts && !hasLanguages && !hasDialects) {
 
             // 2. I
-            dao = services.getPayloadService().fetch(identifiers);
+            dao = payloadService.fetch(identifiers);
 
         } else if (!hasIdentifiers && hasScripts && !hasLanguages && !hasDialects) {
 
             // 3. S
-            dao = services.getPayloadService().fetchAllByScripts(scripts);
+            dao = payloadService.fetchAllByScripts(scripts);
 
         } else if (!hasIdentifiers && !hasScripts && hasLanguages && !hasDialects) {
 
             // 4. L
-            dao = services.getPayloadService().fetchAllByLanguages(languages);
+            dao = payloadService.fetchAllByLanguages(languages);
 
         } else if (!hasIdentifiers && !hasScripts && !hasLanguages && hasDialects) {
 
             // 5. D
-            dao = services.getPayloadService().fetchAllByDialects(dialects);
+            dao = payloadService.fetchAllByDialects(dialects);
 
         } else if (hasIdentifiers && hasScripts && !hasLanguages && !hasDialects) {
 
             // 6. I + S
-            dao = services.getPayloadService().fetchAllByIdentifiersScriptsSkus(
+            dao = payloadService.fetchAllByIdentifiersScriptsSkus(
                     identifiers,
                     scripts
             );
@@ -336,7 +339,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else if (hasIdentifiers && !hasScripts && hasLanguages && !hasDialects) {
 
             // 7. I + L
-            dao = services.getPayloadService().fetchAllByIdentifiersAndLanguagesSkus(
+            dao = payloadService.fetchAllByIdentifiersAndLanguagesSkus(
                     identifiers,
                     languages
             );
@@ -344,7 +347,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else if (hasIdentifiers && !hasScripts && !hasLanguages && hasDialects) {
 
             // 8. I + D
-            dao = services.getPayloadService().fetchAllByIdentifiersAndDialectsSkus(
+            dao = payloadService.fetchAllByIdentifiersAndDialectsSkus(
                     identifiers,
                     dialects
             );
@@ -352,17 +355,17 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else if (!hasIdentifiers && hasScripts && hasLanguages && !hasDialects) {
 
             // 9. S + L
-            dao = services.getPayloadService().fetchAllByScriptsAndLanguages(scripts, languages);
+            dao = payloadService.fetchAllByScriptsAndLanguages(scripts, languages);
 
         } else if (!hasIdentifiers && hasScripts && !hasLanguages && hasDialects) {
 
             // 10. S + D
-            dao = services.getPayloadService().fetchAllByScriptsAndDialects(scripts, dialects);
+            dao = payloadService.fetchAllByScriptsAndDialects(scripts, dialects);
 
         } else if (!hasIdentifiers && !hasScripts && hasLanguages && hasDialects) {
 
             // 11. L + D
-            dao = services.getPayloadService().fetchAllByLanguagesAndDialects(
+            dao = payloadService.fetchAllByLanguagesAndDialects(
                     languages,
                     dialects
             );
@@ -370,7 +373,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else if (hasIdentifiers && hasScripts && hasLanguages && !hasDialects) {
 
             // 12. I + S + L
-            dao = services.getPayloadService().fetchAllByIdentifiersScriptsAndLanguages(
+            dao = payloadService.fetchAllByIdentifiersScriptsAndLanguages(
                     identifiers,
                     scripts,
                     languages
@@ -379,7 +382,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else if (hasIdentifiers && hasScripts && !hasLanguages && hasDialects) {
 
             // 13. I + S + D
-            dao = services.getPayloadService().fetchAllByIdentifiersScriptsAndDialects(
+            dao = payloadService.fetchAllByIdentifiersScriptsAndDialects(
                     identifiers,
                     scripts,
                     dialects
@@ -388,7 +391,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else if (hasIdentifiers && !hasScripts && hasLanguages && hasDialects) {
 
             // 14. I + L + D
-            dao = services.getPayloadService().fetchAllByIdentifiersLanguagesAndDialects(
+            dao = payloadService.fetchAllByIdentifiersLanguagesAndDialects(
                     identifiers,
                     languages,
                     dialects
@@ -397,7 +400,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else if (!hasIdentifiers && hasScripts && hasLanguages && hasDialects) {
 
             // 15. S + L + D
-            dao = services.getPayloadService().fetchAllByScriptsLanguagesAndDialects(
+            dao = payloadService.fetchAllByScriptsLanguagesAndDialects(
                     scripts,
                     languages,
                     dialects
@@ -406,7 +409,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         } else {
 
             // 16. I + S + L + D
-            dao = services.getPayloadService()
+            dao = payloadService
                     .fetchAllByIdentifiersScriptsDialectsAndLanguagesSkus(
                             identifiers,
                             scripts,
