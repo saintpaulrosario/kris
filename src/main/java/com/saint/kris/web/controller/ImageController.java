@@ -8,6 +8,7 @@ import com.saint.kris.dto.ImageDto;
 import com.saint.kris.entity.Image;
 import com.saint.kris.service.ImageService;
 import com.saint.kris.web.api.BaseApi;
+import com.saint.kris.web.api.ImageApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -27,7 +28,7 @@ import java.util.*;
 @RestController
 @RequestMapping("image")
 @Slf4j
-public class ImageController extends BaseApi implements MediumApi<ImageDto> {
+public class ImageController extends ImageApi{
     private final ImageService service;
     private final ModelMapper modelMapper;
 

@@ -7,6 +7,7 @@ import com.saint.kris.dto.IdentifierDto;
 import com.saint.kris.dto.AudioDto;
 import com.saint.kris.entity.Audio;
 import com.saint.kris.service.AudioService;
+import com.saint.kris.web.api.AudioApi;
 import com.saint.kris.web.api.BaseApi;
 import com.saint.kris.web.api.MediumApi;
 import com.saint.kris.web.request.DocumentRequest;
@@ -24,7 +25,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/audio")
-public class AudioController extends BaseApi implements MediumApi<AudioDto> {
+public class AudioController extends AudioApi {
     private final AudioService service;
     private final ModelMapper modelMapper;
 
