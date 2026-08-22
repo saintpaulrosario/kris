@@ -1,8 +1,8 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.MediumDao;
-import com.saint.kris.dao.SoundDao;
-import com.saint.kris.entity.Sound;
+import com.saint.kris.dao.AudioDao;
+import com.saint.kris.entity.Audio;
 import com.saint.kris.repository.SoundRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -14,13 +14,13 @@ import java.util.*;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class SoundService extends MediumFacade<Sound,SoundDao>{
+public class SoundService extends MediumFacade<Audio, AudioDao>{
     private final SoundRepository repository;
     //private final WordFacade<Word, WordDao> wordFacade;
 
 
     @Override
-    public Sound add(Integer row,Integer ordinal, byte[] content) {
+    public Audio add(Integer row, Integer ordinal, byte[] content) {
 
         String checkSum = DigestUtils.md5DigestAsHex(content);
         Long size = (long) content.length;
@@ -28,7 +28,7 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
              return fetchEntity(ordinal).orElseThrow();
         }else {
              return fetchEntity(ordinal)
-                    .orElse(repository.save(Sound.builder()
+                    .orElse(repository.save(Audio.builder()
                             .size(size)
                             .ordinal(ordinal)
                             .content(content)
@@ -40,7 +40,7 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
     }
 
     @Override
-    public Collection<SoundDao> fetch(Collection<UUID> identifiers) {
+    public Collection<AudioDao> fetch(Collection<UUID> identifiers) {
         return List.of();
     }
 
@@ -50,28 +50,28 @@ public class SoundService extends MediumFacade<Sound,SoundDao>{
     }
 
     @Override
-    public Optional<SoundDao> fetch(UUID sku) {
+    public Optional<AudioDao> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
     }
 
     @Override
-    public Optional<SoundDao> fetch(Integer ordinal) {
+    public Optional<AudioDao> fetch(Integer ordinal) {
         return Optional.empty();
     }
 
     @Override
-    public Optional<Sound> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
+    public Optional<Audio> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
         //return soundRepository.fetchByOrdinalRankDialectAndType(ordinal,rank,dialect,"SOUND");
         return null;
     }
 
     @Override
-    public Optional<Sound> fetchEntity(Integer ordinal) {
+    public Optional<Audio> fetchEntity(Integer ordinal) {
         return repository.findByOrdinal(ordinal);
     }
 
     @Override
-    public Optional<Sound> fetchEntity(UUID ordinal) {
+    public Optional<Audio> fetchEntity(UUID ordinal) {
         return Optional.empty();
     }
 

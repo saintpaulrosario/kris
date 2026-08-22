@@ -40,4 +40,5 @@ public class Definition extends Word {
                     CascadeType.DETACH},fetch = FetchType.LAZY)
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
+
 }

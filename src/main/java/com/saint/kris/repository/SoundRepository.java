@@ -1,12 +1,11 @@
 package com.saint.kris.repository;
 
-import com.saint.kris.dao.SoundDao;
-import com.saint.kris.entity.Sound;
+import com.saint.kris.dao.AudioDao;
+import com.saint.kris.entity.Audio;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
 import java.util.UUID;
 
-public interface SoundRepository extends MediumRepositoryFacade<Sound,SoundDao>, JpaRepository<Sound, UUID> {
+public interface SoundRepository extends MediumRepositoryFacade<Audio, AudioDao>, JpaRepository<Audio, UUID> {
 
 }

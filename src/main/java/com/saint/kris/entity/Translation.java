@@ -21,8 +21,10 @@ import java.util.Set;
 @NoArgsConstructor
 public class Translation extends Word {
 
-    @ManyToMany(mappedBy = "translations", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "translation_image",
+            joinColumns = @JoinColumn(name = "translation_id"),
+            inverseJoinColumns = @JoinColumn(name = "image_id"))
     @Builder.Default
-    @JsonBackReference
-    private Collection<Example> examples = new ArrayList<>();
+    private Collection<Image> images = new ArrayList<>();
 }

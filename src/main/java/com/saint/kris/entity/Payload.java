@@ -3,7 +3,6 @@ package com.saint.kris.entity;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Positive;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
@@ -46,7 +45,7 @@ public class Payload extends Identifier {
             inverseJoinColumns = @JoinColumn(name = "sound_id"))
     @Builder.Default
     @JsonManagedReference
-    private Collection<Sound> sounds = new ArrayList<>();
+    private Collection<Audio> audio = new ArrayList<>();
 
 
     @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
