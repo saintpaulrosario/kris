@@ -14,6 +14,7 @@ public class PayloadDto extends IdentifierDto {
 
     @JsonProperty(index = 1)
     private String value;
+
     @JsonProperty(index = 2)
     private IdentifierDto content;
 
@@ -24,5 +25,5 @@ public class PayloadDto extends IdentifierDto {
     private Collection<IdentifierDto> traits;
 
     @JsonProperty(index = 4)
-    private Collection<IdentifierDto> sounds;
+    private Collection<IdentifierDto> audios;
 }

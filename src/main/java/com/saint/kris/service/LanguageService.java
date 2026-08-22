@@ -2,19 +2,20 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguageDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.LanguageRepository;
-import com.saint.kris.repository.facade.WordRepository;
+import com.saint.kris.repository.LanguageRepositoryFacade;
+import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
 
-public class LanguageService extends WordService<Language, LanguageDao>{
-    private final LanguageRepository repository;
+public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
+    private final LanguageRepositoryFacade repository;
     private final LanguageTextService textService;
     private final BaseService services;
 
-    public LanguageService(WordRepository<Language, LanguageDao> repository, LanguageRepository repository1, LanguageTextService textService, BaseService services) {
+    public LanguageService(WordRepositoryFacade<Language, LanguageDao> repository, LanguageRepositoryFacade repository1, LanguageTextService textService, BaseService services) {
         super(repository);
         this.repository = repository1;
         this.textService = textService;

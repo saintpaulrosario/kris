@@ -2,8 +2,9 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TranslationTraitDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.TranslationTraitRepository;
+import com.saint.kris.repository.TranslationTraitRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -12,11 +13,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class TranslationTraitService extends TraitService<TranslationTrait, TranslationTraitDao> {
-    private final TranslationTraitRepository repository;
+public class TranslationTraitService extends TraitServiceFacade<TranslationTrait, TranslationTraitDao> {
+    private final TranslationTraitRepositoryFacade repository;
     private final BaseService services;
 
-    public TranslationTraitService(TranslationTraitRepository repository, BaseService services) {
+    public TranslationTraitService(TranslationTraitRepositoryFacade repository, BaseService services) {
         super(repository);
         this.repository = repository;
         this.services = services;
@@ -44,7 +45,7 @@ public class TranslationTraitService extends TraitService<TranslationTrait, Tran
         TranslationText text = services.getTranslationTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
         TranslationContent content = services.getTranslationContentService().fetchByText(text).orElseThrow();
         Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
-        Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
+        Collection<Payload> payloads = services.getPayloadServiceFacade().fetchByContent(content);
         Payload payload = payloads.stream().filter(p-> p.getDialects().contains(dialectEntity)).findAny().orElseThrow();
         TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
         if(!payload.getDialects().contains(dialectEntity)){

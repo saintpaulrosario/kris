@@ -2,20 +2,18 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.TranslationTextRepository;
-import com.saint.kris.repository.facade.TextRepository;
-import org.springframework.data.domain.Example;
+import com.saint.kris.repository.TranslationTextRepositoryFacade;
+import com.saint.kris.repository.facade.TextRepositoryFacade;
+import com.saint.kris.service.facade.TextServiceFacade;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-
 @Service
-public class TranslationTextService extends TextService<TranslationText, TranslationTextDao> {
-   private final TranslationTextRepository repository;
+public class TranslationTextService extends TextServiceFacade<TranslationText, TranslationTextDao> {
+   private final TranslationTextRepositoryFacade repository;
    private final TranslationContentService contentService;
    private final ScriptService scriptService;
 
-    public TranslationTextService(TextRepository<TranslationText, TranslationTextDao> repository, TranslationTextRepository repository1, TranslationContentService contentService, ScriptService scriptService) {
+    public TranslationTextService(TextRepositoryFacade<TranslationText, TranslationTextDao> repository, TranslationTextRepositoryFacade repository1, TranslationContentService contentService, ScriptService scriptService) {
         super(repository);
         this.repository = repository1;
         this.contentService = contentService;

@@ -3,11 +3,11 @@ package com.saint.kris.service;
 import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Medium;
 import com.saint.kris.repository.MediumRepository;
+import com.saint.kris.service.facade.MediumFacade;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 

@@ -25,7 +25,7 @@ public class Audio extends Medium {
 
 
 
-    @ManyToMany(mappedBy = "audio", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},
+    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},
             fetch = FetchType.LAZY)
     @JsonManagedReference
     private Collection<Payload> payloads = new ArrayList<>();

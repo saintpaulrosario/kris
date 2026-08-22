@@ -236,7 +236,7 @@ public class DefinitionController extends DefinitionApi {
 
 
         dto.getDialects().forEach(d-> d.setUrls(Set.of(getWordUrl(d.getSku()),getDialectUrl(d.getSku()))));
-        dto.getSounds().forEach(s-> s.setUrls(Set.of(getSoundUrl(s.getSku()),getMediumUrl(s.getSku()))));
+        dto.getAudios().forEach(s-> s.setUrls(Set.of(getAudioUrl(s.getSku()),getMediumUrl(s.getSku()))));
 
         ApiResult<PayloadDto> apiResult = ApiResult.<PayloadDto>builder()
                 .payload(dto)

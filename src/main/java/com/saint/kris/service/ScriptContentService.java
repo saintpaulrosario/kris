@@ -3,18 +3,17 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ScriptContentDao;
 import com.saint.kris.entity.ScriptContent;
 import com.saint.kris.entity.Text;
-import com.saint.kris.entity.TranslationContent;
-import com.saint.kris.repository.ScriptContentRepository;
-import com.saint.kris.repository.facade.ContentRepository;
+import com.saint.kris.repository.ScriptContentRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import com.saint.kris.service.facade.ContentServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ScriptContentService extends ContentService<ScriptContent, ScriptContentDao>{
+public class ScriptContentService extends ContentServiceFacade<ScriptContent, ScriptContentDao> {
     private final ScriptPayloadService payloadService;
-    private final ScriptContentRepository repository;
+    private final ScriptContentRepositoryFacade repository;
 
-    public ScriptContentService(ScriptContentRepository repository, BaseService services,
+    public ScriptContentService(ScriptContentRepositoryFacade repository, BaseService services,
                                 ScriptPayloadService payloadService) {
         super(repository, services);
         this.payloadService = payloadService;

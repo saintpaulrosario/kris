@@ -7,7 +7,7 @@ spring:
       max-file-size: 15MB
       max-request-size: 15MB
   datasource:
-    url: jdbc:mariadb://localhost:3307/tande
+    url: jdbc:mariadb://localhost:3307/milk
     username: root
     password: SaintPaul&RosarioChurch
     driver-class-name: org.mariadb.jdbc.Driver

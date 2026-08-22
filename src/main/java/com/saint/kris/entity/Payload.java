@@ -40,12 +40,12 @@ public class Payload extends Identifier {
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "payload_sounds",
+    @JoinTable(name = "payload_audio",
             joinColumns = @JoinColumn(name = "payload_id"),
-            inverseJoinColumns = @JoinColumn(name = "sound_id"))
+            inverseJoinColumns = @JoinColumn(name = "audio_id"))
     @Builder.Default
     @JsonManagedReference
-    private Collection<Audio> audio = new ArrayList<>();
+    private Collection<Audio> audios = new ArrayList<>();
 
 
     @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
