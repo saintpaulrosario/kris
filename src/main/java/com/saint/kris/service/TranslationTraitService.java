@@ -33,19 +33,28 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
     }
 
     @Override
+    public TranslationTrait update(Payload payload, Dialect dialect) {
+        TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
+        if (!trait.getDialect().equals(dialect)){
+            trait.setDialect(dialect);
+            trait = repository.save(trait);
+        }
+        return trait;
+    }
+
+    @Override
     public Optional<TranslationTrait> fetchEntityByPayload(Payload payload) {
         return repository.findByPayload(payload);
     }
 
-    @Override
     public TranslationTrait update(Integer ordinal, Integer definition, Integer script,String value,Integer dialect) {
         Definition definitionEntity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
         Word word = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
         TranslationText text = services.getTranslationTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
-        TranslationContent content = services.getTranslationContentService().fetchByText(text).orElseThrow();
+        Content content = services.getContentService().fetchByText(text).orElseThrow();
         Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
-        Collection<Payload> payloads = services.getPayloadServiceFacade().fetchByContent(content);
+        Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
         Payload payload = payloads.stream().filter(p-> p.getDialects().contains(dialectEntity)).findAny().orElseThrow();
         TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
         if(!payload.getDialects().contains(dialectEntity)){
@@ -58,30 +67,5 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
         }
 
         return trait;
-    }
-
-    @Override
-    public Optional<TranslationTraitDao> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
-    }
-
-    @Override
-    public Collection<TranslationTraitDao> fetch(List<UUID> skus) {
-        return repository.findAllProjectedBySkuIn(skus);
-    }
-
-    @Override
-    public Collection<TranslationTraitDao> fetchByDialects(List<UUID> dialects) {
-        return repository.findAllProjectedByDialectIn(dialects);
-    }
-
-    @Override
-    public Collection<TranslationTraitDao> fetchByIdentifersAndDialects(List<UUID> identifiers, List<UUID> dialects) {
-        return repository.findAllProjectedBySkuInAndDialectIn(identifiers,dialects);
-    }
-
-    @Override
-    public Collection<TranslationTraitDao> fetch() {
-        return repository.findAllProjectedBy();
     }
 }

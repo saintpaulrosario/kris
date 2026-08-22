@@ -13,12 +13,12 @@ public class ScriptPayloadService extends PayloadServiceFacade<ScriptPayload, Sc
     private final ScriptPayloadRepository repository;
     private final ScriptTraitService traitService;
 
-
-    public ScriptPayloadService(BaseService services, ScriptPayloadRepository repository, ScriptTraitService traitService) {
-        super(repository, services);
+    public ScriptPayloadService(ScriptPayloadRepository repository, ScriptTraitService traitService) {
+        super(repository,null,null,null);
         this.repository = repository;
         this.traitService = traitService;
     }
+
 
     @Override
     public ScriptPayload add(Content content, String value) {
@@ -30,5 +30,10 @@ public class ScriptPayloadService extends PayloadServiceFacade<ScriptPayload, Sc
                 .build()));
         traitService.add(payload);
         return payload;
+    }
+
+    @Override
+    public ScriptPayload update(Content content, String text, Integer dialect) {
+        return null;
     }
 }

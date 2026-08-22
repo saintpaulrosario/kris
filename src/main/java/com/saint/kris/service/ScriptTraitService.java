@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptTraitDao;
+import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.ScriptTrait;
 import com.saint.kris.repository.ScriptTraitRepository;
@@ -26,7 +27,8 @@ public class ScriptTraitService extends TraitServiceFacade<ScriptTrait, ScriptTr
     }
 
     @Override
-    public ScriptTrait update(Integer ordinal, Integer definition, Integer script, String value, Integer dialect) {
+    public ScriptTrait update(Payload payload, Dialect dialect) {
         return null;
     }
+
 }

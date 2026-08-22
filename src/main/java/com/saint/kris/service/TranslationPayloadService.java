@@ -14,13 +14,14 @@ import org.springframework.stereotype.Service;
 public class TranslationPayloadService extends PayloadServiceFacade<TranslationPayload, TranslationPayloadDao> {
     private final TranslationPayloadRepository repository;
     private final TranslationTraitService traitService;
-    private final BaseService services;
 
-    public TranslationPayloadService(PayloadRepositoryFacade<TranslationPayload, TranslationPayloadDao> repository, BaseService services, TranslationPayloadRepository repository1, TranslationTraitService traitService, BaseService services1) {
-        super(repository, services);
-        this.repository = repository1;
+    public TranslationPayloadService(AudioService audioService, BaseService services,
+                                     TranslationPayloadRepository repository,
+                                     DialectService dialectService,
+                                     TranslationTraitService traitService) {
+        super(repository, audioService, dialectService, services);
+        this.repository = repository;
         this.traitService = traitService;
-        this.services = services1;
     }
 
 
@@ -44,7 +45,7 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
             Integer dialect) {
 
         TranslationPayload payload = fetchByContentAndValue(content,text).orElseThrow();
-        Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
+        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
         if (!payload.getDialects().contains(dialectEntity)) {
             payload.getDialects().add(dialectEntity);
             payload = repository.save(payload);
@@ -56,9 +57,9 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
 
     @Override
     public TranslationPayload addSound(Integer ordinal, Integer dialect, Integer sound) {
-        Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
+        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
         TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialectEntity).orElseThrow();
-        Audio audioEntity =  services.getAudioService().fetchEntity(sound).orElseThrow();
+        Audio audioEntity =  getAudioService().fetchEntity(sound).orElseThrow();
         if(!entity.getAudios().contains(audioEntity)){
             entity.getAudios().add(audioEntity);
             entity = repository.save(entity);

@@ -22,4 +22,9 @@ public class ContentService extends ContentServiceFacade<Content, ContentDao> {
     public Content add(Text text, String payload) {
         return null;
     }
+
+    @Override
+    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
+    }
 }

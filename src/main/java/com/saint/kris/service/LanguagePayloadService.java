@@ -12,8 +12,8 @@ import org.springframework.stereotype.Service;
 public class LanguagePayloadService extends PayloadServiceFacade<LanguagePayload, LanguagePayloadDao> {
     private final LanguagePayloadRepository repository;
     private final LanguageTraitService traitService;
-    public LanguagePayloadService(BaseService services, LanguagePayloadRepository repository, LanguageTraitService traitService) {
-        super(repository, services);
+    public LanguagePayloadService(LanguagePayloadRepository repository, LanguageTraitService traitService) {
+        super(repository, null,null,null);
         this.repository = repository;
         this.traitService = traitService;
     }
@@ -28,5 +28,10 @@ public class LanguagePayloadService extends PayloadServiceFacade<LanguagePayload
                 .build()));
         traitService.add(payload);
         return payload;
+    }
+
+    @Override
+    public LanguagePayload update(Content content, String text, Integer dialect) {
+        return null;
     }
 }

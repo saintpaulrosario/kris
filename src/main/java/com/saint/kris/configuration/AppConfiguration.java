@@ -50,22 +50,35 @@ public class AppConfiguration {
     @Bean
     public BaseService services (@Lazy LanguageService languageService, @Lazy DialectService dialectService,
                                  @Lazy ScriptService scriptService,
-                                 @Lazy TextServiceFacade textServiceFacade,
+                                 @Lazy TextService textService,
                                  @Lazy ImageService imageService,
                                  @Lazy AudioService audioService,
                                  @Lazy TranslationTextService translationTextService,
-                                 @Lazy ContentServiceFacade contentServiceFacade,
-                                 @Lazy PayloadServiceFacade payloadServiceFacade,
+                                 @Lazy ContentService contentService,
+                                 @Lazy PayloadService payloadService,
                                  @Lazy TranslationService translationService,
                                  @Lazy DefinitionService definitionService,
                                  @Lazy DefinitionTextService definitionTextService,
                                  @Lazy ExampleService exampleService,
                                  @Lazy TranslationContentService translationContentService,
-                                 @Lazy TranslationPayloadService translationPayloadService
+                                 @Lazy TranslationPayloadService translationPayloadService,
+                                 @Lazy MediumService mediumService,
+                                 @Lazy WordService wordService,
+                                 @Lazy TraitService traitService
+
     ) {
-        return new BaseService(languageService,dialectService,scriptService, textServiceFacade,
-                imageService, audioService,translationTextService, contentServiceFacade,
-                payloadServiceFacade,translationService,definitionService,definitionTextService,exampleService,translationContentService,translationPayloadService);
+        return new BaseService(languageService,dialectService,scriptService,
+                mediumService,
+                textService,
+                wordService,
+                contentService,
+                payloadService,
+                traitService,
+                translationService,
+                translationTextService,
+                definitionService,
+                definitionTextService
+        );
     }
 
     @Bean

@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptContentDao;
+import com.saint.kris.entity.Content;
 import com.saint.kris.entity.ScriptContent;
 import com.saint.kris.entity.Text;
 import com.saint.kris.repository.ScriptContentRepository;
@@ -30,5 +31,10 @@ public class ScriptContentService extends ContentServiceFacade<ScriptContent, Sc
                         .build()));
         payloadService.add(content,payload);
         return content;
+    }
+
+    @Override
+    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
     }
 }

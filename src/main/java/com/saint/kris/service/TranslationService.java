@@ -13,11 +13,13 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class TranslationService extends WordServiceFacade<Translation, TranslationDao> {
     private final TranslationRepository repository;
+    private final TranslationTextService textService;
     private final BaseService services;
 
-    public TranslationService(WordRepositoryFacade<Translation, TranslationDao> repository, TranslationRepository repository1, BaseService services) {
-        super(repository);
-        this.repository = repository1;
+    public TranslationService(ImageService imageService, TranslationRepository repository, TranslationTextService textService, BaseService services) {
+        super(repository, imageService);
+        this.repository = repository;
+        this.textService = textService;
         this.services = services;
     }
 
@@ -27,7 +29,7 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
         Translation entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Translation.builder()
                 .ordinal(ordinal).build()));
 
-        services.getTranslationTextService().add(entity,script,payload);
+        textService.add(entity,script,payload);
         return entity;
     }
 
@@ -39,7 +41,7 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
     @Override
     public Translation addImage(Integer ordinal, Integer imageOrdinal) {
         Translation translation = fetchEntity(ordinal).orElseThrow();
-        Image image = services.getImageService().fetchEntity(imageOrdinal).orElseThrow();
+        Image image = getImageService().fetchEntity(imageOrdinal).orElseThrow();
 
         if(!translation.getImages().contains(image)){
             translation.getImages().add(image);

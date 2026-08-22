@@ -15,12 +15,17 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
     private final ExamplePayloadRepository repository;
 
     public ExamplePayloadService(PayloadRepositoryFacade<ExamplePayload, ExamplePayloadDao> repository, BaseService services, ExamplePayloadRepository repository1) {
-        super(repository, services);
+        super(repository, null,null,null);
         this.repository = repository1;
     }
 
     @Override
     public ExamplePayload add(Content content, String value) {
+        return null;
+    }
+
+    @Override
+    public ExamplePayload update(Content content, String text, Integer dialect) {
         return null;
     }
 }

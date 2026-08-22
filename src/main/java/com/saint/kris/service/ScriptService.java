@@ -12,8 +12,10 @@ public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
     private final ScriptRepository repository;
     private final ScriptTextService textService;
 
-    public ScriptService(ScriptRepository repository, ScriptTextService textService) {
-        super(repository);
+    public ScriptService(ScriptRepository repository,
+                         ImageService imageService,
+                         ScriptTextService textService) {
+        super(repository,imageService);
         this.textService = textService;
         this.repository = repository;
     }

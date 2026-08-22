@@ -10,8 +10,8 @@ import org.springframework.stereotype.Service;
 public class WordService extends WordServiceFacade<Word, WordDao> {
     private final WordRepository repository;
 
-    public WordService(WordRepository repository) {
-        super(repository);
+    public WordService(WordRepository repository,ImageService imageService) {
+        super(repository,imageService);
         this.repository = repository;
     }
 }

@@ -15,9 +15,11 @@ public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
     private final LanguageTextService textService;
     private final BaseService services;
 
-    public LanguageService(WordRepositoryFacade<Language, LanguageDao> repository, LanguageRepository repository1, LanguageTextService textService, BaseService services) {
-        super(repository);
-        this.repository = repository1;
+    public LanguageService(
+                            ImageService imageService,
+                           LanguageRepository repository, LanguageTextService textService, BaseService services) {
+        super(repository,imageService);
+        this.repository = repository;
         this.textService = textService;
         this.services = services;
     }
