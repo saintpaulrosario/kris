@@ -29,7 +29,12 @@ public class DefinitionTraitService extends TraitServiceFacade<DefinitionTrait, 
 
     @Override
     public DefinitionTrait update(Payload payload, Dialect dialect) {
-        return null;
+        DefinitionTrait trait =  fetchEntityByPayload(payload).orElseThrow();
+        if(!trait.getDialect().equals(dialect)){
+            trait.setDialect(dialect);
+            trait = repository.save(trait);
+        }
+        return trait;
     }
 
 }

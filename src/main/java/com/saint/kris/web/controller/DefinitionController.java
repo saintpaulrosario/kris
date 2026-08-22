@@ -54,7 +54,7 @@ public class DefinitionController extends DefinitionApi {
         for(WordModel model: models){
             WordMetadata word = model.getWord();
             Definition result = service.add(word.getOrdinal(),word.getScript(), word.getText());
-           DefinitionContent content = contentService.update(word.getOrdinal(),word.getText(),word.getScript(),word.getLanguage(),word.getDialect());
+           //DefinitionContent content = contentService.update(word.getOrdinal(),word.getText(),word.getScript(),word.getLanguage(),word.getDialect());
             results.add(result);
         }
 

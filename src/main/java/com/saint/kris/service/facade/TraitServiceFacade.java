@@ -42,7 +42,7 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
     }
 
     public  Collection<D> fetchByIdentifersAndDialects(List<UUID> identifiers, List<UUID> dialects){
-        return null;
+        return repository.findAllProjectedBySkuInAndDialectSkuIn(identifiers,dialects);
     }
 
     public  Collection<D> fetch(){

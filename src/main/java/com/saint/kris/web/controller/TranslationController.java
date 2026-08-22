@@ -366,9 +366,33 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
+    @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
-        return null;
+    public ResponseEntity<ApiResult<Collection<TranslationTraitDto>>> fetchTraits(
+           @RequestParam(name = "identifiers",required = false) List<UUID> identifiers,
+           @RequestParam(name = "dialects",required = false) List<UUID> dialects) {
+
+        Collection<TranslationTraitDao> dao;
+
+        if(CollectionUtils.isEmpty(identifiers) && CollectionUtils.isEmpty(dialects)){
+            dao = traitService.fetch();
+        }else if(CollectionUtils.isEmpty(dialects)){
+            dao = traitService.fetch(identifiers);
+        }else{
+            dao = traitService.fetchByIdentifersAndDialects(identifiers,dialects);
+        }
+
+        List<TranslationTraitDto> dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+        var apiResult =  ApiResult.<Collection<TranslationTraitDto>>builder()
+                .success(true)
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
 

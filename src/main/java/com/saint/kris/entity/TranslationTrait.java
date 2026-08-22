@@ -26,5 +26,4 @@ public class TranslationTrait extends Trait{
             inverseJoinColumns = @JoinColumn(name = "definition_id"))
     @Builder.Default
     private Collection<Definition> definitions = new ArrayList<>();
-
 }
