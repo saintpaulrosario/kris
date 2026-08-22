@@ -18,4 +18,6 @@ public interface TraitRepositoryFacade<E extends Trait,D extends TraitDao> exten
     Collection<D> findAllProjectedBySkuIn(List<UUID> skus);
 
     Collection<D> findAllProjectedBy();
+
+    Collection<D> findAllProjectedBySkuInAndDialectSkuIn(List<UUID> identifiers, List<UUID> dialects);
 }
