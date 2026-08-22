@@ -3,7 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.DialectContentDao;
 import com.saint.kris.entity.DialectContent;
 import com.saint.kris.entity.Text;
-import com.saint.kris.repository.DialectContentRepositoryFacade;
+import com.saint.kris.repository.DialectContentRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.ContentServiceFacade;
 import org.springframework.stereotype.Service;
@@ -11,8 +11,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class DialectContentService extends ContentServiceFacade<DialectContent, DialectContentDao> {
     private final DialectPayloadService payloadService;
-    private final DialectContentRepositoryFacade repository;
-    public DialectContentService(BaseService services, DialectPayloadService payloadService, DialectContentRepositoryFacade repository) {
+    private final DialectContentRepository repository;
+    public DialectContentService(BaseService services, DialectPayloadService payloadService, DialectContentRepository repository) {
         super(repository, services);
         this.payloadService = payloadService;
         this.repository = repository;

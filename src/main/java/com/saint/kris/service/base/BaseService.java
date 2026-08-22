@@ -17,7 +17,7 @@ public class BaseService {
     final private ScriptService scriptService;
    final  private TextServiceFacade textServiceFacade;
    private final ImageService imageService;
-   private final SoundService soundService;
+   private final AudioService audioService;
    private final TranslationTextService translationTextService;
    private final ContentServiceFacade contentServiceFacade;
    private final PayloadServiceFacade payloadServiceFacade;

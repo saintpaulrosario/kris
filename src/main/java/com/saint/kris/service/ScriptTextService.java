@@ -4,17 +4,17 @@ import com.saint.kris.dao.ScriptTextDao;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.ScriptText;
 import com.saint.kris.entity.Word;
-import com.saint.kris.repository.ScriptTextRepositoryFacade;
+import com.saint.kris.repository.ScriptTextRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.TextServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ScriptTextService extends TextServiceFacade<ScriptText, ScriptTextDao> {
-    private final ScriptTextRepositoryFacade repository;
+    private final ScriptTextRepository repository;
     private final BaseService services;
     private final ScriptContentService contentService;
-    public ScriptTextService(ScriptTextRepositoryFacade repository, BaseService services, ScriptContentService contentService) {
+    public ScriptTextService(ScriptTextRepository repository, BaseService services, ScriptContentService contentService) {
         super(repository);
         this.services = services;
         this.contentService = contentService;

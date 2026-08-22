@@ -10,7 +10,6 @@ import com.saint.kris.repository.base.WordBaseRepository;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.*;
 import com.saint.kris.service.base.BaseService;
-import com.saint.kris.service.base.WordBaseService;
 import com.saint.kris.service.facade.*;
 import io.jsonwebtoken.io.Serializer;
 import io.jsonwebtoken.jackson.io.JacksonSerializer;
@@ -53,7 +52,7 @@ public class AppConfiguration {
                                  @Lazy ScriptService scriptService,
                                  @Lazy TextServiceFacade textServiceFacade,
                                  @Lazy ImageService imageService,
-                                 @Lazy SoundService soundService,
+                                 @Lazy AudioService audioService,
                                  @Lazy TranslationTextService translationTextService,
                                  @Lazy ContentServiceFacade contentServiceFacade,
                                  @Lazy PayloadServiceFacade payloadServiceFacade,
@@ -65,7 +64,7 @@ public class AppConfiguration {
                                  @Lazy TranslationPayloadService translationPayloadService
     ) {
         return new BaseService(languageService,dialectService,scriptService, textServiceFacade,
-                imageService,soundService,translationTextService, contentServiceFacade,
+                imageService, audioService,translationTextService, contentServiceFacade,
                 payloadServiceFacade,translationService,definitionService,definitionTextService,exampleService,translationContentService,translationPayloadService);
     }
 

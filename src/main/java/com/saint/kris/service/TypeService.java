@@ -2,16 +2,16 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TypeDao;
 import com.saint.kris.entity.Type;
-import com.saint.kris.repository.TypeRepositoryFacade;
+import com.saint.kris.repository.TypeRepository;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
 
 public class TypeService extends WordServiceFacade<Type, TypeDao> {
-    private final TypeRepositoryFacade repository;
+    private final TypeRepository repository;
     private final BaseService services;
 
-    public TypeService(WordRepositoryFacade<Type, TypeDao> repository, TypeRepositoryFacade repository1, BaseService services) {
+    public TypeService(WordRepositoryFacade<Type, TypeDao> repository, TypeRepository repository1, BaseService services) {
         super(repository);
         this.repository = repository1;
         this.services = services;

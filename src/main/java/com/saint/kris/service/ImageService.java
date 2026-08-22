@@ -4,7 +4,8 @@ import com.saint.kris.dao.ImageDao;
 import com.saint.kris.dao.MediumDao;
 import com.saint.kris.entity.Image;
 import com.saint.kris.repository.ImageRepository;
-import com.saint.kris.service.facade.MediumFacade;
+import com.saint.kris.repository.facade.MediumRepositoryFacade;
+import com.saint.kris.service.facade.MediumServiceFacade;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,9 +16,13 @@ import java.util.*;
 
 @Service
 @Slf4j
-@RequiredArgsConstructor
-public class ImageService extends MediumFacade<Image,ImageDao> {
+public class ImageService extends MediumServiceFacade<Image,ImageDao> {
     private final ImageRepository repository;
+
+    public ImageService(ImageRepository repository) {
+        super(repository);
+        this.repository = repository;
+    }
 
     @Override
     public Image add(Integer row, Integer ordinal, byte[] content) {
@@ -37,48 +42,6 @@ public class ImageService extends MediumFacade<Image,ImageDao> {
                         .checkSum(checkSum)
                         .content(content)
                         .build()));
-    }
-
-    @Override
-    public Collection<ImageDao> fetch(Collection<UUID> identifiers) {
-        return List.of();
-    }
-
-    @Override
-    public Collection<MediumDao> fetch() {
-        return List.of();
-    }
-
-    @Override
-    public Optional<ImageDao> fetch(UUID sku) {
-        return repository.findProjectedBySku(sku);
-    }
-
-    @Override
-    public Optional<ImageDao> fetch(Integer ordinal) {
-        return repository.findProjectedByOrdinal(ordinal);
-    }
-
-
-    @Override
-    public Optional<Image> fetchByOrdinalRankAndDialect(Integer ordinal, Integer rank, Integer dialect) {
-        throw new RuntimeException("operation not feasible");
-    }
-
-    @Override
-    public Optional<Image> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
-    }
-
-    @Override
-    public Optional<Image> fetchEntity(UUID sku) {
-        return repository.findBySku(sku);
-    }
-
-
-    @Override
-    public boolean existsByCheckSum(String checkSum) {
-        return repository.existsByCheckSum(checkSum);
     }
 
 }

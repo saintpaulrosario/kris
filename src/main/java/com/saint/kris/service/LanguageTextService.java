@@ -4,16 +4,16 @@ import com.saint.kris.dao.LanguageTextDao;
 import com.saint.kris.entity.LanguageText;
 import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
-import com.saint.kris.repository.LanguageTextRepositoryFacade;
+import com.saint.kris.repository.LanguageTextRepository;
 import com.saint.kris.service.facade.TextServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
 public class LanguageTextService extends TextServiceFacade<LanguageText, LanguageTextDao> {
     private final ScriptService scriptService;
-    private final LanguageTextRepositoryFacade repository;
+    private final LanguageTextRepository repository;
     private final LanguageContentService contentService;
-    public LanguageTextService(ScriptService scriptService, LanguageTextRepositoryFacade repository,
+    public LanguageTextService(ScriptService scriptService, LanguageTextRepository repository,
                                LanguageContentService contentService) {
         super(repository);
         this.scriptService = scriptService;

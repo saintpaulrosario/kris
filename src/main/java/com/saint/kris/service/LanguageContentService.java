@@ -3,17 +3,17 @@ package com.saint.kris.service;
 import com.saint.kris.dao.LanguageContentDao;
 import com.saint.kris.entity.LanguageContent;
 import com.saint.kris.entity.Text;
-import com.saint.kris.repository.LanguageContentRepositoryFacade;
+import com.saint.kris.repository.LanguageContentRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.ContentServiceFacade;
 import org.springframework.stereotype.Service;
 
 @Service
 public class LanguageContentService extends ContentServiceFacade<LanguageContent, LanguageContentDao> {
-    private final LanguageContentRepositoryFacade repository;
+    private final LanguageContentRepository repository;
     private final LanguagePayloadService payloadService;
 
-    public LanguageContentService(BaseService services, LanguageContentRepositoryFacade repository, LanguagePayloadService payloadService) {
+    public LanguageContentService(BaseService services, LanguageContentRepository repository, LanguagePayloadService payloadService) {
         super(repository, services);
         this.repository = repository;
         this.payloadService = payloadService;

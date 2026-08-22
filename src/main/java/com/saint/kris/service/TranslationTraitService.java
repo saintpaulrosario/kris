@@ -2,7 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TranslationTraitDao;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.TranslationTraitRepositoryFacade;
+import com.saint.kris.repository.TranslationTraitRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
@@ -14,10 +14,10 @@ import java.util.UUID;
 
 @Service
 public class TranslationTraitService extends TraitServiceFacade<TranslationTrait, TranslationTraitDao> {
-    private final TranslationTraitRepositoryFacade repository;
+    private final TranslationTraitRepository repository;
     private final BaseService services;
 
-    public TranslationTraitService(TranslationTraitRepositoryFacade repository, BaseService services) {
+    public TranslationTraitService(TranslationTraitRepository repository, BaseService services) {
         super(repository);
         this.repository = repository;
         this.services = services;
