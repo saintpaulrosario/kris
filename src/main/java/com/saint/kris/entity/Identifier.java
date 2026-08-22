@@ -31,10 +31,10 @@ public class Identifier extends BaseAudit{
     @EqualsAndHashCode.Include
     private Integer ordinal;
 
-    @Column(name = "row",nullable = false)
-    @Positive
-    @EqualsAndHashCode.Include
-    private Integer row;
+//    @Column(name = "row",nullable = false)
+//    @Positive
+//    @EqualsAndHashCode.Include
+//    private Integer row;
 
     @PrePersist
     public  void prePersist(){
