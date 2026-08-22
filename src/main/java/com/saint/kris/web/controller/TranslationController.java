@@ -9,7 +9,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
-import com.saint.kris.service.facade.MediumFacade;
+import com.saint.kris.service.facade.MediumServiceFacade;
 import com.saint.kris.web.api.TranslationApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -36,10 +36,10 @@ public class TranslationController extends TranslationApi {
     private final TranslationTextService textService;
     private final TranslationContentService contentService;
     private final TranslationTraitService traitService;
-    private final MediumFacade<Image, ImageDao> imageService;
+    private final MediumServiceFacade<Image, ImageDao> imageService;
     private final ModelMapper modelMapper;
 
-    public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, TranslationTraitService traitService, MediumFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
+    public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, TranslationTraitService traitService, MediumServiceFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.translationService = translationService;
         this.payloadService = payloadService;

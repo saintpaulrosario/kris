@@ -6,7 +6,6 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.service.*;
-import com.saint.kris.service.base.WordBaseService;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;

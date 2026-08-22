@@ -8,7 +8,7 @@ import com.saint.kris.dto.*;
 import com.saint.kris.entity.Language;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.repository.LanguageTraitRepositoryFacade;
+import com.saint.kris.repository.LanguageTraitRepository;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.LanguageApi;
 import com.saint.kris.web.request.DocumentRequest;
@@ -33,10 +33,10 @@ public class LanguageController extends LanguageApi {
     private final LanguageTextService textService;
     private final LanguageContentService contentService;
     private final LanguagePayloadService payloadService;
-    private final LanguageTraitRepositoryFacade traitRepository;
+    private final LanguageTraitRepository traitRepository;
     private final ModelMapper modelMapper;
 
-    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, LanguageTextService textService, LanguageContentService contentService, LanguagePayloadService payloadService, LanguageTraitRepositoryFacade traitRepository, ModelMapper modelMapper) {
+    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, LanguageTextService textService, LanguageContentService contentService, LanguagePayloadService payloadService, LanguageTraitRepository traitRepository, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;

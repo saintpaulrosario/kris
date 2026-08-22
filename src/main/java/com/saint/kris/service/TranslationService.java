@@ -2,7 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.repository.TranslationRepositoryFacade;
+import com.saint.kris.repository.TranslationRepository;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
@@ -12,10 +12,10 @@ import org.springframework.stereotype.Service;
 @Service
 @Slf4j
 public class TranslationService extends WordServiceFacade<Translation, TranslationDao> {
-    private final TranslationRepositoryFacade repository;
+    private final TranslationRepository repository;
     private final BaseService services;
 
-    public TranslationService(WordRepositoryFacade<Translation, TranslationDao> repository, TranslationRepositoryFacade repository1, BaseService services) {
+    public TranslationService(WordRepositoryFacade<Translation, TranslationDao> repository, TranslationRepository repository1, BaseService services) {
         super(repository);
         this.repository = repository1;
         this.services = services;
