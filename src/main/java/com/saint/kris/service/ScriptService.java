@@ -11,12 +11,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ScriptService extends WordService<Script, ScriptDao> {
     private final ScriptRepository repository;
-    private final BaseService services;
+    private final ScriptTextService textService;
 
-    public ScriptService(WordRepository<Script, ScriptDao> repository, ScriptRepository repository1, BaseService services) {
+    public ScriptService(ScriptRepository repository,ScriptTextService textService) {
         super(repository);
-        this.repository = repository1;
-        this.services = services;
+        this.textService = textService;
+        this.repository = repository;
     }
 
 
@@ -27,7 +27,7 @@ public class ScriptService extends WordService<Script, ScriptDao> {
             Script entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Script.builder()
                             .ordinal(ordinal)
                     .build()));
-            services.getTranslationTextService().add(entity,script,payload);
+            textService.add(entity,script,payload);
             return entity;
         } catch (Exception e) {
             throw new RuntimeException(e);

@@ -26,14 +26,13 @@ public class TranslationPayloadService extends PayloadService<TranslationPayload
     @Override
     public TranslationPayload add(Content content, String value) {
 
-        TranslationPayload payload = fetchByContentAndValue(content,value).orElse(TranslationPayload
+        TranslationPayload payload = fetchByContentAndValue(content,value).orElseGet(()-> repository.save(TranslationPayload
                 .builder()
                         .ordinal(content.getOrdinal())
                         .content(content)
                         .value(value)
-                .build());
+                .build()));
         traitService.add(payload);
-        payload = repository.save(payload);
         return payload;
     }
 

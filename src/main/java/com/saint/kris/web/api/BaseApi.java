@@ -500,6 +500,14 @@ public abstract class BaseApi {
                 .toUriString();
     }
 
+    public String getScriptTraitUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/script/trait/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
     public String getLanguageUrl(UUID uuid){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
@@ -536,6 +544,30 @@ public abstract class BaseApi {
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()
                 .path("/dialect/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDialectPayloadUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/dialect/payload{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDialectTextUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/dialect/text/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+    public String getDialectContentUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/dialect/content/{sku}")
                 .buildAndExpand(uuid)
                 .toUriString();
     }

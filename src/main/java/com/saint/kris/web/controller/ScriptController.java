@@ -30,14 +30,19 @@ public class ScriptController extends ScriptApi {
     private final ScriptTextService textService;
     private final ScriptContentService contentService;
     private final ScriptPayloadService payloadService;
+    private final ScriptTraitService traitService;
     private final ModelMapper modelMapper;
 
-    public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ScriptService service, ScriptTextService textService, ScriptContentService contentService, ScriptPayloadService payloadService, ModelMapper modelMapper) {
+    public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
+                            ScriptService service, ScriptTextService textService,
+                            ScriptContentService contentService, ScriptPayloadService payloadService,
+                            ScriptTraitService traitService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
         this.contentService = contentService;
         this.payloadService = payloadService;
+        this.traitService = traitService;
         this.modelMapper = modelMapper;
     }
 
@@ -61,9 +66,9 @@ public class ScriptController extends ScriptApi {
                 new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
-//        responses.forEach(dto ->{
-//            dto.setUrl(getScriptUrl(dto.getSku()));
-//        });
+        responses.forEach(dto ->{
+            dto.setUrls(Set.of(getScriptUrl(dto.getSku()),getWordUrl(dto.getSku())));
+        });
 
         var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
                 .success(true)
@@ -78,10 +83,9 @@ public class ScriptController extends ScriptApi {
     public ResponseEntity<ApiResult<ScriptDto>> fetch(@PathVariable UUID sku) {
         ScriptDao dao = service.fetch(sku).orElseThrow();
         ScriptDto dto = getObjectMapper().convertValue(dao, ScriptDto.class);
-//        dto.setUrl(getScriptUrl(dto.getSku()));
-//
-//
-//        dto.getTexts().forEach(x-> x.setUrl(getTranslationTextUrl(x.getSku())));
+        dto.setUrls(Set.of(getScriptUrl(dto.getSku()),getWordUrl(dto.getSku())));
+
+        dto.getTexts().forEach(x-> x.setUrls(Set.of(getScriptTextUrl(x.getSku()),getWordTextUrl(x.getSku()))));
 
         var apiResult =  ApiResult.<ScriptDto>builder()
                 .success(true)
@@ -132,9 +136,9 @@ public class ScriptController extends ScriptApi {
         ScriptTextDao dao = textService.fetch(sku).orElseThrow();
         ScriptTextDto dto = getObjectMapper().convertValue(dao, ScriptTextDto.class);
 
-//        dto.setUrl(getTranslationTextUrl(dto.getSku()));
-//        dto.getWord().setUrl(getTranslationUrl(dto.getSku()));
-//        dto.getContents().forEach(x-> getTranslationContentUrl(dto.getSku()));
+        dto.setUrls(Set.of(getScriptTextUrl(dto.getSku()),getWordTextUrl(dto.getSku())));
+        dto.getWord().setUrls(Set.of(getWordUrl(dto.getWord().getSku()),getScriptUrl(dto.getWord().getSku())));
+        dto.getContents().forEach(x-> x.setUrls(Set.of(getWordContentUrl(x.getSku()),getScriptContentUrl(x.getSku()))));
 
         ApiResult<ScriptTextDto> apiResult = ApiResult.<ScriptTextDto>builder()
                 .payload(dto)
@@ -154,11 +158,11 @@ public class ScriptController extends ScriptApi {
         ScriptContentDao dao = contentService.fetch(sku).orElseThrow();
 
         ScriptContentDto dto = getObjectMapper().convertValue(dao, ScriptContentDto.class);
-//
-//        dto.setUrl(getTranslationContentUrl(dto.getSku()));
-//        dto.getText().setUrl(getTranslationUrl(dto.getText().getSku()));
-//        dto.getPayloads().forEach(x-> x.setUrl(getTranslationPayloadUrl(x.getSku())));
-//        dto.getLanguages().forEach(x->x.setUrl(getLanguageUrl(x.getSku())));
+
+        dto.setUrls(Set.of(getWordContentUrl(dto.getSku()),getScriptContentUrl(dto.getSku())));
+        dto.getText().setUrls(Set.of(getWordTextUrl(dto.getText().getSku()),getScriptTextUrl(dto.getText().getSku())));
+        dto.getPayloads().forEach(x-> x.setUrls(Set.of(getWordPayloadUrl(x.getSku()),getScriptPayloadUrl(x.getSku()))));
+        dto.getLanguages().forEach(x->x.setUrls(Set.of(getLanguageUrl(x.getSku()),getWordUrl(x.getSku()))));
 
         ApiResult<ScriptContentDto> apiResult = ApiResult.<ScriptContentDto>builder()
                 .payload(dto)
@@ -186,11 +190,11 @@ public class ScriptController extends ScriptApi {
         ScriptPayloadDao dao = payloadService.fetch(sku).orElseThrow();
         ScriptPayloadDto dto = getObjectMapper().convertValue(dao, ScriptPayloadDto.class);
 
-//        dto.setUrl(getTranslationPayloadUrl(dto.getSku()));
-//        dto.getContent().setUrl(getTranslationContentUrl(dto.getContent().getSku()));
-//        dto.getSounds().forEach(x-> getSoundUrl(dto.getSku()));
-//        dto.getDialects().forEach(x-> x.setUrl(getDialectUrl(x.getSku())));
-//        dto.getTraits().forEach(x-> x.setUrl(getTranslationTraitUrl(x.getSku())));
+        dto.setUrls(Set.of(getTranslationPayloadUrl(dto.getSku()),getWordPayloadUrl(dto.getSku())));
+        dto.getContent().setUrls(Set.of(getTranslationContentUrl(dto.getContent().getSku()),getWordPayloadUrl(dto.getContent().getSku())));
+        dto.getSounds().forEach(x-> x.setUrls(Set.of(getMediumUrl(x.getSku()),getSoundUrl(x.getSku()))));
+        dto.getDialects().forEach(x-> x.setUrls(Set.of(getDialectUrl(x.getSku()),getWordUrl(x.getSku()))));
+        dto.getTraits().forEach(x-> x.setUrls(Set.of(getTranslationTraitUrl(x.getSku()),getScriptTraitUrl(x.getSku()))));
 
         ApiResult<ScriptPayloadDto> apiResult = ApiResult.<ScriptPayloadDto>builder()
                 .payload(dto)
@@ -221,13 +225,24 @@ public class ScriptController extends ScriptApi {
         return null;
     }
 
+    @GetMapping("trait/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<ScriptPayloadDto>> fetchTrait(UUID sku) {
-        return null;
+    public ResponseEntity<ApiResult<ScriptTraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
+        ScriptTraitDao dao = traitService.fetch(sku).orElseThrow();
+        ScriptTraitDto dto = getObjectMapper().convertValue(dao,ScriptTraitDto.class);
+
+        dto.getDialect().setUrls(Set.of(getWordUrl(dto.getDialect().getSku()),getDialectUrl(dto.getSku())));
+        dto.getPayload().setUrls(Set.of(getWordPayloadUrl(dto.getPayload().getSku()),getDialectPayloadUrl(dto.getPayload().getSku())));
+
+        ApiResult<ScriptTraitDto> apiResult = ApiResult.<ScriptTraitDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.ok(apiResult);
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<ScriptPayloadDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<ScriptTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
         return null;
     }
 

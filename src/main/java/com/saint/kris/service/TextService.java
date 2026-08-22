@@ -46,7 +46,7 @@ public abstract class TextService<E extends Text ,D extends TextDao> {
     }
 
     public Optional<D> fetch(UUID sku){
-        return  repository.findProjectedBySku(sku);
+        return repository.findProjectedBySku(sku);
     }
 
     public Collection<D> fetch(Collection<UUID> skus){

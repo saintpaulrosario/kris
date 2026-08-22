@@ -13,5 +13,4 @@ import java.util.Collection;
 public class TraitDto extends  IdentifierDto {
     private IdentifierDto payload;
     private IdentifierDto dialect;
-    private Collection<IdentifierDto> definitions;
 }
