@@ -313,12 +313,15 @@ public class TranslationController extends TranslationApi {
     @PostMapping("trait/definition")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(@RequestBody DocumentRequest request) {
-        Collection<WordModel> models = getModels(request);
+        Collection<WordModel> models = getReferenceModels(request);
         Collection<TranslationTrait> results = new ArrayList<>();
 
         for(WordModel model: models){
             WordMetadata word = model.getWord();
-            TranslationTrait trait = traitService.update(word.getOrdinal(), word.getDialect(),word.getScript(),word.getText(),word.getDialect());
+            WordMetadata reference = model.getReference();
+            TranslationTrait trait = traitService.add(reference.getOrdinal(),
+                    reference.getDefinition(),
+                    word.getScript(),reference.getDialect(),word.getText());
             results.add(trait);
         }
 
@@ -352,7 +355,7 @@ public class TranslationController extends TranslationApi {
 
         dto.setUrls(Set.of(getTranslationTraitUrl(dto.getSku())));
         dto.getPayload().setUrls(Set.of(getTranslationPayloadUrl(dto.getPayload().getSku())));
-        dto.getDefinitions().forEach(d-> d.setUrls(Set.of(getDefinitionUrl(d.getSku()))));
+        dto.getDefinitions().forEach(d-> d.setUrls(Set.of(getDefinitionUrl(d.getSku()),getWordUrl(d.getSku()))));
 
 
 
@@ -385,6 +388,13 @@ public class TranslationController extends TranslationApi {
                 new TypeReference<>() {
                 }
         );
+
+        dto.forEach(x->{
+            x.setUrls(Set.of(getTranslationTraitUrl(x.getSku())));
+            x.getDefinitions().forEach(y-> y.setUrls(Set.of(getWordUrl(y.getSku()),getDefinitionUrl(y.getSku()))));
+            x.getPayload().setUrls(Set.of(getWordPayloadUrl(x.getPayload().getSku()),getTranslationPayloadUrl(x.getPayload().getSku())));
+        });
+
         var apiResult =  ApiResult.<Collection<TranslationTraitDto>>builder()
                 .success(true)
                 .payload(dto)

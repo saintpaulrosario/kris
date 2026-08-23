@@ -17,7 +17,8 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
     private final TranslationTraitRepository repository;
     private final BaseService services;
 
-    public TranslationTraitService(TranslationTraitRepository repository, BaseService services) {
+    public TranslationTraitService(TranslationTraitRepository repository,
+                                   BaseService services) {
         super(repository);
         this.repository = repository;
         this.services = services;
@@ -42,30 +43,48 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
         return trait;
     }
 
-    @Override
-    public Optional<TranslationTrait> fetchEntityByPayload(Payload payload) {
-        return repository.findByPayload(payload);
-    }
 
-    public TranslationTrait update(Integer ordinal, Integer definition, Integer script,String value,Integer dialect) {
+    public TranslationTrait add(Integer ordinal, Integer definition,
+                                Integer script, Integer dialect,String value) {
         Definition definitionEntity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
-        Word word = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
-        TranslationText text = services.getTranslationTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
-        Content content = services.getContentService().fetchByText(text).orElseThrow();
+        Translation translation = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
+        TranslationText text = services.getTranslationTextService().fetchByWordAndScript(translation,scriptEntity).orElseThrow();
+        Content content = services.getTranslationContentService().fetchByText(text).orElseThrow();
         Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
         Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
-        Payload payload = payloads.stream().filter(p-> p.getDialects().contains(dialectEntity)).findAny().orElseThrow();
+        Payload payload = payloads.stream().filter(p-> p.getValue().equals(value)).findFirst().orElseThrow();
+
         TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
-        if(!payload.getDialects().contains(dialectEntity)){
-            throw new RuntimeException("dialect not available in selected payload");
+
+        boolean definitionHasScript = definitionEntity.getTexts().stream().anyMatch(t-> t.getScript().equals(scriptEntity));
+        boolean payloadHasScript = payload.getContent().getText().getScript().equals(scriptEntity);
+
+        if (!definitionHasScript || !payloadHasScript){
+            throw new RuntimeException("either definition or payload does not contain select script");
         }
+
+        if(!trait.getDialect().equals(dialectEntity)){
+            throw new RuntimeException("trait's dialect does not match definition's");
+        }
+
+        if(!payload.getDialects().contains(dialectEntity)){
+            throw new RuntimeException("dialect not available for  selected payload");
+        }
+
+
+        translation.getDefinitions().add(definitionEntity);
 
         if(!trait.getDefinitions().contains(definitionEntity)){
             trait.getDefinitions().add(definitionEntity);
-            trait = repository.save(trait);
         }
 
+        trait = repository.save(trait);
         return trait;
+    }
+
+    @Override
+    public Collection<TranslationTraitDao> fetch(List<UUID> skus) {
+        return repository.findAllProjectedBySkuIn(skus);
     }
 }

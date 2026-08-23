@@ -146,7 +146,7 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
     public Collection<WordModel> getReferenceModels(DocumentRequest request){
         Sheet referenceSheet = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
         Collection<WordModel> results = new ArrayList<>();
-        WordRequest word = request.getReference();
+        WordRequest reference = request.getReference();
         Map<String,Integer> conversion = null;
         NumberSystem system = null;
         if(!ObjectUtils.isEmpty(request.getConverter())){
@@ -155,16 +155,18 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
         }
         for(Row row : referenceSheet){
             if(!isRowEmpty(row)){
-                Integer rowNum = getNumeric(row, word.getRow(),conversion,system);
-                Integer ordinal = getNumeric(row, word.getOrdinal(),conversion,system);
-                Integer dialect =  ObjectUtils.isEmpty(word.getDialect())? null: getNumeric(row, word.getDialect(),conversion,system);
-                Integer language =  ObjectUtils.isEmpty(word.getLanguage()) ? null: getNumeric(row, word.getLanguage(),conversion,system);
+                Integer rowNum = getNumeric(row, reference.getRow(),conversion,system);
+                Integer ordinal = getNumeric(row, reference.getOrdinal(),conversion,system);
+                Integer dialect =  ObjectUtils.isEmpty(reference.getDialect())? null: getNumeric(row, reference.getDialect(),conversion,system);
+                Integer language =  ObjectUtils.isEmpty(reference.getLanguage()) ? null: getNumeric(row, reference.getLanguage(),conversion,system);
+                Integer definition =  ObjectUtils.isEmpty(reference.getDefinition()) ? null: getNumeric(row, reference.getDefinition(),conversion,system);
 
                 WordMetadata meta = WordMetadata.builder()
                         .row(rowNum)
                         .ordinal(ordinal)
                         .language(language)
                         .dialect(dialect)
+                        .definition(definition)
                         .build();
 
                 Collection<WordMetadata> wordRows = getRow(rowNum,ordinal,request,conversion,system);
@@ -199,13 +201,23 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
 
                     Integer script =  ObjectUtils.isEmpty(word.getScript()) ? null
                             : getNumeric(row, word.getScript(),conversion,system);
+
+                    Integer langauge =  ObjectUtils.isEmpty(word.getLanguage()) ? null
+                            : getNumeric(row, word.getLanguage(),conversion,system);
+
+                    Integer dialect =  ObjectUtils.isEmpty(word.getDialect()) ? null
+                            : getNumeric(row, word.getDialect(),conversion,system);
+
                     String text =  ObjectUtils.isEmpty(word.getText()) ? null: getText(row, word.getText());
+
 
 
                     WordMetadata meta = WordMetadata.builder()
                             .row(rowNum)
                             .ordinal(ordinal)
                             .script(script)
+                            .language(langauge)
+                            .dialect(dialect)
                             .text(text)
                             .build();
 

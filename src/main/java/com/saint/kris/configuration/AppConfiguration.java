@@ -77,7 +77,8 @@ public class AppConfiguration {
                 translationService,
                 translationTextService,
                 definitionService,
-                definitionTextService
+                definitionTextService,
+                translationContentService
         );
     }
 
