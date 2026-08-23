@@ -35,14 +35,16 @@ public class Definition extends Word {
     @Builder.Default
     private Collection<Type> types = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "definitions",
-            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH,
-                    CascadeType.DETACH},fetch = FetchType.LAZY)
-    @Builder.Default
-    private Collection<Example> examples = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+
+    @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @Builder.Default
     private Collection<Translation> translations = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+    @JoinTable(name = "definition_example",
+            joinColumns = @JoinColumn(name = "definition_id"),
+            inverseJoinColumns = @JoinColumn(name = "example_id"))
+    @Builder.Default
+    private Collection<Example> examples = new ArrayList<>();
 }
