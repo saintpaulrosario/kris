@@ -41,7 +41,7 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         Definition entity = fetchEntity(definitionOrdinal).orElseThrow();
         Example exampleEntity = exampleService.fetchEntity(exampleOrdinal).orElseThrow();
 
-        if(entity.getExamples().contains(exampleEntity)){
+        if(!entity.getExamples().contains(exampleEntity)){
             entity.getExamples().add(exampleEntity);
             entity = repository.save(entity);
         }

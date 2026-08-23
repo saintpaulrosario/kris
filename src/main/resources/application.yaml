@@ -1,4 +1,6 @@
 spring:
+  jackson:
+    time-zone: UTC
   spring:
     main:
       allow-bean-definition-overriding: true
@@ -17,6 +19,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+      jdbc:
+        time_zone: UTC
     show-sql: true
     properties:
       hibernate:

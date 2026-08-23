@@ -4,6 +4,7 @@ import com.saint.kris.dao.ExampleTraitDao;
 import com.saint.kris.entity.Dialect;
 import com.saint.kris.entity.ExampleTrait;
 import com.saint.kris.entity.Payload;
+import com.saint.kris.entity.TranslationTrait;
 import com.saint.kris.repository.ExampleTraitRepository;
 import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,12 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
 
     @Override
     public ExampleTrait add(Payload payload) {
-        return null;
+        ExampleTrait trait = fetchEntityByPayload(payload)
+                .orElseGet(()-> repository.save(ExampleTrait.builder()
+                .ordinal(payload.getOrdinal())
+                .payload(payload)
+                .build()));
+        return trait;
     }
 
     @Override
