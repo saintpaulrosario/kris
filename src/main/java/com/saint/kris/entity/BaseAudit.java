@@ -12,6 +12,7 @@ import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 
@@ -25,10 +26,10 @@ import java.time.ZonedDateTime;
 public class BaseAudit {
     //todo save datetime in utc
     @CreatedDate
-    private LocalDateTime createdDate;
+    private Instant createdDate;
 
     @LastModifiedDate
-    private LocalDateTime  lastModifiedDate;
+    private Instant lastModifiedDate;
 
     @CreatedBy
     @ManyToOne(fetch = FetchType.LAZY)

@@ -25,14 +25,6 @@ public class Example extends Word {
     @Setter
     @JsonManagedReference
     private Collection<Image> images = new ArrayList<>();
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "example_audio",
-            joinColumns = @JoinColumn(name = "example_id"),
-            inverseJoinColumns = @JoinColumn(name = "audio_id"))
-    @Builder.Default
-    private Collection<Audio> audio = new ArrayList<>();
-
     @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     private Collection<Definition> definitions = new ArrayList<>();
 
