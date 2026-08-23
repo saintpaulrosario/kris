@@ -41,4 +41,8 @@ public class Definition extends Word {
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @Builder.Default
+    private Collection<Translation> translations = new ArrayList<>();
+
 }

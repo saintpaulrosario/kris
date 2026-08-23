@@ -20,6 +20,7 @@ public class Identifier extends BaseAudit{
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(nullable = false)
+    @EqualsAndHashCode.Include
     private UUID id;
 
     @Column(name = "sku",nullable = false,unique = true)
@@ -30,6 +31,9 @@ public class Identifier extends BaseAudit{
     @Positive
     @EqualsAndHashCode.Include
     private Integer ordinal;
+
+    @Column(name = "row")
+    private Integer row;
 
 //    @Column(name = "row",nullable = false)
 //    @Positive

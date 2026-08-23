@@ -27,4 +27,12 @@ public class Translation extends Word {
             inverseJoinColumns = @JoinColumn(name = "image_id"))
     @Builder.Default
     private Collection<Image> images = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "translation_definition",
+            joinColumns = @JoinColumn(name = "translation_id"),
+            inverseJoinColumns = @JoinColumn(name = "definition_id"))
+    @Builder.Default
+    private Collection<Definition> definitions = new ArrayList<>();
+
 }

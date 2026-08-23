@@ -283,7 +283,7 @@ public class DefinitionController extends DefinitionApi {
 
     @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<DefinitionTraitDto>>> fetchTraits(@RequestParam("identifier") List<UUID> identifiers, @RequestParam("dialects") List<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<DefinitionTraitDto>>> fetchTraits(@RequestParam(value = "identifier",required = false) List<UUID> identifiers, @RequestParam(value = "dialects",required = false) List<UUID> dialects) {
 
         return null;
     }

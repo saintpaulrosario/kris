@@ -418,6 +418,14 @@ public abstract class BaseApi {
                 .toUriString();
     }
 
+    public String getWordTraitUrl(UUID sku){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/word/trait/{sku}")
+                .buildAndExpand(sku)
+                .toUriString();
+    }
+
 
     public String getTranslationUrl(UUID sku){
         return ServletUriComponentsBuilder
