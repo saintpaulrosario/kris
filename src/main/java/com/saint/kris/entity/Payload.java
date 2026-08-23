@@ -19,7 +19,7 @@ import java.util.Collection;
 @SuperBuilder
 @NoArgsConstructor
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
-public class Payload extends Identifier {
+public abstract class Payload extends Identifier {
     @Column(name = "value", nullable = false)
     private String value;
 
@@ -38,18 +38,7 @@ public class Payload extends Identifier {
     private Collection<Dialect> dialects = new ArrayList<>();
 
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
-            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "payload_audio",
-            joinColumns = @JoinColumn(name = "payload_id"),
-            inverseJoinColumns = @JoinColumn(name = "audio_id"))
-    @Builder.Default
-    @JsonManagedReference
-    private Collection<Audio> audios = new ArrayList<>();
-
-
     @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private Collection<Trait> traits = new ArrayList<>();
-
 }

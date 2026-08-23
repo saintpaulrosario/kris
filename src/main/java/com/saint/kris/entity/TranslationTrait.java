@@ -26,4 +26,11 @@ public class TranslationTrait extends Trait{
             inverseJoinColumns = @JoinColumn(name = "definition_id"))
     @Builder.Default
     private Collection<Definition> definitions = new ArrayList<>();
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "translation_trait_audio",
+            joinColumns = @JoinColumn(name = "trait_id"),
+            inverseJoinColumns = @JoinColumn(name = "audio_id"))
+    private Collection<Audio> audios = new ArrayList<>();
+
 }

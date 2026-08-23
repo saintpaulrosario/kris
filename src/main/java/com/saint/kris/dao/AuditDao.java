@@ -1,10 +1,11 @@
 package com.saint.kris.dao;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
-public interface AuditBaseDao {
-    LocalDateTime getCreatedDate();
-    LocalDateTime getLastModifiedDate();
+public interface AuditDao {
+    Instant getCreatedDate();
+    Instant getLastModifiedDate();
     AccountDao getCreatedBy();
     AccountDao getLastModifiedBy();
     Integer getVersion();

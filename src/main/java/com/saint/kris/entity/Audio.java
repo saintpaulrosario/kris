@@ -23,13 +23,6 @@ public class Audio extends Medium {
     @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
-
-
-    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},
-            fetch = FetchType.LAZY)
-    @JsonManagedReference
-    private Collection<Payload> payloads = new ArrayList<>();
-
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "audio_language",
             joinColumns = @JoinColumn(name = "audio_id"),
@@ -38,11 +31,12 @@ public class Audio extends Medium {
     @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "audio",
-            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    private Collection<Example> examples = new ArrayList<>();
-//
-//    @ManyToMany(mappedBy = "sounds", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-//    private Collection<Example> examplePayloads = new ArrayList<>();
+    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<ExampleTrait> examples = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "audios")
+    private Collection<DefinitionTrait> definitions = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<TranslationTrait> translations = new ArrayList<>();
 }

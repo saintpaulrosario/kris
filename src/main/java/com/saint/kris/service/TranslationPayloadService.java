@@ -55,17 +55,17 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
     }
 
 
-    @Override
-    public TranslationPayload addSound(Integer ordinal, Integer dialect, Integer sound) {
-        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
-        TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialectEntity).orElseThrow();
-        Audio audioEntity =  getAudioService().fetchEntity(sound).orElseThrow();
-        if(!entity.getAudios().contains(audioEntity)){
-            entity.getAudios().add(audioEntity);
-            entity = repository.save(entity);
-        }
-
-        return entity;
-    }
+//    @Override
+//    public TranslationPayload addSound(Integer ordinal, Integer dialect, Integer sound) {
+//        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
+//        TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialectEntity).orElseThrow();
+//        Audio audioEntity =  getAudioService().fetchEntity(sound).orElseThrow();
+//        if(!entity.getAudios().contains(audioEntity)){
+//            entity.getAudios().add(audioEntity);
+//            entity = repository.save(entity);
+//        }
+//
+//        return entity;
+//    }
 
 }

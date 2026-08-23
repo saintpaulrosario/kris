@@ -28,6 +28,18 @@ public abstract class Trait extends Identifier {
     @JsonBackReference
     private Dialect dialect;
 
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+    @JoinTable(name = "trait_audio",
+            joinColumns = @JoinColumn(name = "trait_id"),
+            inverseJoinColumns = @JoinColumn(name = "audio_id"))
+    @Builder.Default
+    @JsonManagedReference
+    private Collection<Audio> audios = new ArrayList<>();
+
+
+
 //    @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
 //    @JoinTable(name = "traint_type",
 //            joinColumns = @JoinColumn(name = "trait_id"),
