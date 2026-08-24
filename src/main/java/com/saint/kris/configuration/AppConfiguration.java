@@ -3,6 +3,8 @@ package com.saint.kris.configuration;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
@@ -87,6 +89,7 @@ public class AppConfiguration {
         );
     }
 
+
     @Bean
     public WordBaseRepository wordBaseRepository(@Lazy WordRepositoryFacade<Word, WordDao> wordRepositoryFacade){
         return new WordBaseRepository(wordRepositoryFacade);
@@ -122,6 +125,7 @@ public class AppConfiguration {
         ObjectMapper mapper = new ObjectMapper();
 
         mapper.registerModule(new JavaTimeModule());
+        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
         mapper.configure(
                 DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,
@@ -129,7 +133,6 @@ public class AppConfiguration {
         );
         return mapper;
     }
-
 
     @Bean
     public RestTemplate restTemplate(){

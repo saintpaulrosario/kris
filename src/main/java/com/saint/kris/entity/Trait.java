@@ -38,16 +38,9 @@ public abstract class Trait extends Identifier {
     @JsonManagedReference
     private Collection<Audio> audios = new ArrayList<>();
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "type_id")
+    private Type type;
 
-
-//    @ManyToMany(cascade = {CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-//    @JoinTable(name = "traint_type",
-//            joinColumns = @JoinColumn(name = "trait_id"),
-//            inverseJoinColumns = @JoinColumn(name = "type_id"))
-//    @Builder.Default
-//    private Collection<Type> types = new ArrayList<>();
-
-    // exmaples
-    // should be fetched based on the type
 
 }
