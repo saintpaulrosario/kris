@@ -278,6 +278,9 @@ public class DefinitionController extends DefinitionApi {
         DefinitionTraitDao dao = traitService.fetch(sku).orElseThrow();
         DefinitionTraitDto dto = getObjectMapper().convertValue(dao,DefinitionTraitDto.class);
 
+        dto.setUrls(Set.of(getWordTraitUrl(dto.getSku()),getDefinitionTraitUrl(dto.getSku())));
+        dto.getExamples().forEach(x-> x.setUrls(Set.of(getExampleUrl(x.getSku()),getWordUrl(x.getSku()))));
+
         ApiResult<DefinitionTraitDto> apiResult = ApiResult.<DefinitionTraitDto>builder()
                 .payload(dto)
                 .build();
@@ -310,6 +313,12 @@ public class DefinitionController extends DefinitionApi {
                 }
         );
 
+        dto.forEach(d->{
+            d.setUrls(Set.of(getWordTraitUrl(d.getSku()),getDefinitionTraitUrl(d.getSku())));
+            d.getExamples().forEach(e-> e.setUrls(Set.of(getWordUrl(e.getSku()),getExampleUrl(e.getSku()))));
+
+        });
+
         ApiResult<Collection<DefinitionTraitDto>> apiResult = ApiResult.<Collection<DefinitionTraitDto>>builder()
                 .payload(dto)
                 .build();
@@ -327,7 +336,7 @@ public class DefinitionController extends DefinitionApi {
             WordMetadata word = model.getWord();
             WordMetadata reference = model.getReference();
            DefinitionTrait trait = traitService.example(word.getOrdinal(), word.getText(),
-                   reference.getExample(),word.getScript());
+                   reference.getOrdinal(),word.getScript());
             traits.add(trait);
         }
 

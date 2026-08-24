@@ -227,19 +227,45 @@ public class TranslationController extends TranslationApi {
                 dao,
                 TranslationPayloadDto.class
         );
-
+        dto.setUrls(Set.of(getWordPayloadUrl(dto.getSku()),getTranslationPayloadUrl(dto.getSku())));
         dto.setUrls(Set.of(getTranslationPayloadUrl(dto.getSku()),getWordPayloadUrl(dto.getSku())));
         dto.getContent().setUrls(Set.of(getTranslationContentUrl(dto.getContent().getSku()),getWordContentUrl(dto.getSku())));
-        dto.getTraits().forEach(trait -> getTranslationTraitUrl(trait.getSku()));
+        dto.getTraits().forEach(trait -> trait.setUrls(Set.of(getWordTraitUrl(trait.getSku()),getTranslationTraitUrl(trait.getSku()))));
 
         ApiResult<TranslationPayloadDto> apiResult = ApiResult.<TranslationPayloadDto>builder().payload(dto).build();
 
         return ResponseEntity.ok(apiResult);
     }
 
+    @GetMapping("payload")
     @Override
-    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
-        return null;
+    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> fetchPayloads(
+           @RequestParam(name = "identifiers",required = false) Collection<UUID> skus,
+          @RequestParam(name = "dialects",required = false) Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+
+        Collection<TranslationPayloadDao> dao;
+        if(!CollectionUtils.isEmpty(dialects) && !CollectionUtils.isEmpty(skus)){
+            dao = payloadService.fetch(skus,dialects);
+        }else if(CollectionUtils.isEmpty(dialects)){
+            dao = payloadService.getRepository().findAllProjectedBySkuIn(skus);
+        } else if(CollectionUtils.isEmpty(skus)){
+            dao = payloadService.fetchAllByDialects(dialects);
+        }else{
+            dao = payloadService.getRepository().findAllProjectedBy();
+        }
+
+                Collection<TranslationPayloadDto> dto = modelMapper.map(
+                        dao,
+                        new TypeToken<Collection<TranslationPayloadDto>>() {}.getType()
+                );
+
+
+        ApiResult<Collection<TranslationPayloadDto>> apiResult = ApiResult.<Collection<TranslationPayloadDto>>builder()
+                .payload(dto)
+                .build();
+
+
+        return ResponseEntity.ok(apiResult);
     }
 
 
@@ -319,7 +345,7 @@ public class TranslationController extends TranslationApi {
         for(WordModel model: models){
             WordMetadata word = model.getWord();
             WordMetadata reference = model.getReference();
-            TranslationTrait trait = traitService.add(reference.getOrdinal(),
+            TranslationTrait trait = traitService.add(word.getOrdinal(),
                     reference.getDefinition(),
                     word.getScript(),reference.getDialect(),word.getText());
             results.add(trait);

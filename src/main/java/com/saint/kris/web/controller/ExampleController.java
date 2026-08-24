@@ -4,6 +4,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.ExampleDao;
+import com.saint.kris.dao.ExampleTextDao;
+import com.saint.kris.dao.TextDao;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
@@ -82,7 +84,7 @@ public class ExampleController extends ExampleApi {
         dto.getTexts().forEach(x-> x.setUrls(Set.of(getWordTextUrl(x.getSku()),getExampleUrl(x.getSku()))));
         dto.getDefinitions().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
 
-        dto.getPayloads().forEach(x-> Set.of(getTranslationPayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
+        //dto.getPayloads().forEach(x-> Set.of(getTranslationPayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
 
         ApiResult<ExampleDto> apiResult = ApiResult.<ExampleDto>builder()
                 .payload(dto)
@@ -127,7 +129,7 @@ public class ExampleController extends ExampleApi {
 
             item.getTranslations().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getTranslationUrl(x.getSku()))));
             item.getDefinitions().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
-            item.getPayloads().forEach(x-> Set.of(getExamplePayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
+            //item.getPayloads().forEach(x-> Set.of(getExamplePayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
             item.getImages().forEach(x-> Set.of(getMediumUrl(x.getSku()),getImageUrl(x.getSku())));
         }
 
@@ -142,14 +144,41 @@ public class ExampleController extends ExampleApi {
 
     }
 
+    @GetMapping("text/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<ExampleTextDto>> fetchText(UUID sku) {
-        return null;
+    public ResponseEntity<ApiResult<ExampleTextDto>> fetchText(@PathVariable(name = "identifier") UUID sku) {
+        ExampleTextDao dao = textService.fetch(sku).orElseThrow();
+        ExampleTextDto dto = getObjectMapper().convertValue(dao,ExampleTextDto.class);
+
+        dto.setUrls(Set.of(getWordTextUrl(dto.getSku()),getExampleTextUrl(dto.getSku())));
+        dto.getScript().setUrls(Set.of(getWordTextUrl(dto.getScript().getSku()),getScriptUrl(dto.getScript().getSku())));
+        dto.getWord().setUrls(Set.of(getWordUrl(dto.getWord().getSku()),getExampleUrl(dto.getWord().getSku())));
+        dto.getContents().forEach(x-> x.setUrls(Set.of(getWordContentUrl(x.getSku()),getExampleContentUrl(x.getSku()))));
+
+        ApiResult<ExampleTextDto> apiResult = ApiResult.<ExampleTextDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @GetMapping("text")
     @Override
-    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> identifiers, Set<UUID> scripts) {
+    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(
+           @RequestParam(name = "identifiers",required = false) Collection<UUID> identifiers,
+           @RequestParam(name = "scripts",required = false) Set<UUID> scripts) {
+        Collection<ExampleTextDao> dao;
+        if(CollectionUtils.isEmpty(identifiers) && CollectionUtils.isEmpty(scripts)){
+            dao = textService.fetchAll();
+        }
+        if(!CollectionUtils.isEmpty(identifiers) && !CollectionUtils.isEmpty(scripts)){
+            dao = textService.fetch(identifiers,scripts);
+        }
+        if(CollectionUtils.isEmpty(scripts)){
+            dao = textService.fetch(identifiers);
+        }else{
+           // dao = textService.f
+        }
         return null;
     }
 
