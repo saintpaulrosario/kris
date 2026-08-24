@@ -281,8 +281,8 @@ public class TranslationController extends TranslationApi {
     }
 
     @Override
-    @PostMapping("payload/sound")
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(@RequestBody DocumentRequest request) {
+    @PostMapping("trait/audio")
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> audio(@RequestBody DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<TranslationPayload> results = new ArrayList<>();

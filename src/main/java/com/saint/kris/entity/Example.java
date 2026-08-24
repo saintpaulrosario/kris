@@ -25,7 +25,11 @@ public class Example extends Word {
     @Setter
     @JsonManagedReference
     private Collection<Image> images = new ArrayList<>();
-    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    private Collection<Definition> definitions = new ArrayList<>();
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "type_id")
+    private Type type;
+
+    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<DefinitionTrait> definitions = new ArrayList<>();
 }

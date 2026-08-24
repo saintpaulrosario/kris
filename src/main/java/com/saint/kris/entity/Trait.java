@@ -18,13 +18,13 @@ import java.util.Collection;
 @Setter
 public abstract class Trait extends Identifier {
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "payload_id")
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    @JoinColumn(name = "payload_id",nullable = false)
     @JsonBackReference
     private Payload payload;
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "dialect_id")
+    @JoinColumn(name = "dialect_id",nullable = false)
     @JsonBackReference
     private Dialect dialect;
 

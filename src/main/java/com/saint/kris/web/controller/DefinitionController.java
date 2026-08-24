@@ -7,6 +7,7 @@ import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
 import com.saint.kris.entity.DefinitionContent;
+import com.saint.kris.entity.DefinitionTrait;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
@@ -33,16 +34,18 @@ public class DefinitionController extends DefinitionApi {
     private final DefinitionTextService textService;
     private final DefinitionContentService contentService;
     private final DefinitionPayloadService payloadService;
+    private final DefinitionTraitService traitService;
     private final ModelMapper modelMapper;
     public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
                                 DefinitionService service, DefinitionTextService textService1,
                                 DefinitionContentService contentService,
-                                DefinitionPayloadService payloadService1, ModelMapper modelMapper) {
+                                DefinitionPayloadService payloadService1, DefinitionTraitService traitService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService1;
         this.contentService = contentService;
         this.payloadService = payloadService1;
+        this.traitService = traitService;
         this.modelMapper = modelMapper;
     }
 
@@ -84,9 +87,6 @@ public class DefinitionController extends DefinitionApi {
 
         dto.setUrls(Set.of(getWordTextUrl(dto.getSku()), getDefinitionUrl(dto.getSku())));
         dto.getTexts().forEach(t-> t.setUrls(Set.of(getWordTextUrl(t.getSku()),getDefinitionTextUrl(t.getSku()))));
-        dto.getTraits().forEach(x-> x.setUrls(Set.of(getTranslationWordTraitUrl(x.getSku()),getTranslationTraitUrl(x.getSku()))));
-
-        dto.getExamples().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getExampleUrl(x.getSku()))));
 
         ApiResult<DefinitionDto> apiResult = ApiResult.<DefinitionDto>builder()
                 .payload(dto)
@@ -131,9 +131,6 @@ public class DefinitionController extends DefinitionApi {
         for(DefinitionDto item: dto){
             item.setUrls(Set.of(getDefinitionUrl(item.getSku()),getWordUrl(item.getSku())));
             item.getTexts().forEach(x-> x.setUrls(Set.of(getDefinitionTextUrl(x.getSku()),getWordUrl(x.getSku()))));
-
-            item.getExamples().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getExampleUrl(x.getSku()))));
-            item.getTraits().forEach(x-> x.setUrls(Set.of(getTranslationTraitUrl(x.getSku()))));
         }
 
         Page<DefinitionDto> pages = new PageImpl<>(dto);
@@ -236,7 +233,6 @@ public class DefinitionController extends DefinitionApi {
 
 
         dto.getDialects().forEach(d-> d.setUrls(Set.of(getWordUrl(d.getSku()),getDialectUrl(d.getSku()))));
-        dto.getAudios().forEach(s-> s.setUrls(Set.of(getAudioUrl(s.getSku()),getMediumUrl(s.getSku()))));
 
         ApiResult<PayloadDto> apiResult = ApiResult.<PayloadDto>builder()
                 .payload(dto)
@@ -269,7 +265,7 @@ public class DefinitionController extends DefinitionApi {
 
     @PostMapping("sound")
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> audio(DocumentRequest request) {
         return null;
     }
 
@@ -288,27 +284,35 @@ public class DefinitionController extends DefinitionApi {
         return null;
     }
 
-    @PostMapping("example")
+    @PostMapping("trait/example")
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addExample(@RequestBody DocumentRequest request) {
-        Collection<WordModel> models = getModels(request);
-        Collection<Definition> definitions = new ArrayList<>();
+    public ResponseEntity<ApiResult<Collection<TraitExampleDto>>> example(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getReferenceModels(request);
+        Collection<DefinitionTrait> traits = new ArrayList<>();
 
         for(WordModel model: models){
             WordMetadata word = model.getWord();
-           Definition definition = service.addExample(word.getDefinition(),word.getExample());
-           definitions.add(definition);
+            WordMetadata reference = model.getReference();
+           DefinitionTrait trait = traitService.example(word.getDefinition(), word.getText(),
+                   reference.getExample(),word.getScript());
+            traits.add(trait);
         }
 
-        List<IdentifierDto> responses = modelMapper.map(
-                definitions,
-                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+
+        List<TraitExampleDto> dto = getObjectMapper().convertValue(
+                traits,
+                new TypeReference<>() {
+                }
         );
 
-        responses.forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
 
-        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
-                .payload(responses)
+        dto.forEach(x->{
+            x.setUrls(Set.of(getWordTraitUrl(x.getSku()),getDefinitionTraitUrl(x.getSku())));
+            x.getExamples().forEach(e-> Set.of(getWordUrl(e.getSku()),getExampleUrl(e.getSku())));
+        });
+
+        ApiResult<Collection<TraitExampleDto>> apiResult = ApiResult.<Collection<TraitExampleDto>>builder()
+                .payload(dto)
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);

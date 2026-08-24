@@ -4,7 +4,8 @@ import java.util.Collection;
 
 public interface ExampleDao extends WordDao {
 
+    IdentifierDao getType();
     Collection<IdentifierDao> getDefinitions();
-    //Collection<IdentifierDao> getVideos();
+
     Collection<IdentifierDao> getImages();
 }

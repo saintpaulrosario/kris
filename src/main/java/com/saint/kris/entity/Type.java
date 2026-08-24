@@ -30,4 +30,6 @@ public class Type extends Word{
     @JsonManagedReference
     private Collection<Type> subTypes = new ArrayList<>();
 
+    @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Collection<Example> examples = new ArrayList<>();
 }

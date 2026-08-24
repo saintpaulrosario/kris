@@ -192,7 +192,7 @@ public class ExampleController extends ExampleApi {
 
     @PostMapping("sound")
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> audio(DocumentRequest request) {
         return null;
     }
 
