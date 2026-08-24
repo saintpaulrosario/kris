@@ -17,12 +17,14 @@ import java.util.Collection;
 @NoArgsConstructor
 public class Type extends Word{
 
-    @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+    @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST,
+            CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @Builder.Default
     @JsonManagedReference
     private Collection<Definition> definitions = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH,
+            CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "type_subType",
             joinColumns = @JoinColumn(name = "type_id"),
             inverseJoinColumns = @JoinColumn(name = "subType_id"))
@@ -30,6 +32,10 @@ public class Type extends Word{
     @JsonManagedReference
     private Collection<Type> subTypes = new ArrayList<>();
 
-    @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     private Collection<Example> examples = new ArrayList<>();
+
+    @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    private Collection<Trait> traits = new ArrayList<>();
+
 }

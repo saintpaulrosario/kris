@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
@@ -17,17 +18,21 @@ import java.util.Collection;
 @Getter
 @Setter
 public class DefinitionTrait extends Trait{
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH,
+            CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "definition_trait_audio",
             joinColumns = @JoinColumn(name = "trait_id"),
             inverseJoinColumns = @JoinColumn(name = "audio_id"))
     @Builder.Default
+    @JsonManagedReference
     private Collection<Audio> audios = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH,
+            CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "definition_trait_example",
             joinColumns = @JoinColumn(name = "trait_id"),
             inverseJoinColumns = @JoinColumn(name = "example_id"))
     @Builder.Default
+    @JsonManagedReference
     private Collection<Example> examples = new ArrayList<>();
 }

@@ -14,11 +14,14 @@ import java.util.Collection;
 public class TraitDto extends  IdentifierDto {
 
     @JsonProperty(index = 1)
-    private IdentifierDto payload;
+    private IdentifierDto type;
 
     @JsonProperty(index = 2)
-    private IdentifierDto dialect;
+    private IdentifierDto payload;
 
     @JsonProperty(index = 3)
+    private IdentifierDto dialect;
+
+    @JsonProperty(index = 4)
     private Collection<IdentifierDto> audios;
 }

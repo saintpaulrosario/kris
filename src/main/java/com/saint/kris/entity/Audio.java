@@ -15,7 +15,8 @@ import java.util.Collection;
 @SuperBuilder
 @RequiredArgsConstructor
 public class Audio extends Medium {
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "audio_dialect",
             joinColumns = @JoinColumn(name = "audio_id"),
             inverseJoinColumns = @JoinColumn(name = "dialect_id"))
@@ -23,7 +24,8 @@ public class Audio extends Medium {
     @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JoinTable(name = "audio_language",
             joinColumns = @JoinColumn(name = "audio_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
@@ -31,12 +33,16 @@ public class Audio extends Medium {
     @JsonManagedReference
     private Collection<Language> languages = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST,
+            CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     private Collection<ExampleTrait> examples = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "audios")
+    @ManyToMany(mappedBy = "audios",fetch = FetchType.LAZY)
+    @JsonManagedReference
     private Collection<DefinitionTrait> definitions = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(mappedBy = "audios", cascade = {CascadeType.PERSIST, CascadeType.MERGE,
+            CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+    @JsonManagedReference
     private Collection<TranslationTrait> translations = new ArrayList<>();
 }

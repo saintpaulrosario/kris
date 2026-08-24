@@ -6,7 +6,6 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
-import com.saint.kris.entity.DefinitionContent;
 import com.saint.kris.entity.DefinitionTrait;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
@@ -263,6 +262,9 @@ public class DefinitionController extends DefinitionApi {
         return null;
     }
 
+    // todo fetch sound
+    // todo ferch images
+
     @PostMapping("sound")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> audio(DocumentRequest request) {
@@ -273,33 +275,65 @@ public class DefinitionController extends DefinitionApi {
     @GetMapping("trait/{identifier}")
     @Override
     public ResponseEntity<ApiResult<DefinitionTraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
+        DefinitionTraitDao dao = traitService.fetch(sku).orElseThrow();
+        DefinitionTraitDto dto = getObjectMapper().convertValue(dao,DefinitionTraitDto.class);
 
-        throw new RuntimeException("operation not allowed");
+        ApiResult<DefinitionTraitDto> apiResult = ApiResult.<DefinitionTraitDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+
     }
 
     @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<DefinitionTraitDto>>> fetchTraits(@RequestParam(value = "identifier",required = false) List<UUID> identifiers, @RequestParam(value = "dialects",required = false) List<UUID> dialects) {
+    public ResponseEntity<ApiResult<Collection<DefinitionTraitDto>>> fetchTraits(@RequestParam(value = "identifier",required = false) List<UUID> identifiers,
+                                                                                 @RequestParam(value = "dialects",required = false) List<UUID> dialects) {
 
-        return null;
+        Collection<DefinitionTraitDao> dao;
+        if(!CollectionUtils.isEmpty(dialects) && !CollectionUtils.isEmpty(identifiers)){
+            dao = traitService.fetchByIdentifersAndDialects(identifiers,dialects);
+        }
+        if(CollectionUtils.isEmpty(dialects)){
+            dao = traitService.fetch(identifiers);
+        }
+        if(CollectionUtils.isEmpty(identifiers)){
+            dao = traitService.fetch();
+        }else{
+            dao = traitService.fetchByDialects(dialects);
+        }
+
+        List<DefinitionTraitDto> dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+
+        ApiResult<Collection<DefinitionTraitDto>> apiResult = ApiResult.<Collection<DefinitionTraitDto>>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @PostMapping("trait/example")
     @Override
-    public ResponseEntity<ApiResult<Collection<TraitExampleDto>>> example(@RequestBody DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> example(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
         Collection<DefinitionTrait> traits = new ArrayList<>();
 
         for(WordModel model: models){
             WordMetadata word = model.getWord();
             WordMetadata reference = model.getReference();
-           DefinitionTrait trait = traitService.example(word.getDefinition(), word.getText(),
+           DefinitionTrait trait = traitService.example(word.getOrdinal(), word.getText(),
                    reference.getExample(),word.getScript());
             traits.add(trait);
         }
 
+       // List<DefinitionTraitExampleDto> dto2 = modelMapper.map(traits,List.class);
 
-        List<TraitExampleDto> dto = getObjectMapper().convertValue(
+        List<IdentifierDto> dto = getObjectMapper().convertValue(
                 traits,
                 new TypeReference<>() {
                 }
@@ -308,13 +342,27 @@ public class DefinitionController extends DefinitionApi {
 
         dto.forEach(x->{
             x.setUrls(Set.of(getWordTraitUrl(x.getSku()),getDefinitionTraitUrl(x.getSku())));
-            x.getExamples().forEach(e-> Set.of(getWordUrl(e.getSku()),getExampleUrl(e.getSku())));
+
         });
 
-        ApiResult<Collection<TraitExampleDto>> apiResult = ApiResult.<Collection<TraitExampleDto>>builder()
+        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
                 .payload(dto)
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+
+
+    @GetMapping("trait/example")
+    @Override
+    public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> example() {
+        return null;
+    }
+
+    @GetMapping("trait/example/{Identifier}")
+    @Override
+    public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> example(@PathVariable UUID identifier) {
+        return null;
     }
 }
