@@ -13,5 +13,5 @@ public class ExampleDto extends WordDto{
     private Collection<IdentifierDto> images;
     private Collection<IdentifierDto> translations;
     private Collection<IdentifierDto> definitions;
-    private Collection<IdentifierDto> payloads;
+    private IdentifierDto type;
 }

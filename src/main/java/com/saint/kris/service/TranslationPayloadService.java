@@ -50,7 +50,7 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
             payload.getDialects().add(dialectEntity);
             payload = repository.save(payload);
         }
-        traitService.add(payload);
+        traitService.update(payload,dialectEntity);
         return payload;
     }
 

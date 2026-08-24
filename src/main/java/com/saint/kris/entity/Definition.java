@@ -18,21 +18,14 @@ import java.util.Collection;
 public class Definition extends Word {
 
     @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST,
-            CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
+            CascadeType.MERGE, CascadeType.REFRESH,
+            CascadeType.DETACH},fetch = FetchType.LAZY)
     @Builder.Default
     private Collection<TranslationTrait> translations = new ArrayList<>();
 
     private Integer rank;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "Definition_type",
-            joinColumns = @JoinColumn(name = "definition_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
-    private Collection<Type> types = new ArrayList<>();
-
-
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
     private Type type;
 

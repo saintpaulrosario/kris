@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Builder;
@@ -32,6 +33,6 @@ public class Example extends Word {
 
     @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST,
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JsonManagedReference
+    @JsonBackReference
     private Collection<DefinitionTrait> definitions = new ArrayList<>();
 }
