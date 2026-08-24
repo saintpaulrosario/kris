@@ -238,7 +238,7 @@ public class LanguageController extends LanguageApi {
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> audio(DocumentRequest request) {
         return null;
     }
 

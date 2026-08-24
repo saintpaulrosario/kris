@@ -19,5 +19,5 @@ public abstract class DefinitionApi extends WordApi<DefinitionDto, TextDto, Cont
         super(numericalConverter, objectMapper);
     }
 
-    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addExample(@Parameter DocumentRequest request);
+    public abstract ResponseEntity<ApiResult<Collection<TraitExampleDto>>> example(@Parameter DocumentRequest request);
 }

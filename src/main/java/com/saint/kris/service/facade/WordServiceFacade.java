@@ -39,7 +39,9 @@ public abstract class WordServiceFacade<E, D> {
         return repository.findBySku(sku);
     }
 
-
+    public E update(E word){
+        return repository.save(word);
+    }
 
     public Word add(Integer ordinal, Integer script, String payload) {
         return null;

@@ -64,7 +64,9 @@ public class AppConfiguration {
                                  @Lazy TranslationPayloadService translationPayloadService,
                                  @Lazy MediumService mediumService,
                                  @Lazy WordService wordService,
-                                 @Lazy TraitService traitService
+                                 @Lazy TraitService traitService,
+                                 @Lazy DefinitionContentService definitionContentService,
+                                 @Lazy DefinitionPayloadService definitionPayloadService
 
     ) {
         return new BaseService(languageService,dialectService,scriptService,
@@ -78,7 +80,10 @@ public class AppConfiguration {
                 translationTextService,
                 definitionService,
                 definitionTextService,
-                translationContentService
+                translationContentService,
+                definitionContentService,
+                definitionPayloadService,
+                exampleService
         );
     }
 

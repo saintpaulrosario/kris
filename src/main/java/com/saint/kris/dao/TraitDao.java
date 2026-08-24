@@ -5,4 +5,6 @@ import java.util.Collection;
 public interface TraitDao extends IdentifierDao {
     IdentifierDao getPayload();
     IdentifierDao getDialect();
+    IdentifierDao getType();
+    Collection<IdentifierDao> getAudios();
 }

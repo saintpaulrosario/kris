@@ -281,8 +281,8 @@ public class TranslationController extends TranslationApi {
     }
 
     @Override
-    @PostMapping("payload/sound")
-    public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> addSound(DocumentRequest request) {
+    @PostMapping("trait/audio")
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> audio(@RequestBody DocumentRequest request) {
         Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());
 
         Collection<TranslationPayload> results = new ArrayList<>();
@@ -291,21 +291,19 @@ public class TranslationController extends TranslationApi {
                 Integer ordinal = getNumeric(row,request.getSheet().getOrdinal());
                 Integer sound = getNumeric(row,request.getSheet().getSound());
                 Integer dialect = getNumeric(row,request.getSheet().getDialect());
-                Integer language = getNumeric(row,request.getSheet().getLanguage());
-                //Integer ordinal, Integer dialect, Integer sound
-               // TranslationPayload dao =  payloadService.addSound(ordinal,sound,dialect,language);
-                results.add(null);
+
+                TranslationPayload dao =  payloadService.addSound(ordinal,dialect,sound);
+                results.add(dao);
             }
         }
 
-        Collection<TranslationPayloadDto> dto = getObjectMapper().convertValue(
+        Collection<IdentifierDto> dto = modelMapper.map(
                 results,
-                new TypeReference<>() {
-                }
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
 
-        ApiResult<Collection<TranslationPayloadDto>> apiResult = ApiResult.<Collection<TranslationPayloadDto>>builder()
+        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
                 .payload(dto)
                 .build();
 

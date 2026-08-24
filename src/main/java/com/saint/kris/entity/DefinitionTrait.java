@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -13,7 +14,6 @@ import java.util.Collection;
 @SuperBuilder
 @Entity
 @NoArgsConstructor
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @Getter
 @Setter
 public class DefinitionTrait extends Trait{
@@ -21,6 +21,13 @@ public class DefinitionTrait extends Trait{
     @JoinTable(name = "definition_trait_audio",
             joinColumns = @JoinColumn(name = "trait_id"),
             inverseJoinColumns = @JoinColumn(name = "audio_id"))
+    @Builder.Default
     private Collection<Audio> audios = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "definition_trait_example",
+            joinColumns = @JoinColumn(name = "trait_id"),
+            inverseJoinColumns = @JoinColumn(name = "example_id"))
+    @Builder.Default
+    private Collection<Example> examples = new ArrayList<>();
 }

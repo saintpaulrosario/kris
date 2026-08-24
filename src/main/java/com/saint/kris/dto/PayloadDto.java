@@ -21,9 +21,6 @@ public class PayloadDto extends IdentifierDto {
     @JsonProperty(index = 3)
     private Collection<IdentifierDto> dialects;
 
-    @JsonProperty(index = 5)
-    private Collection<IdentifierDto> traits;
-
     @JsonProperty(index = 4)
-    private Collection<IdentifierDto> audios;
+    private Collection<IdentifierDto> traits;
 }

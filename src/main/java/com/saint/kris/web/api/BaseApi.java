@@ -612,6 +612,15 @@ public abstract class BaseApi {
                 .toUriString();
     }
 
+    public String getDefinitionTraitUrl(UUID uuid){
+        return ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .path("/definition/trait/{sku}")
+                .buildAndExpand(uuid)
+                .toUriString();
+    }
+
+
     public String getExamplePayloadUrl(UUID uuid){
         return ServletUriComponentsBuilder
                 .fromCurrentContextPath()

@@ -1,6 +1,7 @@
 package com.saint.kris.service.base;
 
 
+import com.saint.kris.entity.DefinitionPayload;
 import com.saint.kris.service.*;
 import com.saint.kris.service.facade.ContentServiceFacade;
 import com.saint.kris.service.facade.PayloadServiceFacade;
@@ -26,4 +27,7 @@ public class BaseService {
    private final DefinitionService definitionService;
    private final DefinitionTextService definitionTextService;
    private final TranslationContentService translationContentService;
+   private final DefinitionContentService definitionContentService;
+   private final DefinitionPayloadService definitionPayloadService;
+   private final ExampleService exampleService;
 }

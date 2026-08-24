@@ -10,8 +10,6 @@ import java.util.Collection;
 @Data
 @NoArgsConstructor
 public class DefinitionDto extends WordDto {
-    private Collection<IdentifierDto> traits;
-    private Collection<IdentifierDto> types;
-    private Collection<IdentifierDto> examples;
-    private Collection<IdentifierDto> translations;
+    private IdentifierDto type;
+    private Collection<IdentifierDto> definitions;
 }

@@ -37,14 +37,14 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         return definition;
     }
 
-    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
-        Definition entity = fetchEntity(definitionOrdinal).orElseThrow();
-        Example exampleEntity = exampleService.fetchEntity(exampleOrdinal).orElseThrow();
-
-        if(!entity.getExamples().contains(exampleEntity)){
-            entity.getExamples().add(exampleEntity);
-            entity = repository.save(entity);
-        }
-        return entity;
-    }
+//    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
+//        Definition entity = fetchEntity(definitionOrdinal).orElseThrow();
+//        Example exampleEntity = exampleService.fetchEntity(exampleOrdinal).orElseThrow();
+//
+//        if(!entity.getExamples().contains(exampleEntity)){
+//            entity.getExamples().add(exampleEntity);
+//            entity = repository.save(entity);
+//        }
+//        return entity;
+//    }
 }
