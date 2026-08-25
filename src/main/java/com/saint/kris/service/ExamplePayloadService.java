@@ -16,8 +16,10 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
     private final ExampleTraitService traitService;
     private final AudioService audioService;
 
-    public ExamplePayloadService(BaseService services, ExamplePayloadRepository repository, ExampleTraitService traitService, AudioService audioService) {
-        super(repository, audioService,null,null);
+    public ExamplePayloadService(BaseService services, ExamplePayloadRepository repository,
+                                 DialectService dialectService,
+                                 ExampleTraitService traitService, AudioService audioService) {
+        super(repository, audioService,dialectService,null);
         this.repository = repository;
         this.traitService = traitService;
         this.audioService = audioService;
@@ -38,6 +40,14 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
 
     @Override
     public ExamplePayload update(Content content, String text, Integer dialect) {
-        return null;
+        ExamplePayload payload = fetchByContentAndValue(content,text).orElseThrow();
+        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
+        if(!payload.getDialects().contains(dialectEntity)){
+            payload.getDialects().add(dialectEntity);
+            payload = repository.save(payload);
+        }
+
+        traitService.update(payload,dialectEntity);
+        return payload;
     }
 }

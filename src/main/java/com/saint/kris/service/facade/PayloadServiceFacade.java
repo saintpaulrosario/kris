@@ -1,5 +1,6 @@
 package com.saint.kris.service.facade;
 
+import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.dao.IdentifierDao;
 import com.saint.kris.dao.PayloadDao;
 import com.saint.kris.entity.*;
@@ -149,5 +150,13 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
 
     public Optional<E> fetchByOrdinalAndDialect(Integer ordinal, Dialect dialect) {
         return repository.findByOrdinalAndDialectsIn(ordinal, Collections.singletonList(dialect));
+    }
+
+    public Collection<D> findAllProjectedBy() {
+        return  repository.findAllProjectedBy();
+    }
+
+    public Collection<D> findAllProjectedBySkuIn(Collection<UUID> skus) {
+        return repository.findAllProjectedBySkuIn(skus);
     }
 }

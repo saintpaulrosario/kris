@@ -36,7 +36,13 @@ public class ExampleController extends ExampleApi {
     private final ExamplePayloadService payloadService;
     private final ExampleTraitService traitService;
 
-    public ExampleController(NumericalConverter numericalConverter, ObjectMapper objectMapper, ExampleService service, ModelMapper modelMapper, ExampleContentService contentService, ExampleTextService textService, ExamplePayloadService payloadService, ExampleTraitService traitService) {
+    public ExampleController(NumericalConverter numericalConverter,
+                             ObjectMapper objectMapper, ExampleService service,
+                             ModelMapper modelMapper,
+                             ExampleContentService contentService,
+                             ExampleTextService textService,
+                             ExamplePayloadService payloadService,
+                             ExampleTraitService traitService) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.modelMapper = modelMapper;
@@ -94,8 +100,9 @@ public class ExampleController extends ExampleApi {
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<PagedModel<ExampleDto>>> fetchAll(@RequestParam(name = "page",required = false) Integer page,
-                                                                   @RequestParam(name = "size",required = false) Integer size, Set<String> scripts,
+    public ResponseEntity<ApiResult<PagedModel<ExampleDto>>> fetchAll(@RequestParam(name = "page",required = false,defaultValue = "0") Integer page,
+                                                                   @RequestParam(name = "size",required = false, defaultValue = "30") Integer size,
+                                                                      @RequestParam(name = "scripts",required = false)   Set<String> scripts,
                                                                    @RequestParam(name = "identifiers",required = false) Set<String> identifiers) {
 
         size = size < 1? 50:size;
@@ -106,7 +113,7 @@ public class ExampleController extends ExampleApi {
             dao = service.fetchByIdentifierSkusAndScripts(skus,scriptskus,page,size);
         }else if(CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
             List<UUID> skus = identifiers.stream().map(UUID::fromString).toList();
-            dao = service.fetchAllByIdentifierSkus(skus);
+            dao = service.fetchAllByIdentifierSkus(skus,page,size);
         }
         else if(!CollectionUtils.isEmpty(scripts)){
             List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
@@ -125,7 +132,7 @@ public class ExampleController extends ExampleApi {
             item.setUrls(Set.of(getExampleUrl(item.getSku()),getWordUrl(item.getSku())));
             item.getTexts().forEach(x-> x.setUrls(Set.of(getExampleTextUrl(x.getSku()),getWordUrl(x.getSku()))));
 
-            item.getTranslations().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getTranslationUrl(x.getSku()))));
+            //item.getTranslations().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getTranslationUrl(x.getSku()))));
             item.getDefinitions().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
             //item.getPayloads().forEach(x-> Set.of(getExamplePayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
             item.getImages().forEach(x-> Set.of(getMediumUrl(x.getSku()),getImageUrl(x.getSku())));
@@ -219,8 +226,33 @@ public class ExampleController extends ExampleApi {
 
     @PostMapping("content")
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
-        return null;
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getReferenceModels(request);
+        Collection<ExampleContent> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata reference = model.getReference();
+            WordMetadata word = model.getWord();
+            ExampleContent content =  contentService.update(word.getOrdinal(),
+                    word.getText(),
+                    word.getScript(), reference.getLanguage(),reference.getDialect());
+            results.add(content);
+        }
+
+        Collection<IdentifierDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        responses.forEach(dto ->{
+            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
+        });
+
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
     @GetMapping("content")
@@ -289,16 +321,17 @@ public class ExampleController extends ExampleApi {
         if(!CollectionUtils.isEmpty(dialects) && !CollectionUtils.isEmpty(skus)){
             dao = payloadService.fetch(skus,dialects);
         }else if(CollectionUtils.isEmpty(dialects)){
-            dao = payloadService.getRepository().findAllProjectedBySkuIn(skus);
+            dao = payloadService.findAllProjectedBySkuIn(skus);
         } else if(CollectionUtils.isEmpty(skus)){
             dao = payloadService.fetchAllByDialects(dialects);
         }else{
-            dao = payloadService.getRepository().findAllProjectedBy();
+            dao = payloadService.findAllProjectedBy();
         }
 
-        Collection<ExamplePayloadDto> dto = modelMapper.map(
+        Collection<ExamplePayloadDto> dto = getObjectMapper().convertValue(
                 dao,
-                new TypeToken<Collection<TranslationPayloadDto>>() {}.getType()
+                new TypeReference<>() {
+                }
         );
 
         dto.forEach(x->{

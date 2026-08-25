@@ -80,8 +80,16 @@ public abstract class WordServiceFacade<E, D> {
     }
 
 
-    public Page<D> fetchAllByIdentifierSkus(List<UUID> skus) {
-        return null;
+    public Page<D> fetchAllByIdentifierSkus(List<UUID> skus, Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+
+        Page<D> result = repository.findAllProjectedBySkuIn(pageable,skus);
+
+        return result;
     }
 
 
