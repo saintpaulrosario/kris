@@ -3,9 +3,7 @@ package com.saint.kris.web.controller;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
-import com.saint.kris.dao.ExampleDao;
-import com.saint.kris.dao.ExampleTextDao;
-import com.saint.kris.dao.TextDao;
+import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
@@ -164,47 +162,159 @@ public class ExampleController extends ExampleApi {
 
     @GetMapping("text")
     @Override
-    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(
+    public ResponseEntity<ApiResult<Collection<ExampleTextDto>>> fetchTexts(
            @RequestParam(name = "identifiers",required = false) Collection<UUID> identifiers,
            @RequestParam(name = "scripts",required = false) Set<UUID> scripts) {
         Collection<ExampleTextDao> dao;
-        if(CollectionUtils.isEmpty(identifiers) && CollectionUtils.isEmpty(scripts)){
-            dao = textService.fetchAll();
-        }
         if(!CollectionUtils.isEmpty(identifiers) && !CollectionUtils.isEmpty(scripts)){
             dao = textService.fetch(identifiers,scripts);
         }
         if(CollectionUtils.isEmpty(scripts)){
             dao = textService.fetch(identifiers);
-        }else{
-           // dao = textService.f
         }
-        return null;
+        if(CollectionUtils.isEmpty(identifiers)){
+            dao = textService.fetchByScriptSkus(scripts);
+        }else{
+           dao = textService.fetchAll();
+        }
+
+        List<ExampleTextDto> dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+
+        dto.forEach(x-> {
+            x.setUrls(Set.of(getWordTextUrl(x.getSku()),getExampleTextUrl(x.getSku())));
+            x.getContents().forEach(c-> c.setUrls(Set.of(getWordContentUrl(c.getSku()),getExampleTextUrl(c.getSku()))));
+            x.getScript().setUrls(Set.of(getWordUrl(x.getScript().getSku()),getScriptUrl(x.getScript().getSku())));
+            x.getWord().setUrls(Set.of(getWordUrl(x.getWord().getSku()),getExampleUrl(x.getWord().getSku())));
+        });
+
+        ApiResult<Collection<ExampleTextDto>> apiResult = ApiResult.<Collection<ExampleTextDto>>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping("content/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<ExampleContentDto>> fetchContent(UUID sku) {
-        return null;
+    public ResponseEntity<ApiResult<ExampleContentDto>> fetchContent(@PathVariable(name = "identifier") UUID sku) {
+        ExampleContentDao dao = contentService.fetch(sku).orElseThrow();
+
+        ExampleContentDto dto = getObjectMapper().convertValue(dao, ExampleContentDto.class);
+
+        dto.setUrls(Set.of(getWordContentUrl(dto.getSku()),getScriptContentUrl(dto.getSku())));
+        dto.getText().setUrls(Set.of(getWordTextUrl(dto.getText().getSku()),getScriptTextUrl(dto.getText().getSku())));
+        dto.getPayloads().forEach(x-> x.setUrls(Set.of(getWordPayloadUrl(x.getSku()),getExamplePayloadUrl(x.getSku()))));
+        dto.getLanguages().forEach(x->x.setUrls(Set.of(getLanguageUrl(x.getSku()),getWordUrl(x.getSku()))));
+
+        ApiResult<ExampleContentDto> apiResult = ApiResult.<ExampleContentDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.ok(apiResult);
     }
 
+    @PostMapping("content")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
         return null;
     }
 
+    @GetMapping("content")
     @Override
-    public ResponseEntity<ApiResult<Collection<ExampleContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
-        return null;
+    public ResponseEntity<ApiResult<Collection<ExampleContentDto>>> fetchContents(
+            @RequestParam(value = "identifiers",required = false) Collection<UUID> identifiers,
+            @RequestParam(name = "scripts",required = false) Set<UUID> scripts,
+            @RequestParam(name = "languages",required = false) Set<UUID> languages
+    ) {
+
+        Collection<ExampleContentDao> dao;
+        if(CollectionUtils.isEmpty(identifiers) && CollectionUtils.isEmpty(scripts) && CollectionUtils.isEmpty(languages)){
+            dao = contentService.fetchAll();
+        }
+        else  if(CollectionUtils.isEmpty(scripts) && CollectionUtils.isEmpty(languages)){
+            dao = contentService.fetch(identifiers);
+        }
+        else if(CollectionUtils.isEmpty(languages)){
+            dao = contentService.fetchBySkuAndScripts(identifiers,scripts);
+        }else if(CollectionUtils.isEmpty(scripts)){
+            dao = contentService.fetchBySkuAndLanguages(identifiers,languages);
+        }else{
+            dao = contentService.fetchBySkuScriptsAndLanguages(identifiers, scripts,languages);
+        }
+        Collection<ExampleContentDto> dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+        var apiResult = ApiResult.<Collection<ExampleContentDto>>builder()
+                .payload(dto)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @GetMapping("payload/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<ExamplePayloadDto>> fetchPayload(UUID sku) {
-        return null;
+    public ResponseEntity<ApiResult<ExamplePayloadDto>> fetchPayload(@PathVariable(name = "identifier") UUID sku) {
+        ExamplePayloadDao dao = payloadService.fetch(sku).orElseThrow();
+        // TranslationPayloadDto dto = getObjectMapper().convertValue(dao, TranslationPayloadDto.class);
+
+        ExamplePayloadDto dto = getObjectMapper().convertValue(
+                dao,
+                ExamplePayloadDto.class
+        );
+        dto.setUrls(Set.of(getWordPayloadUrl(dto.getSku()),getTranslationPayloadUrl(dto.getSku())));
+        dto.setUrls(Set.of(getTranslationPayloadUrl(dto.getSku()),getWordPayloadUrl(dto.getSku())));
+        dto.getContent().setUrls(Set.of(getTranslationContentUrl(dto.getContent().getSku()),getWordContentUrl(dto.getSku())));
+        dto.getTraits().forEach(trait -> trait.setUrls(Set.of(getWordTraitUrl(trait.getSku()),
+                getExampleTraitUrl(trait.getSku()))));
+
+        ApiResult<ExamplePayloadDto> apiResult = ApiResult.<ExamplePayloadDto>builder().payload(dto).build();
+
+        return ResponseEntity.ok(apiResult);
     }
 
+    @GetMapping("payload")
     @Override
-    public ResponseEntity<ApiResult<Collection<ExamplePayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
-        return null;
+    public ResponseEntity<ApiResult<Collection<ExamplePayloadDto>>> fetchPayloads(
+            @RequestParam(name = "identifiers",required = false) Collection<UUID> skus,
+            @RequestParam(name = "scripts",required = false) Set<UUID> scripts,
+            @RequestParam(name = "languages",required = false) Set<UUID> languages,
+            @RequestParam(name = "dialects",required = false) Set<UUID> dialects
+    ) {
+        Collection<ExamplePayloadDao> dao;
+        if(!CollectionUtils.isEmpty(dialects) && !CollectionUtils.isEmpty(skus)){
+            dao = payloadService.fetch(skus,dialects);
+        }else if(CollectionUtils.isEmpty(dialects)){
+            dao = payloadService.getRepository().findAllProjectedBySkuIn(skus);
+        } else if(CollectionUtils.isEmpty(skus)){
+            dao = payloadService.fetchAllByDialects(dialects);
+        }else{
+            dao = payloadService.getRepository().findAllProjectedBy();
+        }
+
+        Collection<ExamplePayloadDto> dto = modelMapper.map(
+                dao,
+                new TypeToken<Collection<TranslationPayloadDto>>() {}.getType()
+        );
+
+        dto.forEach(x->{
+            x.setUrls(Set.of(getWordUrl(x.getSku()),getExamplePayloadUrl(x.getSku())));
+            x.getTraits().forEach(t-> t.setUrls(Set.of(getWordTraitUrl(t.getSku()),getExampleTraitUrl(t.getSku()))));
+            x.getContent().setUrls(Set.of(getWordContentUrl(x.getContent().getSku()),getExampleContentUrl(x.getSku())));
+            x.getDialects().forEach(d-> d.setUrls(Set.of(getWordUrl(d.getSku()),getDialectUrl(d.getSku()))));
+        });
+
+
+        ApiResult<Collection<ExamplePayloadDto>> apiResult = ApiResult.<Collection<ExamplePayloadDto>>builder()
+                .payload(dto)
+                .build();
+
+
+        return ResponseEntity.ok(apiResult);
     }
 
     @PutMapping
@@ -225,14 +335,61 @@ public class ExampleController extends ExampleApi {
         return null;
     }
 
+    @GetMapping("trait/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<ExampleTraitDto>> fetchTrait(UUID sku) {
-        return null;
+    public ResponseEntity<ApiResult<ExampleTraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
+        ExampleTraitDao dao = traitService.fetch(sku).orElseThrow();
+
+        ExampleTraitDto dto = getObjectMapper().convertValue(
+                dao,
+                ExampleTraitDto.class
+        );
+
+
+        dto.setUrls(Set.of(getTranslationTraitUrl(dto.getSku())));
+        dto.getPayload().setUrls(Set.of(getTranslationPayloadUrl(dto.getPayload().getSku())));
+
+        var apiResult =  ApiResult.<ExampleTraitDto>builder()
+                .success(true)
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.ok(apiResult);
     }
 
+    @GetMapping("trait")
     @Override
-    public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
-        return null;
+    public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> fetchTraits(
+            @RequestParam(name = "identifiers",required = false) List<UUID> identifiers,
+            @RequestParam(name = "dialects",required = false) List<UUID> dialects
+            ) {
+        Collection<ExampleTraitDao> dao;
+
+        if(CollectionUtils.isEmpty(identifiers) && CollectionUtils.isEmpty(dialects)){
+            dao = traitService.fetch();
+        }else if(CollectionUtils.isEmpty(dialects)){
+            dao = traitService.fetch(identifiers);
+        }else{
+            dao = traitService.fetchByIdentifersAndDialects(identifiers,dialects);
+        }
+
+        List<ExampleTraitDto> dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+
+        dto.forEach(x->{
+            x.setUrls(Set.of(getTranslationTraitUrl(x.getSku())));
+            x.getPayload().setUrls(Set.of(getWordPayloadUrl(x.getPayload().getSku()),getTranslationPayloadUrl(x.getPayload().getSku())));
+        });
+
+        var apiResult =  ApiResult.<Collection<ExampleTraitDto>>builder()
+                .success(true)
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
 }

@@ -151,7 +151,7 @@ public class LanguageController extends LanguageApi {
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+    public ResponseEntity<ApiResult<Collection<LanguageTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
         return null;
     }
 

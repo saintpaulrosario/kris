@@ -118,7 +118,6 @@ public class TranslationController extends TranslationApi {
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
-
     }
 
 
@@ -162,7 +161,7 @@ public class TranslationController extends TranslationApi {
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+    public ResponseEntity<ApiResult<Collection<TranslationTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
         return null;
     }
 
@@ -189,10 +188,10 @@ public class TranslationController extends TranslationApi {
         for(WordModel model: models){
             WordMetadata reference = model.getReference();
             WordMetadata word = model.getWord();
-            TranslationContent translation =  contentService.update(word.getOrdinal(),
+            TranslationContent content =  contentService.update(word.getOrdinal(),
                     word.getText(),
                     word.getScript(), reference.getLanguage(),reference.getDialect());
-            results.add(translation);
+            results.add(content);
         }
 
         Collection<IdentifierDto> responses = modelMapper.map(
@@ -241,7 +240,10 @@ public class TranslationController extends TranslationApi {
     @Override
     public ResponseEntity<ApiResult<Collection<TranslationPayloadDto>>> fetchPayloads(
            @RequestParam(name = "identifiers",required = false) Collection<UUID> skus,
-          @RequestParam(name = "dialects",required = false) Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+          @RequestParam(name = "scripts",required = false) Set<UUID> scripts,
+           @RequestParam(name = "languages",required = false) Set<UUID> languages,
+           @RequestParam(name = "dialects",required = false) Set<UUID> dialects
+    ) {
 
         Collection<TranslationPayloadDao> dao;
         if(!CollectionUtils.isEmpty(dialects) && !CollectionUtils.isEmpty(skus)){

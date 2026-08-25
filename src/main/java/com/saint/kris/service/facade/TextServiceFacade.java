@@ -56,4 +56,8 @@ public abstract class TextServiceFacade<E extends Text ,D extends TextDao> {
     public Collection<D> fetch(Collection<UUID> skus, Set<UUID> scripts){
         return  repository.findAllProjectedBySkuInAndScript_skuIn(skus,scripts);
     }
+
+    public Collection<D> fetchByScriptSkus(Collection<UUID> scripts){
+        return  repository.findAllProjectedByScript_skuIn(scripts);
+    }
 }

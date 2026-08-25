@@ -172,7 +172,7 @@ public class DialectController extends DialectApi {
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+    public ResponseEntity<ApiResult<Collection<DialectTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
         return null;
     }
 

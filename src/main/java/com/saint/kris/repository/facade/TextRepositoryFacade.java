@@ -37,4 +37,6 @@ public interface TextRepositoryFacade<E extends Text,D extends TextDao>  extends
     Collection<D> findAllProjectedBySkuInAndScript_skuIn(Collection<UUID> skus, Set<UUID> scripts);
 
     Optional<E> findByWordAndScript(Word word, Script script);
+
+    Collection<D> findAllProjectedByScript_skuIn(Collection<UUID> scripts);
 }
