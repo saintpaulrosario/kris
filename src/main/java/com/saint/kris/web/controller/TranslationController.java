@@ -249,11 +249,11 @@ public class TranslationController extends TranslationApi {
         if(!CollectionUtils.isEmpty(dialects) && !CollectionUtils.isEmpty(skus)){
             dao = payloadService.fetch(skus,dialects);
         }else if(CollectionUtils.isEmpty(dialects)){
-            dao = payloadService.getRepository().findAllProjectedBySkuIn(skus);
+            dao = payloadService.findAllProjectedBySkuIn(skus);
         } else if(CollectionUtils.isEmpty(skus)){
             dao = payloadService.fetchAllByDialects(dialects);
         }else{
-            dao = payloadService.getRepository().findAllProjectedBy();
+            dao = payloadService.findAllProjectedBy();
         }
 
                 Collection<TranslationPayloadDto> dto = modelMapper.map(

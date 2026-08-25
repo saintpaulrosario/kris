@@ -40,5 +40,6 @@ public abstract class Payload extends Identifier {
 
     @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
+    @Builder.Default
     private Collection<Trait> traits = new ArrayList<>();
 }

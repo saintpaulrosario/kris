@@ -12,10 +12,13 @@ import org.springframework.stereotype.Service;
 public class ExampleContentService extends ContentServiceFacade<ExampleContent, ExampleContentDao> {
     private final ExampleContentRepository repository;
     private final ExamplePayloadService payloadService;
-    public ExampleContentService(BaseService services, ExampleContentRepository repository, ExamplePayloadService payloadService) {
+    private final BaseService services;
+    public ExampleContentService(BaseService services, ExampleContentRepository repository,
+                                 ExamplePayloadService payloadService) {
         super(repository, services);
         this.repository = repository;
         this.payloadService = payloadService;
+        this.services = services;
     }
 
     @Override
@@ -32,7 +35,19 @@ public class ExampleContentService extends ContentServiceFacade<ExampleContent, 
 
     @Override
     public ExampleContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
-        return null;
+        Example example = services.getExampleService().fetchEntity(ordinal).orElseThrow();
+        Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
+        Text textEntity = services.getExampleTextService().fetchByWordAndScript(example,scriptEntity).orElseThrow();
+        ExampleContent content = fetchByText(textEntity).orElseThrow();
+        Language languageEntity = services.getLanguageService().fetchEntity(language).orElseThrow();
+
+        if(!content.getLanguages().contains(languageEntity)){
+            content.getLanguages().add(languageEntity);
+            content = repository.save(content);
+        }
+
+        payloadService.update(content,text,dialect);
+        return content;
     }
 
 }
