@@ -13,10 +13,10 @@ public class ExampleTextService extends TextServiceFacade<ExampleText, ExampleTe
     private final ExampleContentService contentService;
     private final ScriptService scriptService;
 
-    public ExampleTextService(ExampleTextRepository repository, ExampleTextRepository repository1, ExampleContentService contentService, ScriptService scriptService) {
+    public ExampleTextService(ExampleTextRepository repository, ExampleContentService contentService, ScriptService scriptService) {
         super(repository);
-        this.repository = repository1;
         this.contentService = contentService;
+        this.repository = repository;
         this.scriptService = scriptService;
     }
 

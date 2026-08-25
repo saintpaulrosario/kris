@@ -226,9 +226,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
     @GetMapping("content")
     @Override
-    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(@RequestParam(value = "identifiers",required = false) Collection<UUID> identifiers,
+    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(
+            @RequestParam(value = "identifiers",required = false) Collection<UUID> identifiers,
                                                                            @RequestParam(name = "scripts",required = false) Set<UUID> scripts,
-                                                                           @RequestParam(name = "languages",required = false) Set<UUID> languages) {
+                                                                           @RequestParam(name = "languages",required = false) Set<UUID> languages
+    ) {
         Collection<ContentDao> dao;
         if(CollectionUtils.isEmpty(identifiers) && CollectionUtils.isEmpty(scripts) && CollectionUtils.isEmpty(languages)){
             dao = contentService.fetchAll();

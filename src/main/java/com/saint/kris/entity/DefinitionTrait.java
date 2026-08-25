@@ -33,6 +33,6 @@ public class DefinitionTrait extends Trait{
             joinColumns = @JoinColumn(name = "trait_id"),
             inverseJoinColumns = @JoinColumn(name = "example_id"))
     @Builder.Default
-    @JsonManagedReference
+    //@JsonManagedReference
     private Collection<Example> examples = new ArrayList<>();
 }

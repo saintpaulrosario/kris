@@ -1,4 +1,11 @@
 package com.saint.kris.dto;
 
-public class ExamplePayloadDto {
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+@NoArgsConstructor
+public class ExamplePayloadDto extends PayloadDto {
 }

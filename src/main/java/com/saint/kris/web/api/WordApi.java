@@ -70,7 +70,7 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
 
   public abstract   ResponseEntity<ApiResult<T>> fetchText(UUID sku);
 
-    public abstract ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> identifiers, Set<UUID> scripts);
+    public abstract ResponseEntity<ApiResult<Collection<T>>> fetchTexts(Collection<UUID> identifiers, Set<UUID> scripts);
 
     public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
 

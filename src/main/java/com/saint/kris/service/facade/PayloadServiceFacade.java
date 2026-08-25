@@ -125,7 +125,7 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
     }
 
 
-    public Collection<PayloadDao> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects) {
+    public Collection<D> fetchAllByIdentifiersScriptsAndDialects(Collection<UUID> identifiers, Set<UUID> scripts, Set<UUID> dialects) {
         return List.of();
     }
 

@@ -148,7 +148,7 @@ public class ScriptController extends ScriptApi {
     }
 
     @Override
-    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+    public ResponseEntity<ApiResult<Collection<ScriptTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
         return null;
     }
 
