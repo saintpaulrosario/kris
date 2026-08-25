@@ -3,6 +3,11 @@ package com.saint.kris.repository;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.util.Collection;
+import java.util.UUID;
 
 public interface WordRepository extends WordRepositoryFacade<Word, WordDao> {
 }

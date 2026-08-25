@@ -64,43 +64,48 @@ public abstract class WordServiceFacade<E, D> {
                 Sort.by("createdDate").descending()
         );
 
-        Page<D> result = repository.findAllProjectedBy(pageable);
+        Page<D> result = repository.findAllProjectedByTexts_Contents_LanguagesNotEmpty(pageable);
 
         return result;
     }
 
 
-    public Collection<WordDao> fetch(List<UUID> identifiers) {
-        return List.of();
-    }
-
-
-    public Page<D> fetchByIdentifierSkusAndScripts(List<UUID> skus, List<UUID> scripts, Integer page, Integer size) {
-        return null;
-    }
-
-
-    public Page<D> fetchAllByIdentifierSkus(List<UUID> skus, Integer page, Integer size) {
+    public Page<D> fetchAllBySkus(List<UUID> skus, Integer page, Integer size) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<D> result = repository.findAllProjectedBySkuIn(pageable,skus);
+        Page<D> result = repository.findAllProjectedByTexts_Contents_LanguagesNotEmptyAndSkuIn(skus,pageable);
 
         return result;
     }
 
 
-    public Page<D> fetchAll(Integer page, Integer size, List<UUID> scripts) {
+    public Page<D> fetchAllByScript(Integer page, Integer size, List<UUID> scripts) {
         Pageable pageable = PageRequest.of(
                 page,
                 size,
                 Sort.by("createdDate").descending()
         );
 
-        Page<D> result = repository.findAllProjectedByTexts_Script_SkuIn(pageable,scripts);
+
+        Page<D> result = repository.findAllProjectedByTexts_Contents_LanguagesNotEmptyAndTextsScript_SkuIn(scripts,pageable);
+
+        return result;
+    }
+
+
+    public Page<D> fetchAllBySkuAndScript(Integer page, Integer size, List<UUID> skus, List<UUID> scripts) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+
+
+        Page<D> result = repository.findAllProjectedByTexts_Contents_LanguagesNotEmptyAndTexts_Script_SkuIn(skus, scripts,pageable);
 
         return result;
     }

@@ -8,7 +8,6 @@ import com.saint.kris.dto.*;
 import com.saint.kris.entity.Definition;
 import com.saint.kris.entity.DefinitionContent;
 import com.saint.kris.entity.DefinitionTrait;
-import com.saint.kris.entity.TranslationContent;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
@@ -109,9 +108,9 @@ public class DefinitionController extends DefinitionApi {
         Page<DefinitionDao> dao;
         if(!CollectionUtils.isEmpty(scripts)){
             List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
-            dao = service.fetchAll(page, size,ids);
+            dao = service.fetchAllByScript(page, size,ids);
         }else{
-            dao = service.fetchAll(page, size);
+           dao = service.fetchAll(page, size);
         }
 
 

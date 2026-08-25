@@ -35,11 +35,6 @@ public class Identifier extends BaseAudit{
     @Column(name = "row")
     private Integer row;
 
-//    @Column(name = "row",nullable = false)
-//    @Positive
-//    @EqualsAndHashCode.Include
-//    private Integer row;
-
     @PrePersist
     public  void prePersist(){
         this.sku = UUID.randomUUID();
