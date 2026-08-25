@@ -7,6 +7,10 @@ import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
+
 @Service
 public class DefinitionTraitService extends TraitServiceFacade<DefinitionTrait, DefinitionTraitDao> {
     private final DefinitionTraitRepository repository;
