@@ -1,6 +1,7 @@
 package com.saint.kris.repository.facade;
 
 import com.saint.kris.dao.TranslationDao;
+import com.saint.kris.entity.Word;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -8,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.NoRepositoryBean;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -24,10 +26,14 @@ public interface WordRepositoryFacade<E,D> extends JpaRepository<E,UUID> {
 
     Optional<D> findProjectedByOrdinal(Integer ordinal);
 
-    Page<D> findAllProjectedByTexts_Script_SkuIn(
-            Pageable pageable,
-            List<UUID> scripts
+    Page<D> findAllProjectedByTexts_Contents_LanguagesNotEmptyAndTextsScript_SkuIn(
+            List<UUID> scripts,
+            Pageable pageable
+
     );
+
+    Page<D> findAllProjectedByTexts_Contents_LanguagesNotEmptyAndTexts_Script_SkuIn(Collection<UUID> skus, Collection<UUID> scripts, Pageable pageable);
+    Page<D> findAllProjectedByTexts_Contents_LanguagesNotEmptyAndSkuIn(Collection<UUID> skus, Pageable pageable);
 
     @Query("""
     SELECT DISTINCT t
@@ -49,4 +55,6 @@ public interface WordRepositoryFacade<E,D> extends JpaRepository<E,UUID> {
     Page<D> findAllProjectedBySkuInAndTexts_Script_SkuIn(Pageable pageable, List<UUID> skus, List<UUID> scripts);
 
     Page<D> findAllProjectedBySkuIn(Pageable pageable, List<UUID> skus);
+
+    Page<D> findAllProjectedByTexts_Contents_LanguagesNotEmpty(Pageable pageable);
 }

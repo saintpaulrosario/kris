@@ -91,13 +91,22 @@ public class TranslationController extends TranslationApi {
     ) {
         size = size < 1? 50:size;
         Page<TranslationDao> dao;
-        if(!CollectionUtils.isEmpty(scripts)){
-                List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
-             dao = translationService.fetchAll(page, size,ids);
-        }else{
+
+        if(!CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
+            List<UUID> scriptsId = scripts.stream().map(UUID::fromString).toList();
+            List<UUID> skuIds = identifiers.stream().map(UUID::fromString).toList();
+            dao = translationService.fetchAllBySkuAndScript(page,size,skuIds,scriptsId);
+        }
+        else if(CollectionUtils.isEmpty(scripts) && CollectionUtils.isEmpty(identifiers)){
             dao = translationService.fetchAll(page, size);
         }
-
+        else if(CollectionUtils.isEmpty(scripts)){
+                List<UUID> ids = identifiers.stream().map(UUID::fromString).toList();
+             dao = translationService.fetchAllBySkus(ids,page,size);
+        }else{
+            List<UUID> scriptsId = scripts.stream().map(UUID::fromString).toList();
+            dao = translationService.fetchAllByScript(page,size,scriptsId);
+        }
 
         List<TranslationDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),

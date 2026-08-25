@@ -133,7 +133,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         Page<WordDao> results;
         if(!CollectionUtils.isEmpty(scripts)){
             List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
-             results = wordService.fetchAll(page,size,ids);
+             results = wordService.fetchAllByScript(page,size,ids);
         }else{
              results = wordService.fetchAll(page,size);
         }

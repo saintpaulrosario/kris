@@ -24,10 +24,9 @@ public abstract class Trait extends Identifier {
     private Payload payload;
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "dialect_id")
+    @JoinColumn(name = "dialect_id",nullable = false)
     @JsonBackReference
     private Dialect dialect;
-
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE,
             CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
@@ -42,5 +41,8 @@ public abstract class Trait extends Identifier {
     @JoinColumn(name = "type_id")
     private Type type;
 
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "language_id",nullable = false)
+    private Language language;
 
 }
