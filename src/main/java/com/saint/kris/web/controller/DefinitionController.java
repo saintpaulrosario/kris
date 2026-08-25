@@ -511,18 +511,17 @@ public class DefinitionController extends DefinitionApi {
                                                                                  @RequestParam(value = "dialects",required = false) List<UUID> dialects) {
 
         Collection<DefinitionTraitDao> dao;
-        dao = traitService.fetch(identifiers);
-//        if(CollectionUtils.isEmpty(dialects) && CollectionUtils.isEmpty(identifiers)){
-//            dao = traitService.fetchByIdentifersAndDialects(identifiers,dialects);
-//        }
-//        if(CollectionUtils.isEmpty(dialects)){
-//            dao = traitService.fetch(identifiers);
-//        }
-//        if(CollectionUtils.isEmpty(identifiers)){
-//            dao = traitService.fetch();
-//        }else{
-//            dao = traitService.fetchByDialects(dialects);
-//        }
+        if(!CollectionUtils.isEmpty(dialects) && !CollectionUtils.isEmpty(identifiers)){
+            dao = traitService.fetchByIdentifersAndDialects(identifiers,dialects);
+        }
+        else if(CollectionUtils.isEmpty(dialects) && CollectionUtils.isEmpty(identifiers)){
+            dao = traitService.fetch();
+        }
+        else if(CollectionUtils.isEmpty(identifiers)){
+            dao = traitService.fetchByDialects(dialects);
+        }else{
+            dao = traitService.fetch(identifiers);
+        }
 
         List<DefinitionTraitDto> dto = getObjectMapper().convertValue(
                 dao,
