@@ -33,7 +33,7 @@ public class ScriptPayloadService extends PayloadServiceFacade<ScriptPayload, Sc
     }
 
     @Override
-    public ScriptPayload update(Content content, String text, Integer dialect) {
+    public ScriptPayload update(Integer row, Content content, String text, Integer dialect) {
         return null;
     }
 }

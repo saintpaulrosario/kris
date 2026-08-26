@@ -45,7 +45,7 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
         return repository.findProjectedByOrdinal(ordinal);
     }
 
-    public  abstract E update(Content content, String text, Integer dialect);
+    public  abstract E update(Integer row, Content content, String text, Integer dialect);
 
     public E addSound(Integer ordinal, Integer dialect, Integer sound) {
         return null;

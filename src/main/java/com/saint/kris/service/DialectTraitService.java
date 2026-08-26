@@ -17,17 +17,9 @@ public class DialectTraitService extends TraitServiceFacade<DialectTrait, Dialec
         this.repository = repository;
     }
 
-    @Override
-    public DialectTrait add(Payload payload) {
-        DialectTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(DialectTrait.builder()
-                .ordinal(payload.getOrdinal())
-                .payload(payload)
-                .build()));
-        return trait;
-    }
 
     @Override
-    public DialectTrait add(Payload payload, Dialect dialect) {
+    public DialectTrait add(Integer row, Payload payload, Dialect dialect) {
         DialectTrait trait = fetchEntityByPayload(payload).orElseThrow();
         if (!trait.getDialect().equals(dialect)){
             trait.setDialect(dialect);

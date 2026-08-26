@@ -57,13 +57,13 @@ public class ExampleController extends ExampleApi {
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getModels(request);
-        Collection<Example>  results = new ArrayList<>();
-        for(WordModel model: models){
-            WordMetadata word = model.getWord();
-            Example result = service.add(word.getRow(), word.getOrdinal(),word.getScript(), word.getText());
-            Content content = contentService.update(word.getOrdinal(),word.getText(),word.getScript(),word.getLanguage(),word.getDialect());
-            results.add(result);
-        }
+        Collection<Example>  results = null;
+//        for(WordModel model: models){
+//            WordMetadata word = model.getWord();
+//            Example result = service.add(word.getRow(), word.getOrdinal(),word.getScript(), word.getText());
+//            Content content = contentService.update(word.getOrdinal(),word.getText(),word.getScript(),word.getLanguage(),word.getDialect());
+//            results.add(result);
+//        }
 
         List<IdentifierDto> responses = modelMapper.map(
                 results,
@@ -229,14 +229,14 @@ public class ExampleController extends ExampleApi {
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
         Collection<ExampleContent> results = new ArrayList<>();
-        for(WordModel model: models){
-            WordMetadata reference = model.getReference();
-            WordMetadata word = model.getWord();
-            ExampleContent content =  contentService.update(word.getOrdinal(),
-                    word.getText(),
-                    word.getScript(), reference.getLanguage(),reference.getDialect());
-            results.add(content);
-        }
+//        for(WordModel model: models){
+//            WordMetadata reference = model.getReference();
+//            WordMetadata word = model.getWord();
+//            ExampleContent content =  contentService.update(word.getOrdinal(),
+//                    word.getText(),
+//                    word.getScript(), reference.getLanguage(),reference.getDialect());
+//            results.add(content);
+//        }
 
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,

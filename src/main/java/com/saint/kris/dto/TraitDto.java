@@ -24,4 +24,6 @@ public class TraitDto extends  IdentifierDto {
 
    // @JsonProperty(index = 8)
     private Collection<IdentifierDto> audios;
+
+    private Integer row;
 }

@@ -7,4 +7,5 @@ public interface TraitDao extends IdentifierDao {
     IdentifierDao getDialect();
     IdentifierDao getType();
     Collection<IdentifierDao> getAudios();
+    Integer getRow();
 }

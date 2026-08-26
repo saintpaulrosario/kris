@@ -33,7 +33,7 @@ public class DialectPayloadService extends PayloadServiceFacade<DialectPayload, 
     }
 
     @Override
-    public DialectPayload update(Content content, String text, Integer dialect) {
+    public DialectPayload update(Integer row,Content content, String text, Integer dialect) {
         return null;
     }
 }

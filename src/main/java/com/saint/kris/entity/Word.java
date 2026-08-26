@@ -8,6 +8,8 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -22,4 +24,9 @@ public abstract class Word extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Text> texts = new ArrayList<>();
+
+    @Column(name = "row",nullable = false)
+    @ElementCollection
+    @Builder.Default
+    private Set<Integer> rows = new HashSet<>();
 }

@@ -9,5 +9,4 @@ import java.util.UUID;
 public interface IdentifierDao extends AuditDao {
     UUID getSku();
     Integer getOrdinal();
-    Collection<Integer> getRows();
 }

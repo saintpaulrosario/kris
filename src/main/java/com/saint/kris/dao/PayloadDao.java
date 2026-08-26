@@ -8,5 +8,6 @@ public interface PayloadDao extends IdentifierDao {
     //IdentifierDao getRoot();
     Collection<IdentifierDao> getDialects();
     Collection<IdentifierDao> getTraits();
+    Collection<Integer> getRows();
     //Collection<IdentifierDao> getExamples();
 }

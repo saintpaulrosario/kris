@@ -14,4 +14,6 @@ import java.util.Collection;
 public class WordDto extends IdentifierDto{
    // @JsonProperty(index = 5)
     private Collection<IdentifierDto> texts;
+
+    private Collection<Integer> rows;
 }

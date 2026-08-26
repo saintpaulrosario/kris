@@ -32,11 +32,6 @@ public class Identifier extends BaseAudit{
     @EqualsAndHashCode.Include
     private Integer ordinal;
 
-    @Column(name = "row",nullable = false)
-    @ElementCollection
-    @Builder.Default
-    private Set<Integer> rows = new HashSet<>();
-
     @PrePersist
     public  void prePersist(){
         this.sku = UUID.randomUUID();

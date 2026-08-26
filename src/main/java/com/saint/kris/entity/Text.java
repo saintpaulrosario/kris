@@ -9,6 +9,8 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "Text", uniqueConstraints = {
@@ -36,4 +38,9 @@ public abstract class Text extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Content> contents = new ArrayList<>();
+
+    @Column(name = "row",nullable = false)
+    @ElementCollection
+    @Builder.Default
+    private Set<Integer> rows = new HashSet<>();
 }

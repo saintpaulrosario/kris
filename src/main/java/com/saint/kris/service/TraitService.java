@@ -18,14 +18,8 @@ public class TraitService extends TraitServiceFacade<Trait, TraitDao> {
         this.repository = repository;
     }
 
-
     @Override
-    public Trait add(Payload payload) {
-        return null;
-    }
-
-    @Override
-    public Trait add(Payload payload, Dialect dialect) {
+    public Trait add( Integer row,Payload payload, Dialect dialect) {
         return null;
     }
 

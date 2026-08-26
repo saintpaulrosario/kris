@@ -23,17 +23,9 @@ public class DefinitionTraitService extends TraitServiceFacade<DefinitionTrait, 
         this.services = services;
     }
 
-    @Override
-    public DefinitionTrait add(Payload payload) {
-        DefinitionTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(DefinitionTrait.builder()
-                .ordinal(payload.getOrdinal())
-                .payload(payload)
-                .build()));
-        return trait;
-    }
 
     @Override
-    public DefinitionTrait add(Payload payload, Dialect dialect) {
+    public DefinitionTrait add(Integer row,Payload payload, Dialect dialect) {
         DefinitionTrait trait =  fetchEntityByPayload(payload).orElseThrow();
         if(!dialect.equals(trait.getDialect())){
             trait.setDialect(dialect);

@@ -33,12 +33,12 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
                 .content(content)
                 .value(value)
                 .build()));
-        traitService.add(payload);
+
         return payload;
     }
 
     @Override
-    public ExamplePayload update(Content content, String text, Integer dialect) {
+    public ExamplePayload update(Integer row, Content content, String text, Integer dialect) {
         ExamplePayload payload = fetchByContentAndValue(content,text).orElseThrow();
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
         if(!payload.getDialects().contains(dialectEntity)){
@@ -46,7 +46,7 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
             payload = repository.save(payload);
         }
 
-        traitService.add(payload,dialectEntity);
+        traitService.add(row,payload,dialectEntity);
         return payload;
     }
 }

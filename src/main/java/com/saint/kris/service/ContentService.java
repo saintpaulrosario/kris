@@ -24,7 +24,7 @@ public class ContentService extends ContentServiceFacade<Content, ContentDao> {
     }
 
     @Override
-    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
-        return null;
+    public Content update( Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        throw  new RuntimeException("operation not supported");
     }
 }
