@@ -73,7 +73,9 @@ public class WordControllerFacade<
         for(WordModel model: models){
             WordMetadata reference = model.getReference();
             WordMetadata word = model.getWord();
-            C content =  contentService.update(word.getOrdinal(),
+            C content =  contentService.update(
+                    reference.getRow(),
+                    word.getOrdinal(),
                     word.getText(),
                     word.getScript(), reference.getLanguage(),reference.getDialect());
             results.add(content);

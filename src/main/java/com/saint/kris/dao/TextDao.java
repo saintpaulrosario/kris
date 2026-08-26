@@ -6,4 +6,5 @@ public interface TextDao extends IdentifierDao {
     IdentifierDao getScript();
     IdentifierDao getWord();
     Collection<IdentifierDao> getContents();
+    Collection<Integer> getRows();
 }

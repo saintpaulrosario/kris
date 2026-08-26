@@ -46,7 +46,7 @@ public class TranslationContentService extends ContentServiceFacade<TranslationC
 
 
     @Override
-    public TranslationContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public TranslationContent update(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         Translation translation = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
         TranslationText translationText = services.getTranslationTextService()
@@ -57,8 +57,9 @@ public class TranslationContentService extends ContentServiceFacade<TranslationC
         if(!content.getLanguages().contains(languageEntity)){
             content.getLanguages().add(languageEntity);
             content = repository.save(content);
+            content.getRows().add(row);
         }
-        translationPayloadService.update(content,  text, dialect);
+        translationPayloadService.update(row,content,  text, dialect);
         return content;
     }
 

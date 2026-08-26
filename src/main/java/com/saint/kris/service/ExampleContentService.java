@@ -34,7 +34,7 @@ public class ExampleContentService extends ContentServiceFacade<ExampleContent, 
     }
 
     @Override
-    public ExampleContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public ExampleContent update(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         Example example = services.getExampleService().fetchEntity(ordinal).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
         Text textEntity = services.getExampleTextService().fetchByWordAndScript(example,scriptEntity).orElseThrow();
@@ -46,7 +46,7 @@ public class ExampleContentService extends ContentServiceFacade<ExampleContent, 
             content = repository.save(content);
         }
 
-        payloadService.update(content,text,dialect);
+        payloadService.update(row,content,text,dialect);
         return content;
     }
 

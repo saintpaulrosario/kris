@@ -45,4 +45,7 @@ public abstract class Trait extends Identifier {
     @JoinColumn(name = "language_id",nullable = false)
     private Language language;
 
+    @Column(name = "row",nullable = false)
+    private Integer row;
+
 }

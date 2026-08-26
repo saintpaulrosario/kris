@@ -34,7 +34,7 @@ public class DefinitionContentService extends ContentServiceFacade<DefinitionCon
     }
 
     @Override
-    public DefinitionContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public DefinitionContent update(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         Definition definition = services.getDefinitionService().fetchEntity(ordinal).orElseThrow();
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
         Text textEntity = services.getDefinitionTextService().fetchByWordAndScript(definition,scriptEntity).orElseThrow();
@@ -46,7 +46,7 @@ public class DefinitionContentService extends ContentServiceFacade<DefinitionCon
             content = repository.save(content);
         }
 
-        payloadService.update(content,text,dialect);
+        payloadService.update(row,content,text,dialect);
         return content;
     }
 }

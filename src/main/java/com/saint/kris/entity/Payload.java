@@ -8,6 +8,8 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 
 @Getter
@@ -42,4 +44,9 @@ public abstract class Payload extends Identifier {
     @JsonManagedReference
     @Builder.Default
     private Collection<Trait> traits = new ArrayList<>();
+
+    @Column(name = "row",nullable = false)
+    @ElementCollection
+    @Builder.Default
+    private Set<Integer> rows = new HashSet<>();
 }

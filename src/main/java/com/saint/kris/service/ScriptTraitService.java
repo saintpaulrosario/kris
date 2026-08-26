@@ -17,17 +17,10 @@ public class ScriptTraitService extends TraitServiceFacade<ScriptTrait, ScriptTr
         this.repository = repository;
     }
 
-    @Override
-    public ScriptTrait add(Payload payload) {
-        ScriptTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(ScriptTrait.builder()
-                .ordinal(payload.getOrdinal())
-                .payload(payload)
-                .build()));
-        return trait;
-    }
+
 
     @Override
-    public ScriptTrait add(Payload payload, Dialect dialect) {
+    public ScriptTrait add(Integer row, Payload payload, Dialect dialect) {
         return null;
     }
 

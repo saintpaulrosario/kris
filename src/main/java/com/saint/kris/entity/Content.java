@@ -10,6 +10,8 @@ import org.hibernate.annotations.SQLRestriction;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -43,4 +45,9 @@ public class Content extends Identifier {
     @Builder.Default
     @JsonManagedReference
     private Collection<Payload> payloads = new ArrayList<>();
+
+    @Column(name = "row",nullable = false)
+    @ElementCollection
+    @Builder.Default
+    private Set<Integer> rows = new HashSet<>();
 }

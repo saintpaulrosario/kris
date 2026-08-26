@@ -38,7 +38,7 @@ public class ScriptContentService extends ContentServiceFacade<ScriptContent, Sc
     }
 
     @Override
-    public ScriptContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public ScriptContent update(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         return null;
     }
 }

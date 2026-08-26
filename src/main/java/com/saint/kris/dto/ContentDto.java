@@ -21,4 +21,6 @@ public class ContentDto extends IdentifierDto {
 
    // @JsonProperty(index = 7)
     private Collection<IdentifierDto> payloads;
+
+    private Collection<Integer> rows;
 }

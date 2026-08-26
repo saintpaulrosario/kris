@@ -43,6 +43,7 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
 
     @Override
     public TranslationPayload update(
+            Integer row,
             Content content,
             String text,
             Integer dialect) {
@@ -51,9 +52,10 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
         if (!payload.getDialects().contains(dialectEntity)) {
             payload.getDialects().add(dialectEntity);
+            payload.getRows().add(row);
             payload = repository.save(payload);
         }
-        traitService.add(payload,dialectEntity);
+        traitService.add(row,payload,dialectEntity);
         return payload;
     }
 

@@ -32,7 +32,7 @@ public class DialectContentService extends ContentServiceFacade<DialectContent, 
     }
 
     @Override
-    public DialectContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public DialectContent update(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         return null;
     }
 }

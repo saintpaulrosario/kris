@@ -20,10 +20,7 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
     private final TraitRepositoryFacade<E, D> repository;
 
     @Transactional
-    public abstract E add(Payload payload);
-
-    @Transactional
-    public abstract E add(Payload payload, Dialect dialect);
+    public abstract E add(Integer row, Payload payload, Dialect dialect);
 
     public  Optional<E> fetchEntityByPayload(Payload payload){
         return repository.findByPayload(payload);

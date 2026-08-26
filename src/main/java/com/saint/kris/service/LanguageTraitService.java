@@ -16,18 +16,9 @@ public class LanguageTraitService extends TraitServiceFacade<LanguageTrait, Lang
         this.repository = repository;
     }
 
-    @Override
-    public LanguageTrait add(Payload payload) {
-        LanguageTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(LanguageTrait.builder()
-                .ordinal(payload.getOrdinal())
-                .payload(payload)
-                .build()));
-
-        return trait;
-    }
 
     @Override
-    public LanguageTrait add(Payload payload, Dialect dialect) {
+    public LanguageTrait add(Integer row, Payload payload, Dialect dialect) {
         return null;
     }
 

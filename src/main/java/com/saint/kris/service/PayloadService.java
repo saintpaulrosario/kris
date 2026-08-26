@@ -26,7 +26,7 @@ public class PayloadService extends PayloadServiceFacade<Payload, PayloadDao> {
     }
 
     @Override
-    public Payload update(Content content, String text, Integer dialect) {
+    public Payload update(Integer row, Content content, String text, Integer dialect) {
         return null;
     }
 }

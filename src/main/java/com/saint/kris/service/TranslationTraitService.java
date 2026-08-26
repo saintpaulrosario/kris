@@ -24,22 +24,15 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
         this.services = services;
     }
 
-    @Override
-    public TranslationTrait add(Payload payload) {
-        TranslationTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(TranslationTrait.builder()
-                        .ordinal(payload.getOrdinal())
-                        .payload(payload)
-                .build()));
-        return trait;
-    }
 
     @Override
-    public TranslationTrait add(Payload payload, Dialect dialect) {
-        TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
-        if (!dialect.equals(trait.getDialect())){
-            trait.setDialect(dialect);
-            trait = repository.save(trait);
-        }
+    public TranslationTrait add(Integer row,Payload payload, Dialect dialect) {
+        TranslationTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(TranslationTrait.builder()
+                        .ordinal(payload.getOrdinal())
+                        .dialect(dialect)
+                        .row(row)
+                .build()));
+
         return trait;
     }
 

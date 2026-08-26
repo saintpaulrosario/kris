@@ -29,12 +29,12 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
                 .content(content)
                 .value(value)
                 .build()));
-        traitService.add(payload);
+
         return payload;
     }
 
     @Override
-    public DefinitionPayload update(Content content, String text, Integer dialect) {
+    public DefinitionPayload update( Integer row, Content content, String text, Integer dialect) {
         DefinitionPayload payload = fetchByContentAndValue(content,text).orElseThrow();
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
         if(!payload.getDialects().contains(dialectEntity)){
@@ -42,7 +42,7 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
             payload = repository.save(payload);
         }
 
-        traitService.add(payload,dialectEntity);
+        traitService.add(row,payload,dialectEntity);
         return payload;
     }
 }

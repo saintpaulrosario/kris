@@ -15,19 +15,11 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
         this.repository = repository;
     }
 
-    @Override
-    public ExampleTrait add(Payload payload) {
-        ExampleTrait trait = fetchEntityByPayload(payload)
-                .orElseGet(()-> repository.save(ExampleTrait.builder()
-                .ordinal(payload.getOrdinal())
-                .payload(payload)
-                .build()));
-        return trait;
-    }
 
     @Override
-    public ExampleTrait add(Payload payload, Dialect dialect) {
-        ExampleTrait trait =  fetchEntityByPayload(payload).orElseThrow();
+    public ExampleTrait add(Integer row,Payload payload, Dialect dialect) {
+        ExampleTrait trait =  fetchEntityByPayload(payload)
+                .orElseThrow();
         if(!dialect.equals(trait.getDialect())){
             trait.setDialect(dialect);
             trait = repository.save(trait);
