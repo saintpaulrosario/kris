@@ -107,7 +107,6 @@ public class ScriptController extends ScriptApi {
     ) {
         Page<ScriptDao> dao = service.fetchAll(page,size);
 
-
         List<ScriptDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),
                 new TypeReference<>() {

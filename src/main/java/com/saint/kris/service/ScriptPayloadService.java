@@ -22,13 +22,15 @@ public class ScriptPayloadService extends PayloadServiceFacade<ScriptPayload, Sc
 
     @Override
     public ScriptPayload add(Content content, String value) {
-        ScriptPayload payload = fetchByContentAndValue(content,value).orElseGet(()-> repository.save(ScriptPayload
+        ScriptPayload payload = fetchByContentAndValue(content,value).orElse(ScriptPayload
                 .builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
                 .value(value)
-                .build()));
-        traitService.add(payload);
+                .build());
+
+       payload.getRows().addAll(content.getRows());
+       payload = repository.save(payload);
         return payload;
     }
 

@@ -13,15 +13,15 @@ import java.util.Collection;
 @NoArgsConstructor
 public class TraitDto extends  IdentifierDto {
 
-    @JsonProperty(index = 1)
+   // @JsonProperty(index = 5)
     private IdentifierDto type;
 
-    @JsonProperty(index = 2)
+    //@JsonProperty(index = 6)
     private IdentifierDto payload;
 
-    @JsonProperty(index = 3)
+   // @JsonProperty(index = 7)
     private IdentifierDto dialect;
 
-    @JsonProperty(index = 4)
+   // @JsonProperty(index = 8)
     private Collection<IdentifierDto> audios;
 }

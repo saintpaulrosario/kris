@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.util.Collection;
 import java.util.Set;
 import java.util.UUID;
 
@@ -14,16 +15,16 @@ import java.util.UUID;
 @NoArgsConstructor
 public class IdentifierDto extends AuditDto {
 
-    //@JsonProperty(index = 1)
+    //@JsonProperty(index = 0)
     private UUID sku;
 
-    //@JsonProperty(index = 2)
+
+    //@JsonProperty(index = 1)
+    private Collection<Integer> rows;
+
+   // @JsonProperty(index = 2)
     private Integer ordinal;
 
-   // @JsonProperty(index = 3)
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Integer row;
-
-   // @JsonProperty(index = 4)
+    //@JsonProperty(index = 4)
     private Set<String> urls;
 }

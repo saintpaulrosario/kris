@@ -2,13 +2,11 @@ package com.saint.kris.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
@@ -36,7 +34,8 @@ public class Identifier extends BaseAudit{
 
     @Column(name = "row",nullable = false)
     @ElementCollection
-    private Set<Integer> row;
+    @Builder.Default
+    private Set<Integer> rows = new HashSet<>();
 
     @PrePersist
     public  void prePersist(){
