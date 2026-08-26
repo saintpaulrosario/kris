@@ -94,7 +94,8 @@ public class LanguageController extends LanguageApi {
     public ResponseEntity<ApiResult<PagedModel<LanguageDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                        @RequestParam(defaultValue = "10") Integer size,
                                                                        @RequestHeader(required = false,name = "scripts") Set<String> scripts,
-                                                                       @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
+                                                                       @RequestHeader(required = false,name = "identifiers") Set<String> identifiers,
+                                                                       @RequestParam(required = false,name = "rows") Set<Integer> rows
                                                                        ) {
         Page<LanguageDao> dao = service.fetchAll(page,size);
 
@@ -149,7 +150,17 @@ public class LanguageController extends LanguageApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<LanguageTextDto>> fetchTextNyRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<LanguageTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<LanguageTextDto>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts) {
         return null;
     }
 
@@ -171,12 +182,22 @@ public class LanguageController extends LanguageApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<LanguageContentDto>> fetchContentByRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
         return null;
     }
 
     @Override
     public ResponseEntity<ApiResult<Collection<LanguageContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<LanguageContentDto>>> fetchContentsByRow(Collection<Integer> rows, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 
@@ -197,6 +218,11 @@ public class LanguageController extends LanguageApi {
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<LanguagePayloadDto>> fetchPayloadByRow(Integer row) {
+        return null;
     }
 
     @Override
@@ -245,9 +271,19 @@ public class LanguageController extends LanguageApi {
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<LanguageTraitDto>> fetchTraitByRow(Integer row) {
+        return null;
+    }
+
 
     @Override
     public ResponseEntity<ApiResult<Collection<LanguageTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<LanguageTraitDto>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects) {
         return null;
     }
 }

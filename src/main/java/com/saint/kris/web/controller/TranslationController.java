@@ -86,7 +86,8 @@ public class TranslationController extends TranslationApi {
             @RequestParam(defaultValue = "0",name = "page") Integer page,
             @RequestParam(defaultValue = "100") Integer size,
             @RequestParam(required = false,name = "scripts") Set<String> scripts,
-            @RequestParam(required = false,name = "identifiers") Set<String> identifiers
+            @RequestParam(required = false,name = "identifiers") Set<String> identifiers,
+            @RequestParam(required = false,name = "rows") Set<Integer> rows
 
     ) {
         Page<TranslationDao> dao = facade.fetchAll(page,size,scripts,identifiers);
@@ -132,6 +133,8 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+
+
     @GetMapping("text/{sku}")
     public ResponseEntity<ApiResult<TranslationTextDto>> fetchText(@PathVariable UUID sku){
         TranslationTextDao dao = textService.fetch(sku).orElseThrow();
@@ -152,7 +155,17 @@ public class TranslationController extends TranslationApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<TranslationTextDto>> fetchTextNyRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<TranslationTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationTextDto>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts) {
         return null;
     }
 
@@ -169,6 +182,11 @@ public class TranslationController extends TranslationApi {
         ApiResult<TranslationContentDto> apiResult = ApiResult.<TranslationContentDto>builder().payload(dto).build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TranslationContentDto>> fetchContentByRow(Integer row) {
+        return null;
     }
 
     @PostMapping("content")
@@ -199,6 +217,11 @@ public class TranslationController extends TranslationApi {
         return null;
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationContentDto>>> fetchContentsByRow(Collection<Integer> rows, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
     @GetMapping("payload/{sku}")
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayload(@PathVariable UUID sku) {
 
@@ -217,6 +240,11 @@ public class TranslationController extends TranslationApi {
         ApiResult<TranslationPayloadDto> apiResult = ApiResult.<TranslationPayloadDto>builder().payload(dto).build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayloadByRow(Integer row) {
+        return null;
     }
 
     @GetMapping("payload")
@@ -378,6 +406,11 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<TranslationTraitDto>> fetchTraitByRow(Integer row) {
+        return null;
+    }
+
     @GetMapping("trait")
     @Override
     public ResponseEntity<ApiResult<Collection<TranslationTraitDto>>> fetchTraits(
@@ -412,6 +445,11 @@ public class TranslationController extends TranslationApi {
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TranslationTraitDto>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects) {
+        return null;
     }
 
 
