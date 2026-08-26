@@ -103,7 +103,9 @@ public class ExampleController extends ExampleApi {
     public ResponseEntity<ApiResult<PagedModel<ExampleDto>>> fetchAll(@RequestParam(name = "page",required = false,defaultValue = "0") Integer page,
                                                                    @RequestParam(name = "size",required = false, defaultValue = "30") Integer size,
                                                                       @RequestParam(name = "scripts",required = false)   Set<String> scripts,
-                                                                   @RequestParam(name = "identifiers",required = false) Set<String> identifiers) {
+                                                                   @RequestParam(name = "identifiers",required = false) Set<String> identifiers,
+                                                                      @RequestParam(required = false,name = "rows") Set<Integer> rows
+    ) {
 
         size = size < 1? 50:size;
         Page<ExampleDao> dao = null;
@@ -167,6 +169,11 @@ public class ExampleController extends ExampleApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<ExampleTextDto>> fetchTextNyRow(Integer row) {
+        return null;
+    }
+
     @GetMapping("text")
     @Override
     public ResponseEntity<ApiResult<Collection<ExampleTextDto>>> fetchTexts(
@@ -205,6 +212,11 @@ public class ExampleController extends ExampleApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<ExampleTextDto>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts) {
+        return null;
+    }
+
     @GetMapping("content/{identifier}")
     @Override
     public ResponseEntity<ApiResult<ExampleContentDto>> fetchContent(@PathVariable(name = "identifier") UUID sku) {
@@ -222,6 +234,11 @@ public class ExampleController extends ExampleApi {
                 .build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<ExampleContentDto>> fetchContentByRow(Integer row) {
+        return null;
     }
 
     @PostMapping("content")
@@ -288,6 +305,11 @@ public class ExampleController extends ExampleApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<ExampleContentDto>>> fetchContentsByRow(Collection<Integer> rows, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
     @GetMapping("payload/{identifier}")
     @Override
     public ResponseEntity<ApiResult<ExamplePayloadDto>> fetchPayload(@PathVariable(name = "identifier") UUID sku) {
@@ -307,6 +329,11 @@ public class ExampleController extends ExampleApi {
         ApiResult<ExamplePayloadDto> apiResult = ApiResult.<ExamplePayloadDto>builder().payload(dto).build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<ExamplePayloadDto>> fetchPayloadByRow(Integer row) {
+        return null;
     }
 
     @GetMapping("payload")
@@ -390,6 +417,11 @@ public class ExampleController extends ExampleApi {
         return ResponseEntity.ok(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<ExampleTraitDto>> fetchTraitByRow(Integer row) {
+        return null;
+    }
+
     @GetMapping("trait")
     @Override
     public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> fetchTraits(
@@ -423,6 +455,11 @@ public class ExampleController extends ExampleApi {
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects) {
+        return null;
     }
 
 }

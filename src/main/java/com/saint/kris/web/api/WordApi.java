@@ -65,20 +65,32 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
             Integer size,
-           Set<String> scripts, Set<String> identifiers
+           Set<String> scripts, Set<String> identifiers,Set<Integer> rows
+
     );
 
     public abstract   ResponseEntity<ApiResult<T>> fetchText(UUID sku);
 
+    public abstract   ResponseEntity<ApiResult<T>> fetchTextNyRow(Integer row);
+
     public abstract ResponseEntity<ApiResult<Collection<T>>> fetchTexts(Collection<UUID> identifiers, Set<UUID> scripts);
 
+    public abstract ResponseEntity<ApiResult<Collection<T>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts);
+
+
     public abstract ResponseEntity<ApiResult<C>> fetchContent(UUID sku);
+
+    public abstract ResponseEntity<ApiResult<C>> fetchContentByRow(Integer row);
 
     public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request);
 
     public abstract ResponseEntity<ApiResult<Collection<C>>> fetchContents(Collection<UUID> skus,Set<UUID> Script, Set<UUID> languages);
 
+    public abstract ResponseEntity<ApiResult<Collection<C>>> fetchContentsByRow(Collection<Integer> rows,Set<UUID> Script, Set<UUID> languages);
+
     public abstract ResponseEntity<ApiResult<P>> fetchPayload(UUID sku);
+
+    public abstract ResponseEntity<ApiResult<P>> fetchPayloadByRow(Integer row);
 
     public abstract ResponseEntity<ApiResult<Collection<P>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts,
                                                                            Set<UUID> languages, Set<UUID> dialects);
@@ -91,8 +103,10 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
 
 
     public abstract ResponseEntity<ApiResult<S>> fetchTrait(UUID sku);
-    public abstract ResponseEntity<ApiResult<Collection<S>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects);
 
+    public abstract ResponseEntity<ApiResult<S>> fetchTraitByRow(Integer row);
+    public abstract ResponseEntity<ApiResult<Collection<S>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects);
+    public abstract ResponseEntity<ApiResult<Collection<S>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects);
 
     public Collection<WordModel> getModels(DocumentRequest request){
        Sheet sheet = getByName(request.getSheet().getName(), request.getScript(), request.getVersion());

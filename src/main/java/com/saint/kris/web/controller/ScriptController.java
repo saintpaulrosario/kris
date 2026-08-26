@@ -99,7 +99,8 @@ public class ScriptController extends ScriptApi {
     fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                      @RequestParam(defaultValue = "10") Integer size,
                                                                      @RequestHeader(required = false,name = "scripts") Set<String> scripts,
-                                                                     @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
+                                                                     @RequestHeader(required = false,name = "identifiers") Set<String> identifiers,
+             @RequestParam(required = false,name = "rows") Set<Integer> rows
 
     ) {
         Page<ScriptDao> dao = service.fetchAll(page,size);
@@ -145,7 +146,17 @@ public class ScriptController extends ScriptApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<ScriptTextDto>> fetchTextNyRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<ScriptTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<ScriptTextDto>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts) {
         return null;
     }
 
@@ -169,6 +180,11 @@ public class ScriptController extends ScriptApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<ScriptContentDto>> fetchContentByRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
         return null;
     }
@@ -176,6 +192,11 @@ public class ScriptController extends ScriptApi {
 
     @Override
     public ResponseEntity<ApiResult<Collection<ScriptContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<ScriptContentDto>>> fetchContentsByRow(Collection<Integer> rows, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 
@@ -197,6 +218,11 @@ public class ScriptController extends ScriptApi {
                 .build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<ScriptPayloadDto>> fetchPayloadByRow(Integer row) {
+        return null;
     }
 
     @Override
@@ -238,7 +264,17 @@ public class ScriptController extends ScriptApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<ScriptTraitDto>> fetchTraitByRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<ScriptTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<ScriptTraitDto>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects) {
         return null;
     }
 

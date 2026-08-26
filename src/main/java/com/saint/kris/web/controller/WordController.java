@@ -95,6 +95,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<TraitDto>> fetchTraitByRow(Integer row) {
+        return null;
+    }
+
     @GetMapping("trait")
     @Override
     public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraits(@RequestParam(name = "identifiers",required = false) List<UUID> identifiers,
@@ -125,6 +130,10 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<TraitDto>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects) {
+        return null;
+    }
 
 
     @GetMapping
@@ -132,7 +141,8 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     public ResponseEntity<ApiResult<PagedModel<WordDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                    @RequestParam(defaultValue = "10") Integer size,
                                                                    @RequestHeader(required = false,name = "scripts") Set<String> scripts,
-                                                                   @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
+                                                                   @RequestHeader(required = false,name = "identifiers") Set<String> identifiers,
+                                                                   @RequestParam(required = false,name = "rows") Set<Integer> rows
                                                                    ) {
 
         size = size < 1? 50: size;
@@ -183,6 +193,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<TextDto>> fetchTextNyRow(Integer row) {
+        return null;
+    }
+
 
     @GetMapping("text")
     public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(@RequestParam(name = "identifiers") Collection<UUID> identifiers,
@@ -206,6 +221,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts) {
+        return null;
+    }
+
     @GetMapping("content/{sku}")
     @Override
     public ResponseEntity<ApiResult<ContentDto>> fetchContent(@PathVariable UUID sku) {
@@ -217,6 +237,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                 .payload(dto)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<ContentDto>> fetchContentByRow(Integer row) {
+        return null;
     }
 
     @Override
@@ -257,6 +282,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
+    @Override
+    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContentsByRow(Collection<Integer> rows, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
     @GetMapping("payload/{sku}")
     @Override
     public ResponseEntity<ApiResult<PayloadDto>> fetchPayload(@PathVariable UUID sku) {
@@ -269,6 +299,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
                 .payload(dto)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<PayloadDto>> fetchPayloadByRow(Integer row) {
+        return null;
     }
 
     @GetMapping("payload")

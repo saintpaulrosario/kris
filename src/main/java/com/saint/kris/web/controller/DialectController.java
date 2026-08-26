@@ -107,7 +107,17 @@ public class DialectController extends DialectApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<DialectTraitDto>> fetchTraitByRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<DialectTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<DialectTraitDto>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects) {
         return null;
     }
 
@@ -116,7 +126,8 @@ public class DialectController extends DialectApi {
     public ResponseEntity<ApiResult<PagedModel<DialectDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                       @RequestParam(defaultValue = "10") Integer size,
                                                                       @RequestHeader(required = false,name = "scripts") Set<String> scripts,
-                                                                      @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
+                                                                      @RequestHeader(required = false,name = "identifiers") Set<String> identifiers,
+                                                                      @RequestParam(required = false,name = "rows") Set<Integer> rows
 
     ) {
         Page<DialectDao> dao = service.fetchAll(page,size);
@@ -171,7 +182,17 @@ public class DialectController extends DialectApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<DialectTextDto>> fetchTextNyRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<DialectTextDto>>> fetchTexts(Collection<UUID> skus, Set<UUID> scripts) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<DialectTextDto>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts) {
         return null;
     }
 
@@ -191,12 +212,22 @@ public class DialectController extends DialectApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<DialectContentDto>> fetchContentByRow(Integer row) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
         return null;
     }
 
     @Override
     public ResponseEntity<ApiResult<Collection<DialectContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<DialectContentDto>>> fetchContentsByRow(Collection<Integer> rows, Set<UUID> Script, Set<UUID> languages) {
         return null;
     }
 
@@ -213,6 +244,11 @@ public class DialectController extends DialectApi {
                 .build();
 
         return ResponseEntity.ok(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<DialectPayloadDto>> fetchPayloadByRow(Integer row) {
+        return null;
     }
 
     @Override
