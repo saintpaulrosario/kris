@@ -36,7 +36,7 @@ public class ScriptController extends ScriptApi {
     private final ScriptTraitService traitService;
     private final ModelMapper modelMapper;
 
-    private WordControllerFacade<Script, ScriptDao, ScriptText, ScriptTextDao, ScriptContentDao, ScriptPayloadDao, ScriptTraitDao> facade;
+    private final WordControllerFacade<Script, ScriptDao, ScriptText, ScriptTextDao, ScriptContentDao, ScriptPayloadDao, ScriptTraitDao> facade;
 
     public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
                             ScriptService service, ScriptTextService textService,

@@ -22,13 +22,15 @@ public class DialectPayloadService extends PayloadServiceFacade<DialectPayload, 
     @Override
     public DialectPayload add(Content content, String value) {
         DialectPayload payload = fetchByContentAndValue(content,value)
-                .orElseGet(()-> repository.save(DialectPayload
+                .orElse(DialectPayload
                 .builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
                 .value(value)
-                .build()));
-        traitService.add(payload);
+                .build());
+
+        payload.getRows().addAll(content.getRows());
+        payload = repository.save(payload);
         return payload;
     }
 

@@ -1,10 +1,15 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DialectDao;
+import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.DialectRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 
@@ -23,9 +28,12 @@ public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
 
     @Override
     public Dialect add(Integer row,Integer ordinal, Integer script,String payload) {
-        Dialect entity =  fetchEntity(ordinal).orElseGet(()-> repository.save(Dialect.builder()
+        Dialect entity =  fetchEntity(ordinal).orElse(Dialect.builder()
                         .ordinal(ordinal)
-                .build()));
+                .build());
+
+        entity.getRows().add(row);
+        entity = repository.save(entity);
         textService.add(entity,script, payload);
         return entity;
     }
@@ -36,5 +44,17 @@ public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
         Language languageEntity = services.getLanguageService().fetchEntity(language).orElseThrow();
         dialectEntity.getLanguages().add(languageEntity);
         return repository.save(dialectEntity);
+    }
+
+    public Page<DialectDao> fetchAll(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+
+        Page<DialectDao> result = repository.findAllProjectedBy(pageable);
+
+        return result;
     }
 }

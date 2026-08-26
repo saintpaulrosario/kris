@@ -25,12 +25,14 @@ public class DialectTextService extends TextServiceFacade<DialectText, DialectTe
     public DialectText add(Word word, Integer script, String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
-        DialectText text = fetchByWordAndScript(word,scriptEntity).orElseGet(()-> repository.save(DialectText.builder()
+        DialectText text = fetchByWordAndScript(word,scriptEntity).orElse(DialectText.builder()
                 .ordinal(word.getOrdinal())
                 .word(word)
                 .script(scriptEntity)
-                .build()));
+                .build());
 
+        text.getRows().addAll(word.getRows());
+        text = repository.save(text);
         contentService.add(text,payload);
         return text;
     }
