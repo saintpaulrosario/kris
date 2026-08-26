@@ -5,7 +5,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
+import com.saint.kris.entity.Text;
+import com.saint.kris.entity.Word;
 import com.saint.kris.service.*;
+import com.saint.kris.service.facade.WordServiceFacade;
 import com.saint.kris.web.api.WordApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -29,6 +32,8 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     private final TraitService traitService;
     private final ModelMapper modelMapper;
 
+    private final WordControllerFacade<Word,WordDao, Text, TextDao, ContentDao, PayloadDao,TraitDao> facade;
+
     public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordService wordService, TextService textService, ContentService contentService, PayloadService payloadService, TraitService traitService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.wordService = wordService;
@@ -37,6 +42,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         this.payloadService = payloadService;
         this.traitService = traitService;
         this.modelMapper = modelMapper;
+        this.facade = new WordControllerFacade<>(wordService,textService);
     }
 
 
@@ -130,13 +136,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
 
         size = size < 1? 50: size;
 
-        Page<WordDao> results;
-        if(!CollectionUtils.isEmpty(scripts)){
-            List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
-             results = wordService.fetchAllByScript(page,size,ids);
-        }else{
-             results = wordService.fetchAll(page,size);
-        }
+        Page<WordDao> results = facade.fetchAll(page,size,identifiers,scripts);
 
         List<WordDao> dao = results.getContent();
 

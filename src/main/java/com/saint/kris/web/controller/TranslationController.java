@@ -10,6 +10,7 @@ import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.service.facade.MediumServiceFacade;
+import com.saint.kris.service.facade.WordServiceFacade;
 import com.saint.kris.web.api.TranslationApi;
 import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
@@ -38,6 +39,9 @@ public class TranslationController extends TranslationApi {
     private final TranslationTraitService traitService;
     private final MediumServiceFacade<Image, ImageDao> imageService;
     private final ModelMapper modelMapper;
+    WordServiceFacade<Translation,TranslationDao> wordServiceFacade;
+
+    private WordControllerFacade<Translation, TranslationDao, Text, TextDao, ContentDao, PayloadDao, TraitDao> facade;
 
     public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, TranslationTraitService traitService, MediumServiceFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
@@ -48,6 +52,7 @@ public class TranslationController extends TranslationApi {
         this.traitService = traitService;
         this.imageService = imageService;
         this.modelMapper = modelMapper;
+        this.facade = new WordControllerFacade<>(translationService,null);
     }
 
 
@@ -89,25 +94,7 @@ public class TranslationController extends TranslationApi {
             @RequestParam(required = false,name = "identifiers") Set<String> identifiers
 
     ) {
-        size = size < 1? 50:size;
-        Page<TranslationDao> dao;
-
-        if(!CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
-            List<UUID> scriptsId = scripts.stream().map(UUID::fromString).toList();
-            List<UUID> skuIds = identifiers.stream().map(UUID::fromString).toList();
-            dao = translationService.fetchAllBySkuAndScript(page,size,skuIds,scriptsId);
-        }
-        else if(CollectionUtils.isEmpty(scripts) && CollectionUtils.isEmpty(identifiers)){
-            dao = translationService.fetchAll(page, size);
-        }
-        else if(CollectionUtils.isEmpty(scripts)){
-                List<UUID> ids = identifiers.stream().map(UUID::fromString).toList();
-             dao = translationService.fetchAllBySkus(ids,page,size);
-        }else{
-            List<UUID> scriptsId = scripts.stream().map(UUID::fromString).toList();
-            dao = translationService.fetchAllByScript(page,size,scriptsId);
-        }
-
+        Page<TranslationDao> dao = facade.fetchAll(page,size,scripts,identifiers);
         List<TranslationDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),
                 new TypeReference<>() {
