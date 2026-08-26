@@ -20,13 +20,15 @@ public class LanguagePayloadService extends PayloadServiceFacade<LanguagePayload
 
     @Override
     public LanguagePayload add(Content content, String value) {
-        LanguagePayload payload = fetchByContentAndValue(content,value).orElseGet(()-> repository.save(LanguagePayload
+        LanguagePayload payload = fetchByContentAndValue(content,value).orElse(LanguagePayload
                 .builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
                 .value(value)
-                .build()));
-        traitService.add(payload);
+                .build());
+
+        payload.getRows().addAll(content.getRows());
+        payload = repository.save(payload);
         return payload;
     }
 

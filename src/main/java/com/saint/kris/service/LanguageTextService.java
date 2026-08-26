@@ -25,12 +25,14 @@ public class LanguageTextService extends TextServiceFacade<LanguageText, Languag
     public LanguageText add(Word word, Integer script, String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
-        LanguageText text = fetchByWordAndScript(word,scriptEntity).orElseGet(()-> repository.save(LanguageText.builder()
+        LanguageText text = fetchByWordAndScript(word,scriptEntity).orElse(LanguageText.builder()
                 .ordinal(word.getOrdinal())
                 .word(word)
                 .script(scriptEntity)
-                .build()));
+                .build());
 
+        text.getRows().addAll(word.getRows());
+        text = repository.save(text);
         contentService.add(text,payload);
         return text;
     }

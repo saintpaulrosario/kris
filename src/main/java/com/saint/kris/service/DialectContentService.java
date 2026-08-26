@@ -22,10 +22,13 @@ public class DialectContentService extends ContentServiceFacade<DialectContent, 
     @Override
     public DialectContent add(Text text, String payload) {
         DialectContent content = fetchByText(text)
-                .orElseGet(()-> repository.save(DialectContent.builder()
+                .orElse(DialectContent.builder()
                         .ordinal(text.getOrdinal())
                         .text(text)
-                        .build()));
+                        .build());
+
+        content.getRows().addAll(text.getRows());
+        content = repository.save(content);
         payloadService.add(content,payload);
         return content;
     }
