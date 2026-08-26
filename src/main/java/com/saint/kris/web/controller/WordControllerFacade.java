@@ -28,7 +28,9 @@ public class WordControllerFacade<
     private final WordServiceFacade<W,WD> wordService;
     private final TextServiceFacade<T, TD> textService;
 
-    public WordControllerFacade(WordServiceFacade<W, WD> wordService, TextServiceFacade<T, TD> textService) {
+
+    public WordControllerFacade(WordServiceFacade<W, WD> wordService,
+                                TextServiceFacade<T, TD> textService) {
         this.wordService = wordService;
         this.textService = textService;
     }
