@@ -14,4 +14,14 @@ public class WordService extends WordServiceFacade<Word, WordDao> {
         super(repository,imageService);
         this.repository = repository;
     }
+
+    @Override
+    public Word add(Integer row, Integer ordinal, Integer script, String payload) {
+        return null;
+    }
+
+    @Override
+    public Word update(Integer ordinal1, Integer ordinal2) {
+        return null;
+    }
 }

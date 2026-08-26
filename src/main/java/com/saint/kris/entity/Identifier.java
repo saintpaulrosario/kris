@@ -8,11 +8,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.util.Collection;
+import java.util.Set;
 import java.util.UUID;
 
 @Getter
 @Setter
-@SuperBuilder(builderMethodName = "identifierBuilder")
+@SuperBuilder
 @MappedSuperclass
 @RequiredArgsConstructor
 public class Identifier extends BaseAudit{
@@ -32,8 +34,9 @@ public class Identifier extends BaseAudit{
     @EqualsAndHashCode.Include
     private Integer ordinal;
 
-    @Column(name = "row")
-    private Integer row;
+    @Column(name = "row",nullable = false)
+    @ElementCollection
+    private Set<Integer> row;
 
     @PrePersist
     public  void prePersist(){

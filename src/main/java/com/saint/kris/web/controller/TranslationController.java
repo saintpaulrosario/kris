@@ -59,12 +59,7 @@ public class TranslationController extends TranslationApi {
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getModels(request);
-        Collection<Translation> results = new ArrayList<>();
-        for(WordModel model: models){
-            WordMetadata word = model.getWord();
-           Translation translation =  translationService.add(word.getOrdinal(), word.getScript(), word.getText());
-           results.add(translation);
-        }
+        Collection<Translation> results =  facade.add(models);
 
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,

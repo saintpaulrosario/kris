@@ -3,6 +3,7 @@ package com.saint.kris.service;
 import com.saint.kris.dao.DefinitionDao;
 import com.saint.kris.entity.Definition;
 import com.saint.kris.entity.Example;
+import com.saint.kris.entity.Word;
 import com.saint.kris.repository.DefinitionRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
@@ -28,13 +29,18 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
 
 
     @Override
-    public Definition add(Integer ordinal, Integer script, String payload) {
+    public Definition add( Integer row, Integer ordinal, Integer script, String payload) {
         Definition definition = fetchEntity(ordinal).orElseGet(()-> repository.save(Definition
                 .builder()
                         .ordinal(ordinal)
                 .build()));
          textService.add(definition,script,payload);
         return definition;
+    }
+
+    @Override
+    public Word update(Integer ordinal1, Integer ordinal2) {
+        return null;
     }
 
 //    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
