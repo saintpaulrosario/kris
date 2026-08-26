@@ -22,7 +22,7 @@ public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public Dialect add(Integer ordinal, Integer script,String payload) {
+    public Dialect add(Integer row,Integer ordinal, Integer script,String payload) {
         Dialect entity =  fetchEntity(ordinal).orElseGet(()-> repository.save(Dialect.builder()
                         .ordinal(ordinal)
                 .build()));

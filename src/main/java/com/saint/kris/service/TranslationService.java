@@ -25,7 +25,7 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
 
 
     @Override
-    public Translation add(Integer ordinal, Integer script, String payload) {
+    public Translation add(Integer row, Integer ordinal, Integer script, String payload) {
         Translation entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Translation.builder()
                 .ordinal(ordinal).build()));
 

@@ -1,6 +1,7 @@
 package com.saint.kris.service.facade;
 
 import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Translation;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.ImageService;
@@ -13,11 +14,12 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Supplier;
 
 @Getter
 @Service
 @RequiredArgsConstructor
-public abstract class WordServiceFacade<E, D> {
+public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
     private final WordRepositoryFacade<E,D> repository;
     private final ImageService imageService;
 
@@ -43,14 +45,14 @@ public abstract class WordServiceFacade<E, D> {
         return repository.save(word);
     }
 
-    public Word add(Integer ordinal, Integer script, String payload) {
-        return null;
-    }
+    public abstract E add(
+            Integer row,
+            Integer ordinal,
+            Integer script,
+            String payload
+    );
 
-
-    public Word update(Integer ordinal1, Integer ordinal2) {
-        return null;
-    }
+    public abstract Word update(Integer ordinal1, Integer ordinal2);
 
 
     public Word addImage(Integer ordinal, Integer image) {

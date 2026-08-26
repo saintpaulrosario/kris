@@ -60,7 +60,7 @@ public class ExampleController extends ExampleApi {
         Collection<Example>  results = new ArrayList<>();
         for(WordModel model: models){
             WordMetadata word = model.getWord();
-            Example result = service.add(word.getOrdinal(),word.getScript(), word.getText());
+            Example result = service.add(word.getRow(), word.getOrdinal(),word.getScript(), word.getText());
             Content content = contentService.update(word.getOrdinal(),word.getText(),word.getScript(),word.getLanguage(),word.getDialect());
             results.add(result);
         }

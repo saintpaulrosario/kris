@@ -6,6 +6,9 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.Script;
+import com.saint.kris.entity.ScriptText;
+import com.saint.kris.entity.Translation;
+import com.saint.kris.entity.TranslationText;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
@@ -33,6 +36,8 @@ public class ScriptController extends ScriptApi {
     private final ScriptTraitService traitService;
     private final ModelMapper modelMapper;
 
+    private WordControllerFacade<Script, ScriptDao, ScriptText, ScriptTextDao, ScriptContentDao, ScriptPayloadDao, ScriptTraitDao> facade;
+
     public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
                             ScriptService service, ScriptTextService textService,
                             ScriptContentService contentService, ScriptPayloadService payloadService,
@@ -44,6 +49,7 @@ public class ScriptController extends ScriptApi {
         this.payloadService = payloadService;
         this.traitService = traitService;
         this.modelMapper = modelMapper;
+        this.facade = new WordControllerFacade<>(service,textService);
     }
 
 
@@ -53,13 +59,7 @@ public class ScriptController extends ScriptApi {
            @RequestBody DocumentRequest request) {
 
         Collection<WordModel> models = getReferenceModels(request);
-        Collection<Script> results = new ArrayList<>();
-        for(var model: models){
-            WordMetadata wordMeta = model.getWord();
-          Script script = service.add(wordMeta.getOrdinal(),wordMeta.getScript(),
-                  wordMeta.getText());
-          results.add(script);
-        }
+        Collection<Script> results = facade.add(models);
 
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,

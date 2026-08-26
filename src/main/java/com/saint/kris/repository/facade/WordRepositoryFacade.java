@@ -1,6 +1,7 @@
 package com.saint.kris.repository.facade;
 
 import com.saint.kris.dao.TranslationDao;
+import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -15,7 +16,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @NoRepositoryBean
-public interface WordRepositoryFacade<E,D> extends JpaRepository<E,UUID> {
+public interface WordRepositoryFacade<E extends Word,D extends WordDao> extends JpaRepository<E,UUID> {
     Optional<D> findProjectedBySku(UUID sku);
     Optional<D> findProjectedBySku(Integer sku);
     Optional<E> findBySku(UUID sku);

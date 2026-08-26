@@ -26,7 +26,7 @@ public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
 
 
     @Override
-    public Language add(Integer ordinal, Integer script, String payload) {
+    public Language add(Integer row, Integer ordinal, Integer script, String payload) {
         Language entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Language.builder()
                         .ordinal(ordinal)
                 .build()));

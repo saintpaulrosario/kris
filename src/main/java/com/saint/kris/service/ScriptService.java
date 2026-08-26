@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptDao;
 import com.saint.kris.entity.Script;
+import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
@@ -23,15 +24,23 @@ public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
 
     @Transactional
     @Override
-    public Script add(Integer ordinal, Integer script, String payload) {
+    public Script add(Integer row, Integer ordinal, Integer script, String payload) {
         try {
-            Script entity = fetchEntity(ordinal).orElseGet(()-> repository.save(Script.builder()
+            Script entity = fetchEntity(ordinal).orElse(Script.builder()
                             .ordinal(ordinal)
-                    .build()));
+                    .build());
+
+            entity.getRow().add(row);
+            entity = repository.save(entity);
             textService.add(entity,script,payload);
             return entity;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public Word update(Integer ordinal1, Integer ordinal2) {
+        return null;
     }
 }
