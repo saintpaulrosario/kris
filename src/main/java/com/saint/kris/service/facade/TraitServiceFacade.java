@@ -2,6 +2,7 @@ package com.saint.kris.service.facade;
 
 import com.saint.kris.dao.TraitDao;
 import com.saint.kris.entity.Dialect;
+import com.saint.kris.entity.Language;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Trait;
 import com.saint.kris.repository.facade.TraitRepositoryFacade;
@@ -20,7 +21,7 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
     private final TraitRepositoryFacade<E, D> repository;
 
     @Transactional
-    public abstract E add(Integer row, Payload payload, Dialect dialect);
+    public abstract E add(Integer row, Payload payload, Language language, Dialect dialect);
 
     public  Optional<E> fetchEntityByPayload(Payload payload){
         return repository.findByPayload(payload);

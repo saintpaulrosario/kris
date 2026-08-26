@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TraitDao;
 import com.saint.kris.entity.Dialect;
+import com.saint.kris.entity.Language;
 import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Trait;
 import com.saint.kris.repository.TraitRepository;
@@ -19,7 +20,7 @@ public class TraitService extends TraitServiceFacade<Trait, TraitDao> {
     }
 
     @Override
-    public Trait add( Integer row,Payload payload, Dialect dialect) {
+    public Trait add(Integer row, Payload payload, Language language, Dialect dialect) {
         return null;
     }
 

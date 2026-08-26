@@ -1,10 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DialectTraitDao;
-import com.saint.kris.entity.DefinitionPayload;
-import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.DialectTrait;
-import com.saint.kris.entity.Payload;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.DialectTraitRepository;
 import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
@@ -19,7 +16,7 @@ public class DialectTraitService extends TraitServiceFacade<DialectTrait, Dialec
 
 
     @Override
-    public DialectTrait add(Integer row, Payload payload, Dialect dialect) {
+    public DialectTrait add(Integer row, Payload payload, Language language, Dialect dialect) {
         DialectTrait trait = fetchEntityByPayload(payload).orElseThrow();
         if (!trait.getDialect().equals(dialect)){
             trait.setDialect(dialect);

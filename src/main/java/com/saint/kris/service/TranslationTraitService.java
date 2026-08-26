@@ -26,13 +26,14 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
 
 
     @Override
-    public TranslationTrait add(Integer row,Payload payload, Dialect dialect) {
+    public TranslationTrait add(Integer row,Payload payload, Language language, Dialect dialect) {
         TranslationTrait trait = fetchEntityByPayload(payload).orElseGet(()-> repository.save(TranslationTrait.builder()
                         .ordinal(payload.getOrdinal())
                         .dialect(dialect)
+                        .payload(payload)
+                        .language(language)
                         .row(row)
                 .build()));
-
         return trait;
     }
 
@@ -48,6 +49,7 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
         Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
         Payload payload = payloads.stream().filter(p-> p.getValue().equals(value)).findFirst().orElseThrow();
 
+        // check for dialect and language
         TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
 
         boolean definitionHasScript = definitionEntity.getTexts().stream().anyMatch(t-> t.getScript().equals(scriptEntity));

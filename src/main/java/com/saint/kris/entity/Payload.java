@@ -39,7 +39,6 @@ public abstract class Payload extends Identifier {
     @JsonManagedReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
-
     @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     @Builder.Default
@@ -49,4 +48,8 @@ public abstract class Payload extends Identifier {
     @ElementCollection
     @Builder.Default
     private Set<Integer> rows = new HashSet<>();
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "language_id")
+    private Language language;
 }

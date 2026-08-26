@@ -4,6 +4,7 @@ import com.saint.kris.dao.DefinitionPayloadDao;
 import com.saint.kris.entity.Content;
 import com.saint.kris.entity.DefinitionPayload;
 import com.saint.kris.entity.Dialect;
+import com.saint.kris.entity.Language;
 import com.saint.kris.repository.DefinitionPayloadRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.PayloadServiceFacade;
@@ -34,15 +35,16 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
     }
 
     @Override
-    public DefinitionPayload update( Integer row, Content content, String text, Integer dialect) {
+    public DefinitionPayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         DefinitionPayload payload = fetchByContentAndValue(content,text).orElseThrow();
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
+        payload.setLanguage(language);
         if(!payload.getDialects().contains(dialectEntity)){
             payload.getDialects().add(dialectEntity);
             payload = repository.save(payload);
         }
 
-        traitService.add(row,payload,dialectEntity);
+        traitService.add(row,payload, language, dialectEntity);
         return payload;
     }
 }

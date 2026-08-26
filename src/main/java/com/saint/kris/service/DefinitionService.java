@@ -29,11 +29,13 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
 
 
     @Override
-    public Definition add( Integer row, Integer ordinal, Integer script, String payload) {
-        Definition definition = fetchEntity(ordinal).orElseGet(()-> repository.save(Definition
+    public Definition add(Integer row, Integer ordinal, Integer script, String payload) {
+        Definition definition = fetchEntity(ordinal).orElse(Definition
                 .builder()
                         .ordinal(ordinal)
-                .build()));
+                .build());
+        definition.getRows().add(row);
+        definition = repository.save(definition);
          textService.add(definition,script,payload);
         return definition;
     }

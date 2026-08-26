@@ -46,7 +46,7 @@ public class ExampleContentService extends ContentServiceFacade<ExampleContent, 
             content = repository.save(content);
         }
 
-        payloadService.update(row,content,text,dialect);
+        payloadService.update(row,content,text, languageEntity,dialect);
         return content;
     }
 

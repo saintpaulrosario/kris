@@ -59,7 +59,7 @@ public class TranslationContentService extends ContentServiceFacade<TranslationC
             content = repository.save(content);
             content.getRows().add(row);
         }
-        translationPayloadService.update(row,content,  text, dialect);
+        translationPayloadService.update(row,content, text, languageEntity, dialect);
         return content;
     }
 

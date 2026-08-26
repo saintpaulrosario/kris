@@ -46,16 +46,18 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
             Integer row,
             Content content,
             String text,
+            Language language,
             Integer dialect) {
 
         TranslationPayload payload = fetchByContentAndValue(content,text).orElseThrow();
+        payload.setLanguage(language);
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
         if (!payload.getDialects().contains(dialectEntity)) {
             payload.getDialects().add(dialectEntity);
             payload.getRows().add(row);
-            payload = repository.save(payload);
         }
-        traitService.add(row,payload,dialectEntity);
+        payload = repository.save(payload);
+        traitService.add(row,payload, language,dialectEntity);
         return payload;
     }
 
