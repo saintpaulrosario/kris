@@ -47,7 +47,7 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
         Content content = services.getTranslationContentService().fetchByText(text).orElseThrow();
         Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
         Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
-        Payload payload = payloads.stream().filter(p-> p.getValue().equals(value)).findFirst().orElseThrow();
+        Payload payload = payloads.stream().filter(p-> value.equals(p.getValue())).findFirst().orElseThrow();
 
         // check for dialect and language
         TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
