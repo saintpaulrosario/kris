@@ -31,6 +31,7 @@ public class LanguageTextService extends TextServiceFacade<LanguageText, Languag
                 .script(scriptEntity)
                 .build());
 
+        text.getRows().clear();;
         text.getRows().addAll(word.getRows());
         text = repository.save(text);
         contentService.add(text,payload);

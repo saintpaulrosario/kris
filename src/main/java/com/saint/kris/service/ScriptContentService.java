@@ -29,19 +29,16 @@ public class ScriptContentService extends ContentServiceFacade<ScriptContent, Sc
     @Override
     public ScriptContent add(Text text, String payload) {
         ScriptContent content = fetchByText(text)
-                .orElseGet(()-> ScriptContent.builder()
+                .orElseGet(()-> repository.save(repository.save(ScriptContent.builder()
                         .ordinal(text.getOrdinal())
                         .text(text)
-                        .build());
-
-        content.getRows().addAll(text.getRows());
-        content = contentRepository.save(content);
+                        .build())));
         payloadService.add(content,payload);
         return content;
     }
 
     @Override
-    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public ScriptContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         return null;
     }
 }

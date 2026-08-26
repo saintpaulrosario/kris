@@ -5,7 +5,6 @@ import com.saint.kris.entity.Content;
 import com.saint.kris.entity.DefinitionPayload;
 import com.saint.kris.entity.Dialect;
 import com.saint.kris.repository.DefinitionPayloadRepository;
-import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.PayloadServiceFacade;
 import org.springframework.stereotype.Service;
@@ -43,7 +42,7 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
             payload = repository.save(payload);
         }
 
-        traitService.update(payload,dialectEntity);
+        traitService.add(payload,dialectEntity);
         return payload;
     }
 }

@@ -22,19 +22,17 @@ public class DialectContentService extends ContentServiceFacade<DialectContent, 
     @Override
     public DialectContent add(Text text, String payload) {
         DialectContent content = fetchByText(text)
-                .orElse(DialectContent.builder()
+                .orElseGet(()-> repository.save(DialectContent.builder()
                         .ordinal(text.getOrdinal())
                         .text(text)
-                        .build());
+                        .build()));
 
-        content.getRows().addAll(text.getRows());
-        content = repository.save(content);
         payloadService.add(content,payload);
         return content;
     }
 
     @Override
-    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public DialectContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         return null;
     }
 }

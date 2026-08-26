@@ -27,7 +27,7 @@ public class LanguageTraitService extends TraitServiceFacade<LanguageTrait, Lang
     }
 
     @Override
-    public LanguageTrait update(Payload payload, Dialect dialect) {
+    public LanguageTrait add(Payload payload, Dialect dialect) {
         return null;
     }
 

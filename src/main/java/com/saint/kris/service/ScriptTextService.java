@@ -31,6 +31,7 @@ public class ScriptTextService extends TextServiceFacade<ScriptText, ScriptTextD
                 .script(scriptEntity)
                 .build());
 
+        text.getRows().clear();
         text.getRows().addAll(word.getRows());
         text = repository.save(text);
         contentService.add(text,payload);

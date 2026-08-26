@@ -26,7 +26,7 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
     }
 
     @Override
-    public ExampleTrait update(Payload payload, Dialect dialect) {
+    public ExampleTrait add(Payload payload, Dialect dialect) {
         ExampleTrait trait =  fetchEntityByPayload(payload).orElseThrow();
         if(!dialect.equals(trait.getDialect())){
             trait.setDialect(dialect);

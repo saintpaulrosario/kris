@@ -2,13 +2,12 @@ package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Translation;
-import com.saint.kris.entity.Word;
+import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.TranslationService;
 import com.saint.kris.service.TranslationTextService;
+import com.saint.kris.service.facade.ContentServiceFacade;
 import com.saint.kris.service.facade.TextServiceFacade;
 import com.saint.kris.service.facade.WordServiceFacade;
 import com.saint.kris.web.request.DocumentRequest;
@@ -27,17 +26,19 @@ public class WordControllerFacade<
         WD extends  WordDao,
         T extends Text,
         TD extends TextDao,
-        C extends ContentDao,
+        C extends Content,
+        CD extends ContentDao,
         P extends PayloadDao
         ,S extends TraitDao> {
     private final WordServiceFacade<W,WD> wordService;
     private final TextServiceFacade<T, TD> textService;
-
+    private final ContentServiceFacade<C,CD> contentService;
 
     public WordControllerFacade(WordServiceFacade<W, WD> wordService,
-                                TextServiceFacade<T, TD> textService) {
+                                TextServiceFacade<T, TD> textService, ContentServiceFacade<C, CD> contentService) {
         this.wordService = wordService;
         this.textService = textService;
+        this.contentService = contentService;
     }
 
 
@@ -63,6 +64,19 @@ public class WordControllerFacade<
             WordMetadata word = model.getWord();
             W entity =  wordService.add(word.getRow(), word.getOrdinal(), word.getScript(), word.getText());
             results.add(entity);
+        }
+        return results;
+    }
+
+    public Collection<C> addContents(Collection<WordModel> models) {
+        Collection<C> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata reference = model.getReference();
+            WordMetadata word = model.getWord();
+            C content =  contentService.update(word.getOrdinal(),
+                    word.getText(),
+                    word.getScript(), reference.getLanguage(),reference.getDialect());
+            results.add(content);
         }
         return results;
     }
