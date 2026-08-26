@@ -31,10 +31,13 @@ public class TranslationContentService extends ContentServiceFacade<TranslationC
     public TranslationContent add(Text text, String payload) {
 
         TranslationContent content = fetchByText(text)
-                .orElseGet(()-> repository.save(TranslationContent.builder()
+                .orElse(TranslationContent.builder()
                                 .ordinal(text.getOrdinal())
                                 .text(text)
-                        .build()));
+                        .build());
+
+        content.getRows().addAll(text.getRows());
+        content = repository.save(content);
         translationPayloadService.add(content,payload);
         return content;
     }
