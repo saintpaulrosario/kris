@@ -9,12 +9,12 @@ import lombok.RequiredArgsConstructor;
 @NoArgsConstructor
 public class MediumDto extends IdentifierDto {
 
-    @JsonProperty(index = 1)
+   // @JsonProperty(index = 1)
     private String content;
 
-    @JsonProperty(index = 2)
+   // @JsonProperty(index = 2)
     private long size;
 
-    @JsonProperty(index = 3)
+   // @JsonProperty(index = 3)
     private String encoding;
 }

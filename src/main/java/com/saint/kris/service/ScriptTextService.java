@@ -25,12 +25,14 @@ public class ScriptTextService extends TextServiceFacade<ScriptText, ScriptTextD
     public ScriptText add(Word word, Integer script, String payload) {
         Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
 
-        ScriptText text = fetchByWordAndScript(word,scriptEntity).orElseGet(()-> repository.save(ScriptText.builder()
+        ScriptText text = fetchByWordAndScript(word,scriptEntity).orElse(ScriptText.builder()
                 .ordinal(word.getOrdinal())
                 .word(word)
                 .script(scriptEntity)
-                .build()));
+                .build());
 
+        text.getRows().addAll(word.getRows());
+        text = repository.save(text);
         contentService.add(text,payload);
         return text;
     }

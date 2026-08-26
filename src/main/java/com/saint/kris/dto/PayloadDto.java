@@ -12,15 +12,15 @@ import java.util.Collection;
 @NoArgsConstructor
 public class PayloadDto extends IdentifierDto {
 
-    @JsonProperty(index = 1)
+    //@JsonProperty(index = 5)
     private String value;
 
-    @JsonProperty(index = 2)
+   // @JsonProperty(index = 6)
     private IdentifierDto content;
 
-    @JsonProperty(index = 3)
+    //@JsonProperty(index = 7)
     private Collection<IdentifierDto> dialects;
 
-    @JsonProperty(index = 4)
+   // @JsonProperty(index = 8)
     private Collection<IdentifierDto> traits;
 }

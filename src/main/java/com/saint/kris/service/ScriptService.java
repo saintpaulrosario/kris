@@ -5,6 +5,10 @@ import com.saint.kris.entity.Script;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.ScriptRepository;
 import com.saint.kris.service.facade.WordServiceFacade;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,13 +34,25 @@ public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
                             .ordinal(ordinal)
                     .build());
 
-            entity.getRow().add(row);
+            entity.getRows().add(row);
             entity = repository.save(entity);
             textService.add(entity,script,payload);
             return entity;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Page<ScriptDao> fetchAll(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by("createdDate").descending()
+        );
+
+        Page<ScriptDao> result = repository.findAllProjectedBy(pageable);
+
+        return result;
     }
 
     @Override

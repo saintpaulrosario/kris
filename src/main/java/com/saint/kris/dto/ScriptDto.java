@@ -10,9 +10,9 @@ import java.util.Collection;
 @RequiredArgsConstructor
 public class ScriptDto extends WordDto{
 
-    @JsonProperty(index = 2)
+    //@JsonProperty(index = 6)
     private Collection<IdentifierDto> languages;
 
-    @JsonProperty(index = 1)
+   // @JsonProperty(index = 7)
     private Collection<IdentifierDto> texts;
 }
