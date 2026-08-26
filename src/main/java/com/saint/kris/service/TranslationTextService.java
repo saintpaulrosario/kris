@@ -32,12 +32,14 @@ public class TranslationTextService extends TextServiceFacade<TranslationText, T
     public TranslationText add(Word word, Integer script,String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
-        TranslationText text = fetchByWordAndScript(word,scriptEntity).orElseGet(()-> repository.save(TranslationText.builder()
+        TranslationText text = fetchByWordAndScript(word,scriptEntity).orElse(TranslationText.builder()
                 .ordinal(word.getOrdinal())
                         .word(word)
                         .script(scriptEntity)
-                .build()));
+                .build());
 
+        text.getRows().addAll(word.getRows());
+        text = repository.save(text);
         contentService.add(text,payload);
         return text;
     }
