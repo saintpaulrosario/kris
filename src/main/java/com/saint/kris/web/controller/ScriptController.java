@@ -98,7 +98,8 @@ public class ScriptController extends ScriptApi {
 
     @GetMapping
     @Override
-    public ResponseEntity<ApiResult<PagedModel<ScriptDto>>> fetchAll(@RequestParam(defaultValue = "0") Integer page,
+    public ResponseEntity<ApiResult<PagedModel<ScriptDto>>>
+    fetchAll(@RequestParam(defaultValue = "0") Integer page,
                                                                      @RequestParam(defaultValue = "10") Integer size,
                                                                      @RequestHeader(required = false,name = "scripts") Set<String> scripts,
                                                                      @RequestHeader(required = false,name = "identifiers") Set<String> identifiers
