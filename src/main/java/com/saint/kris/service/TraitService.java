@@ -25,7 +25,7 @@ public class TraitService extends TraitServiceFacade<Trait, TraitDao> {
     }
 
     @Override
-    public Trait update(Payload payload, Dialect dialect) {
+    public Trait add(Payload payload, Dialect dialect) {
         return null;
     }
 

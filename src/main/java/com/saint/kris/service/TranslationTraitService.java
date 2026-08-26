@@ -34,7 +34,7 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
     }
 
     @Override
-    public TranslationTrait update(Payload payload, Dialect dialect) {
+    public TranslationTrait add(Payload payload, Dialect dialect) {
         TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
         if (!dialect.equals(trait.getDialect())){
             trait.setDialect(dialect);

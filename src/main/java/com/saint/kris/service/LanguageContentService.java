@@ -23,19 +23,17 @@ public class LanguageContentService extends ContentServiceFacade<LanguageContent
     @Override
     public LanguageContent add(Text text, String payload) {
         LanguageContent content = fetchByText(text)
-                .orElse(LanguageContent.builder()
+                .orElseGet(()-> repository.save(LanguageContent.builder()
                         .ordinal(text.getOrdinal())
                         .text(text)
-                        .build());
+                        .build()));
 
-        content.getRows().addAll(text.getRows());
-        content = repository.save(content);
         payloadService.add(content,payload);
         return content;
     }
 
     @Override
-    public Content update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public LanguageContent update(Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
         return null;
     }
 }

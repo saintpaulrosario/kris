@@ -40,7 +40,8 @@ public class TranslationController extends TranslationApi {
     private final MediumServiceFacade<Image, ImageDao> imageService;
     private final ModelMapper modelMapper;
 
-    private WordControllerFacade<Translation, TranslationDao, TranslationText, TranslationTextDao, ContentDao, PayloadDao, TraitDao> facade;
+    private WordControllerFacade<Translation, TranslationDao, TranslationText, TranslationTextDao,
+            TranslationContent, TranslationContentDao, TranslationPayloadDao, TranslationTraitDao> facade;
 
     public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, TranslationTraitService traitService, MediumServiceFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
@@ -51,7 +52,7 @@ public class TranslationController extends TranslationApi {
         this.traitService = traitService;
         this.imageService = imageService;
         this.modelMapper = modelMapper;
-        this.facade = new WordControllerFacade<>(translationService,textService);
+        this.facade = new WordControllerFacade<>(translationService,textService,contentService);
     }
 
 
@@ -174,15 +175,7 @@ public class TranslationController extends TranslationApi {
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
-        Collection<TranslationContent> results = new ArrayList<>();
-        for(WordModel model: models){
-            WordMetadata reference = model.getReference();
-            WordMetadata word = model.getWord();
-            TranslationContent content =  contentService.update(word.getOrdinal(),
-                    word.getText(),
-                    word.getScript(), reference.getLanguage(),reference.getDialect());
-            results.add(content);
-        }
+        Collection<TranslationContent> results = facade.addContents(models);
 
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,

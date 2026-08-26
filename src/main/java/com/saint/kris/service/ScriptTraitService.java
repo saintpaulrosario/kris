@@ -27,7 +27,7 @@ public class ScriptTraitService extends TraitServiceFacade<ScriptTrait, ScriptTr
     }
 
     @Override
-    public ScriptTrait update(Payload payload, Dialect dialect) {
+    public ScriptTrait add(Payload payload, Dialect dialect) {
         return null;
     }
 

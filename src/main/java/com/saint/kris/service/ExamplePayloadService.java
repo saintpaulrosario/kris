@@ -3,7 +3,6 @@ package com.saint.kris.service;
 import com.saint.kris.dao.ExamplePayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.ExamplePayloadRepository;
-import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.PayloadServiceFacade;
 import lombok.extern.slf4j.Slf4j;
@@ -47,7 +46,7 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
             payload = repository.save(payload);
         }
 
-        traitService.update(payload,dialectEntity);
+        traitService.add(payload,dialectEntity);
         return payload;
     }
 }

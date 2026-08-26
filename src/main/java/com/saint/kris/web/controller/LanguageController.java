@@ -5,10 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.Language;
-import com.saint.kris.entity.LanguageText;
-import com.saint.kris.entity.Script;
-import com.saint.kris.entity.ScriptText;
+import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.repository.LanguageTraitRepository;
@@ -39,7 +36,7 @@ public class LanguageController extends LanguageApi {
     private final LanguageTraitRepository traitRepository;
     private final ModelMapper modelMapper;
 
-    private WordControllerFacade<Language, LanguageDao, LanguageText, LanguageTextDao, ScriptContentDao, ScriptPayloadDao, ScriptTraitDao> facade;
+    private WordControllerFacade<Language, LanguageDao, LanguageText, LanguageTextDao, LanguageContent,LanguageContentDao, LanguagePayloadDao, ScriptTraitDao> facade;
     public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, LanguageTextService textService, LanguageContentService contentService, LanguagePayloadService payloadService, LanguageTraitRepository traitRepository, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
@@ -49,7 +46,7 @@ public class LanguageController extends LanguageApi {
         this.traitRepository = traitRepository;
         this.modelMapper = modelMapper;
 
-        this.facade = new WordControllerFacade<>(service,textService);
+        this.facade = new WordControllerFacade<>(service,textService,contentService);
     }
 
 

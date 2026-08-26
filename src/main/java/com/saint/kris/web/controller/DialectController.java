@@ -5,10 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.DialectText;
-import com.saint.kris.entity.Script;
-import com.saint.kris.entity.ScriptText;
+import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
@@ -39,7 +36,7 @@ public class DialectController extends DialectApi {
     private final ModelMapper modelMapper;
 
 
-    private final WordControllerFacade<Dialect, DialectDao, DialectText, DialectTextDao, ScriptContentDao, ScriptPayloadDao, ScriptTraitDao> facade;
+    private final WordControllerFacade<Dialect, DialectDao, DialectText, DialectTextDao, DialectContent, DialectContentDao, ScriptPayloadDao, ScriptTraitDao> facade;
 
     public DialectController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
                              DialectService service, DialectTextService textService1,
@@ -53,7 +50,7 @@ public class DialectController extends DialectApi {
         this.payloadService = payloadService1;
         this.objectMapper = objectMapper1;
         this.modelMapper = modelMapper;
-        this.facade = new WordControllerFacade<>(service,textService);
+        this.facade = new WordControllerFacade<>(service,textService,contentService);
     }
 
 
