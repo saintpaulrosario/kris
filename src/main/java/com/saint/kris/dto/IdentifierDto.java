@@ -18,10 +18,6 @@ public class IdentifierDto extends AuditDto {
     //@JsonProperty(index = 0)
     private UUID sku;
 
-
-    //@JsonProperty(index = 1)
-    private Collection<Integer> rows;
-
    // @JsonProperty(index = 2)
     private Integer ordinal;
 

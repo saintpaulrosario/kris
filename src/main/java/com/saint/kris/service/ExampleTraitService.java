@@ -17,7 +17,7 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
 
 
     @Override
-    public ExampleTrait add(Integer row,Payload payload, Dialect dialect) {
+    public ExampleTrait add(Integer row,Payload payload, Language language, Dialect dialect) {
         ExampleTrait trait =  fetchEntityByPayload(payload)
                 .orElseThrow();
         if(!dialect.equals(trait.getDialect())){

@@ -46,7 +46,7 @@ public class DefinitionContentService extends ContentServiceFacade<DefinitionCon
             content = repository.save(content);
         }
 
-        payloadService.update(row,content,text,dialect);
+        payloadService.update(row,content,text,languageEntity, dialect);
         return content;
     }
 }

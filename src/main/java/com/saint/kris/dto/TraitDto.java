@@ -22,6 +22,8 @@ public class TraitDto extends  IdentifierDto {
    // @JsonProperty(index = 7)
     private IdentifierDto dialect;
 
+    private IdentifierDto language;
+
    // @JsonProperty(index = 8)
     private Collection<IdentifierDto> audios;
 

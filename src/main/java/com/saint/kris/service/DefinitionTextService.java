@@ -26,11 +26,14 @@ public class DefinitionTextService extends TextServiceFacade<DefinitionText, Def
     public DefinitionText add(Word definition, Integer script, String payload) {
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
         DefinitionText text = fetchByWordAndScript(definition,scriptEntity)
-                .orElseGet(()-> repository.save(DefinitionText.builder()
+                .orElse(DefinitionText.builder()
                                 .ordinal(definition.getOrdinal())
                                 .word(definition)
                                 .script(scriptEntity)
-                        .build()));
+                        .build());
+
+        text.getRows().addAll(definition.getRows());
+        text = repository.save(text);
         contentService.add(text,payload);
         return text;
     }

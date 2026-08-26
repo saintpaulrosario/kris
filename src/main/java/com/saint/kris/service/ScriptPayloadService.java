@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptPayloadDao;
 import com.saint.kris.entity.Content;
+import com.saint.kris.entity.Language;
 import com.saint.kris.entity.ScriptPayload;
 import com.saint.kris.repository.ScriptPayloadRepository;
 import com.saint.kris.service.base.BaseService;
@@ -33,7 +34,7 @@ public class ScriptPayloadService extends PayloadServiceFacade<ScriptPayload, Sc
     }
 
     @Override
-    public ScriptPayload update(Integer row, Content content, String text, Integer dialect) {
+    public ScriptPayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         return null;
     }
 }

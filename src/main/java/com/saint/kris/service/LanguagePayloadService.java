@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.LanguagePayloadDao;
 import com.saint.kris.entity.Content;
+import com.saint.kris.entity.Language;
 import com.saint.kris.entity.LanguagePayload;
 import com.saint.kris.repository.LanguagePayloadRepository;
 import com.saint.kris.service.base.BaseService;
@@ -31,7 +32,7 @@ public class LanguagePayloadService extends PayloadServiceFacade<LanguagePayload
     }
 
     @Override
-    public LanguagePayload update(Integer row, Content content, String text, Integer dialect) {
+    public LanguagePayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         return null;
     }
 }

@@ -40,7 +40,7 @@ public class TranslationController extends TranslationApi {
     private final MediumServiceFacade<Image, ImageDao> imageService;
     private final ModelMapper modelMapper;
 
-    private WordControllerFacade<Translation, TranslationDao, TranslationText, TranslationTextDao,
+    private final WordControllerFacade<Translation, TranslationDao, TranslationText, TranslationTextDao,
             TranslationContent, TranslationContentDao, TranslationPayloadDao, TranslationTraitDao> facade;
 
     public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, TranslationTraitService traitService, MediumServiceFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
