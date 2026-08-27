@@ -26,12 +26,14 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
 
     @Override
     public ExamplePayload add(Content content, String value) {
+        String checkSum = getChecksum(value);
         ExamplePayload payload = fetchByContentAndValue(content,value)
                 .orElseGet(()-> repository.save(ExamplePayload
                 .builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
                 .value(value)
+                                .checkSum(checkSum)
                 .build()));
 
         return payload;

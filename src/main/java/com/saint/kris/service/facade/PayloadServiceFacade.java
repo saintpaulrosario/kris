@@ -13,8 +13,11 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
+import org.springframework.util.DigestUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +27,14 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
     private final AudioService audioService;
     private final DialectService dialectService;
     private final BaseService services;
+
+    public String getChecksum(String value){
+        value = value.trim().toUpperCase(Locale.ROOT);
+        String checkSum =  DigestUtils.md5DigestAsHex(value.getBytes(StandardCharsets.UTF_8));
+        return  checkSum;
+    }
+
+
 
 
     public  abstract E add(Content content,String value);
@@ -141,7 +152,9 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
     }
 
     public Optional<E> fetchByContentAndValue(Content content, String value) {
-        return repository.findByValueAndContent(value,content);
+        value = value.trim().toUpperCase(Locale.ROOT);
+        String checkSum =  DigestUtils.md5DigestAsHex(value.getBytes(StandardCharsets.UTF_8));
+        return repository.findByCheckSumAndContent(checkSum,content);
     }
 
 

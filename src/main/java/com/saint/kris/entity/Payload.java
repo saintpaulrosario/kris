@@ -16,7 +16,7 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "Payload", uniqueConstraints = {
-        @UniqueConstraint(name = "uc_payload_content_id_value", columnNames = {"content_id", "value"})
+        @UniqueConstraint(name = "uc_payload_content_id_value", columnNames = {"content_id", "checksum"})
 })
 @SuperBuilder
 @NoArgsConstructor
@@ -24,6 +24,9 @@ import java.util.Set;
 public abstract class Payload extends Identifier {
     @Column(name = "value", nullable = false)
     private String value;
+
+    @Column(name = "checkSum", nullable = false)
+    private String checkSum;
 
     @ManyToOne(cascade = CascadeType.ALL, optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "content_id", nullable = false)

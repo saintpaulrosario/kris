@@ -21,10 +21,12 @@ public class LanguagePayloadService extends PayloadServiceFacade<LanguagePayload
 
     @Override
     public LanguagePayload add(Content content, String value) {
+        String checkSum = getChecksum(value);
         LanguagePayload payload = fetchByContentAndValue(content,value).orElseGet(()-> repository.save(LanguagePayload
                 .builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
+                        .checkSum(checkSum)
                 .value(value)
                 .build()));
 

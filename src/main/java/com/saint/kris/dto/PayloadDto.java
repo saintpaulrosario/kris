@@ -15,6 +15,8 @@ public class PayloadDto extends IdentifierDto {
     //@JsonProperty(index = 5)
     private String value;
 
+    private String checkSum;
+
    // @JsonProperty(index = 6)
     private IdentifierDto content;
 
