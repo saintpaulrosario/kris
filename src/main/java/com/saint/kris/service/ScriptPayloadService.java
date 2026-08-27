@@ -23,10 +23,12 @@ public class ScriptPayloadService extends PayloadServiceFacade<ScriptPayload, Sc
 
     @Override
     public ScriptPayload add(Content content, String value) {
+        String checkSum = getChecksum(value);
         ScriptPayload payload = fetchByContentAndValue(content,value).orElseGet(()->repository.save(ScriptPayload
                 .builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
+                        .checkSum(checkSum)
                 .value(value)
                 .build()));
 

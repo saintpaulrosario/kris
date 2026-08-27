@@ -22,10 +22,12 @@ public class DialectPayloadService extends PayloadServiceFacade<DialectPayload, 
 
     @Override
     public DialectPayload add(Content content, String value) {
+        String checkSum = getChecksum(value);
         DialectPayload payload = fetchByContentAndValue(content,value)
                 .orElseGet(()-> repository.save(DialectPayload
                 .builder()
                 .ordinal(content.getOrdinal())
+                                .checkSum(checkSum)
                 .content(content)
                 .value(value)
                 .build()));

@@ -34,4 +34,8 @@ public interface PayloadRepositoryFacade<E extends Payload,D extends PayloadDao>
     Optional<E> findByValueAndContent(String value, Content content);
 
     Optional<E> findByOrdinalAndDialectsIn(Integer ordinal, List<Dialect> list);
+
+    boolean existsByCheckSum(String checkSum);
+
+    Optional<E> findByCheckSumAndContent(String checkSum, Content content);
 }

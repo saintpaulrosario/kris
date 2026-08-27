@@ -25,10 +25,12 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
 
     @Override
     public DefinitionPayload add(Content content, String value) {
+        String checkSum = getChecksum(value);
         DefinitionPayload payload = fetchByContentAndValue(content,value).orElseGet(()-> repository.save(DefinitionPayload.builder()
                 .ordinal(content.getOrdinal())
                 .content(content)
                 .value(value)
+                        .checkSum(checkSum)
                 .build()));
 
         return payload;

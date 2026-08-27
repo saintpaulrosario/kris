@@ -27,10 +27,11 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
 
     @Override
     public TranslationPayload add(Content content, String value) {
-
+        String checkSum = getChecksum(value);
         TranslationPayload payload = fetchByContentAndValue(content,value).orElse(TranslationPayload
                 .builder()
                         .ordinal(content.getOrdinal())
+                        .checkSum(checkSum)
                         .content(content)
                         .value(value)
                 .build());
