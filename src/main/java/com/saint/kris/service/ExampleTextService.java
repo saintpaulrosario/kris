@@ -25,12 +25,13 @@ public class ExampleTextService extends TextServiceFacade<ExampleText, ExampleTe
         Script scriptEntity = scriptService.fetchEntity(script).orElseThrow();
 
         ExampleText text = fetchByWordAndScript(word,scriptEntity)
-                .orElseGet(()-> repository.save(ExampleText.builder()
+                .orElse(ExampleText.builder()
                 .ordinal(word.getOrdinal())
                 .word(word)
                 .script(scriptEntity)
-                .build()));
-
+                .build());
+        text.getRows().addAll(word.getRows());
+        text = repository.save(text);
         contentService.add(text,payload);
         return text;
     }
