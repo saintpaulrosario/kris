@@ -49,4 +49,9 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
         traitService.add(row,payload, language, dialectEntity);
         return payload;
     }
+
+    @Override
+    public DefinitionPayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
+    }
 }

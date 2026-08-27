@@ -87,6 +87,18 @@ public class WordControllerFacade<
     }
 
     public Collection<P> addType(Collection<WordModel> models) {
-        return null;
+        Collection<P> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata reference = model.getReference();
+            WordMetadata word = model.getWord();
+            P payload =  payloadService.addType(
+                    reference.getRow(),
+                    word.getOrdinal(),
+                    word.getText(),
+                    word.getScript(),
+                    reference.getLanguage(),reference.getDialect());
+            results.add(payload);
+        }
+        return results;
     }
 }

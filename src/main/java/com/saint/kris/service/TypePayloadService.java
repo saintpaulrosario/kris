@@ -48,4 +48,9 @@ public class TypePayloadService extends PayloadServiceFacade<TypePayload, TypePa
         traitService.add(row,payload, language,dialectEntity);
         return payload;
     }
+
+    @Override
+    public TypePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
+    }
 }

@@ -87,5 +87,4 @@ public  abstract class ContentServiceFacade<E extends  Content, D extends Conten
     public abstract E add(Text text, String payload);
 
     public abstract E update( Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect);
-
 }

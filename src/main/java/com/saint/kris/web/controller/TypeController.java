@@ -150,7 +150,7 @@ public class TypeController  extends WordApi<TypeDto, TypeTextDto, TypeContentDt
 
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(@RequestBody DocumentRequest request) {
-        return null;
+        throw  new RuntimeException("operation unsupported");
     }
 
     @Override
