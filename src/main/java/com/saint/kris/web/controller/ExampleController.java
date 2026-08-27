@@ -310,6 +310,11 @@ public class ExampleController extends ExampleApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<ExamplePayloadDto>> fetchPayloadByRow(Integer row) {
         return null;
     }

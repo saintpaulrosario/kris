@@ -225,6 +225,11 @@ public class LanguageController extends LanguageApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<LanguagePayloadDto>> fetchPayloadByRow(Integer row) {
         return null;
     }

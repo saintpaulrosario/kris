@@ -223,6 +223,11 @@ public class ScriptController extends ScriptApi {
     }
 
     @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<ScriptPayloadDto>> fetchPayloadByRow(Integer row) {
         return null;
     }
