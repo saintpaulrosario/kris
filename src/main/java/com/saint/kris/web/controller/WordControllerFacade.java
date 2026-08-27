@@ -85,4 +85,8 @@ public class WordControllerFacade<
         }
         return results;
     }
+
+    public Collection<P> addType(Collection<WordModel> models) {
+        return null;
+    }
 }

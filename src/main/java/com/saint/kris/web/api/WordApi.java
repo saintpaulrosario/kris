@@ -91,6 +91,9 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
 
     public abstract ResponseEntity<ApiResult<P>> fetchPayload(UUID sku);
 
+
+    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(DocumentRequest request);
+
     public abstract ResponseEntity<ApiResult<P>> fetchPayloadByRow(Integer row);
 
     public abstract ResponseEntity<ApiResult<Collection<P>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts,

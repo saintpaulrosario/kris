@@ -245,6 +245,29 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.ok(apiResult);
     }
 
+    @PostMapping("payload/type")
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getReferenceModels(request);
+        Collection<TranslationPayload> results = facade.addType(models);
+
+        Collection<IdentifierDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        responses.forEach(dto ->{
+            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
+        });
+
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
     @Override
     public ResponseEntity<ApiResult<TranslationPayloadDto>> fetchPayloadByRow(Integer row) {
         return null;

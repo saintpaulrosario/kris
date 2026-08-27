@@ -300,6 +300,11 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     }
 
     @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
     public ResponseEntity<ApiResult<PayloadDto>> fetchPayloadByRow(Integer row) {
         return null;
     }
