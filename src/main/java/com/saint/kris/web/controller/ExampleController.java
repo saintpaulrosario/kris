@@ -37,7 +37,9 @@ public class ExampleController extends ExampleApi {
     private final ExampleTraitService traitService;
 
     private final WordControllerFacade<Example, ExampleDao, ExampleText, ExampleTextDao,
-            ExampleContent, ExampleContentDao, ExampleTrait, ExampleTraitDao> facade;
+            ExampleContent, ExampleContentDao,
+            ExamplePayload, ExamplePayloadDao,
+            ExampleTrait, ExampleTraitDao> facade;
 
 
     public ExampleController(NumericalConverter numericalConverter,
@@ -53,7 +55,7 @@ public class ExampleController extends ExampleApi {
         this.textService = textService;
         this.payloadService = payloadService;
         this.traitService = traitService;
-        this.facade = new WordControllerFacade<>(service,textService,contentService,traitService);
+        this.facade = new WordControllerFacade<>(service,textService,contentService, payloadService, traitService);
     }
 
 

@@ -7,10 +7,7 @@ import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.TranslationService;
 import com.saint.kris.service.TranslationTextService;
-import com.saint.kris.service.facade.ContentServiceFacade;
-import com.saint.kris.service.facade.TextServiceFacade;
-import com.saint.kris.service.facade.TraitServiceFacade;
-import com.saint.kris.service.facade.WordServiceFacade;
+import com.saint.kris.service.facade.*;
 import com.saint.kris.web.request.DocumentRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
@@ -29,17 +26,21 @@ public class WordControllerFacade<
         TD extends TextDao,
         C extends Content,
         CD extends ContentDao,
+        P extends Payload,
+        PD extends  PayloadDao,
         S extends Trait,SD extends TraitDao> {
     private final WordServiceFacade<W,WD> wordService;
     private final TextServiceFacade<T, TD> textService;
     private final ContentServiceFacade<C,CD> contentService;
+    private final PayloadServiceFacade<P,PD> payloadService;
     private final TraitServiceFacade<S,SD> traitService;
 
     public WordControllerFacade(WordServiceFacade<W, WD> wordService,
-                                TextServiceFacade<T, TD> textService, ContentServiceFacade<C, CD> contentService, TraitServiceFacade<S, SD> traitService) {
+                                TextServiceFacade<T, TD> textService, ContentServiceFacade<C, CD> contentService, PayloadServiceFacade<P, PD> payloadService, TraitServiceFacade<S, SD> traitService) {
         this.wordService = wordService;
         this.textService = textService;
         this.contentService = contentService;
+        this.payloadService = payloadService;
         this.traitService = traitService;
     }
 
