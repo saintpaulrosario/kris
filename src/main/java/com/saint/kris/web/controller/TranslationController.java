@@ -41,7 +41,7 @@ public class TranslationController extends TranslationApi {
     private final ModelMapper modelMapper;
 
     private final WordControllerFacade<Translation, TranslationDao, TranslationText, TranslationTextDao,
-            TranslationContent, TranslationContentDao, TranslationPayloadDao, TranslationTraitDao> facade;
+            TranslationContent, TranslationContentDao, TranslationTrait, TranslationTraitDao> facade;
 
     public TranslationController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TranslationService translationService, TranslationPayloadService payloadService, TranslationTextService textService, TranslationContentService contentService, TranslationTraitService traitService, MediumServiceFacade<Image, ImageDao> imageService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
@@ -52,7 +52,7 @@ public class TranslationController extends TranslationApi {
         this.traitService = traitService;
         this.imageService = imageService;
         this.modelMapper = modelMapper;
-        this.facade = new WordControllerFacade<>(translationService,textService,contentService);
+        this.facade = new WordControllerFacade<>(translationService,textService,contentService,traitService);
     }
 
 

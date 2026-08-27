@@ -35,7 +35,7 @@ public class TypeController  extends WordApi<TypeDto, TypeTextDto, TypeContentDt
     private final ModelMapper modelMapper;
 
     private final WordControllerFacade<Type, TypeDao, TypeText, TypeTextDao,
-            TypeContent, TypeContentDao, TypePayloadDao, TypeTraitDao> facade;
+            TypeContent, TypeContentDao, TypeTrait, TypeTraitDao> facade;
 
 
     public TypeController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TypeService typeService, TypeTextService textService, TypeContentService contentService, ModelMapper modelMapper) {
@@ -45,7 +45,7 @@ public class TypeController  extends WordApi<TypeDto, TypeTextDto, TypeContentDt
         this.contentService = contentService;
         this.modelMapper = modelMapper;
 
-        this.facade = new WordControllerFacade<>(service,textService,contentService);
+        this.facade = new WordControllerFacade<>(service,textService,contentService,null);
     }
 
     @PostMapping

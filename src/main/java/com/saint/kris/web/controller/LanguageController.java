@@ -6,9 +6,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.repository.LanguageTraitRepository;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.LanguageApi;
 import com.saint.kris.web.request.DocumentRequest;
@@ -33,20 +31,23 @@ public class LanguageController extends LanguageApi {
     private final LanguageTextService textService;
     private final LanguageContentService contentService;
     private final LanguagePayloadService payloadService;
-    private final LanguageTraitRepository traitRepository;
+    private final LanguageTraitService traitService;
     private final ModelMapper modelMapper;
 
-    private WordControllerFacade<Language, LanguageDao, LanguageText, LanguageTextDao, LanguageContent,LanguageContentDao, LanguagePayloadDao, ScriptTraitDao> facade;
-    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper, LanguageService service, LanguageTextService textService, LanguageContentService contentService, LanguagePayloadService payloadService, LanguageTraitRepository traitRepository, ModelMapper modelMapper) {
+    private WordControllerFacade<Language, LanguageDao, LanguageText, LanguageTextDao, LanguageContent,LanguageContentDao, LanguageTrait, LanguageTraitDao> facade;
+    public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
+                              LanguageService service, LanguageTextService textService,
+                              LanguageContentService contentService,
+                              LanguagePayloadService payloadService, LanguageTraitService traitService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
         this.textService = textService;
         this.contentService = contentService;
         this.payloadService = payloadService;
-        this.traitRepository = traitRepository;
+        this.traitService = traitService;
         this.modelMapper = modelMapper;
 
-        this.facade = new WordControllerFacade<>(service,textService,contentService);
+        this.facade = new WordControllerFacade<>(service,textService,contentService,traitService);
     }
 
 
