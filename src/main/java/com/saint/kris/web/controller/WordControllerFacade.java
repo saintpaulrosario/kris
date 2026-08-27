@@ -9,6 +9,7 @@ import com.saint.kris.service.TranslationService;
 import com.saint.kris.service.TranslationTextService;
 import com.saint.kris.service.facade.ContentServiceFacade;
 import com.saint.kris.service.facade.TextServiceFacade;
+import com.saint.kris.service.facade.TraitServiceFacade;
 import com.saint.kris.service.facade.WordServiceFacade;
 import com.saint.kris.web.request.DocumentRequest;
 import org.springframework.data.domain.Page;
@@ -28,17 +29,18 @@ public class WordControllerFacade<
         TD extends TextDao,
         C extends Content,
         CD extends ContentDao,
-        P extends PayloadDao
-        ,S extends TraitDao> {
+        S extends Trait,SD extends TraitDao> {
     private final WordServiceFacade<W,WD> wordService;
     private final TextServiceFacade<T, TD> textService;
     private final ContentServiceFacade<C,CD> contentService;
+    private final TraitServiceFacade<S,SD> traitService;
 
     public WordControllerFacade(WordServiceFacade<W, WD> wordService,
-                                TextServiceFacade<T, TD> textService, ContentServiceFacade<C, CD> contentService) {
+                                TextServiceFacade<T, TD> textService, ContentServiceFacade<C, CD> contentService, TraitServiceFacade<S, SD> traitService) {
         this.wordService = wordService;
         this.textService = textService;
         this.contentService = contentService;
+        this.traitService = traitService;
     }
 
 

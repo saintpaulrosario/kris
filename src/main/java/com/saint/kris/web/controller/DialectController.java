@@ -36,7 +36,8 @@ public class DialectController extends DialectApi {
     private final ModelMapper modelMapper;
 
 
-    private final WordControllerFacade<Dialect, DialectDao, DialectText, DialectTextDao, DialectContent, DialectContentDao, ScriptPayloadDao, ScriptTraitDao> facade;
+    private final WordControllerFacade<Dialect, DialectDao, DialectText, DialectTextDao, DialectContent, DialectContentDao,
+            DialectTrait, DialectTraitDao> facade;
 
     public DialectController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
                              DialectService service, DialectTextService textService1,
@@ -50,7 +51,7 @@ public class DialectController extends DialectApi {
         this.payloadService = payloadService1;
         this.objectMapper = objectMapper1;
         this.modelMapper = modelMapper;
-        this.facade = new WordControllerFacade<>(service,textService,contentService);
+        this.facade = new WordControllerFacade<>(service,textService,contentService,null);
     }
 
 
