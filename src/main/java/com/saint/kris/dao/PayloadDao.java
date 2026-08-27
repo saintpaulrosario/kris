@@ -10,6 +10,7 @@ public interface PayloadDao extends IdentifierDao {
     String getCheckSum();
     IdentifierDao getContent();
     //IdentifierDao getRoot();
+    IdentifierDao getLanguage();
     Collection<IdentifierDao> getDialects();
     Collection<IdentifierDao> getTraits();
     Collection<Integer> getRows();

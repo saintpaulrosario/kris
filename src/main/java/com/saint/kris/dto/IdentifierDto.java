@@ -23,4 +23,6 @@ public class IdentifierDto extends AuditDto {
 
     //@JsonProperty(index = 4)
     private Set<String> urls;
+
+    private Collection<Integer> rows;
 }

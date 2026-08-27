@@ -20,6 +20,8 @@ public class PayloadDto extends IdentifierDto {
    // @JsonProperty(index = 6)
     private IdentifierDto content;
 
+    private IdentifierDto language;
+
     //@JsonProperty(index = 7)
     private Collection<IdentifierDto> dialects;
 
