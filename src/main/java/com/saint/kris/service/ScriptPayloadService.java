@@ -39,4 +39,9 @@ public class ScriptPayloadService extends PayloadServiceFacade<ScriptPayload, Sc
     public ScriptPayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         return null;
     }
+
+    @Override
+    public ScriptPayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
+    }
 }

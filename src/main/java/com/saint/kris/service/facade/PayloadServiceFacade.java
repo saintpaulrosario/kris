@@ -173,4 +173,13 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
     public Collection<D> findAllProjectedBySkuIn(Collection<UUID> skus) {
         return repository.findAllProjectedBySkuIn(skus);
     }
+
+    public abstract  E addType(
+            Integer row,
+            Integer ordinal,
+            String text,
+            Integer script,
+            Integer language,
+            Integer dialect
+    );
 }

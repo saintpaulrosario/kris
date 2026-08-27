@@ -62,6 +62,11 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
         return payload;
     }
 
+    @Override
+    public TranslationPayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+        return null;
+    }
+
 
 //    @Override
 //    public TranslationPayload addSound(Integer ordinal, Integer dialect, Integer sound) {
