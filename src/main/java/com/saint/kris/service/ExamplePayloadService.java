@@ -33,7 +33,7 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
                 .ordinal(content.getOrdinal())
                 .content(content)
                 .value(value)
-                                .checkSum(checkSum)
+                        .checkSum(checkSum)
                 .build()));
 
         return payload;
@@ -49,7 +49,7 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
             payload = repository.save(payload);
         }
 
-        traitService.add(row,payload, null,dialectEntity);
+        traitService.add(row,payload, language,dialectEntity);
         return payload;
     }
 }

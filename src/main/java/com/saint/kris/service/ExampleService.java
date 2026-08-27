@@ -23,9 +23,11 @@ public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
 
     @Override
     public Example add(Integer row, Integer ordinal, Integer script, String payload) {
-        Example example = fetchEntity(ordinal).orElseGet(()-> repository.save(Example.builder()
+        Example example = fetchEntity(ordinal).orElse(Example.builder()
                         .ordinal(ordinal)
-                .build()));
+                .build());
+        example.getRows().add(row);
+        example = repository.save(example);
         textService.add(example,script,payload);
         return example;
     }
