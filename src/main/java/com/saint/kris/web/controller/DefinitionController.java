@@ -39,21 +39,22 @@ public class DefinitionController extends DefinitionApi {
     private final WordControllerFacade<Definition, DefinitionDao,
             DefinitionText, DefinitionTextDao,
             DefinitionContent, DefinitionContentDao,
-            TranslationTrait, TranslationTraitDao> facade;
+            DefinitionPayload,DefinitionPayloadDao,
+            DefinitionTrait, DefinitionTraitDao> facade;
 
     public DefinitionController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
-                                DefinitionService service, DefinitionTextService textService1,
+                                DefinitionService service, DefinitionTextService textService,
                                 DefinitionContentService contentService,
-                                DefinitionPayloadService payloadService1, DefinitionTraitService traitService,
+                                DefinitionPayloadService payloadService, DefinitionTraitService traitService,
                                 ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = service;
-        this.textService = textService1;
+        this.textService = textService;
         this.contentService = contentService;
-        this.payloadService = payloadService1;
+        this.payloadService = payloadService;
         this.traitService = traitService;
         this.modelMapper = modelMapper;
-        this.facade = new WordControllerFacade<>(null,null,null,null);
+        this.facade = new WordControllerFacade<>(service,textService,contentService,payloadService,traitService);
     }
 
     @PostMapping

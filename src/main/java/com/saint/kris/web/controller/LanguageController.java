@@ -34,7 +34,10 @@ public class LanguageController extends LanguageApi {
     private final LanguageTraitService traitService;
     private final ModelMapper modelMapper;
 
-    private WordControllerFacade<Language, LanguageDao, LanguageText, LanguageTextDao, LanguageContent,LanguageContentDao, LanguageTrait, LanguageTraitDao> facade;
+    private WordControllerFacade<Language, LanguageDao, LanguageText, LanguageTextDao,
+            LanguageContent,LanguageContentDao,
+            LanguagePayload,LanguagePayloadDao,
+            LanguageTrait, LanguageTraitDao> facade;
     public LanguageController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
                               LanguageService service, LanguageTextService textService,
                               LanguageContentService contentService,
@@ -47,7 +50,7 @@ public class LanguageController extends LanguageApi {
         this.traitService = traitService;
         this.modelMapper = modelMapper;
 
-        this.facade = new WordControllerFacade<>(service,textService,contentService,traitService);
+        this.facade = new WordControllerFacade<>(service,textService,contentService, payloadService, traitService);
     }
 
 

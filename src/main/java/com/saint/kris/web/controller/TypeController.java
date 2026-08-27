@@ -8,6 +8,7 @@ import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.TypeContentService;
+import com.saint.kris.service.TypePayloadService;
 import com.saint.kris.service.TypeService;
 import com.saint.kris.service.TypeTextService;
 import com.saint.kris.web.api.WordApi;
@@ -31,21 +32,23 @@ public class TypeController  extends WordApi<TypeDto, TypeTextDto, TypeContentDt
     private  final TypeService service;
     private final TypeTextService textService;
     private final TypeContentService contentService;
+    private final TypePayloadService payloadService;
 
     private final ModelMapper modelMapper;
 
     private final WordControllerFacade<Type, TypeDao, TypeText, TypeTextDao,
-            TypeContent, TypeContentDao, TypeTrait, TypeTraitDao> facade;
+            TypeContent, TypeContentDao, TypePayload,TypePayloadDao,  TypeTrait, TypeTraitDao> facade;
 
 
-    public TypeController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TypeService typeService, TypeTextService textService, TypeContentService contentService, ModelMapper modelMapper) {
+    public TypeController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TypeService typeService, TypeTextService textService, TypeContentService contentService, TypePayloadService payloadService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
         this.service = typeService;
         this.textService = textService;
         this.contentService = contentService;
+        this.payloadService = payloadService;
         this.modelMapper = modelMapper;
 
-        this.facade = new WordControllerFacade<>(service,textService,contentService,null);
+        this.facade = new WordControllerFacade<>(service,textService,contentService,payloadService,null);
     }
 
     @PostMapping

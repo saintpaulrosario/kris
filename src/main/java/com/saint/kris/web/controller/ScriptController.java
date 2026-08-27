@@ -34,6 +34,7 @@ public class ScriptController extends ScriptApi {
     private final ModelMapper modelMapper;
 
     private final WordControllerFacade<Script, ScriptDao, ScriptText, ScriptTextDao, ScriptContent, ScriptContentDao,
+            ScriptPayload,ScriptPayloadDao,
             ScriptTrait, ScriptTraitDao> facade;
 
     public ScriptController(NumericalConverter numericalConverter, ObjectMapper objectMapper,
@@ -47,7 +48,7 @@ public class ScriptController extends ScriptApi {
         this.payloadService = payloadService;
         this.traitService = traitService;
         this.modelMapper = modelMapper;
-        this.facade = new WordControllerFacade<>(service,textService,contentService,null);
+        this.facade = new WordControllerFacade<>(service,textService,contentService,payloadService,traitService);
     }
 
 

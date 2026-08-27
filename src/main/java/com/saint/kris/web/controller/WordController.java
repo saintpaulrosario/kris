@@ -5,10 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
-import com.saint.kris.entity.Content;
-import com.saint.kris.entity.Text;
-import com.saint.kris.entity.Trait;
-import com.saint.kris.entity.Word;
+import com.saint.kris.entity.*;
 import com.saint.kris.service.*;
 import com.saint.kris.service.facade.WordServiceFacade;
 import com.saint.kris.web.api.WordApi;
@@ -34,7 +31,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
     private final TraitService traitService;
     private final ModelMapper modelMapper;
 
-    private final WordControllerFacade<Word,WordDao, Text, TextDao, Content, ContentDao, Trait,TraitDao> facade;
+    private final WordControllerFacade<Word,WordDao, Text, TextDao, Content, ContentDao, Payload,PayloadDao, Trait,TraitDao> facade;
 
     public WordController(NumericalConverter numericalConverter, ObjectMapper objectMapper, WordService wordService, TextService textService, ContentService contentService, PayloadService payloadService, TraitService traitService, ModelMapper modelMapper) {
         super(numericalConverter, objectMapper);
@@ -44,7 +41,7 @@ public class WordController extends WordApi<WordDto, TextDto, ContentDto, Payloa
         this.payloadService = payloadService;
         this.traitService = traitService;
         this.modelMapper = modelMapper;
-        this.facade = new WordControllerFacade<>(wordService,textService,contentService,traitService);
+        this.facade = new WordControllerFacade<>(wordService,textService,contentService,payloadService ,traitService);
     }
 
 
