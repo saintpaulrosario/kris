@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
@@ -30,7 +31,7 @@ public class Language extends Word {
     @JoinTable(name = "language_script",
             joinColumns = @JoinColumn(name = "language_id"),
             inverseJoinColumns = @JoinColumn(name = "script_id"))
-    @JsonManagedReference
+    @JsonBackReference
     private Collection<Script> scripts = new ArrayList<>();
 
 }
