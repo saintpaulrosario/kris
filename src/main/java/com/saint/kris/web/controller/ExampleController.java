@@ -107,21 +107,7 @@ public class ExampleController extends ExampleApi {
     ) {
 
         size = size < 1? 50:size;
-        Page<ExampleDao> dao = null;
-        if(!CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
-            List<UUID> skus = identifiers.stream().map(UUID::fromString).toList();
-            List<UUID> scriptskus = scripts.stream().map(UUID::fromString).toList();
-            //dao = service.fetchByIdentifierSkusAndScripts(skus,scriptskus,page,size);
-        }else if(CollectionUtils.isEmpty(scripts) && !CollectionUtils.isEmpty(identifiers)){
-            List<UUID> skus = identifiers.stream().map(UUID::fromString).toList();
-            //dao = service.fetchAllByIdentifierSkus(skus,page,size);
-        }
-        else if(!CollectionUtils.isEmpty(scripts)){
-            List<UUID> ids = scripts.stream().map(UUID::fromString).toList();
-            dao = service.fetchAllByScript(page, size,ids);
-        }else{
-            //dao = service.fetchAllByScript(page, size);
-        }
+        Page<ExampleDao> dao = facade.fetchAll(page,size,identifiers,scripts);
 
         List<ExampleDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),

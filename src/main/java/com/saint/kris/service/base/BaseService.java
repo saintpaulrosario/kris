@@ -31,4 +31,5 @@ public class BaseService {
    private final DefinitionPayloadService definitionPayloadService;
    private final ExampleService exampleService;
    private final ExampleTextService exampleTextService;
+   private final TypeService typeService;
 }

@@ -7,23 +7,29 @@ import com.saint.kris.repository.TypeRepository;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
+import org.springframework.stereotype.Service;
 
+@Service
 public class TypeService extends WordServiceFacade<Type, TypeDao> {
     private final TypeRepository repository;
+    private final TypeTextService textService;
     private final BaseService services;
 
-    public TypeService(TypeRepository repository, BaseService services) {
+    public TypeService(TypeRepository repository, TypeTextService textService, BaseService services) {
         super(repository,null);
         this.repository = repository;
+        this.textService = textService;
         this.services = services;
     }
 
     @Override
     public Type add( Integer row, Integer ordinal, Integer script, String payload) {
-        Type type = fetchEntity(ordinal).orElseGet(()-> repository.save(Type.builder()
+        Type type = fetchEntity(ordinal).orElse(Type.builder()
                         .ordinal(ordinal)
-                .build()));
-        services.getTranslationTextService().add(type,script,payload);
+                .build());
+        type.getRows().add(row);
+        type = repository.save(type);
+        textService.add(type,script,payload);
         return type;
     }
 
