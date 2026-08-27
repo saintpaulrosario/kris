@@ -34,15 +34,17 @@ public abstract class Trait extends Identifier {
             joinColumns = @JoinColumn(name = "trait_id"),
             inverseJoinColumns = @JoinColumn(name = "audio_id"))
     @Builder.Default
-    @JsonManagedReference
+    @JsonBackReference
     private Collection<Audio> audios = new ArrayList<>();
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
+    @JsonBackReference
     private Type type;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "language_id",nullable = false)
+    @JsonBackReference
     private Language language;
 
     @Column(name = "row",nullable = false)

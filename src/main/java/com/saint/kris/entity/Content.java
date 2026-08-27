@@ -38,10 +38,10 @@ public class Content extends Identifier {
             joinColumns = @JoinColumn(name = "content_id"),
             inverseJoinColumns = @JoinColumn(name = "language_id"))
     @Builder.Default
-    @JsonManagedReference
+    @JsonBackReference
     private Collection<Language> languages = new ArrayList<>();
 
-    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "content", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @Builder.Default
     @JsonManagedReference
     private Collection<Payload> payloads = new ArrayList<>();

@@ -39,10 +39,10 @@ public abstract class Payload extends Identifier {
             joinColumns = @JoinColumn(name = "payload_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id"))
     @Builder.Default
-    @JsonManagedReference
+    @JsonBackReference
     private Collection<Dialect> dialects = new ArrayList<>();
 
-    @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "payload", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @JsonManagedReference
     @Builder.Default
     private Collection<Trait> traits = new ArrayList<>();
@@ -52,7 +52,8 @@ public abstract class Payload extends Identifier {
     @Builder.Default
     private Set<Integer> rows = new HashSet<>();
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "language_id")
+    @JsonBackReference
     private Language language;
 }

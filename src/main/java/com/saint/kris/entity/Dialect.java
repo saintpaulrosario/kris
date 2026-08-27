@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
@@ -29,6 +30,6 @@ public class Dialect extends Word {
             inverseJoinColumns = @JoinColumn(name = "language_id"))
 
     @Builder.Default
-    @JsonManagedReference
+    @JsonBackReference
     private Collection<Language> languages = new ArrayList<>();
 }
