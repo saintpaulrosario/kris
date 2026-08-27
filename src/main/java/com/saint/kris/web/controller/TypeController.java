@@ -1,120 +1,194 @@
-//package com.saint.kris.web.controller;
-//
-//import com.fasterxml.jackson.databind.ObjectMapper;
-//import com.saint.kris.converter.NumericalConverter;
-//import com.saint.kris.dto.*;
-//import com.saint.kris.entity.Type;
-//import com.saint.kris.model.WordMetadata;
-//import com.saint.kris.model.WordModel;
-//import com.saint.kris.service.TypeService;
-//import com.saint.kris.web.api.WordApi;
-//import com.saint.kris.web.request.DocumentRequest;
-//import com.saint.kris.web.response.ApiResult;
-//import org.modelmapper.ModelMapper;
-//import org.modelmapper.TypeToken;
-//import org.springframework.data.web.PagedModel;
-//import org.springframework.http.HttpStatus;
-//import org.springframework.http.ResponseEntity;
-//import org.springframework.web.bind.annotation.PostMapping;
-//import org.springframework.web.bind.annotation.RequestBody;
-//import org.springframework.web.bind.annotation.RequestMapping;
-//import org.springframework.web.bind.annotation.RestController;
-//
-//import java.util.*;
-//
-//@RestController
-//@RequestMapping("type")
-//public class TypeController  extends WordApi<TypeDto, TextDto, ContentDto, PayloadDto> {
-//    private  final TypeService service;
-//    private final ModelMapper modelMapper;
-//    public TypeController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TypeService typeService, ModelMapper modelMapper) {
-//        super(numericalConverter, objectMapper);
-//        this.service = typeService;
-//        this.modelMapper = modelMapper;
-//    }
-//
-//    @PostMapping
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
-//       Collection<WordModel> models = getReferenceModels(request);
-//        Collection<Type> entities = new ArrayList<>();
-//        for(WordModel model: models){
-//            WordMetadata meta = model.getWord();
-//            Type type = service.add(meta.getOrdinal(),meta.getScript(),
-//                    meta.getText());
-//            entities.add(type);
-//        }
-//        Collection<IdentifierDto> responses = modelMapper.map(
-//                entities,
-//                new TypeToken<Collection<IdentifierDto>>() {}.getType()
-//        );
-//
-//        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
-//                .success(true)
-//                .payload(responses)
-//                .build();
-//
-//        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<TypeDto>> fetch(UUID identifier) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<PagedModel<TypeDto>>> fetchAll(Integer page, Integer size, Set<String> scripts, Set<String> identifiers) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<TextDto>> fetchText(UUID sku) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<ContentDto>> fetchContent(UUID sku) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(DocumentRequest request) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<PayloadDto>> fetchPayload(UUID sku) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<TypeDto>>> update(DocumentRequest request) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(DocumentRequest request) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addSound(DocumentRequest request) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<PayloadDto>>> fetchPayloads(Collection skus, Set scripts, Set languages, Set dialects) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<ContentDto>>> fetchContents(Collection skus, Set Script, Set languages) {
-//        return null;
-//    }
-//
-//    @Override
-//    public ResponseEntity<ApiResult<Collection<TextDto>>> fetchTexts(Collection identifiers, Set scripts) {
-//        return null;
-//    }
-//
-//}
+package com.saint.kris.web.controller;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.saint.kris.converter.NumericalConverter;
+import com.saint.kris.dao.*;
+import com.saint.kris.dto.*;
+import com.saint.kris.entity.*;
+import com.saint.kris.model.WordMetadata;
+import com.saint.kris.model.WordModel;
+import com.saint.kris.service.TypeContentService;
+import com.saint.kris.service.TypeService;
+import com.saint.kris.service.TypeTextService;
+import com.saint.kris.web.api.WordApi;
+import com.saint.kris.web.request.DocumentRequest;
+import com.saint.kris.web.response.ApiResult;
+import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeToken;
+import org.springframework.data.web.PagedModel;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.*;
+
+@RestController
+@RequestMapping("type")
+public class TypeController  extends WordApi<TypeDto, TypeTextDto, TypeContentDto, TypePayloadDto,TypeTraitDto> {
+    private  final TypeService service;
+    private final TypeTextService textService;
+    private final TypeContentService contentService;
+
+    private final ModelMapper modelMapper;
+
+    private final WordControllerFacade<Type, TypeDao, TypeText, TypeTextDao,
+            TypeContent, TypeContentDao, TypePayloadDao, TypeTraitDao> facade;
+
+
+    public TypeController(NumericalConverter numericalConverter, ObjectMapper objectMapper, TypeService typeService, TypeTextService textService, TypeContentService contentService, ModelMapper modelMapper) {
+        super(numericalConverter, objectMapper);
+        this.service = typeService;
+        this.textService = textService;
+        this.contentService = contentService;
+        this.modelMapper = modelMapper;
+
+        this.facade = new WordControllerFacade<>(service,textService,contentService);
+    }
+
+    @PostMapping
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> add(@RequestBody DocumentRequest request) {
+       Collection<WordModel> models = getReferenceModels(request);
+        Collection<Type> entities = facade.add(models);
+
+        Collection<IdentifierDto> responses = modelMapper.map(
+                entities,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypeDto>> fetch(UUID identifier) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<PagedModel<TypeDto>>> fetchAll(Integer page, Integer size, Set<String> scripts, Set<String> identifiers, Set<Integer> rows) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypeTextDto>> fetchText(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypeTextDto>> fetchTextNyRow(Integer row) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypeTextDto>>> fetchTexts(Collection<UUID> identifiers, Set<UUID> scripts) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypeTextDto>>> fetchTextsByRows(Collection<Integer> rows, Set<UUID> scripts) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypeContentDto>> fetchContent(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypeContentDto>> fetchContentByRow(Integer row) {
+        return null;
+    }
+
+    @PostMapping("content")
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addContents(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getReferenceModels(request);
+        Collection<TypeContent> results = facade.addContents(models);
+
+        Collection<IdentifierDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        responses.forEach(dto ->{
+            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
+        });
+
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypeContentDto>>> fetchContents(Collection<UUID> skus, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypeContentDto>>> fetchContentsByRow(Collection<Integer> rows, Set<UUID> Script, Set<UUID> languages) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypePayloadDto>> fetchPayload(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypePayloadDto>> fetchPayloadByRow(Integer row) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypePayloadDto>>> fetchPayloads(Collection<UUID> skus, Set<UUID> scripts, Set<UUID> languages, Set<UUID> dialects) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypeDto>>> update(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addImage(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> audio(DocumentRequest request) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypeTraitDto>> fetchTrait(UUID sku) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<TypeTraitDto>> fetchTraitByRow(Integer row) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypeTraitDto>>> fetchTraits(List<UUID> identifiers, List<UUID> dialects) {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<TypeTraitDto>>> fetchTraitsByRows(List<Integer> rows, List<UUID> dialects) {
+        return null;
+    }
+
+
+}

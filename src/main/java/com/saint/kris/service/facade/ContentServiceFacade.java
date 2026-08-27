@@ -4,6 +4,7 @@ import com.saint.kris.dao.ContentDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.facade.ContentRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -15,6 +16,7 @@ import java.util.*;
 
 @RequiredArgsConstructor
 @Service
+@Getter
 public  abstract class ContentServiceFacade<E extends  Content, D extends ContentDao>{
     private final ContentRepositoryFacade<E,D> repository;
     private final BaseService services;

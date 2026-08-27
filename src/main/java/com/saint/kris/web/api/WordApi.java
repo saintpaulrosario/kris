@@ -24,6 +24,7 @@ import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.ObjectUtils;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.*;
 
@@ -155,7 +156,7 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
        return results;
    }
 
-    public Collection<WordModel> getReferenceModels(DocumentRequest request){
+    public Collection<WordModel> getReferenceModels(@RequestBody DocumentRequest request){
         Sheet referenceSheet = getByName(request.getReference().getName(), request.getScript(), request.getVersion());
         Collection<WordModel> results = new ArrayList<>();
         WordRequest reference = request.getReference();
