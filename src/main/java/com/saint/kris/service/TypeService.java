@@ -55,5 +55,10 @@ public class TypeService extends WordServiceFacade<Type, TypeDao> {
         return null;
     }
 
+    @Override
+    public Type definition(Integer ordinal, Integer definition) {
+        return null;
+    }
+
 
 }

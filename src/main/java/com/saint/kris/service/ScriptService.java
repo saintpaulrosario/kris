@@ -73,6 +73,11 @@ public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
     }
 
     @Override
+    public Script definition(Integer ordinal, Integer definition) {
+        return null;
+    }
+
+    @Override
     public Word update(Integer ordinal1, Integer ordinal2) {
         return null;
     }

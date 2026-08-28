@@ -1,8 +1,6 @@
 package com.saint.kris.service.facade;
 
 import com.saint.kris.dao.WordDao;
-import com.saint.kris.entity.Payload;
-import com.saint.kris.entity.Translation;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.ImageService;
@@ -11,11 +9,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 @Getter
 @Service
@@ -114,4 +110,6 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
     public abstract E addType(Integer ordinal, Integer type);
 
     public abstract E example(Integer ordinal, Integer example);
+
+    public abstract E definition(Integer ordinal, Integer definition);
 }
