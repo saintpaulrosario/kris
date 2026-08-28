@@ -6,6 +6,8 @@ import com.saint.kris.repository.WordRepository;
 import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class WordService extends WordServiceFacade<Word, WordDao> {
     private final WordRepository repository;
@@ -16,12 +18,27 @@ public class WordService extends WordServiceFacade<Word, WordDao> {
     }
 
     @Override
+    public Optional<Word> fetchEntity(Integer ordinal) {
+        throw  new RuntimeException("operation not supported");
+    }
+
+    @Override
     public Word add(Integer row, Integer ordinal, Integer script, String payload) {
         return null;
     }
 
     @Override
     public Word update(Integer ordinal1, Integer ordinal2) {
+        return null;
+    }
+
+    @Override
+    public Word addType(Integer ordinal, Integer type) {
+        return null;
+    }
+
+    @Override
+    public Word example(Integer ordinal, Integer example) {
         return null;
     }
 }

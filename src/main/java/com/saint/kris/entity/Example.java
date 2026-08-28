@@ -35,4 +35,11 @@ public class Example extends Word {
             CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
     @JsonBackReference
     private Collection<DefinitionTrait> definitions = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "examples", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<Translation> translations = new ArrayList<>();
+
+    public void setTranslations(Collection<Translation> translations) {
+        this.translations = translations;
+    }
 }

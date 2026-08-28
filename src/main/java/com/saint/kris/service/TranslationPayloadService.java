@@ -44,6 +44,11 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
     }
 
     @Override
+    public TranslationPayload add(Integer ordinal, Integer definition, Integer script, Integer dialect, String value) {
+        return null;
+    }
+
+    @Override
     public TranslationPayload update(
             Integer row,
             Content content,
@@ -62,47 +67,5 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
         traitService.add(row,payload, language,dialectEntity);
         return payload;
     }
-
-    @Override
-    public TranslationPayload addType(Integer row, Integer ordinal, String value, Integer script, Integer language, Integer dialect,Integer type) {
-        Translation translation = getServices().getTranslationService().fetchEntity(ordinal).orElseThrow();
-        Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow();
-        Text text = getServices().getTextService().fetchByWordAndScript(translation,scriptEntity).orElseThrow();
-        Content content = getServices().getContentService().fetchByText(text).orElseThrow();
-        TranslationPayload payload = fetchByContentAndValue(content,value).orElseThrow();
-        Type typeEntity = getServices().getTypeService().fetchEntity(ordinal).orElseThrow();
-
-        if(!payload.getTypes().contains(typeEntity)){
-            payload.getTypes().add(typeEntity);
-            payload.getRows().add(row);
-        }
-        Language languageEntity = getServices().getLanguageService().fetchEntity(language).orElseThrow();
-        if (languageEntity.equals(payload.getLanguage())){
-            throw new RuntimeException("payload does not equate selected language");
-           // throw  new AppException()
-        }
-        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
-
-        if(!payload.getDialects().contains(dialectEntity)){
-            throw new RuntimeException("payload does not contain selected dialect");
-        }
-
-        traitService.addType(payload, typeEntity,languageEntity,dialectEntity);
-        return payload;
-    }
-
-
-//    @Override
-//    public TranslationPayload addSound(Integer ordinal, Integer dialect, Integer sound) {
-//        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
-//        TranslationPayload entity = fetchByOrdinalAndDialect(ordinal,dialectEntity).orElseThrow();
-//        Audio audioEntity =  getAudioService().fetchEntity(sound).orElseThrow();
-//        if(!entity.getAudios().contains(audioEntity)){
-//            entity.getAudios().add(audioEntity);
-//            entity = repository.save(entity);
-//        }
-//
-//        return entity;
-//    }
 
 }

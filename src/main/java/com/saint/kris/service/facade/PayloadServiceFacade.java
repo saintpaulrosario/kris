@@ -35,9 +35,6 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
         return  checkSum;
     }
 
-
-
-
     public  abstract E add(Content content,String value);
 
     public Optional<E> fetchEntity(UUID sku) {
@@ -48,6 +45,9 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
         return repository.findByOrdinal(ordinal);
     }
 
+
+    public abstract E add(Integer ordinal, Integer definition,
+                                Integer script, Integer dialect,String value);
 
     public Optional<D> fetch(UUID sku) {
         return repository.findProjectedBySku(sku);
@@ -175,14 +175,4 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
         return repository.findAllProjectedBySkuIn(skus);
     }
 
-    @Transactional
-    public abstract  E addType(
-            Integer row,
-            Integer ordinal,
-            String text,
-            Integer script,
-            Integer language,
-            Integer dialect,
-            Integer type
-    );
 }

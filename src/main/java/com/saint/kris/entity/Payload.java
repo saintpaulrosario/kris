@@ -57,12 +57,4 @@ public abstract class Payload extends Identifier {
     @JsonBackReference
     private Language language;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "payload_type",
-            joinColumns = @JoinColumn(name = "payload_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
-    @JsonBackReference
-    private Collection<Type> types = new ArrayList<>();
-
 }

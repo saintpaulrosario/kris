@@ -38,11 +38,6 @@ public abstract class Trait extends Identifier {
     private Collection<Audio> audios = new ArrayList<>();
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
-    @JoinColumn(name = "type_id")
-    @JsonBackReference
-    private Type type;
-
-    @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "language_id",nullable = false)
     @JsonBackReference
     private Language language;

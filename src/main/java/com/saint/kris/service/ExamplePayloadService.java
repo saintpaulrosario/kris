@@ -40,6 +40,11 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
     }
 
     @Override
+    public ExamplePayload add(Integer ordinal, Integer definition, Integer script, Integer dialect, String value) {
+        return null;
+    }
+
+    @Override
     public ExamplePayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         ExamplePayload payload = fetchByContentAndValue(content,text).orElseThrow();
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
@@ -52,11 +57,4 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
         traitService.add(row,payload, language,dialectEntity);
         return payload;
     }
-
-    @Override
-    public ExamplePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
-        return null;
-    }
-
-
 }

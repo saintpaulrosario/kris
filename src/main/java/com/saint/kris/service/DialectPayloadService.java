@@ -36,14 +36,13 @@ public class DialectPayloadService extends PayloadServiceFacade<DialectPayload, 
     }
 
     @Override
-    public DialectPayload update(Integer row, Content content, String text, Language language, Integer dialect) {
+    public DialectPayload add(Integer ordinal, Integer definition, Integer script, Integer dialect, String value) {
         return null;
     }
 
     @Override
-    public DialectPayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
+    public DialectPayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         return null;
     }
-
 
 }

@@ -175,10 +175,10 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
                 Integer ordinal = ObjectUtils.isEmpty(reference.getOrdinal())?null: getNumeric(row, reference.getOrdinal(),conversion,system);
                 Integer dialect =  ObjectUtils.isEmpty(reference.getDialect())? null: getNumeric(row, reference.getDialect(),conversion,system);
                 Integer language =  ObjectUtils.isEmpty(reference.getLanguage()) ? null: getNumeric(row, reference.getLanguage(),conversion,system);
-
+                Integer ref = getNumeric(row, reference.getReference(),conversion,system);
                 WordMetadata meta = WordMetadata.builder()
                         .row(rowNum)
-                        .ordinal(ordinal)
+                        .ordinal(ref)
                         .language(language)
                         .dialect(dialect)
                         .build();

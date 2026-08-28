@@ -12,6 +12,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
 @Service
 public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
     private final ScriptRepository repository;
@@ -25,6 +27,11 @@ public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
         this.repository = repository;
     }
 
+
+    @Override
+    public Optional<Script> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
 
     @Transactional
     @Override
@@ -53,6 +60,16 @@ public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
         Page<ScriptDao> result = repository.findAllProjectedBy(pageable);
 
         return result;
+    }
+
+    @Override
+    public Script addType(Integer ordinal, Integer type) {
+        return null;
+    }
+
+    @Override
+    public Script example(Integer ordinal, Integer type) {
+        return null;
     }
 
     @Override

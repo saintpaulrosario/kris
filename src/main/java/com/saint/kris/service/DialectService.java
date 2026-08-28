@@ -12,6 +12,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 
 @Service
 public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
@@ -24,6 +26,11 @@ public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
         this.repository = repository;
         this.textService = textService;
         this.services = services;
+    }
+
+    @Override
+    public Optional<Dialect> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override
@@ -56,5 +63,15 @@ public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
         Page<DialectDao> result = repository.findAllProjectedBy(pageable);
 
         return result;
+    }
+
+    @Override
+    public Dialect addType(Integer ordinal, Integer type) {
+        return null;
+    }
+
+    @Override
+    public Dialect example(Integer ordinal, Integer type) {
+        return null;
     }
 }

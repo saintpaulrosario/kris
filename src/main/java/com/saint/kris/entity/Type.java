@@ -32,17 +32,11 @@ public class Type extends Word{
     @JsonManagedReference
     private Collection<Example> examples = new ArrayList<>();
 
-    @OneToMany(mappedBy = "type",
-            cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @JsonManagedReference
-    private Collection<Trait> traits = new ArrayList<>();
-
     @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     @JsonManagedReference
     private Collection<Definition> definitions = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @ManyToMany(mappedBy = "types")
     @JsonManagedReference
-    private Collection<Payload> payloads = new ArrayList<>();
-
+    private Collection<Translation> translations = new ArrayList<>();
 }

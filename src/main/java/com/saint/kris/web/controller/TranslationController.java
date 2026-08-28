@@ -245,11 +245,11 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.ok(apiResult);
     }
 
-    @PostMapping("payload/type")
+    @PostMapping("type")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addType(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
-        Collection<TranslationPayload> results = facade.addType(models);
+        Collection<Translation> results = facade.addType(models);
 
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,

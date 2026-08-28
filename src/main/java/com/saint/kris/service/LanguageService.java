@@ -13,6 +13,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 
 public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
@@ -29,6 +31,11 @@ public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
         this.services = services;
     }
 
+
+    @Override
+    public Optional<Language> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
 
     @Override
     public Language add(Integer row, Integer ordinal, Integer script, String payload) {
@@ -60,6 +67,16 @@ public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
         Page<LanguageDao> result = repository.findAllProjectedBy(pageable);
 
         return result;
+    }
+
+    @Override
+    public Language addType(Integer ordinal, Integer type) {
+        return null;
+    }
+
+    @Override
+    public Language example(Integer ordinal, Integer example) {
+        return null;
     }
 
 }

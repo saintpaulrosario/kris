@@ -43,5 +43,4 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
         return repository.findAllProjectedBy();
     }
 
-    public abstract E addType(TranslationPayload payload, Type type, Language language, Dialect dialect);
 }

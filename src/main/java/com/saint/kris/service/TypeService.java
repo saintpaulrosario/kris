@@ -9,6 +9,8 @@ import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class TypeService extends WordServiceFacade<Type, TypeDao> {
     private final TypeRepository repository;
@@ -20,6 +22,11 @@ public class TypeService extends WordServiceFacade<Type, TypeDao> {
         this.repository = repository;
         this.textService = textService;
         this.services = services;
+    }
+
+    @Override
+    public Optional<Type> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
     }
 
     @Override
@@ -35,6 +42,16 @@ public class TypeService extends WordServiceFacade<Type, TypeDao> {
 
     @Override
     public Word update(Integer ordinal1, Integer ordinal2) {
+        return null;
+    }
+
+    @Override
+    public Type addType(Integer ordinal, Integer type) {
+        return null;
+    }
+
+    @Override
+    public Type example(Integer ordinal, Integer example) {
         return null;
     }
 
