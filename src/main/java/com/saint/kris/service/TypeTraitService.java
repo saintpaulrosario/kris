@@ -27,4 +27,9 @@ public class TypeTraitService extends TraitServiceFacade<TypeTrait, TypeTraitDao
                 .build()));
         return trait;
     }
+
+    @Override
+    public TypeTrait addType(TranslationPayload payload, Type type, Language language, Dialect dialect) {
+        return null;
+    }
 }

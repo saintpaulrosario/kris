@@ -82,4 +82,13 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
     public Collection<TranslationTraitDao> fetch(List<UUID> skus) {
         return repository.findAllProjectedBySkuIn(skus);
     }
+
+    @Override
+    public TranslationTrait addType(TranslationPayload payload, Type type, Language language, Dialect dialect) {
+        TranslationTrait trait = fetchEntityByPayload(payload).orElseThrow();
+        trait.setDialect(dialect);
+        trait.setType(type);
+        trait.setLanguage(language);
+        return trait;
+    }
 }

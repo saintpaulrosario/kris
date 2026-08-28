@@ -2,6 +2,7 @@ package com.saint.kris.service;
 
 import com.saint.kris.dao.TranslationPayloadDao;
 import com.saint.kris.entity.*;
+import com.saint.kris.exception.AppException;
 import com.saint.kris.repository.TranslationPayloadRepository;
 import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
@@ -64,12 +65,30 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
 
     @Override
     public TranslationPayload addType(Integer row, Integer ordinal, String value, Integer script, Integer language, Integer dialect,Integer type) {
-        Word word = getServices().getWordService().fetchEntity(ordinal).orElseThrow();
+        Translation translation = getServices().getTranslationService().fetchEntity(ordinal).orElseThrow();
         Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow();
-        Text text = getServices().getTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
+        Text text = getServices().getTextService().fetchByWordAndScript(translation,scriptEntity).orElseThrow();
         Content content = getServices().getContentService().fetchByText(text).orElseThrow();
         TranslationPayload payload = fetchByContentAndValue(content,value).orElseThrow();
-        return null;
+        Type typeEntity = getServices().getTypeService().fetchEntity(ordinal).orElseThrow();
+
+        if(!payload.getTypes().contains(typeEntity)){
+            payload.getTypes().add(typeEntity);
+            payload.getRows().add(row);
+        }
+        Language languageEntity = getServices().getLanguageService().fetchEntity(language).orElseThrow();
+        if (languageEntity.equals(payload.getLanguage())){
+            throw new RuntimeException("payload does not equate selected language");
+           // throw  new AppException()
+        }
+        Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
+
+        if(!payload.getDialects().contains(dialectEntity)){
+            throw new RuntimeException("payload does not contain selected dialect");
+        }
+
+        traitService.addType(payload, typeEntity,languageEntity,dialectEntity);
+        return payload;
     }
 
 

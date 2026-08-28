@@ -15,8 +15,7 @@ public class WordRequest {
     private Integer image;
     private Integer sound;
     private Integer word;
-    private Integer example;
-    private Integer definition;
+    private Integer reference;
     private Integer text;
     private Integer rank;
 }
