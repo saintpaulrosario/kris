@@ -1,10 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.ScriptTraitDao;
-import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.Language;
-import com.saint.kris.entity.Payload;
-import com.saint.kris.entity.ScriptTrait;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.ScriptTraitRepository;
 import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;

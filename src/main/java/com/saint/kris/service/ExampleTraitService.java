@@ -28,5 +28,4 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
         return trait;
     }
 
-
 }

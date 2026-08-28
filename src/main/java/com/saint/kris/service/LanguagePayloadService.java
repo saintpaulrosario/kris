@@ -35,14 +35,13 @@ public class LanguagePayloadService extends PayloadServiceFacade<LanguagePayload
     }
 
     @Override
-    public LanguagePayload update(Integer row, Content content, String text, Language language, Integer dialect) {
+    public LanguagePayload add(Integer ordinal, Integer definition, Integer script, Integer dialect, String value) {
         return null;
     }
 
     @Override
-    public LanguagePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
+    public LanguagePayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         return null;
     }
-
 
 }

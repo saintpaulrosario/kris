@@ -14,4 +14,6 @@ import java.util.Collection;
 public class TranslationDto extends WordDto {
     private Collection<IdentifierDto> images;
     private Collection<IdentifierDto> definitions;
+    private Collection<IdentifierDto> examples;
+    private Collection<IdentifierDto> types;
 }

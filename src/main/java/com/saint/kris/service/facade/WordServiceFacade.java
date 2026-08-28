@@ -1,6 +1,7 @@
 package com.saint.kris.service.facade;
 
 import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Payload;
 import com.saint.kris.entity.Translation;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
@@ -32,9 +33,7 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
         return repository.findProjectedBySku(sku);
     }
 
-    public Optional<E> fetchEntity(Integer ordinal) {
-        return repository.findByOrdinal(ordinal);
-    }
+    public abstract Optional<E> fetchEntity(Integer ordinal);
 
 
     public Optional<E> fetchEntity(UUID sku) {
@@ -112,4 +111,7 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
         return result;
     }
 
+    public abstract E addType(Integer ordinal, Integer type);
+
+    public abstract E example(Integer ordinal, Integer example);
 }

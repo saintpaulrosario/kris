@@ -571,19 +571,11 @@ public class DefinitionController extends DefinitionApi {
         return null;
     }
 
-    @PostMapping("trait/example")
+    @PostMapping("example")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> example(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
-        Collection<DefinitionTrait> traits = new ArrayList<>();
-
-        for(WordModel model: models){
-            WordMetadata word = model.getWord();
-            WordMetadata reference = model.getReference();
-           DefinitionTrait trait = traitService.example(word.getOrdinal(), word.getText(),
-                   reference.getOrdinal(),word.getScript());
-            traits.add(trait);
-        }
+        Collection<Definition> traits = facade.addExample(models);
 
        // List<DefinitionTraitExampleDto> dto2 = modelMapper.map(traits,List.class);
 

@@ -9,6 +9,8 @@ import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class DefinitionService extends WordServiceFacade<Definition, DefinitionDao> {
 
@@ -29,6 +31,11 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
 
 
     @Override
+    public Optional<Definition> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
+
+    @Override
     public Definition add(Integer row, Integer ordinal, Integer script, String payload) {
         Definition definition = fetchEntity(ordinal).orElse(Definition
                 .builder()
@@ -42,6 +49,16 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
 
     @Override
     public Word update(Integer ordinal1, Integer ordinal2) {
+        return null;
+    }
+
+    @Override
+    public Definition addType(Integer ordinal, Integer type) {
+        return null;
+    }
+
+    @Override
+    public Definition example(Integer ordinal, Integer type) {
         return null;
     }
 

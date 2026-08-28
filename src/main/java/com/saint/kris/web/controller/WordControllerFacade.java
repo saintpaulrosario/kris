@@ -86,19 +86,27 @@ public class WordControllerFacade<
         return results;
     }
 
-    public Collection<P> addType(Collection<WordModel> models) {
-        Collection<P> results = new ArrayList<>();
+    public Collection<W> addType(Collection<WordModel> models) {
+        Collection<W> results = new ArrayList<>();
         for(WordModel model: models){
             WordMetadata reference = model.getReference();
             WordMetadata word = model.getWord();
-            P payload =  payloadService.addType(
-                    reference.getRow(),
+            W entity =  wordService.addType(
                     word.getOrdinal(),
-                    word.getText(),
-                    word.getScript(),
-                    reference.getLanguage(),reference.getDialect(),
                     reference.getOrdinal());
-            results.add(payload);
+            results.add(entity);
+        }
+        return results;
+    }
+
+
+    public Collection<W> addExample(Collection<WordModel> models) {
+        Collection<W> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata word = model.getWord();
+            WordMetadata reference = model.getReference();
+            W result = wordService.example(word.getOrdinal(), reference.getOrdinal());
+            results.add(result);
         }
         return results;
     }

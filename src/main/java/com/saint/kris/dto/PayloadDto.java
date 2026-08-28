@@ -25,10 +25,6 @@ public class PayloadDto extends IdentifierDto {
     //@JsonProperty(index = 7)
     private Collection<IdentifierDto> dialects;
 
-   // @JsonProperty(index = 8)
     private Collection<IdentifierDto> traits;
-
-    private Collection<IdentifierDto> types;
-
     private Collection<Integer> rows;
 }

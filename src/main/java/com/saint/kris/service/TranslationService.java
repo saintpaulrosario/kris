@@ -3,11 +3,12 @@ package com.saint.kris.service;
 import com.saint.kris.dao.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TranslationRepository;
-import com.saint.kris.repository.facade.WordRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @Slf4j
@@ -23,6 +24,11 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
         this.services = services;
     }
 
+
+    @Override
+    public Optional<Translation> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
 
     @Override
     public Translation add(Integer row, Integer ordinal, Integer script, String payload) {
@@ -51,6 +57,22 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
         }
 
         return translation;
+    }
+
+    @Override
+    public Translation addType(Integer ordinal, Integer type) {
+        Translation translation = fetchEntity(ordinal).orElseThrow();
+        Type typeEntity = services.getTypeService().fetchEntity(type).orElseThrow();
+        translation.getTypes().add(typeEntity);
+        return repository.save(translation);
+    }
+
+    @Override
+    public Translation example(Integer ordinal, Integer example) {
+        Translation translation = fetchEntity(ordinal).orElseThrow();
+        Example exampleEntity  = services.getExampleService().fetchEntity(example).orElseThrow();
+        translation.getExamples().add(exampleEntity);
+        return repository.save(translation);
     }
 
 }

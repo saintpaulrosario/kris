@@ -37,6 +37,11 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
     }
 
     @Override
+    public DefinitionPayload add(Integer ordinal, Integer definition, Integer script, Integer dialect, String value) {
+        return null;
+    }
+
+    @Override
     public DefinitionPayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         DefinitionPayload payload = fetchByContentAndValue(content,text).orElseThrow();
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
@@ -49,11 +54,5 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
         traitService.add(row,payload, language, dialectEntity);
         return payload;
     }
-
-    @Override
-    public DefinitionPayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
-        return null;
-    }
-
 
 }

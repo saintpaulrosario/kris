@@ -3,7 +3,6 @@ package com.saint.kris.service;
 import com.saint.kris.dao.TypeTraitDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TypeTraitRepository;
-import com.saint.kris.repository.facade.TraitRepositoryFacade;
 import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
 
@@ -26,10 +25,5 @@ public class TypeTraitService extends TraitServiceFacade<TypeTrait, TypeTraitDao
                 .row(row)
                 .build()));
         return trait;
-    }
-
-    @Override
-    public TypeTrait addType(TranslationPayload payload, Type type, Language language, Dialect dialect) {
-        return null;
     }
 }

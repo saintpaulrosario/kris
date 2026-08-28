@@ -3,7 +3,6 @@ package com.saint.kris.service;
 import com.saint.kris.dao.TypePayloadDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.TypePayloadRepository;
-import com.saint.kris.repository.facade.PayloadRepositoryFacade;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.PayloadServiceFacade;
 import org.springframework.stereotype.Service;
@@ -36,6 +35,11 @@ public class TypePayloadService extends PayloadServiceFacade<TypePayload, TypePa
     }
 
     @Override
+    public TypePayload add(Integer ordinal, Integer definition, Integer script, Integer dialect, String value) {
+        return null;
+    }
+
+    @Override
     public TypePayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         TypePayload payload = fetchByContentAndValue(content,text).orElseThrow();
         payload.setLanguage(language);
@@ -47,11 +51,6 @@ public class TypePayloadService extends PayloadServiceFacade<TypePayload, TypePa
         payload = repository.save(payload);
         traitService.add(row,payload, language,dialectEntity);
         return payload;
-    }
-
-    @Override
-    public TypePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
-        return null;
     }
 
 }
