@@ -75,4 +75,8 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
         return repository.save(translation);
     }
 
+    public Translation definition(Integer ordinal, Integer definition) {
+        return null;
+    }
+
 }

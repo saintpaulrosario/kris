@@ -79,4 +79,9 @@ public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
         return null;
     }
 
+    @Override
+    public Language definition(Integer ordinal, Integer definition) {
+        return null;
+    }
+
 }

@@ -1,14 +1,10 @@
 package com.saint.kris.web.controller;
 
 import com.saint.kris.dao.*;
-import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
 import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
-import com.saint.kris.service.TranslationService;
-import com.saint.kris.service.TranslationTextService;
 import com.saint.kris.service.facade.*;
-import com.saint.kris.web.request.DocumentRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
@@ -107,6 +103,18 @@ public class WordControllerFacade<
             WordMetadata reference = model.getReference();
             W result = wordService.example(word.getOrdinal(), reference.getOrdinal());
             results.add(result);
+        }
+        return results;
+    }
+
+    public Collection<W> addDefinition(Collection<WordModel> models) {
+        Collection<W> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata word = model.getWord();
+            WordMetadata reference = model.getReference();
+            W translation = wordService.definition(word.getOrdinal(),
+                    reference.getDefinition());
+            results.add(translation);
         }
         return results;
     }

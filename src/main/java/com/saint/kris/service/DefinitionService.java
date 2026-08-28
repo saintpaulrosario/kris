@@ -62,6 +62,11 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         return null;
     }
 
+    @Override
+    public Definition definition(Integer ordinal, Integer definition) {
+        throw new RuntimeException("operation not allowed");
+    }
+
 //    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
 //        Definition entity = fetchEntity(definitionOrdinal).orElseThrow();
 //        Example exampleEntity = exampleService.fetchEntity(exampleOrdinal).orElseThrow();

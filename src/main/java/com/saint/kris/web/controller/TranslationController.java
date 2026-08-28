@@ -375,20 +375,20 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
-    @PostMapping("trait/definition")
+    @PostMapping("definition")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
-        Collection<TranslationTrait> results = new ArrayList<>();
+        Collection<Translation> results = facade.addDefinition(models);
 
-        for(WordModel model: models){
-            WordMetadata word = model.getWord();
-            WordMetadata reference = model.getReference();
-            TranslationTrait trait = traitService.add(word.getOrdinal(),
-                    reference.getDefinition(),
-                    word.getScript(),reference.getDialect(),word.getText());
-            results.add(trait);
-        }
+//        for(WordModel model: models){
+//            WordMetadata word = model.getWord();
+//            WordMetadata reference = model.getReference();
+//            TranslationTrait trait = traitService.add(word.getOrdinal(),
+//                    reference.getDefinition(),
+//                    word.getScript(),reference.getDialect(),word.getText());
+//            results.add(trait);
+//        }
 
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,
