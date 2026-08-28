@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Builder;
@@ -23,18 +24,25 @@ public class Type extends Word{
             joinColumns = @JoinColumn(name = "type_id"),
             inverseJoinColumns = @JoinColumn(name = "subType_id"))
     @Builder.Default
-    @JsonManagedReference
+    @JsonBackReference
     private Collection<Type> subTypes = new ArrayList<>();
 
     @OneToMany(mappedBy = "type",
             cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @JsonManagedReference
     private Collection<Example> examples = new ArrayList<>();
 
     @OneToMany(mappedBy = "type",
             cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @JsonManagedReference
     private Collection<Trait> traits = new ArrayList<>();
 
     @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    @JsonManagedReference
     private Collection<Definition> definitions = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JsonManagedReference
+    private Collection<Payload> payloads = new ArrayList<>();
 
 }

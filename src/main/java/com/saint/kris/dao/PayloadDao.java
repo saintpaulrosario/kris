@@ -13,6 +13,7 @@ public interface PayloadDao extends IdentifierDao {
     IdentifierDao getLanguage();
     Collection<IdentifierDao> getDialects();
     Collection<IdentifierDao> getTraits();
+    Collection<IdentifierDao> getTypes();
     Collection<Integer> getRows();
     //Collection<IdentifierDao> getExamples();
 
