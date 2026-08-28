@@ -1,10 +1,7 @@
 package com.saint.kris.service.facade;
 
 import com.saint.kris.dao.TraitDao;
-import com.saint.kris.entity.Dialect;
-import com.saint.kris.entity.Language;
-import com.saint.kris.entity.Payload;
-import com.saint.kris.entity.Trait;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.facade.TraitRepositoryFacade;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -46,4 +43,5 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
         return repository.findAllProjectedBy();
     }
 
+    public abstract E addType(TranslationPayload payload, Type type, Language language, Dialect dialect);
 }
