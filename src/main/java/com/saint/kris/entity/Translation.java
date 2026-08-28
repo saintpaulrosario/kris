@@ -30,16 +30,6 @@ public class Translation extends Word {
     private Collection<Image> images = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "translation_definition",
-            joinColumns = @JoinColumn(name = "translation_id"),
-            inverseJoinColumns = @JoinColumn(name = "definition_id"))
-    @Builder.Default
-    @JsonBackReference
-    private Collection<Definition> definitions = new ArrayList<>();
-
-
-
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinTable(name = "translation_type",
             joinColumns = @JoinColumn(name = "translation_id"),
             inverseJoinColumns = @JoinColumn(name = "type_id"))
@@ -54,4 +44,11 @@ public class Translation extends Word {
     @Builder.Default
     private Collection<Example> examples = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "translation_definition",
+            joinColumns = @JoinColumn(name = "translation_id"),
+            inverseJoinColumns = @JoinColumn(name = "definition_id"))
+    @Builder.Default
+    @JsonBackReference
+    private Collection<Definition> definitions = new ArrayList<>();
 }

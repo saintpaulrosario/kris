@@ -45,4 +45,5 @@ public abstract class Trait extends Identifier {
     @Column(name = "row",nullable = false)
     private Integer row;
 
+
 }
