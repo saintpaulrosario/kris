@@ -76,7 +76,15 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
     }
 
     public Translation definition(Integer ordinal, Integer definition) {
-        return null;
+        Translation translation = fetchEntity(ordinal).orElseThrow();
+        Definition definitionEntity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
+
+        if(translation.getDefinitions().contains(definitionEntity)){
+            translation.getDefinitions().add(definitionEntity);
+            translation = repository.save(translation);
+        }
+
+        return translation;
     }
 
 }

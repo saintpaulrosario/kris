@@ -32,4 +32,5 @@ public class BaseService {
    private final ExampleService exampleService;
    private final ExampleTextService exampleTextService;
    private final TypeService typeService;
+   private final TranslationTraitService translationTraitService;
 }

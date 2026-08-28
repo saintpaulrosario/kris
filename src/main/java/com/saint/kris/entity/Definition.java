@@ -18,14 +18,13 @@ import java.util.Collection;
 @NoArgsConstructor
 public class Definition extends Word {
 
-    private Integer rank;
-
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
-    @JsonManagedReference
+    @JsonBackReference
     private Type type;
 
-    @ManyToMany(mappedBy = "definitions")
-    @JsonManagedReference
-    private Collection<Translation> translations = new ArrayList<>();
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "translation_id")
+    @JsonBackReference
+    private Translation translation;
 }
