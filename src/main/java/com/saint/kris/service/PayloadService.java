@@ -32,7 +32,9 @@ public class PayloadService extends PayloadServiceFacade<Payload, PayloadDao> {
     }
 
     @Override
-    public Payload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public Payload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
         return null;
     }
+
+
 }

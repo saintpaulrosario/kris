@@ -50,7 +50,8 @@ public class TypePayloadService extends PayloadServiceFacade<TypePayload, TypePa
     }
 
     @Override
-    public TypePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public TypePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
         return null;
     }
+
 }

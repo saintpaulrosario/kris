@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.DigestUtils;
 
 import java.nio.charset.StandardCharsets;
@@ -174,12 +175,14 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
         return repository.findAllProjectedBySkuIn(skus);
     }
 
+    @Transactional
     public abstract  E addType(
             Integer row,
             Integer ordinal,
             String text,
             Integer script,
             Integer language,
-            Integer dialect
+            Integer dialect,
+            Integer type
     );
 }

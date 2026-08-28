@@ -54,7 +54,9 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
     }
 
     @Override
-    public ExamplePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public ExamplePayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect, Integer type) {
         return null;
     }
+
+
 }
