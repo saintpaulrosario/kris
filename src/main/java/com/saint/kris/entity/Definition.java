@@ -1,6 +1,7 @@
 package com.saint.kris.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
@@ -17,16 +18,14 @@ import java.util.Collection;
 @NoArgsConstructor
 public class Definition extends Word {
 
-    @ManyToMany(mappedBy = "definitions", cascade = {CascadeType.PERSIST,
-            CascadeType.MERGE, CascadeType.REFRESH,
-            CascadeType.DETACH},fetch = FetchType.LAZY)
-    @Builder.Default
-    private Collection<TranslationTrait> translations = new ArrayList<>();
-
     private Integer rank;
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
+    @JsonManagedReference
     private Type type;
 
+    @ManyToMany(mappedBy = "definitions")
+    @JsonManagedReference
+    private Collection<Translation> translations = new ArrayList<>();
 }

@@ -21,15 +21,15 @@ import java.util.Collection;
 public class TranslationTrait extends Trait{
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "translation_trait_definition",
+    @JoinTable(name = "trait_definition",
             joinColumns = @JoinColumn(name = "trait_id"),
             inverseJoinColumns = @JoinColumn(name = "definition_id"))
     @Builder.Default
     @JsonManagedReference
-    private Collection<Definition> definitions = new ArrayList<>();
+    private Collection<DefinitionTrait> definitions = new ArrayList<>();
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.REFRESH, CascadeType.DETACH},fetch = FetchType.LAZY)
-    @JoinTable(name = "translation_trait_audio",
+    @JoinTable(name = "trait_audio",
             joinColumns = @JoinColumn(name = "trait_id"),
             inverseJoinColumns = @JoinColumn(name = "audio_id"))
     @JsonManagedReference
