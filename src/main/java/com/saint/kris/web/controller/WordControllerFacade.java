@@ -96,7 +96,7 @@ public class WordControllerFacade<
                     word.getOrdinal(),
                     word.getText(),
                     word.getScript(),
-                    reference.getLanguage(),reference.getDialect());
+                    reference.getLanguage(),reference.getDialect(),reference.getOrdinal());
             results.add(payload);
         }
         return results;

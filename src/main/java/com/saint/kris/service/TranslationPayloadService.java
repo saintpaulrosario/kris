@@ -63,7 +63,12 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
     }
 
     @Override
-    public TranslationPayload addType(Integer row, Integer ordinal, String text, Integer script, Integer language, Integer dialect) {
+    public TranslationPayload addType(Integer row, Integer ordinal, String value, Integer script, Integer language, Integer dialect,Integer type) {
+        Word word = getServices().getWordService().fetchEntity(ordinal).orElseThrow();
+        Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow();
+        Text text = getServices().getTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
+        Content content = getServices().getContentService().fetchByText(text).orElseThrow();
+        TranslationPayload payload = fetchByContentAndValue(content,value).orElseThrow();
         return null;
     }
 
