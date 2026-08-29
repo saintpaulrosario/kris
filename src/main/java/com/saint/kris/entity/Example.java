@@ -29,10 +29,11 @@ public class Example extends Word {
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
+    @JsonBackReference
     private Type type;
 
-
-    @OneToOne(mappedBy = "example", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "definition_id")
+    @JsonBackReference
     private Definition definition;
-
 }
