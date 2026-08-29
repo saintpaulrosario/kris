@@ -11,4 +11,6 @@ import java.util.Optional;
 public interface DefinitionRepository extends WordRepositoryFacade<Definition, DefinitionDao> {
 
     Collection<DefinitionDao> findAllProjectedByTranslation(Word translation);
+
+    DefinitionDao findProjectedByTranslation(Word translation);
 }
