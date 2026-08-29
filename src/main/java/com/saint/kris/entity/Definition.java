@@ -25,13 +25,13 @@ public class Definition extends Word {
     @JsonBackReference
     private Type type;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "translation_id")
     @JsonBackReference
     private Translation translation;
 
-    @OneToOne(cascade = CascadeType.ALL, optional = false, orphanRemoval = true)
-    @JoinColumn(name = "example_id", nullable = false, unique = true)
+    @OneToOne(mappedBy = "definition", cascade = CascadeType.ALL, orphanRemoval = true)
     private Example example;
 
 }

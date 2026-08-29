@@ -37,18 +37,8 @@ public class Translation extends Word {
     @JsonBackReference
     private Collection<Type> types = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "translation_example",
-            joinColumns = @JoinColumn(name = "translation_id"),
-            inverseJoinColumns = @JoinColumn(name = "example_id"))
-    @Builder.Default
-    private Collection<Example> examples = new ArrayList<>();
+    @OneToOne(mappedBy = "translation", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private Definition definition;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "translation_definition",
-            joinColumns = @JoinColumn(name = "translation_id"),
-            inverseJoinColumns = @JoinColumn(name = "definition_id"))
-    @Builder.Default
-    @JsonBackReference
-    private Collection<Definition> definitions = new ArrayList<>();
 }
