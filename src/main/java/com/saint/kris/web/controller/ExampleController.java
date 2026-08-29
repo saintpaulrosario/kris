@@ -445,4 +445,22 @@ public class ExampleController extends ExampleApi {
         return null;
     }
 
+    @GetMapping("definition/trait/{identifier}")
+    public ResponseEntity<ApiResult<ExampleDto>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
+        ExampleDao dao = service.fetchByDefinitionTrait(identifier);
+
+
+        ExampleDto dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+
+
+        ApiResult<ExampleDto> apiResult = ApiResult.<ExampleDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
 }

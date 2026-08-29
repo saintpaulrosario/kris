@@ -34,7 +34,7 @@ public abstract class DefinitionApi extends WordApi<DefinitionDto, TextDto, Cont
     @ApiResponses({
             @ApiResponse(responseCode = "200", content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                     schema = @Schema(implementation = ApiResult.class))})})
-    public abstract ResponseEntity<ApiResult<Collection<DefinitionDto>>> fetchByTranslationTrait(
+    public abstract ResponseEntity<ApiResult<DefinitionDto>> fetchByTranslationTrait(
             UUID identifier
     );
 }

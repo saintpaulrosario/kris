@@ -71,19 +71,19 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         return definitionEntity;
     }
 
-    public Collection<DefinitionDao> fetchAllByTrait(UUID traitSku) {
-        TranslationTrait trait = services.getTranslationTraitService().fetchEntity(traitSku).orElseThrow();
-        Payload payload = trait.getPayload();
-        Word translation =  payload.getContent().getText().getWord();
-        return repository.findAllProjectedByTranslation(translation);
-
-    }
-
     public Definition example(Integer definition, Integer example) {
         Definition entity = fetchEntity(definition).orElseThrow();
         Example exampleEntity =  services.getExampleService().fetchEntity(example).orElseThrow();
         entity.setExample(exampleEntity);
         return repository.save(entity);
+    }
+
+    public DefinitionDao fetchByTranslationTrait(UUID traitSku) {
+        TranslationTrait trait = services.getTranslationTraitService()
+                .fetchEntity(traitSku).orElseThrow();
+        Payload payload = trait.getPayload();
+        Word translation =  payload.getContent().getText().getWord();
+        return repository.findProjectedByTranslation(translation);
     }
 
 //    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {

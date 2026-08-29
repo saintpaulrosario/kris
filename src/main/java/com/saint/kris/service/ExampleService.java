@@ -9,17 +9,20 @@ import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 
 @Service
 public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
     private final ExampleRepository repository;
     private final ExampleTextService textService;
+    private final DefinitionTraitService definitionTraitService;
 
-    public ExampleService(ImageService imageService, ExampleRepository repository, ExampleTextService textService) {
+    public ExampleService(ImageService imageService, ExampleRepository repository, ExampleTextService textService, DefinitionTraitService definitionTraitService) {
         super(repository, imageService);
         this.repository = repository;
         this.textService = textService;
+        this.definitionTraitService = definitionTraitService;
     }
 
 
@@ -52,5 +55,13 @@ public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
     @Override
     public Example definition(Integer ordinal, Integer definition) {
         return null;
+    }
+
+    public ExampleDao fetchByDefinitionTrait(UUID traitSku) {
+        DefinitionTrait trait = definitionTraitService
+                .fetchEntity(traitSku).orElseThrow();
+        Payload payload = trait.getPayload();
+        Word translation =  payload.getContent().getText().getWord();
+        return repository.findProjectedByDefinition(translation);
     }
 }

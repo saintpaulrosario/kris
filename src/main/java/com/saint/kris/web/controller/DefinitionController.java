@@ -623,17 +623,18 @@ public class DefinitionController extends DefinitionApi {
 
     @GetMapping("translation/trait/{identifier}")
     @Override
-    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
-       Collection<DefinitionDao> dao = service.fetchAllByTrait(identifier);
+    public ResponseEntity<ApiResult<DefinitionDto>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
+       DefinitionDao dao = service.fetchByTranslationTrait(identifier);
 
-        List<DefinitionDto> dto = getObjectMapper().convertValue(
+
+        DefinitionDto dto = getObjectMapper().convertValue(
                 dao,
                 new TypeReference<>() {
                 }
         );
 
 
-        ApiResult<Collection<DefinitionDto>> apiResult = ApiResult.<Collection<DefinitionDto>>builder()
+        ApiResult<DefinitionDto> apiResult = ApiResult.<DefinitionDto>builder()
                 .payload(dto)
                 .build();
 
