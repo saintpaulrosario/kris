@@ -109,7 +109,5 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
 
     public abstract E addType(Integer ordinal, Integer type);
 
-    public abstract E example(Integer ordinal, Integer example);
-
     public abstract E definition(Integer ordinal, Integer definition);
 }

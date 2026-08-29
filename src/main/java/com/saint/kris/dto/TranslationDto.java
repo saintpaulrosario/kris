@@ -13,7 +13,6 @@ import java.util.Collection;
 @NoArgsConstructor
 public class TranslationDto extends WordDto {
     private Collection<IdentifierDto> images;
-    private Collection<IdentifierDto> definitions;
-    private Collection<IdentifierDto> examples;
+    private IdentifierDto definition;
     private Collection<IdentifierDto> types;
 }

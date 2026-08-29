@@ -11,7 +11,6 @@ import java.util.Collection;
 @NoArgsConstructor
 public class ExampleDto extends WordDto{
     private Collection<IdentifierDto> images;
-    private Collection<IdentifierDto> translations;
-    private Collection<IdentifierDto> definitions;
+    private IdentifierDto definition;
     private IdentifierDto type;
 }
