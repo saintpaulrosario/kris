@@ -79,6 +79,8 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
         Translation translation = fetchEntity(ordinal).orElseThrow();
         Definition definitionEntity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
 
+        services.getDefinitionService().update(definitionEntity,translation);
+
         if(translation.getDefinitions().contains(definitionEntity)){
             translation.getDefinitions().add(definitionEntity);
             translation = repository.save(translation);

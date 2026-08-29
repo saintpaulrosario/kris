@@ -113,7 +113,7 @@ public class WordControllerFacade<
             WordMetadata word = model.getWord();
             WordMetadata reference = model.getReference();
             W translation = wordService.definition(word.getOrdinal(),
-                    reference.getDefinition());
+                    reference.getOrdinal());
             results.add(translation);
         }
         return results;

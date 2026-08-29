@@ -11,5 +11,5 @@ import java.util.Collection;
 @NoArgsConstructor
 public class DefinitionDto extends WordDto {
     private IdentifierDto type;
-    private Collection<IdentifierDto> translations;
+    private IdentifierDto translation;
 }

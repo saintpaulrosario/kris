@@ -1,15 +1,15 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionDao;
-import com.saint.kris.entity.Definition;
-import com.saint.kris.entity.Example;
-import com.saint.kris.entity.Word;
+import com.saint.kris.entity.*;
 import com.saint.kris.repository.DefinitionRepository;
 import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class DefinitionService extends WordServiceFacade<Definition, DefinitionDao> {
@@ -65,6 +65,23 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
     @Override
     public Definition definition(Integer ordinal, Integer definition) {
         throw new RuntimeException("operation not allowed");
+    }
+
+    public Definition update(Definition definitionEntity, Translation translation) {
+
+        if(!translation.equals(definitionEntity.getTranslation())){
+            definitionEntity.setTranslation(translation);
+            definitionEntity = repository.save(definitionEntity);
+        }
+        return definitionEntity;
+    }
+
+    public Collection<DefinitionDao> fetchAllByTrait(UUID traitSku) {
+        TranslationTrait trait = services.getTranslationTraitService().fetchEntity(traitSku).orElseThrow();
+        Payload payload = trait.getPayload();
+        Word translation =  payload.getContent().getText().getWord();
+        return repository.findAllProjectedByTranslation(translation);
+
     }
 
 //    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {

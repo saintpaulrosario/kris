@@ -10,5 +10,5 @@ import java.util.Collection;
 @Data
 @NoArgsConstructor
 public class TranslationTraitDto extends TraitDto {
-    private Collection<IdentifierDto> definitions;
+    //private Collection<IdentifierDto> definitions;
 }

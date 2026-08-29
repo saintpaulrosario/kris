@@ -4,5 +4,5 @@ import java.util.Collection;
 
 public interface DefinitionDao extends WordDao {
     IdentifierDao getType();
-    Collection<IdentifierDao> getTranslations();
+    IdentifierDao getTranslation();
 }
