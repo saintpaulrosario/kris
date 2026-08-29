@@ -96,17 +96,6 @@ public class WordControllerFacade<
     }
 
 
-    public Collection<W> addExample(Collection<WordModel> models) {
-        Collection<W> results = new ArrayList<>();
-        for(WordModel model: models){
-            WordMetadata word = model.getWord();
-            WordMetadata reference = model.getReference();
-            W result = wordService.example(word.getOrdinal(), reference.getOrdinal());
-            results.add(result);
-        }
-        return results;
-    }
-
     public Collection<W> addDefinition(Collection<WordModel> models) {
         Collection<W> results = new ArrayList<>();
         for(WordModel model: models){

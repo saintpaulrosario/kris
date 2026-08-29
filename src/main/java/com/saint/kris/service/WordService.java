@@ -37,10 +37,6 @@ public class WordService extends WordServiceFacade<Word, WordDao> {
         return null;
     }
 
-    @Override
-    public Word example(Integer ordinal, Integer example) {
-        return null;
-    }
 
     @Override
     public Word definition(Integer ordinal, Integer definition) {

@@ -75,11 +75,6 @@ public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
     }
 
     @Override
-    public Language example(Integer ordinal, Integer example) {
-        return null;
-    }
-
-    @Override
     public Language definition(Integer ordinal, Integer definition) {
         return null;
     }

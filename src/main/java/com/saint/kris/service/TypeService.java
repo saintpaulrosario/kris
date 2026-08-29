@@ -51,11 +51,6 @@ public class TypeService extends WordServiceFacade<Type, TypeDao> {
     }
 
     @Override
-    public Type example(Integer ordinal, Integer example) {
-        return null;
-    }
-
-    @Override
     public Type definition(Integer ordinal, Integer definition) {
         return null;
     }

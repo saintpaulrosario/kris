@@ -67,13 +67,12 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
         return repository.save(translation);
     }
 
-    @Override
-    public Translation example(Integer ordinal, Integer example) {
-        Translation translation = fetchEntity(ordinal).orElseThrow();
-        Example exampleEntity  = services.getExampleService().fetchEntity(example).orElseThrow();
-        translation.getExamples().add(exampleEntity);
-        return repository.save(translation);
-    }
+//    @Override
+//    public Translation example(Integer ordinal, Integer example) {
+//        Translation translation = fetchEntity(ordinal).orElseThrow();
+//        Example exampleEntity  = services.getExampleService().fetchEntity(example).orElseThrow();
+//        return repository.save(translation);
+//    }
 
     public Translation definition(Integer ordinal, Integer definition) {
         Translation translation = fetchEntity(ordinal).orElseThrow();
@@ -81,11 +80,8 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
 
         services.getDefinitionService().update(definitionEntity,translation);
 
-        if(translation.getDefinitions().contains(definitionEntity)){
-            translation.getDefinitions().add(definitionEntity);
-            translation = repository.save(translation);
-        }
-
+        translation.setDefinition(definitionEntity);
+        translation = repository.save(translation);
         return translation;
     }
 

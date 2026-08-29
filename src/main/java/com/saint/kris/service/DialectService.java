@@ -71,11 +71,6 @@ public class DialectService extends WordServiceFacade<Dialect, DialectDao> {
     }
 
     @Override
-    public Dialect example(Integer ordinal, Integer type) {
-        return null;
-    }
-
-    @Override
     public Dialect definition(Integer ordinal, Integer definition) {
         return null;
     }

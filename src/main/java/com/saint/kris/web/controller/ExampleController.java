@@ -86,7 +86,7 @@ public class ExampleController extends ExampleApi {
         ExampleDto dto = getObjectMapper().convertValue(dao,ExampleDto.class);
 
         dto.getTexts().forEach(x-> x.setUrls(Set.of(getWordTextUrl(x.getSku()),getExampleUrl(x.getSku()))));
-        dto.getDefinitions().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
+        dto.getDefinition().setUrls(Set.of(getWordUrl(dto.getDefinition().getSku()),getDefinitionUrl(dto.getDefinition().getSku())));
 
         //dto.getPayloads().forEach(x-> Set.of(getTranslationPayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
 
@@ -121,7 +121,7 @@ public class ExampleController extends ExampleApi {
             item.getTexts().forEach(x-> x.setUrls(Set.of(getExampleTextUrl(x.getSku()),getWordUrl(x.getSku()))));
 
             //item.getTranslations().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getTranslationUrl(x.getSku()))));
-            item.getDefinitions().forEach(x-> x.setUrls(Set.of(getWordUrl(x.getSku()),getDefinitionUrl(x.getSku()))));
+            item.getDefinition().setUrls(Set.of(getWordUrl(item.getDefinition().getSku()),getDefinitionUrl(item.getDefinition().getSku())));
             //item.getPayloads().forEach(x-> Set.of(getExamplePayloadUrl(x.getSku()),getWordPayloadUrl(x.getSku())));
             item.getImages().forEach(x-> Set.of(getMediumUrl(x.getSku()),getImageUrl(x.getSku())));
         }

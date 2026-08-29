@@ -50,11 +50,6 @@ public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
     }
 
     @Override
-    public Example example(Integer ordinal, Integer example) {
-        return null;
-    }
-
-    @Override
     public Example definition(Integer ordinal, Integer definition) {
         return null;
     }

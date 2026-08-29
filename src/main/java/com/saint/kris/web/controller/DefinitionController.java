@@ -6,6 +6,7 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
+import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.DefinitionApi;
@@ -574,14 +575,26 @@ public class DefinitionController extends DefinitionApi {
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> example(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
-        Collection<Definition> traits = facade.addExample(models);
 
-       // List<DefinitionTraitExampleDto> dto2 = modelMapper.map(traits,List.class);
 
-        List<IdentifierDto> dto = getObjectMapper().convertValue(
-                traits,
-                new TypeReference<>() {
-                }
+            Collection<Definition> results = new ArrayList<>();
+            for(WordModel model: models){
+                WordMetadata word = model.getWord();
+                WordMetadata reference = model.getReference();
+                Definition result = service.example(word.getOrdinal(), reference.getOrdinal());
+                results.add(result);
+            }
+//
+//        List<IdentifierDto> dto = getObjectMapper().convertValue(
+//                results,
+//                new TypeReference<>() {
+//                }
+//        );
+
+
+        Collection<IdentifierDto> dto = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
         );
 
 

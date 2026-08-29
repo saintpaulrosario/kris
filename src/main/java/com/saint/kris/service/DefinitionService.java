@@ -58,11 +58,6 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
     }
 
     @Override
-    public Definition example(Integer ordinal, Integer type) {
-        return null;
-    }
-
-    @Override
     public Definition definition(Integer ordinal, Integer definition) {
         throw new RuntimeException("operation not allowed");
     }
@@ -82,6 +77,13 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         Word translation =  payload.getContent().getText().getWord();
         return repository.findAllProjectedByTranslation(translation);
 
+    }
+
+    public Definition example(Integer definition, Integer example) {
+        Definition entity = fetchEntity(definition).orElseThrow();
+        Example exampleEntity =  services.getExampleService().fetchEntity(example).orElseThrow();
+        entity.setExample(exampleEntity);
+        return repository.save(entity);
     }
 
 //    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
