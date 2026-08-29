@@ -30,5 +30,8 @@ public class Definition extends Word {
     @JsonBackReference
     private Translation translation;
 
+    @OneToOne(cascade = CascadeType.ALL, optional = false, orphanRemoval = true)
+    @JoinColumn(name = "example_id", nullable = false, unique = true)
+    private Example example;
 
 }
