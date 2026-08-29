@@ -70,9 +70,6 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
 
         translation.getDefinitions().add(definitionEntity);
 
-        if(!trait.getDefinitions().contains(definitionEntity)){
-           // trait.getDefinitions().add(definitionEntity);
-        }
 
         trait = repository.save(trait);
         return trait;

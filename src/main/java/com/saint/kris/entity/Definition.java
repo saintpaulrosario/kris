@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
+@Setter
 public class Definition extends Word {
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
@@ -27,4 +29,6 @@ public class Definition extends Word {
     @JoinColumn(name = "translation_id")
     @JsonBackReference
     private Translation translation;
+
+
 }

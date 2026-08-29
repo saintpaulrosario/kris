@@ -43,4 +43,7 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
         return repository.findAllProjectedBy();
     }
 
+    public Optional<E> fetchEntity(UUID sku) {
+        return repository.findBySku(sku);
+    }
 }

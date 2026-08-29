@@ -381,15 +381,6 @@ public class TranslationController extends TranslationApi {
         Collection<WordModel> models = getReferenceModels(request);
         Collection<Translation> results = facade.addDefinition(models);
 
-//        for(WordModel model: models){
-//            WordMetadata word = model.getWord();
-//            WordMetadata reference = model.getReference();
-//            TranslationTrait trait = traitService.add(word.getOrdinal(),
-//                    reference.getDefinition(),
-//                    word.getScript(),reference.getDialect(),word.getText());
-//            results.add(trait);
-//        }
-
         Collection<IdentifierDto> responses = modelMapper.map(
                 results,
                 new TypeToken<Collection<IdentifierDto>>() {}.getType()
@@ -420,9 +411,6 @@ public class TranslationController extends TranslationApi {
 
         dto.setUrls(Set.of(getTranslationTraitUrl(dto.getSku())));
         dto.getPayload().setUrls(Set.of(getTranslationPayloadUrl(dto.getPayload().getSku())));
-        dto.getDefinitions().forEach(d-> d.setUrls(Set.of(getDefinitionUrl(d.getSku()),getWordUrl(d.getSku()))));
-
-
 
         var apiResult =  ApiResult.<TranslationTraitDto>builder()
                 .success(true)
@@ -461,7 +449,6 @@ public class TranslationController extends TranslationApi {
 
         dto.forEach(x->{
             x.setUrls(Set.of(getTranslationTraitUrl(x.getSku())));
-            x.getDefinitions().forEach(y-> y.setUrls(Set.of(getWordUrl(y.getSku()),getDefinitionUrl(y.getSku()))));
             x.getPayload().setUrls(Set.of(getWordPayloadUrl(x.getPayload().getSku()),getTranslationPayloadUrl(x.getPayload().getSku())));
         });
 

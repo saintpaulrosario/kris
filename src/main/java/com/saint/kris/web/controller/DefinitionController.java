@@ -6,7 +6,6 @@ import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
 import com.saint.kris.dto.*;
 import com.saint.kris.entity.*;
-import com.saint.kris.model.WordMetadata;
 import com.saint.kris.model.WordModel;
 import com.saint.kris.service.*;
 import com.saint.kris.web.api.DefinitionApi;
@@ -598,17 +597,33 @@ public class DefinitionController extends DefinitionApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-
-
-    @GetMapping("trait/example")
     @Override
-    public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> example() {
+    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> example() {
         return null;
     }
 
-    @GetMapping("trait/example/{Identifier}")
     @Override
-    public ResponseEntity<ApiResult<Collection<ExampleTraitDto>>> example(@PathVariable UUID identifier) {
+    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> example(UUID identifier) {
         return null;
+    }
+
+
+    @GetMapping("translation/trait/{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
+       Collection<DefinitionDao> dao = service.fetchAllByTrait(identifier);
+
+        List<DefinitionDto> dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+
+
+        ApiResult<Collection<DefinitionDto>> apiResult = ApiResult.<Collection<DefinitionDto>>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 }

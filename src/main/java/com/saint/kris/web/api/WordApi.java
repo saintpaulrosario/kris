@@ -146,7 +146,7 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
                        .language(language)
                        //.example(example)
                       // .definition(definition)
-                       .word(wordOrdinal)
+                       //.word(wordOrdinal)
                        .build();
 
                WordModel model = WordModel.builder()

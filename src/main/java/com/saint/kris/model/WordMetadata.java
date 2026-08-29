@@ -12,9 +12,9 @@ public class WordMetadata {
     private Integer script;
     private Integer language;
     private Integer dialect;
-    private Integer word;
-    private Integer example;
-    private Integer definition;
+//    private Integer word;
+//    private Integer example;
+//    private Integer definition;
     private Integer image;
     private Integer sound;
     private String text;

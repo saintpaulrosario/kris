@@ -168,7 +168,7 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
     }
 
     public Collection<D> findAllProjectedBy() {
-        return  repository.findAllProjectedBy();
+        return repository.findAllProjectedByAndLanguageNotNull();
     }
 
     public Collection<D> findAllProjectedBySkuIn(Collection<UUID> skus) {

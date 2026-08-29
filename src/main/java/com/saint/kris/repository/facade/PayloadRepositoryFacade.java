@@ -38,4 +38,7 @@ public interface PayloadRepositoryFacade<E extends Payload,D extends PayloadDao>
     boolean existsByCheckSum(String checkSum);
 
     Optional<E> findByCheckSumAndContent(String checkSum, Content content);
+
+
+    Collection<D> findAllProjectedByAndLanguageNotNull();
 }
