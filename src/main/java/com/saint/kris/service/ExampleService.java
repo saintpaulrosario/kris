@@ -17,12 +17,14 @@ public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
     private final ExampleRepository repository;
     private final ExampleTextService textService;
     private final DefinitionTraitService definitionTraitService;
+    private final BaseService services;
 
-    public ExampleService(ImageService imageService, ExampleRepository repository, ExampleTextService textService, DefinitionTraitService definitionTraitService) {
+    public ExampleService(ImageService imageService, ExampleRepository repository, ExampleTextService textService, DefinitionTraitService definitionTraitService, BaseService services) {
         super(repository, imageService);
         this.repository = repository;
         this.textService = textService;
         this.definitionTraitService = definitionTraitService;
+        this.services = services;
     }
 
 
@@ -54,14 +56,17 @@ public class ExampleService extends WordServiceFacade<Example,ExampleDao> {
 
     @Override
     public Example definition(Integer ordinal, Integer definition) {
-        return null;
+        Example example = fetchEntity(ordinal).orElseThrow();
+        Definition entity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
+        example.setDefinition(entity);
+        return repository.save(example);
     }
 
-    public ExampleDao fetchByDefinitionTrait(UUID traitSku) {
-        DefinitionTrait trait = definitionTraitService
-                .fetchEntity(traitSku).orElseThrow();
-        Payload payload = trait.getPayload();
-        Word translation =  payload.getContent().getText().getWord();
-        return repository.findProjectedByDefinition(translation);
+    @Override
+    public Optional<ExampleDao> fetchByTrait(UUID identifier) {
+        Trait trait = services.getTraitService().fetchEntity(identifier).orElseThrow();
+        UUID sku = trait.getPayload().getContent().getText().getWord().getSku();
+        return fetch(sku);
     }
+
 }

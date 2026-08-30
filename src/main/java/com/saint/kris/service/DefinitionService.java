@@ -1,6 +1,7 @@
 package com.saint.kris.service;
 
 import com.saint.kris.dao.DefinitionDao;
+import com.saint.kris.dao.ExampleDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.DefinitionRepository;
 import com.saint.kris.service.base.BaseService;
@@ -16,7 +17,6 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
 
     private final DefinitionRepository repository;
     private final DefinitionTextService textService;
-    private final ExampleService exampleService;
     private final BaseService services;
 
     public DefinitionService(DefinitionRepository repository,
@@ -25,7 +25,6 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         super(repository,imageService);
         this.repository = repository;
         this.textService = textService;
-        this.exampleService = exampleService;
         this.services = services;
     }
 
@@ -62,6 +61,13 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         throw new RuntimeException("operation not allowed");
     }
 
+    @Override
+    public Optional<DefinitionDao> fetchByTrait(UUID identifier) {
+        Trait trait = services.getTraitService().fetchEntity(identifier).orElseThrow();
+        UUID sku = trait.getPayload().getContent().getText().getWord().getSku();
+        return  fetch(sku);
+    }
+
     public Definition update(Definition definitionEntity, Translation translation) {
 
         if(!translation.equals(definitionEntity.getTranslation())){
@@ -71,12 +77,6 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         return definitionEntity;
     }
 
-    public Definition example(Integer definition, Integer example) {
-        Definition entity = fetchEntity(definition).orElseThrow();
-        Example exampleEntity =  services.getExampleService().fetchEntity(example).orElseThrow();
-        entity.setExample(exampleEntity);
-        return repository.save(entity);
-    }
 
     public DefinitionDao fetchByTranslationTrait(UUID traitSku) {
         TranslationTrait trait = services.getTranslationTraitService()
@@ -86,14 +86,11 @@ public class DefinitionService extends WordServiceFacade<Definition, DefinitionD
         return repository.findProjectedByTranslation(translation);
     }
 
-//    public Definition addExample(Integer definitionOrdinal, Integer exampleOrdinal) {
-//        Definition entity = fetchEntity(definitionOrdinal).orElseThrow();
-//        Example exampleEntity = exampleService.fetchEntity(exampleOrdinal).orElseThrow();
-//
-//        if(!entity.getExamples().contains(exampleEntity)){
-//            entity.getExamples().add(exampleEntity);
-//            entity = repository.save(entity);
-//        }
-//        return entity;
-//    }
+    public Definition translation(Integer definition, Integer translation) {
+        Definition entity = fetchEntity(definition).orElseThrow();
+        Translation translationEntity = services.getTranslationService().fetchEntity(translation).orElseThrow();
+        entity.setTranslation(translationEntity);
+        return repository.save(entity);
+    }
+
 }

@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
@@ -71,6 +72,11 @@ public class ScriptService extends WordServiceFacade<Script, ScriptDao> {
     @Override
     public Script definition(Integer ordinal, Integer definition) {
         return null;
+    }
+
+    @Override
+    public Optional<ScriptDao> fetchByTrait(UUID identifier) {
+        return Optional.empty();
     }
 
     @Override

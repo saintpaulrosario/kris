@@ -445,9 +445,9 @@ public class ExampleController extends ExampleApi {
         return null;
     }
 
-    @GetMapping("definition/trait/{identifier}")
+    @GetMapping("trait/{identifier}/example")
     public ResponseEntity<ApiResult<ExampleDto>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
-        ExampleDao dao = service.fetchByDefinitionTrait(identifier);
+        ExampleDao dao = service.fetchByTrait(identifier).orElse(null);
 
 
         ExampleDto dto = getObjectMapper().convertValue(
@@ -463,4 +463,45 @@ public class ExampleController extends ExampleApi {
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
+
+
+    @PostMapping("definition")
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> definition(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getReferenceModels(request);
+
+
+        Collection<Example> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata word = model.getWord();
+            WordMetadata reference = model.getReference();
+            Example result = service.definition(word.getOrdinal(),reference.getOrdinal());
+            results.add(result);
+        }
+//
+//        List<IdentifierDto> dto = getObjectMapper().convertValue(
+//                results,
+//                new TypeReference<>() {
+//                }
+//        );
+
+
+        Collection<IdentifierDto> dto = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+
+        dto.forEach(x->{
+            x.setUrls(Set.of(getWordTraitUrl(x.getSku()),getDefinitionTraitUrl(x.getSku())));
+
+        });
+
+        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
 }

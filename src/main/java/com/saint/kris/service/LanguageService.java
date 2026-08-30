@@ -14,6 +14,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 
@@ -77,6 +78,11 @@ public class LanguageService extends WordServiceFacade<Language, LanguageDao> {
     @Override
     public Language definition(Integer ordinal, Integer definition) {
         return null;
+    }
+
+    @Override
+    public Optional<LanguageDao> fetchByTrait(UUID identifier) {
+        return Optional.empty();
     }
 
 }

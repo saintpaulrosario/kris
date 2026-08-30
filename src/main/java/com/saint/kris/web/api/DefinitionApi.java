@@ -24,7 +24,6 @@ public abstract class DefinitionApi extends WordApi<DefinitionDto, TextDto, Cont
         super(numericalConverter, objectMapper);
     }
 
-    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> example(@Parameter DocumentRequest request);
 
    public abstract ResponseEntity<ApiResult<Collection<DefinitionDto>>> example();
 
@@ -37,4 +36,6 @@ public abstract class DefinitionApi extends WordApi<DefinitionDto, TextDto, Cont
     public abstract ResponseEntity<ApiResult<DefinitionDto>> fetchByTranslationTrait(
             UUID identifier
     );
+
+    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> translation(@Parameter DocumentRequest request);
 }
