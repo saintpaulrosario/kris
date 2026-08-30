@@ -27,7 +27,7 @@ public class Definition extends Word {
 
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "translation_id")
+    @JoinColumn(name = "translation_id",unique = true)
     @JsonBackReference
     @Setter
     private Translation translation;
