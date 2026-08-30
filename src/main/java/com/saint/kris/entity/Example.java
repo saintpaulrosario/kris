@@ -34,7 +34,7 @@ public class Example extends Word {
     private Type type;
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "definition_id")
+    @JoinColumn(name = "definition_id",unique = true)
     @JsonBackReference
     private Definition definition;
 
