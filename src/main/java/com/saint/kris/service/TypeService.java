@@ -10,6 +10,7 @@ import com.saint.kris.service.facade.WordServiceFacade;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class TypeService extends WordServiceFacade<Type, TypeDao> {
@@ -53,6 +54,11 @@ public class TypeService extends WordServiceFacade<Type, TypeDao> {
     @Override
     public Type definition(Integer ordinal, Integer definition) {
         return null;
+    }
+
+    @Override
+    public Optional<TypeDao> fetchByTrait(UUID identifier) {
+        return Optional.empty();
     }
 
 

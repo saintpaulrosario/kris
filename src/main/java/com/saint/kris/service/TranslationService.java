@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Slf4j
@@ -83,6 +84,13 @@ public class TranslationService extends WordServiceFacade<Translation, Translati
         translation.setDefinition(definitionEntity);
         translation = repository.save(translation);
         return translation;
+    }
+
+    @Override
+    public Optional<TranslationDao> fetchByTrait(UUID identifier) {
+        Trait trait = services.getTraitService().fetchEntity(identifier).orElseThrow();
+        UUID sku = trait.getPayload().getContent().getText().getWord().getSku();
+        return fetch(sku);
     }
 
 }

@@ -1,5 +1,6 @@
 package com.saint.kris.service.facade;
 
+import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.dao.WordDao;
 import com.saint.kris.entity.Word;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
@@ -110,4 +111,6 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
     public abstract E addType(Integer ordinal, Integer type);
 
     public abstract E definition(Integer ordinal, Integer definition);
+
+    public abstract Optional <D> fetchByTrait(UUID identifier);
 }

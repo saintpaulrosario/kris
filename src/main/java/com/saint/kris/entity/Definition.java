@@ -17,18 +17,19 @@ import java.util.Collection;
 @Getter
 @SuperBuilder
 @NoArgsConstructor
-@Setter
 public class Definition extends Word {
 
     @ManyToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     @JoinColumn(name = "type_id")
     @JsonBackReference
+    @Setter
     private Type type;
 
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "translation_id")
     @JsonBackReference
+    @Setter
     private Translation translation;
 
     @OneToOne(mappedBy = "definition", cascade = CascadeType.ALL, orphanRemoval = true)

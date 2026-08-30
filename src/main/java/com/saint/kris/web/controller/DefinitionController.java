@@ -571,26 +571,89 @@ public class DefinitionController extends DefinitionApi {
         return null;
     }
 
-    @PostMapping("example")
+//    @PostMapping("example")
+//    @Override
+//    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> example(@RequestBody DocumentRequest request) {
+//        Collection<WordModel> models = getReferenceModels(request);
+//
+//
+//            Collection<Definition> results = new ArrayList<>();
+//            for(WordModel model: models){
+//                WordMetadata word = model.getWord();
+//                WordMetadata reference = model.getReference();
+//                Definition result = service.example(word.getOrdinal(), reference.getOrdinal());
+//                results.add(result);
+//            }
+////
+////        List<IdentifierDto> dto = getObjectMapper().convertValue(
+////                results,
+////                new TypeReference<>() {
+////                }
+////        );
+//
+//
+//        Collection<IdentifierDto> dto = modelMapper.map(
+//                results,
+//                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+//        );
+//
+//
+//        dto.forEach(x->{
+//            x.setUrls(Set.of(getWordTraitUrl(x.getSku()),getDefinitionTraitUrl(x.getSku())));
+//
+//        });
+//
+//        ApiResult<Collection<IdentifierDto>> apiResult = ApiResult.<Collection<IdentifierDto>>builder()
+//                .payload(dto)
+//                .build();
+//
+//        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+//    }
+
     @Override
-    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> example(@RequestBody DocumentRequest request) {
+    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> example() {
+        return null;
+    }
+
+    @Override
+    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> example(UUID identifier) {
+        return null;
+    }
+
+
+    @GetMapping("translation/trait/{identifier}")
+    @Override
+    public ResponseEntity<ApiResult<DefinitionDto>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
+       DefinitionDao dao = service.fetchByTranslationTrait(identifier);
+
+
+        DefinitionDto dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+
+
+        ApiResult<DefinitionDto> apiResult = ApiResult.<DefinitionDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @PostMapping("translation")
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> translation(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
 
 
-            Collection<Definition> results = new ArrayList<>();
-            for(WordModel model: models){
-                WordMetadata word = model.getWord();
-                WordMetadata reference = model.getReference();
-                Definition result = service.example(word.getOrdinal(), reference.getOrdinal());
-                results.add(result);
-            }
-//
-//        List<IdentifierDto> dto = getObjectMapper().convertValue(
-//                results,
-//                new TypeReference<>() {
-//                }
-//        );
-
+        Collection<Definition> results = new ArrayList<>();
+        for(WordModel model: models){
+            WordMetadata word = model.getWord();
+            WordMetadata reference = model.getReference();
+            Definition result = service.translation(word.getOrdinal(),reference.getOrdinal());
+            results.add(result);
+        }
 
         Collection<IdentifierDto> dto = modelMapper.map(
                 results,
@@ -610,21 +673,10 @@ public class DefinitionController extends DefinitionApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @Override
-    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> example() {
-        return null;
-    }
 
-    @Override
-    public ResponseEntity<ApiResult<Collection<DefinitionDto>>> example(UUID identifier) {
-        return null;
-    }
-
-
-    @GetMapping("translation/trait/{identifier}")
-    @Override
-    public ResponseEntity<ApiResult<DefinitionDto>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
-       DefinitionDao dao = service.fetchByTranslationTrait(identifier);
+    @GetMapping("trait/{identifier}/definition")
+    public ResponseEntity<ApiResult<DefinitionDto>> fetchByTrait(@PathVariable(name = "identifier") UUID identifier) {
+        DefinitionDao dao = service.fetchByTrait(identifier).orElse(null);
 
 
         DefinitionDto dto = getObjectMapper().convertValue(

@@ -466,4 +466,21 @@ public class TranslationController extends TranslationApi {
     }
 
 
+    @GetMapping("trait/{identifier}/translation")
+    public ResponseEntity<ApiResult<TranslationDto>> fetchByTranslationTrait(@PathVariable(name = "identifier") UUID identifier) {
+        TranslationDao dao = translationService.fetchByTrait(identifier).orElse(null);
+
+
+        TranslationDto dto = getObjectMapper().convertValue(
+                dao,
+                new TypeReference<>() {
+                }
+        );
+
+        ApiResult<TranslationDto> apiResult = ApiResult.<TranslationDto>builder()
+                .payload(dto)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
 }

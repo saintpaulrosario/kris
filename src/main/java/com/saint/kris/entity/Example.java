@@ -13,6 +13,7 @@ import java.util.*;
 
 @Entity
 @Getter
+@Setter
 @SuperBuilder
 @NoArgsConstructor
 public class Example extends Word {
@@ -36,4 +37,5 @@ public class Example extends Word {
     @JoinColumn(name = "definition_id")
     @JsonBackReference
     private Definition definition;
+
 }
