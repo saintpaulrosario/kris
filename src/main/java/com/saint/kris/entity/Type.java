@@ -32,6 +32,7 @@ public class Type extends Word{
     private Collection<Word> words = new ArrayList<>();
 
     @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    private Collection<Trait> traits = new ArrayList<>();
+    @JsonManagedReference
+    private Collection<Payload> payloads = new ArrayList<>();
 
 }

@@ -485,24 +485,24 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
-    @PostMapping("trait/type")
+    @PostMapping("payload/type")
     @Override
     public ResponseEntity<ApiResult<Collection<IdentifierDto>>> tyoe(@RequestBody DocumentRequest request) {
         Collection<WordModel> models = getReferenceModels(request);
 
-        Collection<TranslationTrait> results = new ArrayList<>();
+        Collection<TranslationPayload> results = new ArrayList<>();
 
         for(WordModel model: models){
             WordMetadata word = model.getWord();
             WordMetadata reference = model.getReference();
 
-            TranslationTrait trait = traitService
-                    .addType(model.getWord().getOrdinal(),
-                            model.getWord().getScript(),
-                            model.getWord().getText(),
+            TranslationPayload payload = payloadService
+                    .addType(word.getOrdinal(),
+                            word.getScript(),
+                            word.getText(),
                             reference.getOrdinal());
 
-            results.add(trait);
+            results.add(payload);
         }
 
         Collection<IdentifierDto> responses = modelMapper.map(

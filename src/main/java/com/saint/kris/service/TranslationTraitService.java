@@ -78,4 +78,9 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
         return repository.findAllProjectedBySkuIn(skus);
     }
 
+    public TranslationTrait addType(Payload payload, Type type) {
+        Trait trait =  fetchEntityByPayload(payload).orElseThrow();
+        trait.setType(type);
+        return repository.save(trait);
+    }
 }

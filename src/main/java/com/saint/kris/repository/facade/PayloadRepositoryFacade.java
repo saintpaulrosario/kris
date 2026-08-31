@@ -41,4 +41,5 @@ public interface PayloadRepositoryFacade<E extends Payload,D extends PayloadDao>
 
 
     Collection<D> findAllProjectedByAndLanguageNotNull();
+
 }

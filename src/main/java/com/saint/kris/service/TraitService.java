@@ -21,4 +21,9 @@ public class TraitService extends TraitServiceFacade<Trait, TraitDao> {
         return null;
     }
 
+    @Override
+    public Trait addType(Payload payload, Type type) {
+        return null;
+    }
+
 }

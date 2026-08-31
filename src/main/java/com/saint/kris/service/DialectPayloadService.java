@@ -45,4 +45,9 @@ public class DialectPayloadService extends PayloadServiceFacade<DialectPayload, 
         return null;
     }
 
+    @Override
+    public DialectPayload addType(Integer ordinal, Integer script, String value, Integer type) {
+        return null;
+    }
+
 }

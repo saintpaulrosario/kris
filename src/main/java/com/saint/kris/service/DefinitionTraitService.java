@@ -30,4 +30,9 @@ public class DefinitionTraitService extends TraitServiceFacade<DefinitionTrait, 
         return trait;
     }
 
+    @Override
+    public DefinitionTrait addType(Payload payload, Type type) {
+        return null;
+    }
+
 }

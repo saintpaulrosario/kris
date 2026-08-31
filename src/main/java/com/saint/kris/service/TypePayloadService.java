@@ -53,4 +53,9 @@ public class TypePayloadService extends PayloadServiceFacade<TypePayload, TypePa
         return payload;
     }
 
+    @Override
+    public TypePayload addType(Integer ordinal, Integer script, String value, Integer type) {
+        return null;
+    }
+
 }

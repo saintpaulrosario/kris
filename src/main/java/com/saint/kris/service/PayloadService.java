@@ -36,4 +36,9 @@ public class PayloadService extends PayloadServiceFacade<Payload, PayloadDao> {
         return null;
     }
 
+    @Override
+    public Payload addType(Integer ordinal, Integer script, String value, Integer type) {
+        return null;
+    }
+
 }

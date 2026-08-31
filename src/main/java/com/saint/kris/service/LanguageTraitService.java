@@ -20,4 +20,9 @@ public class LanguageTraitService extends TraitServiceFacade<LanguageTrait, Lang
         return null;
     }
 
+    @Override
+    public LanguageTrait addType(Payload payload, Type type) {
+        return null;
+    }
+
 }

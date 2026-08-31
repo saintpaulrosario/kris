@@ -42,15 +42,13 @@ public abstract class Trait extends Identifier {
     @JsonBackReference
     private Language language;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "trait_type",
-            joinColumns = @JoinColumn(name = "trait_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    private Collection<Type> types = new ArrayList<>();
 
 
     @Column(name = "row",nullable = false)
     private Integer row;
 
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "type_id")
+    private Type type;
 
 }
