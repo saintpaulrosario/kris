@@ -27,16 +27,11 @@ public class Type extends Word{
     @JsonBackReference
     private Collection<Type> subTypes = new ArrayList<>();
 
-    @OneToMany(mappedBy = "type",
-            cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @JsonManagedReference
-    private Collection<Example> examples = new ArrayList<>();
-
-    @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
-    @JsonManagedReference
-    private Collection<Definition> definitions = new ArrayList<>();
-
     @ManyToMany(mappedBy = "types")
     @JsonManagedReference
-    private Collection<Translation> translations = new ArrayList<>();
+    private Collection<Word> words = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "types", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    private Collection<Trait> traits = new ArrayList<>();
+
 }

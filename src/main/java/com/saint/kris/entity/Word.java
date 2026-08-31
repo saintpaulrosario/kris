@@ -1,5 +1,6 @@
 package com.saint.kris.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Positive;
@@ -29,4 +30,13 @@ public abstract class Word extends Identifier {
     @ElementCollection
     @Builder.Default
     private Set<Integer> rows = new HashSet<>();
+
+
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(name = "word_type",
+            joinColumns = @JoinColumn(name = "word_id"),
+            inverseJoinColumns = @JoinColumn(name = "type_id"))
+    @Builder.Default
+    @JsonBackReference
+    private Collection<Type> types = new ArrayList<>();
 }

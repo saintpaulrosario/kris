@@ -29,14 +29,6 @@ public class Translation extends Word {
     @JsonBackReference
     private Collection<Image> images = new ArrayList<>();
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
-    @JoinTable(name = "translation_type",
-            joinColumns = @JoinColumn(name = "translation_id"),
-            inverseJoinColumns = @JoinColumn(name = "type_id"))
-    @Builder.Default
-    @JsonBackReference
-    private Collection<Type> types = new ArrayList<>();
-
     @OneToOne(mappedBy = "translation", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private Definition definition;

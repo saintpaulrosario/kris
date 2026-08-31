@@ -33,6 +33,7 @@ public class Definition extends Word {
     private Translation translation;
 
     @OneToOne(mappedBy = "definition", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     private Example example;
 
 }
