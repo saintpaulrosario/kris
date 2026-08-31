@@ -12,7 +12,7 @@ public class TraitService extends TraitServiceFacade<Trait, TraitDao> {
     private final TraitRepository repository;
 
     public TraitService(TraitRepository repository) {
-        super(repository);
+        super(repository,null);
         this.repository = repository;
     }
 

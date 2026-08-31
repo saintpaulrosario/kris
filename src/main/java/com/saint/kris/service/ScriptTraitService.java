@@ -11,7 +11,7 @@ public class ScriptTraitService extends TraitServiceFacade<ScriptTrait, ScriptTr
   private final ScriptTraitRepository repository;
 
     public ScriptTraitService(ScriptTraitRepository repository) {
-        super(repository);
+        super(repository,null);
         this.repository = repository;
     }
 

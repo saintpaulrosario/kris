@@ -11,7 +11,7 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
     private final ExampleTraitRepository repository;
 
     public ExampleTraitService(ExampleTraitRepository repository) {
-        super(repository);
+        super(repository,null);
         this.repository = repository;
     }
 

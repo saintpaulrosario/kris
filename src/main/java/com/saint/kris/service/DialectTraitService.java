@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 public class DialectTraitService extends TraitServiceFacade<DialectTrait, DialectTraitDao> {
     private  final DialectTraitRepository repository;
     public DialectTraitService(DialectTraitRepository repository) {
-        super(repository);
+        super(repository,null);
         this.repository = repository;
     }
 
