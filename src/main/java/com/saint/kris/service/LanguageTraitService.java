@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 public class LanguageTraitService extends TraitServiceFacade<LanguageTrait, LanguageTraitDao> {
     private final LanguageTraitRepository repository;
     public LanguageTraitService(LanguageTraitRepository repository) {
-        super(repository);
+        super(repository,null);
         this.repository = repository;
     }
 

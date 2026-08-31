@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 public class TypeTraitService extends TraitServiceFacade<TypeTrait, TypeTraitDao> {
     private final TypeTraitRepository repository;
     public TypeTraitService(TypeTraitRepository repository) {
-        super(repository);
+        super(repository,null);
         this.repository = repository;
     }
 

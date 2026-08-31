@@ -3,24 +3,18 @@ package com.saint.kris.service;
 import com.saint.kris.dao.DefinitionTraitDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.DefinitionTraitRepository;
-import com.saint.kris.service.base.BaseService;
 import com.saint.kris.service.facade.TraitServiceFacade;
 import org.springframework.stereotype.Service;
-
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
 
 @Service
 public class DefinitionTraitService extends TraitServiceFacade<DefinitionTrait, DefinitionTraitDao> {
     private final DefinitionTraitRepository repository;
-    private final BaseService services;
 
 
-    public DefinitionTraitService(DefinitionTraitRepository repository, BaseService services) {
-        super(repository);
+
+    public DefinitionTraitService(DefinitionTraitRepository repository) {
+        super(repository,null);
         this.repository = repository;
-        this.services = services;
     }
 
 
