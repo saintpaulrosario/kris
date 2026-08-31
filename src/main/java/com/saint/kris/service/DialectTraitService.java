@@ -25,4 +25,9 @@ public class DialectTraitService extends TraitServiceFacade<DialectTrait, Dialec
         return trait;
     }
 
+    @Override
+    public DialectTrait addType(Payload payload, Type type) {
+        return null;
+    }
+
 }

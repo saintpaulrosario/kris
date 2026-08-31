@@ -175,4 +175,6 @@ public abstract class PayloadServiceFacade<E extends Payload, D extends PayloadD
         return repository.findAllProjectedBySkuIn(skus);
     }
 
+    @Transactional
+    public  abstract E addType(Integer ordinal, Integer script, String value, Integer type);
 }

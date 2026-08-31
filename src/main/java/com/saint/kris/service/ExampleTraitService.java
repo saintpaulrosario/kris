@@ -28,4 +28,9 @@ public class ExampleTraitService extends TraitServiceFacade<ExampleTrait, Exampl
         return trait;
     }
 
+    @Override
+    public ExampleTrait addType(Payload payload, Type type) {
+        return null;
+    }
+
 }

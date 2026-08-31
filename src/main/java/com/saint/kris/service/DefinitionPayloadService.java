@@ -55,4 +55,9 @@ public class DefinitionPayloadService extends PayloadServiceFacade<DefinitionPay
         return payload;
     }
 
+    @Override
+    public DefinitionPayload addType(Integer ordinal, Integer script, String value, Integer type) {
+        return null;
+    }
+
 }

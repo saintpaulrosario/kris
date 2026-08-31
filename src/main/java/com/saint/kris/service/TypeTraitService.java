@@ -26,4 +26,9 @@ public class TypeTraitService extends TraitServiceFacade<TypeTrait, TypeTraitDao
                 .build()));
         return trait;
     }
+
+    @Override
+    public TypeTrait addType(Payload payload, Type type) {
+        return null;
+    }
 }

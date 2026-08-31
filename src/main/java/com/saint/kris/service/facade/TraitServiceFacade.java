@@ -65,8 +65,9 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
         Trait trait = fetchEntityByPayload(payload).orElseThrow();
         Type typeEntity = services.getTypeService().fetchEntity(type).orElseThrow();
 
-        trait.getTypes().add(typeEntity);
-
         return repository.save(trait);
     }
+
+    @Transactional
+    public abstract E addType(Payload payload, Type type);
 }

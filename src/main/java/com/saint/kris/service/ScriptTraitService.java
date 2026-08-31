@@ -22,4 +22,9 @@ public class ScriptTraitService extends TraitServiceFacade<ScriptTrait, ScriptTr
         return null;
     }
 
+    @Override
+    public ScriptTrait addType(Payload payload, Type type) {
+        return null;
+    }
+
 }

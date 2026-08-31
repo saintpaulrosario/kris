@@ -57,4 +57,9 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
         traitService.add(row,payload, language,dialectEntity);
         return payload;
     }
+
+    @Override
+    public ExamplePayload addType(Integer ordinal, Integer script, String value, Integer type) {
+        return null;
+    }
 }
