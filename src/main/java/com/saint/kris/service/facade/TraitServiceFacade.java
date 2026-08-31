@@ -3,6 +3,8 @@ package com.saint.kris.service.facade;
 import com.saint.kris.dao.TraitDao;
 import com.saint.kris.entity.*;
 import com.saint.kris.repository.facade.TraitRepositoryFacade;
+import com.saint.kris.service.base.BaseService;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,8 +16,10 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Getter
 public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
     private final TraitRepositoryFacade<E, D> repository;
+    private final BaseService services;
 
     @Transactional
     public abstract E add(Integer row, Payload payload, Language language, Dialect dialect);
@@ -45,5 +49,24 @@ public abstract class TraitServiceFacade<E extends Trait,D extends TraitDao> {
 
     public Optional<E> fetchEntity(UUID sku) {
         return repository.findBySku(sku);
+    }
+
+
+    public Optional<E> fetchEntity(Integer ordinal) {
+        return repository.findByOrdinal(ordinal);
+    }
+
+    public E addType(Integer ordinal, Integer script, String value, Integer type) {
+        Word word = services.getWordService().fetchEntity(ordinal).orElseThrow();
+        Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
+        Text text = services.getTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
+        Content content = services.getContentService().fetchByText(text).orElseThrow();
+        Payload payload = services.getPayloadService().fetchByContentAndValue(content,value).orElseThrow();
+        Trait trait = fetchEntityByPayload(payload).orElseThrow();
+        Type typeEntity = services.getTypeService().fetchEntity(type).orElseThrow();
+
+        trait.getTypes().add(typeEntity);
+
+        return repository.save(trait);
     }
 }

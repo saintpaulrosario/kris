@@ -15,13 +15,11 @@ import java.util.UUID;
 @Service
 public class TranslationTraitService extends TraitServiceFacade<TranslationTrait, TranslationTraitDao> {
     private final TranslationTraitRepository repository;
-    private final BaseService services;
 
     public TranslationTraitService(TranslationTraitRepository repository,
                                    BaseService services) {
-        super(repository);
+        super(repository,services);
         this.repository = repository;
-        this.services = services;
     }
 
 
@@ -40,13 +38,13 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
 
     public TranslationTrait add(Integer ordinal, Integer definition,
                                 Integer script, Integer dialect,String value) {
-        Definition definitionEntity = services.getDefinitionService().fetchEntity(definition).orElseThrow();
-        Script scriptEntity = services.getScriptService().fetchEntity(script).orElseThrow();
-        Translation translation = services.getTranslationService().fetchEntity(ordinal).orElseThrow();
-        TranslationText text = services.getTranslationTextService().fetchByWordAndScript(translation,scriptEntity).orElseThrow();
-        Content content = services.getTranslationContentService().fetchByText(text).orElseThrow();
-        Dialect dialectEntity = services.getDialectService().fetchEntity(dialect).orElseThrow();
-        Collection<Payload> payloads = services.getPayloadService().fetchByContent(content);
+        Definition definitionEntity = getServices().getDefinitionService().fetchEntity(definition).orElseThrow();
+        Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow();
+        Translation translation = getServices().getTranslationService().fetchEntity(ordinal).orElseThrow();
+        TranslationText text = getServices().getTranslationTextService().fetchByWordAndScript(translation,scriptEntity).orElseThrow();
+        Content content = getServices().getTranslationContentService().fetchByText(text).orElseThrow();
+        Dialect dialectEntity = getServices().getDialectService().fetchEntity(dialect).orElseThrow();
+        Collection<Payload> payloads = getServices().getPayloadService().fetchByContent(content);
         Payload payload = payloads.stream().filter(p-> value.equals(p.getValue())).findFirst().orElseThrow();
 
         // check for dialect and language
@@ -79,4 +77,5 @@ public class TranslationTraitService extends TraitServiceFacade<TranslationTrait
     public Collection<TranslationTraitDao> fetch(List<UUID> skus) {
         return repository.findAllProjectedBySkuIn(skus);
     }
+
 }

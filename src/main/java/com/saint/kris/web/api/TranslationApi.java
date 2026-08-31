@@ -20,4 +20,6 @@ public abstract class TranslationApi extends WordApi<TranslationDto, Translation
     }
 
     public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> addDefinition(@Parameter DocumentRequest request);
+
+    public abstract ResponseEntity<ApiResult<Collection<IdentifierDto>>> tyoe(@Parameter DocumentRequest request);
 }

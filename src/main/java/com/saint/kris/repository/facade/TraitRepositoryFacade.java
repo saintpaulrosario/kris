@@ -22,4 +22,8 @@ public interface TraitRepositoryFacade<E extends Trait,D extends TraitDao> exten
     Collection<D> findAllProjectedBySkuInAndDialectSkuIn(List<UUID> identifiers, List<UUID> dialects);
 
     Optional<E> findBySku(UUID sku);
+
+    Optional<E> findByOrdinal(Integer ordinal);
+
+    E save( Trait trait);
 }

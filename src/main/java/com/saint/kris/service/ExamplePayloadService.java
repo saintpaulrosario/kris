@@ -48,7 +48,7 @@ public class ExamplePayloadService extends PayloadServiceFacade<ExamplePayload, 
     public ExamplePayload update(Integer row, Content content, String text, Language language, Integer dialect) {
         ExamplePayload payload = fetchByContentAndValue(content,text).orElseThrow();
         Dialect dialectEntity = getDialectService().fetchEntity(dialect).orElseThrow();
-
+        payload.setLanguage(language);
         if(!payload.getDialects().contains(dialectEntity)){
             payload.getDialects().add(dialectEntity);
             payload = repository.save(payload);

@@ -398,6 +398,7 @@ public class TranslationController extends TranslationApi {
         return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 
+
     @GetMapping("trait/{identifier}")
     @Override
     public ResponseEntity<ApiResult<TranslationTraitDto>> fetchTrait(@PathVariable(name = "identifier") UUID sku) {
@@ -482,5 +483,38 @@ public class TranslationController extends TranslationApi {
                 .build();
 
         return ResponseEntity.status(HttpStatus.OK).body(apiResult);
+    }
+
+    @PostMapping("trait/type")
+    @Override
+    public ResponseEntity<ApiResult<Collection<IdentifierDto>>> tyoe(@RequestBody DocumentRequest request) {
+        Collection<WordModel> models = getReferenceModels(request);
+
+        Collection<TranslationTrait> results = new ArrayList<>();
+
+        for(WordModel model: models){
+            WordMetadata word = model.getWord();
+            WordMetadata reference = model.getReference();
+
+            TranslationTrait trait = traitService
+                    .addType(model.getWord().getOrdinal(),
+                            model.getWord().getScript(),
+                            model.getWord().getText(),
+                            reference.getOrdinal());
+
+            results.add(trait);
+        }
+
+        Collection<IdentifierDto> responses = modelMapper.map(
+                results,
+                new TypeToken<Collection<IdentifierDto>>() {}.getType()
+        );
+
+        var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
+                .success(true)
+                .payload(responses)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(apiResult);
     }
 }
