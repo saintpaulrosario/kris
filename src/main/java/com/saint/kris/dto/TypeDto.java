@@ -1,4 +1,11 @@
 package com.saint.kris.dto;
 
-public class TypeDto {
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+@NoArgsConstructor
+public class TypeDto extends WordDto {
 }

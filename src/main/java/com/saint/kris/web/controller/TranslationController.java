@@ -71,7 +71,8 @@ public class TranslationController extends TranslationApi {
         );
 
         responses.forEach(dto ->{
-            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),getWordUrl(dto.getSku())));
+            dto.setUrls(Set.of(getTranslationUrl(dto.getSku()),
+                    getWordUrl(dto.getSku())));
         });
 
         var apiResult =  ApiResult.<Collection<IdentifierDto>>builder()
@@ -93,7 +94,7 @@ public class TranslationController extends TranslationApi {
             @RequestParam(required = false,name = "rows") Set<Integer> rows
 
     ) {
-        Page<TranslationDao> dao = facade.fetchAll(page,size,scripts,identifiers);
+        Page<TranslationDao> dao = facade.fetchAll(page,size,identifiers,scripts);
         List<TranslationDto> dto = getObjectMapper().convertValue(
                 dao.getContent(),
                 new TypeReference<>() {

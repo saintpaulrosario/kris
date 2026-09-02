@@ -27,4 +27,6 @@ public class PayloadDto extends IdentifierDto {
 
     private Collection<IdentifierDto> traits;
     private Collection<Integer> rows;
+
+    private Collection<IdentifierDto> types;
 }
