@@ -29,7 +29,6 @@ public class TranslationContentService extends ContentServiceFacade<TranslationC
 
     @Override
     public TranslationContent add(Text text, String payload) {
-
         TranslationContent content = fetchByText(text)
                 .orElse(TranslationContent.builder()
                                 .ordinal(text.getOrdinal())

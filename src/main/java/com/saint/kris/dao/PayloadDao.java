@@ -14,7 +14,7 @@ public interface PayloadDao extends IdentifierDao {
     Collection<IdentifierDao> getDialects();
     Collection<IdentifierDao> getTraits();
     Collection<Integer> getRows();
-    //Collection<IdentifierDao> getExamples();
+    Collection<IdentifierDao> getTypes();
 
     default String getNormalizedValue() {
         return getValue().trim().toUpperCase(Locale.ROOT);

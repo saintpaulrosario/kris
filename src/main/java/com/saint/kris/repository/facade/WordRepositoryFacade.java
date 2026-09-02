@@ -2,6 +2,7 @@ package com.saint.kris.repository.facade;
 
 import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.dao.WordDao;
+import com.saint.kris.entity.Translation;
 import com.saint.kris.entity.Word;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,6 +33,10 @@ public interface WordRepositoryFacade<E extends Word,D extends WordDao> extends 
             Pageable pageable
 
     );
+
+    Page<D> findByTexts_Script_SkuInAndTexts_Contents_LanguagesNotNull(Collection<UUID> skus, Pageable pageable);
+
+    Page<D> findAllProjectedByTexts_Script_SkuInAndTexts_Contents_LanguagesNotEmpty(Collection<UUID> skus,Pageable pageable);
 
     Page<D> findAllProjectedByTexts_Contents_LanguagesNotEmptyAndTexts_Script_SkuIn(Collection<UUID> skus, Collection<UUID> scripts, Pageable pageable);
     Page<D> findAllProjectedByTexts_Contents_LanguagesNotEmptyAndSkuIn(Collection<UUID> skus, Pageable pageable);

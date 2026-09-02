@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saint.kris.converter.NumericalConverter;
 import com.saint.kris.dao.*;
@@ -16,13 +17,12 @@ import com.saint.kris.web.request.DocumentRequest;
 import com.saint.kris.web.response.ApiResult;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
 
@@ -75,9 +75,35 @@ public class TypeController  extends WordApi<TypeDto, TypeTextDto, TypeContentDt
         return null;
     }
 
+    @GetMapping
     @Override
-    public ResponseEntity<ApiResult<PagedModel<TypeDto>>> fetchAll(Integer page, Integer size, Set<String> scripts, Set<String> identifiers, Set<Integer> rows) {
-        return null;
+    public ResponseEntity<ApiResult<PagedModel<TypeDto>>> fetchAll(@RequestParam(name = "page",required = false,defaultValue = "0") Integer page,
+                                                                   @RequestParam(name = "page",required = false,defaultValue = "100") Integer size,
+                                                                   @RequestParam(name = "scripts",required = false)   Set<String> scripts,
+                                                                   @RequestParam(name = "identifiers",required = false) Set<String> identifiers,
+                                                                   @RequestParam(name = "rows",required = false)  Set<Integer> rows) {
+
+       Page<TypeDao> dao = facade.fetchAll(page,size,identifiers,scripts);
+
+        List<TypeDto> dto = getObjectMapper().convertValue(
+                dao.getContent(),
+                new TypeReference<>() {
+                }
+        );
+
+        for(TypeDto item: dto){
+            item.setUrls(Set.of(getTranslationUrl(item.getSku()),getWordUrl(item.getSku())));
+            item.getTexts().forEach(x-> x.setUrls(Set.of(getTranslationUrl(x.getSku()),getWordUrl(x.getSku()))));
+        }
+
+        Page<TypeDto> pages = new PageImpl<>(dto);
+        PagedModel<TypeDto> pagedModel = new PagedModel<>(pages);
+
+        ApiResult<PagedModel<TypeDto>> apiResult = ApiResult.<PagedModel<TypeDto>>builder()
+                .payload(pagedModel)
+                .build();
+
+        return ResponseEntity.status(HttpStatus.OK).body(apiResult);
     }
 
     @Override

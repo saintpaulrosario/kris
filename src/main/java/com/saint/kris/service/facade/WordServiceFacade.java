@@ -89,7 +89,7 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
         );
 
 
-        Page<D> result = repository.findAllProjectedByTexts_Contents_LanguagesNotEmptyAndTextsScript_SkuIn(scripts,pageable);
+        Page<D> result = repository.findAllProjectedByTexts_Script_SkuInAndTexts_Contents_LanguagesNotEmpty(scripts,pageable);
 
         return result;
     }

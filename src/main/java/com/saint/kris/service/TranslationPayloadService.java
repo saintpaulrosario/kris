@@ -70,7 +70,7 @@ public class TranslationPayloadService extends PayloadServiceFacade<TranslationP
 
     @Override
     public TranslationPayload addType(Integer ordinal, Integer script, String value, Integer type) {
-        Word word = getServices().getWordService().fetchEntity(ordinal).orElseThrow();
+        Translation word = getServices().getTranslationService().fetchEntity(ordinal).orElseThrow();
         Script scriptEntity = getServices().getScriptService().fetchEntity(script).orElseThrow();
         Text text = getServices().getTextService().fetchByWordAndScript(word,scriptEntity).orElseThrow();
         Content content = getServices().getContentService().fetchByText(text).orElseThrow();

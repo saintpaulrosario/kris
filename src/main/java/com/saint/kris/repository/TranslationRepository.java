@@ -3,6 +3,12 @@ package com.saint.kris.repository;
 import com.saint.kris.dao.TranslationDao;
 import com.saint.kris.entity.Translation;
 import com.saint.kris.repository.facade.WordRepositoryFacade;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.Collection;
+import java.util.UUID;
 
 public interface TranslationRepository extends WordRepositoryFacade<Translation, TranslationDao> {
 
