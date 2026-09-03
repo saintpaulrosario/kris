@@ -26,7 +26,12 @@ jobs:
         run: |
           VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
           echo "VERSION=$VERSION" >> $GITHUB_ENV        
+
+          echo "======================================"
+          echo "Maven Project Version: $VERSION"
+          echo "======================================"
       
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       # Step 3: Login to GitHub Container Registry
       - name: Log in to GitHub Container Registry
