@@ -2,7 +2,7 @@ name: Build and Publish Docker Image
 on:
   push:
     branches:
-      - main  # Adjust this to the branch you want to trigger the workflow
+      - develop  # Adjust this to the branch you want to trigger the workflow
 permissions:
   contents: read
   packages: write
