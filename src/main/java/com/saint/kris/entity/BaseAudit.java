@@ -11,10 +11,10 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.security.core.AuthenticatedPrincipal;
+import org.springframework.security.core.userdetails.User;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZonedDateTime;
 
 @EntityListeners(AuditingEntityListener.class)
 @Setter
@@ -32,14 +32,12 @@ public class BaseAudit {
     private Instant lastModifiedDate;
 
     @CreatedBy
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
-    private Account createdBy;
+    private String createdBy;
 
     @LastModifiedBy
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "last_modified_by")
-    private Account lastModifiedBy;
+    private String lastModifiedBy;
 
     @Version
     private Integer version;
