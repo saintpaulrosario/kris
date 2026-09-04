@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -55,6 +56,7 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
         return null;
     }
 
+    @Transactional
     public Page<D> fetchAll(Integer page, Integer size) {
         Pageable pageable = PageRequest.of(
                 page,
@@ -80,7 +82,7 @@ public abstract class WordServiceFacade<E extends Word, D extends WordDao> {
         return result;
     }
 
-
+    @Transactional
     public Page<D> fetchAllByScript(Integer page, Integer size, List<UUID> scripts) {
         Pageable pageable = PageRequest.of(
                 page,

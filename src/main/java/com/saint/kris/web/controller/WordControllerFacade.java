@@ -7,6 +7,7 @@ import com.saint.kris.model.WordModel;
 import com.saint.kris.service.facade.*;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
@@ -40,7 +41,7 @@ public class WordControllerFacade<
         this.traitService = traitService;
     }
 
-
+    @Transactional
     public Page<WD> fetchAll(Integer page, Integer size, Collection<String> skus,
                       Collection<String> scripts){
 

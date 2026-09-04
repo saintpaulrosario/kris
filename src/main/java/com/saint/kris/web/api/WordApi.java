@@ -23,6 +23,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -62,7 +63,7 @@ public abstract class WordApi<W,T,C,P,S> extends BaseApi {
             UUID identifier
     );
 
-
+    @Transactional(readOnly = true)
    public abstract ResponseEntity<ApiResult<PagedModel<W>>> fetchAll(
             Integer page,
             Integer size,
