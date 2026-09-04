@@ -17,8 +17,6 @@ import java.util.Base64;
 public abstract class Medium extends Identifier {
     @Lob
     @Column(name = "payload")
-
-    //@Column(name = "payload")
     private byte[] content;
 
     @Column(name = "type", insertable=false, updatable=false)
