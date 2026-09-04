@@ -16,7 +16,7 @@ import java.util.Base64;
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public abstract class Medium extends Identifier {
     @Lob
-    @Column(name = "payload",columnDefinition = "LONGBLOB")
+    @Column(name = "payload")
 
     //@Column(name = "payload")
     private byte[] content;
