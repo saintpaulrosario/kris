@@ -1,22 +1,29 @@
 package com.saint.kris.web.request;
 
 
-import com.saint.kris.model.Principal;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import lombok.Builder;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
 public class AccountRequest {
-   // @NotBlank(message = "email is required")
-    private Principal email;
 
-    private Principal phone;
 
-   // @NotBlank(message = "secret is required")
+    @Email(message = "not valid email")
+    private String email;
+
+    private String phone;
+
+    @NotBlank(message = "secret must not be blank")
     private String secret;
-    private String type;
+
+    @NotBlank(message = "name must not be blank")
+    private String name;
+
+
+    @NotBlank(message = "alias must not be blank")
+    private String alias;
 }

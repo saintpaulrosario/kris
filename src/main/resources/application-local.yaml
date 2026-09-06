@@ -34,7 +34,6 @@ springdoc:
     path: /swagger-ui.html
 
 server:
-  port: 8080
   compression:
     enabled: true
   compression.mime-types: application/json,application/xml,text/html,text/xml,text/plain,application/javascript,application/octet-stream
@@ -63,3 +62,10 @@ image:
         - apgn
         - webp
         - avif
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8089/eureka/

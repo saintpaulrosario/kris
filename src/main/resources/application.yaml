@@ -71,3 +71,7 @@ image:
         - apgn
         - webp
         - avif
+
+server.port: 8080
+client:
+  benjamin.url: http://localhost:8090
