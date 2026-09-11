@@ -274,6 +274,12 @@
             <artifactId>spring-boot-starter-logging</artifactId>
         </dependency>
 
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-config</artifactId>
+        </dependency>
+
         <!-- ===================================================== -->
         <!-- Test -->
         <!-- ===================================================== -->
