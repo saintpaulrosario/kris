@@ -23,3 +23,10 @@ spring:
     username: maria
     password: saintpaulrosario
     driver-class-name: org.mariadb.jdbc.Driver
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://pope/eureka/

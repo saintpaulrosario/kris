@@ -55,10 +55,12 @@ logging:
     org.hibernate.SQL: info
     #org.hibernate.type.descriptor.sql: DEBUG
     # org.hibernate.type.descriptor.sql.BasicBinder: TRACE
-
 data:
   loader:
-    base-folder-path: /Users/saintmari/saint/asset
+    #base-folder-path: https://github.com/saintpaulrosario/kris_asset/raw/mai
+    search-api: https://api.github.com/repos/saintpaulrosario/kris_asset/contents?ref=main
+    secret: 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
+    git: true
 
 app:
   cache:
