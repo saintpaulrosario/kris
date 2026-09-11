@@ -210,8 +210,8 @@ public abstract class BaseApi {
             if (git) {
                 String data =
                         getFileFromGit(path, "dictionary");
+                byte[] content =  org.apache.commons.codec.binary.Base64.decodeBase64(data);
 
-                byte[] content = Base64.getDecoder().decode(data);
 
                 try (InputStream inputStream =
                              new ByteArrayInputStream(content)) {
