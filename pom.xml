@@ -320,7 +320,28 @@
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.saint</groupId>
+            <artifactId>benjamin-common</artifactId>
+            <version>0.0.2-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.cloud</groupId>
+                    <artifactId>spring-cloud-starter-vault-config</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
     </dependencies>
+
+
+    <repositories>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages - Common</name>
+            <url>https://maven.pkg.github.com/saintpaulrosario/benjamin</url>
+        </repository>
+    </repositories>
 
     <!-- ========================================================= -->
     <!-- Build -->

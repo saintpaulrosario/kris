@@ -77,3 +77,7 @@ image:
 server.port: 8080
 client:
   benjamin.url: http://localhost:8090
+
+  cloud:
+    vault:
+      enabled: false

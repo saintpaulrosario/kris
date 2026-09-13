@@ -1,5 +1,6 @@
 package com.saint.kris.web.controller;
 
+import com.saint.benjamin.common.client.AccountClient;
 import com.saint.kris.client.BenjaminClient;
 import com.saint.kris.entity.UserAccount;
 import com.saint.kris.model.UserAccountModel;
@@ -25,6 +26,7 @@ import java.util.Map;
 public class UserAccountController extends UserApi {
     private final BenjaminClient benjaminClient;
     private final UserAccountService accountService;
+    private final AccountClient accountClient;
 
 
 
